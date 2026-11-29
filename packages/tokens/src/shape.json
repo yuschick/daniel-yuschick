@@ -34,6 +34,17 @@
           }
         }
       },
+      "rounded-focus": {
+        "$type": "dimension",
+        "$value": "{dy.corner-radius.150}",
+        "$description": "Focus ring around a \"rounded\" shape: border-radius/rounded (8px) plus the focus offset space/2xs (4px), so the ring stays concentric with the element. Figma only: in CSS the outline follows the element's border-radius. Update it whenever rounded or the offset changes. → dy/corner-radius/150.",
+        "$extensions": {
+          "com.figma": {
+            "scopes": ["CORNER_RADIUS"],
+            "variableId": "VariableID:335:4143"
+          }
+        }
+      },
       "sharp": {
         "$type": "dimension",
         "$value": "{dy.corner-radius.000}",
