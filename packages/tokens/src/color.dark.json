@@ -188,8 +188,8 @@
           "subtle": {
             "active": {
               "$type": "color",
-              "$value": "{dy.color.neutral.800}",
-              "$description": "Subtle intent action surface when pressed.",
+              "$value": "{dy.color.neutral.700}",
+              "$description": "Subtle intent action background while pressed; pair with text/action/subtle/active. Dark: dy/color/neutral/700.",
               "$extensions": {
                 "com.figma": {
                   "scopes": ["FRAME_FILL", "SHAPE_FILL"],
@@ -199,8 +199,8 @@
             },
             "default": {
               "$type": "color",
-              "$value": "{dy.color.neutral.950}",
-              "$description": "Subtle intent action surface.",
+              "$value": "{dy.color.neutral.900}",
+              "$description": "Subtle intent action background, a tonal gray below strong; pair with text/action/subtle/default. Dark: dy/color/neutral/900.",
               "$extensions": {
                 "com.figma": {
                   "scopes": ["FRAME_FILL", "SHAPE_FILL"],
@@ -210,8 +210,8 @@
             },
             "hover": {
               "$type": "color",
-              "$value": "{dy.color.neutral.900}",
-              "$description": "Subtle intent action surface on hover.",
+              "$value": "{dy.color.neutral.800}",
+              "$description": "Subtle intent action background on hover; pair with text/action/subtle/hover. Dark: dy/color/neutral/800.",
               "$extensions": {
                 "com.figma": {
                   "scopes": ["FRAME_FILL", "SHAPE_FILL"],
@@ -402,7 +402,7 @@
           "brand": {
             "active": {
               "$type": "color",
-              "$value": "{dy.color.primary.300}",
+              "$value": "{dy.color.primary.200}",
               "$description": "Brand intent action label and icon when pressed.",
               "$extensions": {
                 "com.figma": {
