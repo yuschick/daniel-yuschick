@@ -25,6 +25,32 @@
           }
         }
       },
+      "letter-spacing": {
+        "loose": {
+          "$type": "number",
+          "$value": "{dy.font.letter-spacing.010}",
+          "$description": "Open tracking for uppercase labels and eyebrows. Unitless em multiplier: calc(var(--dy-font-letter-spacing-loose) * 1em). Figma text styles carry it as 10%. → dy/font/letter-spacing/010.",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:344:7778" }
+          }
+        },
+        "none": {
+          "$type": "number",
+          "$value": "{dy.font.letter-spacing.000}",
+          "$description": "No tracking: body text. Unitless em multiplier, like line-height: CSS uses calc(var(--dy-font-letter-spacing-none) * 1em). Figma text styles carry it as 0%. → dy/font/letter-spacing/000.",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:344:7776" }
+          }
+        },
+        "tight": {
+          "$type": "number",
+          "$value": "{dy.font.letter-spacing.002}",
+          "$description": "Slight tracking for uppercase display type. Unitless em multiplier: calc(var(--dy-font-letter-spacing-tight) * 1em). Figma text styles carry it as 2%. → dy/font/letter-spacing/002.",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:344:7777" }
+          }
+        }
+      },
       "line-height": {
         "default": {
           "$type": "number",
@@ -93,61 +119,83 @@
                 "variableId": "VariableID:114:425"
               }
             }
-          }
-        },
-        "heading": {
-          "l": {
+          },
+          "xl": {
             "$type": "dimension",
-            "$value": "{dy.font.size.700}",
-            "$description": "Large heading: font size. → dy/font/size/700.",
+            "$value": "{dy.font.size.400}",
+            "$description": "Body xl, 20px: lead paragraphs. → dy/font/size/400.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
-                "variableId": "VariableID:114:437"
+                "variableId": "VariableID:344:7770"
+              }
+            }
+          },
+          "xs": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.050}",
+            "$description": "Body xs, 12px: fine print. → dy/font/size/050.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:344:7769"
+              }
+            }
+          }
+        },
+        "display": {
+          "l": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.1000}",
+            "$description": "Display l, 72px: statement figures (the ticket date). → dy/font/size/1000.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:344:7774"
               }
             }
           },
           "m": {
             "$type": "dimension",
-            "$value": "{dy.font.size.600}",
-            "$description": "Medium heading: font size. → dy/font/size/600.",
+            "$value": "{dy.font.size.700}",
+            "$description": "Display m, 32px: section titles. → dy/font/size/700.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
-                "variableId": "VariableID:114:435"
+                "variableId": "VariableID:344:7773"
               }
             }
           },
           "s": {
             "$type": "dimension",
             "$value": "{dy.font.size.500}",
-            "$description": "Small heading: font size. → dy/font/size/500.",
+            "$description": "Display s, 24px: feature titles. → dy/font/size/500.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
-                "variableId": "VariableID:114:433"
+                "variableId": "VariableID:344:7772"
               }
             }
           },
           "xl": {
             "$type": "dimension",
-            "$value": "{dy.font.size.900}",
-            "$description": "Largest heading: font size. → dy/font/size/900.",
+            "$value": "{dy.font.size.1100}",
+            "$description": "Display xl, 112px: the hero name. → dy/font/size/1100.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
-                "variableId": "VariableID:114:439"
+                "variableId": "VariableID:344:7775"
               }
             }
           },
           "xs": {
             "$type": "dimension",
             "$value": "{dy.font.size.400}",
-            "$description": "Smallest heading: font size. → dy/font/size/400.",
+            "$description": "Display xs, 20px: card titles. → dy/font/size/400.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
-                "variableId": "VariableID:114:431"
+                "variableId": "VariableID:344:7771"
               }
             }
           }

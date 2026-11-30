@@ -577,7 +577,7 @@ export const InlineIcons: Story = {
   render: ({ href, onClick }) => (
     <p
       data-testid="prose"
-      style={{ fontSize: 'var(--dy-font-size-heading-m)' }}
+      style={{ fontSize: 'var(--dy-font-size-display-s)' }}
     >
       Get{' '}
       <Anchor

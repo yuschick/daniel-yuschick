@@ -42,6 +42,11 @@ const primitives = collection({
       value: 'Inclusive Sans',
     }),
     variable({ name: 'dy/font/line-height/150', type: 'FLOAT', value: 1.5 }),
+    variable({
+      name: 'dy/font/letter-spacing/002',
+      type: 'FLOAT',
+      value: 0.019999999552965164,
+    }),
   ],
 });
 const [
@@ -53,6 +58,7 @@ const [
   radius1200,
   family,
   lineHeight150,
+  letterSpacing002,
 ] = primitives.variables;
 /** @param {ReturnType<typeof variable> | undefined} target */
 const alias = (target) => ({ alias: target?.id ?? '' });
@@ -148,6 +154,11 @@ const exportedCollections = [
         type: 'FLOAT',
         value: alias(lineHeight150),
       }),
+      variable({
+        name: 'dy/font/letter-spacing/tight',
+        type: 'FLOAT',
+        value: alias(letterSpacing002),
+      }),
     ],
   }),
   collection({
@@ -204,6 +215,7 @@ describe('buildTokens', () => {
     assert.match(css, /--dy-border-radius-pill: 9999px;/);
     assert.match(css, /--dy-border-width-focus: 2px;/);
     assert.match(css, /--dy-font-line-height-default: 1\.5;/);
+    assert.match(css, /--dy-font-letter-spacing-tight: 0\.02;/);
     assert.match(
       css,
       /--dy-font-family-body: "Inclusive Sans", system-ui, sans-serif;/,
@@ -224,7 +236,10 @@ describe('buildTokens', () => {
   it('never ships primitive or theme-role tokens', () => {
     assert.doesNotMatch(css, /--dy-color-(rhubarb|gray|white|primary|neutral)/);
     assert.doesNotMatch(css, /--dy-(spacing|corner-radius)-/);
-    assert.doesNotMatch(css, /--dy-font-(family-default|line-height-150)/);
+    assert.doesNotMatch(
+      css,
+      /--dy-font-(family-default|line-height-150|letter-spacing-002)/,
+    );
   });
 
   it('writes a manifest of shipped tokens', async () => {
@@ -233,7 +248,7 @@ describe('buildTokens', () => {
     );
     assert.equal(manifest.defaultTheme, 'rhubarb');
     assert.deepEqual(manifest.modes, ['light']);
-    assert.equal(Object.keys(manifest.tokens).length, 9);
+    assert.equal(Object.keys(manifest.tokens).length, 10);
   });
 
   it('documents descriptions, and color values per mode', async () => {

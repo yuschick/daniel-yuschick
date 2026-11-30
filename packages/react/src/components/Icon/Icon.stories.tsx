@@ -281,7 +281,7 @@ export const InheritSize: Story = {
         data-testid="large"
         style={{
           display: 'flex',
-          fontSize: 'var(--dy-font-size-heading-m)',
+          fontSize: 'var(--dy-font-size-body-l)',
           gap: 'var(--dy-space-2xs)',
         }}
       >

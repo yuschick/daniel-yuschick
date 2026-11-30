@@ -31,17 +31,17 @@
     }
 
     &.size-l {
-      --logo-font-size: var(--dy-font-size-heading-s);
+      --logo-font-size: var(--dy-font-size-display-s);
       --logo-size-block: var(--dy-size-component-l);
     }
 
     &.size-m {
-      --logo-font-size: var(--dy-font-size-heading-xs);
+      --logo-font-size: var(--dy-font-size-display-xs);
       --logo-size-block: var(--dy-size-component-m);
     }
 
     &.size-s {
-      --logo-font-size: var(--dy-font-size-heading-xs);
+      --logo-font-size: var(--dy-font-size-display-xs);
       --logo-size-block: var(--dy-size-component-s);
     }
   }
