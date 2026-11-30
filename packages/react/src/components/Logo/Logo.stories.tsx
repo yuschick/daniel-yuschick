@@ -39,13 +39,6 @@ const LOGO_SURFACES = {
 
 const NAME = 'Daniel Yuschick';
 
-// The paths follow Figma's layer order, so each Vector maps to one path.
-const VECTOR_LAYER = {
-  fields: { fill: 'fill' },
-  // height and width: SVG geometry from the viewBox, not CSS values (D3).
-  ignored: ['height', 'width'],
-};
-
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
   layers: {
@@ -82,24 +75,10 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     'root/0:Logo Initials/0:initials': {
       fields: {},
       // height and width: SVG geometry, not CSS values (D3).
+      // The facts summarize its four shapes as an illustration, with no style
+      // facts, so the Default story checks the four paths and their fill (D10).
       ignored: ['height', 'width'],
       part: 'svg',
-    },
-    'root/0:Logo Initials/0:initials/0:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(1)',
-    },
-    'root/0:Logo Initials/0:initials/1:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(2)',
-    },
-    'root/0:Logo Initials/0:initials/2:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(3)',
-    },
-    'root/0:Logo Initials/0:initials/3:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(4)',
     },
     'root/1:Daniel Yuschick': {
       // The name only renders in the full lockup (Anatomy, D1).
