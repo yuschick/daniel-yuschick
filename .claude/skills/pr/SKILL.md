@@ -10,6 +10,7 @@ hooks:
       hooks:
         - type: command
           command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/pr/scripts/pr-hooks.js"'
+          onFailure: block
           timeout: 30
 ---
 

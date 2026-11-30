@@ -10,6 +10,7 @@ hooks:
       hooks:
         - type: command
           command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/review/scripts/review-hooks.js" pre'
+          onFailure: block
           timeout: 30
 ---
 
