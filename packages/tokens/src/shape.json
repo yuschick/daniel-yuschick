@@ -34,6 +34,17 @@
           }
         }
       },
+      "rounded-container": {
+        "$type": "dimension",
+        "$value": "{dy.corner-radius.200}",
+        "$description": "Shape \"rounded-container\": the outer radius of a surface that holds rounded children (cards, tickets, media panels). Children nest concentrically: inner radius = max(outer − border − padding, outer ÷ 2), and a child more than 2 × outer from the edge keeps its own radius. In CSS this is calculated, not tokenized. → dy/corner-radius/200.",
+        "$extensions": {
+          "com.figma": {
+            "scopes": ["CORNER_RADIUS"],
+            "variableId": "VariableID:344:7123"
+          }
+        }
+      },
       "rounded-focus": {
         "$type": "dimension",
         "$value": "{dy.corner-radius.150}",

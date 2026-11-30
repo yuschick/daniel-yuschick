@@ -3,7 +3,7 @@
   "collections": {
     "VariableCollectionId:112:407": {
       "name": "Portfolio Color",
-      "fingerprint": "f895b33b",
+      "fingerprint": "21d48b74",
       "files": ["color.dark.json"]
     },
     "VariableCollectionId:115:407": {
@@ -13,17 +13,17 @@
     },
     "VariableCollectionId:107:440": {
       "name": "Portfolio Primitives",
-      "fingerprint": "2dde49ef",
+      "fingerprint": "3e50881c",
       "files": ["primitives.json"]
     },
     "VariableCollectionId:114:414": {
       "name": "Portfolio Shape",
-      "fingerprint": "033b83bd",
+      "fingerprint": "79effa59",
       "files": ["shape.json"]
     },
     "VariableCollectionId:114:408": {
       "name": "Portfolio Space",
-      "fingerprint": "11a3593e",
+      "fingerprint": "7db59723",
       "files": ["space.json"]
     },
     "VariableCollectionId:111:452": {
@@ -33,7 +33,7 @@
     },
     "VariableCollectionId:114:419": {
       "name": "Portfolio Typography",
-      "fingerprint": "1e98942b",
+      "fingerprint": "1c121572",
       "files": ["typography.json"]
     }
   }

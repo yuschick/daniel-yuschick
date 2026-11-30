@@ -33,6 +33,17 @@
           "com.figma": { "scopes": ["GAP"], "variableId": "VariableID:114:411" }
         }
       },
+      "none": {
+        "$type": "dimension",
+        "$value": "{dy.spacing.000}",
+        "$description": "No space: siblings that touch because something else separates them, such as rows with borders or cells with a divider. → dy/spacing/000.",
+        "$extensions": {
+          "com.figma": {
+            "scopes": ["GAP"],
+            "variableId": "VariableID:345:11843"
+          }
+        }
+      },
       "s": {
         "$type": "dimension",
         "$value": "{dy.spacing.150}",
