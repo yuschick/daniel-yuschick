@@ -137,8 +137,13 @@ export function toDtcgType({ variable }) {
   if (type === 'FLOAT' && DIMENSION_NAME.test(name)) {
     return 'dimension';
   }
-  // Unitless ratios: Figma would read a bound value as px, so they stay numbers
-  if (type === 'FLOAT' && name.includes('/font/line-height/')) {
+  // Unitless ratios: Figma would read a bound value as px, so they stay numbers.
+  // Letter spacing is an em multiplier: calc(var(--dy-font-letter-spacing-*) * 1em)
+  if (
+    type === 'FLOAT' &&
+    (name.includes('/font/line-height/') ||
+      name.includes('/font/letter-spacing/'))
+  ) {
     return 'number';
   }
   if (type === 'STRING' && name.includes('/font/family/')) {

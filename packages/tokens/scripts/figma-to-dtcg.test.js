@@ -8,6 +8,7 @@ import {
   decodeEntities,
   mergeParts,
   toDtcgColor,
+  toDtcgType,
   toFileName,
   verifyPart,
 } from './figma-to-dtcg.js';
@@ -194,6 +195,43 @@ describe('toDtcgColor', () => {
   it('keeps alpha only when it is below 1', () => {
     assert.equal(toDtcgColor({ hex: '#00000080' }).alpha, 0.502);
     assert.equal('alpha' in toDtcgColor({ hex: '#000000ff' }), false);
+  });
+});
+
+describe('toDtcgType', () => {
+  /** @param {{ name: string, type: string }} options */
+  const typeOf = ({ name, type }) =>
+    toDtcgType({
+      variable: {
+        id: 'V:1',
+        name,
+        type,
+        description: '',
+        scopes: [],
+        values: {},
+      },
+    });
+
+  it('keeps unitless font ratios as numbers', () => {
+    assert.equal(
+      typeOf({ name: 'dy/font/line-height/150', type: 'FLOAT' }),
+      'number',
+    );
+    assert.equal(
+      typeOf({ name: 'dy/font/letter-spacing/002', type: 'FLOAT' }),
+      'number',
+    );
+    assert.equal(
+      typeOf({ name: 'dy/font/letter-spacing/tight', type: 'FLOAT' }),
+      'number',
+    );
+  });
+
+  it('refuses a FLOAT it has no mapping for', () => {
+    assert.throws(
+      () => typeOf({ name: 'dy/font/word-spacing/000', type: 'FLOAT' }),
+      /no DTCG type mapping for FLOAT/,
+    );
   });
 });
 
