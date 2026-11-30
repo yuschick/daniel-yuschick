@@ -19,6 +19,14 @@ const REQUIRED_SECTIONS = [
 ];
 
 const DECISION_ID = /^D\d+$/;
+
+/**
+ * The source of a decision `/spec --auto` made with its own recommendation,
+ * because nobody was there to ask. It stays `auto` until the approver confirms
+ * it, by citing themself in a later spec PR, so a reader always knows which
+ * decisions no person made.
+ */
+export const AUTO_SOURCE = 'auto';
 const TOKEN_FIELDS_WITH_NONE = new Set(['fill', 'stroke', 'strokeWidth']);
 
 const propertyName = (name) => name.split('#')[0];
@@ -79,7 +87,11 @@ function sourceErrors(sources, { ruleIds, decisionIds }) {
   const errors = [];
   for (const source of sources) {
     if (source === 'figma') continue;
-    if (DECISION_ID.test(source)) {
+    if (source === AUTO_SOURCE) {
+      errors.push(
+        `source "${AUTO_SOURCE}", which only a decision may cite; cite the decision instead`,
+      );
+    } else if (DECISION_ID.test(source)) {
       if (!decisionIds.has(source)) errors.push(`unknown decision ${source}`);
     } else if (RULE_ID.test(source)) {
       if (!ruleIds.has(source)) errors.push(`unknown rule ${source}`);
@@ -242,11 +254,17 @@ export function checkSpec({
   }
 
   for (const row of decisions) {
-    const sources = splitSources(row.Source ?? '').filter(
-      (source) => source !== project.approver,
+    const cited = splitSources(row.Source ?? '');
+    const sources = cited.filter(
+      (source) => source !== project.approver && source !== AUTO_SOURCE,
     );
     if (!row.Source?.trim())
       errors.push(`Decisions: "${row.ID}" has no source.`);
+    if (cited.includes(project.approver) && cited.includes(AUTO_SOURCE)) {
+      errors.push(
+        `Decisions: "${row.ID}" cites both ${project.approver} and ${AUTO_SOURCE}; a decision is either confirmed by a person or not.`,
+      );
+    }
     for (const error of sourceErrors(sources, known)) {
       errors.push(`Decisions: "${row.ID}" has ${error}.`);
     }

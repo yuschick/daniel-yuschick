@@ -185,6 +185,31 @@ describe('checkSpec', () => {
     assert.match(errors.join(), /invalid source "Daniel"/);
   });
 
+  it('accepts an auto decision, alone or with a rule', () => {
+    assert.deepEqual(
+      run({ decisionRows: '| D1 | Offset is a token | root x | auto |' }),
+      [],
+    );
+    assert.deepEqual(
+      run({
+        decisionRows: '| D1 | Offset is a token | root x | auto, A11Y-05 |',
+      }),
+      [],
+    );
+  });
+
+  it('only accepts auto as a source in the decisions table', () => {
+    const errors = run({ behaviorRows: '| Made up | auto |' });
+    assert.match(errors.join(), /only a decision may cite/);
+  });
+
+  it('rejects a decision that cites both Daniel and auto', () => {
+    const errors = run({
+      decisionRows: '| D1 | Offset is a token | root x | Daniel, auto |',
+    });
+    assert.match(errors.join(), /either confirmed by a person or not/);
+  });
+
   it('rejects values and defaults that differ from Figma', () => {
     const errors = run({
       apiRows:
