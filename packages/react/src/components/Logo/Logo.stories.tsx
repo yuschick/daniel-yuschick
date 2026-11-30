@@ -29,14 +29,15 @@ const REFLOW_SIZES = ['s', 'm'] as const satisfies readonly NonNullable<
   LogoProps['size']
 >[];
 
-const NAME = 'Daniel Yuschick';
-
-// The paths follow Figma's layer order, so each Vector maps to one path.
-const VECTOR_LAYER = {
-  fields: { fill: 'fill' },
-  // height and width: SVG geometry from the viewBox, not CSS values (D3).
-  ignored: ['height', 'width'],
+// The surfaces D7 measures Logo against, each named in full so its token is checked.
+const LOGO_SURFACES = {
+  overlay: 'var(--dy-color-surface-overlay)',
+  page: 'var(--dy-color-surface-page)',
+  raised: 'var(--dy-color-surface-raised)',
+  sunken: 'var(--dy-color-surface-sunken)',
 };
+
+const NAME = 'Daniel Yuschick';
 
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
@@ -74,24 +75,10 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     'root/0:Logo Initials/0:initials': {
       fields: {},
       // height and width: SVG geometry, not CSS values (D3).
+      // The facts summarize its four shapes as an illustration, with no style
+      // facts, so the Default story checks the four paths and their fill (D10).
       ignored: ['height', 'width'],
       part: 'svg',
-    },
-    'root/0:Logo Initials/0:initials/0:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(1)',
-    },
-    'root/0:Logo Initials/0:initials/1:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(2)',
-    },
-    'root/0:Logo Initials/0:initials/2:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(3)',
-    },
-    'root/0:Logo Initials/0:initials/3:Vector': {
-      ...VECTOR_LAYER,
-      part: 'path:nth-of-type(4)',
     },
     'root/1:Daniel Yuschick': {
       // The name only renders in the full lockup (Anatomy, D1).
@@ -137,7 +124,7 @@ const meta: Meta<typeof Logo> = {
       description: {
         component: `The Daniel Yuschick brand mark, for branded regions such as the page header and footer. It's static and non-interactive. The \`mark\` lockup is the initials alone, exposed as an image named ${NAME}. The \`full\` lockup adds the name as real text, and hides the initials from assistive tech so the name is read once.
 
-Use at most one \`full\` lockup per page, in the page header, and the \`mark\` lockup everywhere else, including the footer. In narrow layouts, use the \`s\` or \`m\` full lockup. Never swap to the mark lockup responsively: the name never wraps, and it fits at 320px in those sizes.
+Use at most one \`full\` lockup per page, in the page header, and the \`mark\` lockup everywhere else, including the footer. Logo has no fill, so place it on the page, raised, sunken or overlay surface, where its contrast is verified in every color mode. In narrow layouts, use the \`s\` or \`m\` full lockup. Never swap to the mark lockup responsively: the name never wraps, and it fits at 320px in those sizes.
 
 To make the Logo a link, wrap it in your own \`<a>\`, which takes its name from the Logo. A link \`aria-label\` should only add purpose, and must start with the visible name (WCAG 2.5.3), for example \`${NAME}, home\`. To hide a duplicate Logo, wrap it in an element with \`aria-hidden\`.
 
@@ -285,6 +272,49 @@ export const Sizes: Story = {
 
         await expect(width / height).toBeCloseTo(119 / 194, 2);
       }
+    }
+  },
+};
+
+/**
+ * Both lockups on each surface Logo is placed on: page, raised, sunken and
+ * overlay. Logo has no fill, so it sits on its parent's surface, and axe checks
+ * the name's contrast on each one. `contrast-pairs.json` proves the mark and the
+ * name in every color mode (D7).
+ */
+export const Surfaces: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid' }}>
+      {Object.entries(LOGO_SURFACES).map(([surface, backgroundColor]) => (
+        <div
+          key={surface}
+          data-testid={surface}
+          style={{
+            alignItems: 'center',
+            backgroundColor,
+            display: 'flex',
+            gap: 'var(--dy-space-m)',
+            padding: 'var(--dy-space-m)',
+          }}
+        >
+          {LOCKUPS.map((lockup) => (
+            <Logo key={lockup} {...args} lockup={lockup} />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const surface of Object.keys(LOGO_SURFACES)) {
+      const container = canvas.getByTestId(surface);
+
+      await expect(
+        readStyle({ cssProperty: 'background-color', element: container }),
+      ).not.toBe('rgba(0, 0, 0, 0)');
+      await expect(
+        container.querySelector('[role="img"]'),
+      ).toHaveAccessibleName(NAME);
+      await expect(container).toHaveTextContent(NAME);
     }
   },
 };
