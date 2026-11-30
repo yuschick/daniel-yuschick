@@ -40,12 +40,17 @@ export function getLogoProps({
           'aria-hidden': 'true',
         } satisfies React.SVGAttributes<SVGSVGElement>);
 
+  // RX-10's internalProps -> mergeProps -> mergedProps flow lives here, not in
+  // Logo.tsx, because RX-09 moves all prop computation out of the JSX. Logo.tsx
+  // spreads the result as the root's single spread, beside its ref.
+  const mergedProps = mergeProps(internalProps, htmlAttributes);
+
   return {
-    rootProps: mergeProps(internalProps, htmlAttributes),
+    rootProps: mergedProps,
     svgProps: {
       ...svgAccessibilityProps,
       className: styles.mark,
       viewBox: '0 0 119 194',
-    },
+    } satisfies React.ComponentPropsWithoutRef<'svg'>,
   };
 }
