@@ -8,6 +8,7 @@ import {
   handoffDirectory,
 } from '../../_shared/scripts/handoff.js';
 import { project } from '../../_shared/scripts/project.js';
+import { readSpecEditErrors } from '../../_shared/scripts/spec-edits.js';
 import {
   componentPaths,
   hasPassingReview,
@@ -25,6 +26,7 @@ const BRANCH_PREFIX = {
   spec: 'spec/',
   'sync-icons': 'icons/',
   'sync-tokens': 'tokens/',
+  tidy: 'tidy/',
 };
 
 /**
@@ -84,10 +86,15 @@ const shellCheck = (name, command, run) => {
  * /pr's own check of each skill's branch, never a command the handoff names,
  * so whoever wrote the handoff can't decide how it's verified.
  *
- * @param {{ skill: string | null, branch: string, run?: typeof runShell }} options `skill` is null for a branch no skill handed off.
+ * @param {{ skill: string | null, branch: string, run?: typeof runShell, readSpecEdits?: typeof readSpecEditErrors }} options `skill` is null for a branch no skill handed off.
  * @returns {Promise<{ name: string, errors: string[] }[]>}
  */
-export async function verifyBranch({ skill, branch, run = runShell }) {
+export async function verifyBranch({
+  skill,
+  branch,
+  run = runShell,
+  readSpecEdits = readSpecEditErrors,
+}) {
   const component = branch.slice(branch.indexOf('/') + 1);
   if (skill === 'spec') {
     const { spec, facts } = componentPaths(component);
@@ -129,6 +136,12 @@ export async function verifyBranch({ skill, branch, run = runShell }) {
   }
   if (skill === 'sync-icons') {
     return [shellCheck('icons', project.commands.buildIcons, run)];
+  }
+  if (skill === 'tidy') {
+    return [
+      { name: 'spec edits', errors: await readSpecEdits() },
+      shellCheck('format', 'pnpm format:check', run),
+    ];
   }
   return project.commands.verify.map((command) =>
     shellCheck(command, command, run),

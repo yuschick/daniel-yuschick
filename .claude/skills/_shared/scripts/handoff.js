@@ -18,6 +18,7 @@ export const HANDOFF_SKILLS = /** @type {const} */ ([
   'spec',
   'sync-icons',
   'sync-tokens',
+  'tidy',
 ]);
 
 /** @param {string} branch */

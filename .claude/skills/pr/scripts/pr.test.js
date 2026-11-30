@@ -145,6 +145,30 @@ describe('verifying a branch', () => {
     }
   });
 
+  it('checks a tidy branch by its spec edits and formatting, never a handoff command', async () => {
+    const commands = [];
+    const checks = await verifyBranch({
+      skill: 'tidy',
+      branch: 'tidy/2026-11-30',
+      run: (command) => (commands.push(command), passing()),
+      readSpecEdits: async () => ['chip: unknown decision D9'],
+    });
+    assert.deepEqual(commands, ['pnpm format:check']);
+    assert.deepEqual(checks[0], {
+      name: 'spec edits',
+      errors: ['chip: unknown decision D9'],
+    });
+  });
+
+  it('refuses a tidy handoff from another prefix', () => {
+    assert.ok(
+      checkHandoff(
+        { ...HANDOFF, skill: 'tidy', branch: 'spec/chip' },
+        current,
+      ).some((error) => /tidy\/ branch/.test(error)),
+    );
+  });
+
   it('reports a failing command with its output', async () => {
     const [check] = await verifyBranch({
       skill: 'sync-tokens',

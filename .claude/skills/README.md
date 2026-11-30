@@ -15,6 +15,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 
 /review: a component or a spec, on its own (the same review /implement runs)
 /retro:  after any session or PR
+/tidy:   whenever records start to stack up
 ```
 
 | Skill          | Does                                                                                      | Takes                     | Ends at                                              | Next                 |
@@ -26,6 +27,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 | `/review`      | One cold review of a component against its approved spec, or of a spec before it merges   | `--component` or `--spec` | a saved report and `result.json`                     | fixes, then `/pr`    |
 | `/pr`          | Pushes a verified branch and opens its PR from the handoff and template                   | a branch                  | an open PR (draft for code)                          | a human merge        |
 | `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                   | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
+| `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded    | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
 
 `/tickets` (splitting large work into issues) and `/grill` (specifying work that doesn't start in Figma) are deliberately out of scope for now.
 
@@ -36,7 +38,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 - Short, lowercase, one word where possible: a verb (`implement`, `review`) or the thing the step produces (`spec`, `pr`, `retro`).
 - No project prefix. A plugin namespaces its skills (`<plugin>:spec`) when they're installed elsewhere.
 - Subagents are named for what they review: `<artifact>-reviewer` (`spec-reviewer`, `component-reviewer`).
-- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`. `/review`, `/pr` and `/retro` create no branches.
+- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`. `/review` and `/pr` create no branches.
 
 ### One step per command
 

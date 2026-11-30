@@ -37,14 +37,15 @@ node .claude/skills/pr/scripts/prepare-pr.js --footer "<the PR attribution line 
 
 It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was written for this branch at this commit. Then it verifies the branch by the handing-off skill's own standard, not by anything the handoff says:
 
-| Skill          | `/pr` checks                                                        |
-| :------------- | :------------------------------------------------------------------ |
-| `/spec`        | The spec and facts are ready to approve, and formatting             |
-| `/implement`   | The gates and the latest cold review passed this exact code         |
-| `/sync-tokens` | `<commands.buildTokens>`                                            |
-| `/sync-icons`  | `<commands.buildIcons>`                                             |
-| `/retro`       | `<commands.verify>`                                                 |
-| No handoff     | `<commands.verify>`, after the approver confirms the title and body |
+| Skill          | `/pr` checks                                                           |
+| :------------- | :--------------------------------------------------------------------- |
+| `/spec`        | The spec and facts are ready to approve, and formatting                |
+| `/implement`   | The gates and the latest cold review passed this exact code            |
+| `/sync-tokens` | `<commands.buildTokens>`                                               |
+| `/sync-icons`  | `<commands.buildIcons>`                                                |
+| `/retro`       | `<commands.verify>`                                                    |
+| `/tidy`        | Only spec Markdown changed, each changed spec is ready, and formatting |
+| No handoff     | `<commands.verify>`, after the approver confirms the title and body    |
 
 - **`READY`**: go to step 2.
 - **`ERROR`**: report each error and stop. A moved branch means the skill's last step must run again.
