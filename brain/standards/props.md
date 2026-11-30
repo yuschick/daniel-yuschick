@@ -99,18 +99,19 @@ Every prop belongs to exactly one semantic pillar. This prevents "prop-bleeding,
 
 - Prop names built from a base noun **MUST** follow these canonical suffixes/patterns so a name's suffix always implies its type and role:
 
-| Pattern           | Role                                                        | Type                             | Example          |
-| :---------------- | :---------------------------------------------------------- | :------------------------------- | :--------------- |
-| `[base]Index`     | A numeric position within a set.                            | `number`                         | `activeIndex`    |
-| `[base]Ms`        | A duration or timeout in milliseconds.                      | `number`                         | `delayMs`        |
-| `[base]Ref`       | A React ref to an element for DOM access.                   | `RefObject<HTMLElement \| null>` | `closeButtonRef` |
-| `[base]Start`     | An element placed at the **start** of the orientation axis. | `ReactNode`                      | `iconStart`      |
-| `[base]End`       | An element placed at the **end** of the orientation axis.   | `ReactNode`                      | `iconEnd`        |
-| `[base]Content`   | Arbitrary `ReactNode` children.                             | `ReactNode`                      | `panelContent`   |
-| `[base]Message`   | Text that may include formatting.                           | `string \| ReactNode`            | `errorMessage`   |
-| `[base]Text`      | A plain string only.                                        | `string`                         | `labelText`      |
-| `[base]AriaLabel` | A plain-text, non-visual `aria-label`.                      | `string`                         | `closeAriaLabel` |
+| Pattern           | Role                                                                | Type                                       | Example          |
+| :---------------- | :------------------------------------------------------------------ | :----------------------------------------- | :--------------- |
+| `[base]Index`     | A numeric position within a set.                                    | `number`                                   | `activeIndex`    |
+| `[base]Ms`        | A duration or timeout in milliseconds.                              | `number`                                   | `delayMs`        |
+| `[base]Ref`       | A React ref to an element for DOM access.                           | `RefObject<HTMLElement \| null>`           | `closeButtonRef` |
+| `[base]Leading`   | An element placed at the **leading** edge of the orientation axis.  | `ReactNode`, or `IconComponent` for `icon` | `iconLeading`    |
+| `[base]Trailing`  | An element placed at the **trailing** edge of the orientation axis. | `ReactNode`, or `IconComponent` for `icon` | `iconTrailing`   |
+| `[base]Content`   | Arbitrary `ReactNode` children.                                     | `ReactNode`                                | `panelContent`   |
+| `[base]Message`   | Text that may include formatting.                                   | `string \| ReactNode`                      | `errorMessage`   |
+| `[base]Text`      | A plain string only.                                                | `string`                                   | `labelText`      |
+| `[base]AriaLabel` | A plain-text, non-visual `aria-label`.                              | `string`                                   | `closeAriaLabel` |
 
+- Icon slots (`iconLeading`, `iconTrailing`) **MUST** take `IconComponent`, the icon component itself (re-exported from `@dy/react`), never `ReactNode` or a rendered element, so the parent owns the icon's size and color.
 - `[base]Text` **MUST** accept a plain `string` only; use `[base]Message` when formatting/`ReactNode` is required. These two **MUST NOT** be conflated.
 
 ### PROP-08 · Grouped Union Props Over Related Booleans
@@ -148,18 +149,18 @@ These are the system-wide props. Where a value column lists a named type (e.g., 
 
 ### Layout & Composition
 
-| Prop / Pattern | Description                                                              | Type                             | Values (see registry)                   | Default         |
-| :------------- | :----------------------------------------------------------------------- | :------------------------------- | :-------------------------------------- | :-------------- |
-| `[base]Start`  | Element placed at the start of the parent's orientation axis.            | `ReactNode`                      |                                         |                 |
-| `[base]End`    | Element placed at the end of the parent's orientation axis.              | `ReactNode`                      |                                         |                 |
-| `[base]Ref`    | A React ref for DOM manipulation.                                        | `RefObject<HTMLElement \| null>` |                                         |                 |
-| `direction`    | The layout axis used to arrange grouped elements.                        | `Orientation`                    | `column`, `row`                         |                 |
-| `flow`         | Rendering order of internal elements along the orientation axis.         | `Flow`                           | `default`, `reverse`                    | `default`       |
-| `gap`          | Token-based space between internal child elements.                       | `Gap`                            | `2xs`, `xs`, `s`, `m`, `l`, `xl`, `2xl` | `m`             |
-| `offset`       | External token-based space between the component and its anchor/trigger. | `Offset`                         | `2xs`, `xs`, `s`, `m`, `l`, `xl`, `2xl` | `m`             |
-| `placement`    | External alignment of the component relative to an anchor/trigger.       | `Placement`                      | see `Placement`                         |                 |
-| `position`     | How an internal child element is positioned within the component.        | `Position`                       | see `Position`                          |                 |
-| `renderInRef`  | The portal target element for rendering.                                 | `RefObject<HTMLElement \| null>` |                                         | `document.body` |
+| Prop / Pattern   | Description                                                              | Type                                       | Values (see registry)                   | Default         |
+| :--------------- | :----------------------------------------------------------------------- | :----------------------------------------- | :-------------------------------------- | :-------------- |
+| `[base]Leading`  | Element placed at the leading edge of the parent's orientation axis.     | `ReactNode`, or `IconComponent` for `icon` |                                         |                 |
+| `[base]Trailing` | Element placed at the trailing edge of the parent's orientation axis.    | `ReactNode`, or `IconComponent` for `icon` |                                         |                 |
+| `[base]Ref`      | A React ref for DOM manipulation.                                        | `RefObject<HTMLElement \| null>`           |                                         |                 |
+| `direction`      | The layout axis used to arrange grouped elements.                        | `Orientation`                              | `column`, `row`                         |                 |
+| `flow`           | Rendering order of internal elements along the orientation axis.         | `Flow`                                     | `default`, `reverse`                    | `default`       |
+| `gap`            | Token-based space between internal child elements.                       | `Gap`                                      | `2xs`, `xs`, `s`, `m`, `l`, `xl`, `2xl` | `m`             |
+| `offset`         | External token-based space between the component and its anchor/trigger. | `Offset`                                   | `2xs`, `xs`, `s`, `m`, `l`, `xl`, `2xl` | `m`             |
+| `placement`      | External alignment of the component relative to an anchor/trigger.       | `Placement`                                | see `Placement`                         |                 |
+| `position`       | How an internal child element is positioned within the component.        | `Position`                                 | see `Position`                          |                 |
+| `renderInRef`    | The portal target element for rendering.                                 | `RefObject<HTMLElement \| null>`           |                                         | `document.body` |
 
 ### Visual & Style
 
