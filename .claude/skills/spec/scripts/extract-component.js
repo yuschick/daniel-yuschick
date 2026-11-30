@@ -1,5 +1,6 @@
-// Read-only Figma Plugin API script for use_figma. Replace __NODE_ID__ with the
-// component set or component before running, e.g. 148:2149
+// Read-only Figma Plugin API script for use_figma. Before running, replace the
+// placeholder below, and nothing else, with the component set or component ID,
+// e.g. 148:2149. In a ship run, /spec's Figma guard allows only that change.
 const NODE_ID = '__NODE_ID__';
 
 // Hidden layers are still design facts, so they must be read too.

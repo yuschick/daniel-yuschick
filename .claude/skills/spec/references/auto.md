@@ -4,6 +4,12 @@
 
 Everything else stays the same: the facts, the validator, the cold review, the 3-round limit and the handoff. `--auto` answers questions. It never removes a check.
 
+## Figma in a ship run
+
+A ship run is headless, so no one can answer a `use_figma` prompt. The conductor sets `SHIP_FIGMA_FILE_KEY` and `SHIP_FIGMA_NODE_ID` from the URL it was given, and [scripts/figma-guard.js](../scripts/figma-guard.js) checks every `use_figma` call against them. It allows the call only when the file matches and the code is the extract script with nothing changed but the node ID, ignoring whitespace at either end. It denies anything else, and denies every call if either variable is missing or malformed. Without those variables, as in a run you start yourself, the guard does nothing and each call prompts you as usual.
+
+A denied extract is an `ERROR`: stop and report it. Never rewrite the script to get past the guard.
+
 ## What it may decide
 
 Each fact `QUESTION` from `check-facts.js`, and any other gap no source settles, gets your recommendation:

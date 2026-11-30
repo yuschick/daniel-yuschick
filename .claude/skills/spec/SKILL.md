@@ -4,6 +4,14 @@ description: Turn a Figma component into a validated, cold-reviewed component sp
 disable-model-invocation: true
 argument-hint: '<figma-url> [--auto]'
 allowed-tools: Bash(node .claude/skills/spec/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(git status *) Bash(git switch *) Bash(git add packages/react/specs/*) Bash(git commit *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_figma_skill mcp__claude_ai_Figma__get_screenshot Edit(node_modules/.cache/skills/**)
+hooks:
+  PreToolUse:
+    - matcher: 'mcp__.*__use_figma'
+      hooks:
+        - type: command
+          command: 'node "${CLAUDE_PROJECT_DIR}/.claude/skills/spec/scripts/spec-hooks.js"'
+          onFailure: block
+          timeout: 30
 ---
 
 # Spec
@@ -37,7 +45,7 @@ If it prints `ERROR`, report that and stop. Use only the `fileKey` and `nodeId` 
 
 1. **Stop if Figma is unreachable.** Call `create_session`, then load the `figma-use` skill before the first `use_figma` call. If Figma can't be reached, stop and say so; don't work from memory or screenshots.
 2. **Check the tokens are current.** Run `<commands.buildTokens>`. If Figma and `<paths.tokensPackage>` may have drifted, ask the approver about running `/sync-tokens` first. With `--auto`, stop instead.
-3. **Extract.** Run [scripts/extract-component.js](scripts/extract-component.js) with only `__NODE_ID__` replaced. `use_figma` can write to Figma, so it isn't pre-approved and each call prompts the approver. Send only this script, and never change anything in Figma from this skill. It reports what each layer uses, as `token:<name>` or `raw:<value>`, and which variant axes each value depends on.
+3. **Extract.** Run [scripts/extract-component.js](scripts/extract-component.js) with only `__NODE_ID__` replaced. `use_figma` can write to Figma, so it isn't pre-approved and each call prompts the approver. In a ship run, with no one to prompt, a guard hook allows only this script for the conductor's node and denies every other call ([references/auto.md](references/auto.md)). Send only this script, and never change anything in Figma from this skill. It reports what each layer uses, as `token:<name>` or `raw:<value>`, and which variant axes each value depends on.
 4. **Save.** Save the complete result, unchanged, to `<paths.specs>/<component>/<component>.facts.json`. Never edit, reformat or summarize it.
 5. **Check.**
 
