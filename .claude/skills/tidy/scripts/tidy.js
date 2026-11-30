@@ -289,6 +289,28 @@ export function auditMemory({ directory, pulls, now }) {
   };
 }
 
+/**
+ * A section's text as it would read with no table padding. Prettier pads
+ * every cell to its column's widest, so one long decision can double the
+ * bytes of every row; a budget should measure what was written, not that.
+ *
+ * @param {string[]} lines A section's text, line by line
+ * @returns {string}
+ */
+export function withoutTablePadding(lines) {
+  return lines
+    .map((line) =>
+      line.trimStart().startsWith('|')
+        ? line
+            .trim()
+            .split(/(?<!\\)\|/)
+            .map((cell) => cell.trim().replace(/^(:?)-+(:?)$/, '$1-$2'))
+            .join('|')
+        : line,
+    )
+    .join('\n');
+}
+
 /** @param {{ root?: string }} [options] */
 export function auditSpecs({ root = project.paths.specs } = {}) {
   if (!existsSync(root)) return [];
@@ -302,7 +324,7 @@ export function auditSpecs({ root = project.paths.specs } = {}) {
       const markdown = readFileSync(path, 'utf8');
       const { sections } = parseSpec(markdown);
       const bytesOf = (name) =>
-        Buffer.byteLength((sections.get(name)?.text ?? []).join('\n'));
+        Buffer.byteLength(withoutTablePadding(sections.get(name)?.text ?? []));
       const [header, ...rows] = sections.get('Decisions')?.rows ?? [];
       const column = (name) => header?.indexOf(name) ?? -1;
       const decisions = rows.map((row) => ({

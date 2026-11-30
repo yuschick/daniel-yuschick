@@ -11,6 +11,7 @@ import {
   indexLinks,
   listCaches,
   parseMemory,
+  withoutTablePadding,
 } from './tidy.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -178,5 +179,21 @@ describe('memory', () => {
       'a.md',
       'b-c.md',
     ]);
+  });
+});
+
+describe('specs', () => {
+  it('measures tables without their padding', () => {
+    assert.equal(
+      withoutTablePadding([
+        'Intro.',
+        '| ID  | Decision          |',
+        '| :-- | :---------------- |',
+        '| D1  | `a \\| b` is kept |',
+      ]),
+      ['Intro.', '|ID|Decision|', '|:-|:-|', '|D1|`a \\| b` is kept|'].join(
+        '\n',
+      ),
+    );
   });
 });

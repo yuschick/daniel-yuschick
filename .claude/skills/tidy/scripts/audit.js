@@ -33,7 +33,7 @@ const out = [];
 out.push(
   '# Tidy audit',
   '',
-  `Budgets: index ≤ ${BUDGETS.indexLines} lines of ≤ ${BUDGETS.indexLineChars} characters, memory ≤ ${BUDGETS.memoryBytes} bytes, decision ≤ ${BUDGETS.decisionChars} characters, Decisions ≤ ${kilobytes(BUDGETS.decisionsBytes)}, cache grace ${graceDays} days.`,
+  `Budgets: index ≤ ${BUDGETS.indexLines} lines of ≤ ${BUDGETS.indexLineChars} characters, memory ≤ ${BUDGETS.memoryBytes} bytes, decision ≤ ${BUDGETS.decisionChars} characters, Decisions ≤ ${kilobytes(BUDGETS.decisionsBytes)} without table padding, cache grace ${graceDays} days.`,
 );
 if (pulls === null) {
   out.push(
@@ -83,6 +83,8 @@ const specs = auditSpecs();
 out.push(
   '',
   '## Specs',
+  '',
+  'Figma tokens and Decisions are measured without table padding; Size is the whole file.',
   '',
   '| Spec | Size | Figma tokens | Decisions | Count | Over the decision budget |',
   '| :-- | --: | --: | --: | --: | :-- |',
