@@ -5,7 +5,7 @@ import { mergeProps } from '@package-internal/utils/mergeProps';
 import { useCallback } from 'react';
 
 import styles from './Button.module.css';
-import type { UseButtonOptions, UseButtonReturn } from './Button.types';
+import type { UseButtonOptions, UseButtonReturn } from './useButton.types';
 
 /** The Icon size for each Button size, as Figma sets them (D38). */
 const ICON_SIZES = {
@@ -28,16 +28,18 @@ export function useButton({
   ariaDisabled,
   buttonRef,
   disabled,
-  emphasis,
   htmlAttributes,
   intent,
   isDisabled,
   onClick,
+  onClickCapture,
+  onDoubleClick,
   onMouseDown,
   onMouseUp,
   onPointerDown,
   onPointerUp,
   size,
+  variant,
 }: UseButtonOptions): UseButtonReturn {
   const resolvedIsDisabled =
     isDisabled ??
@@ -45,7 +47,7 @@ export function useButton({
     (ariaDisabled === true || ariaDisabled === 'true');
 
   // Native Enter and Space activation fire `click` on a `<button>`, so this one
-  // guard also covers the keyboard.
+  // guard also covers the keyboard (D28).
   const handleClick = useCallback(
     (event: React.MouseEvent<HTMLButtonElement>) => {
       if (resolvedIsDisabled) {
@@ -64,14 +66,16 @@ export function useButton({
     'aria-disabled': resolvedIsDisabled ? 'true' : undefined,
     className: cx(
       styles.button,
-      styles[`emphasis-${emphasis}`],
       styles[`intent-${intent}`],
       styles[`size-${size}`],
+      styles[`variant-${variant}`],
     ),
     onClick: handleClick,
-    // While disabled, presses skip the consumer's down and up handlers, with no
-    // `preventDefault`, so focus on click stays native. Move, enter and leave
-    // handlers stay in `htmlAttributes`, so tooltips still work (D44).
+    // While disabled, the other activation-derived handlers are left out, with
+    // no wrapper and no `preventDefault`, so focus on click stays native. Every
+    // other handler stays in `htmlAttributes`, so tooltips still work (D57, D64).
+    onClickCapture: resolvedIsDisabled ? undefined : onClickCapture,
+    onDoubleClick: resolvedIsDisabled ? undefined : onDoubleClick,
     onMouseDown: resolvedIsDisabled ? undefined : onMouseDown,
     onMouseUp: resolvedIsDisabled ? undefined : onMouseUp,
     onPointerDown: resolvedIsDisabled ? undefined : onPointerDown,

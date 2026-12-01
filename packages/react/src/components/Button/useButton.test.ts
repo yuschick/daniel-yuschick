@@ -1,16 +1,16 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { UseButtonOptions, UseButtonReturn } from './Button.types';
 import { useButton } from './useButton';
+import type { UseButtonOptions, UseButtonReturn } from './useButton.types';
 
 function renderUseButton(options: Partial<UseButtonOptions> = {}) {
   return renderHook(() =>
     useButton({
-      emphasis: 'primary',
       htmlAttributes: {},
       intent: 'brand',
       size: 'm',
+      variant: 'filled',
       ...options,
     }),
   ).result.current;
@@ -124,51 +124,102 @@ describe('useButton', () => {
       expect(buttonProps.onClick).toBeTypeOf('function');
       expect(() => buttonProps.onClick?.(event)).not.toThrow();
     });
+
+    it('keeps the same click handler across renders', () => {
+      const onClick = vi.fn();
+      const { rerender, result } = renderHook(
+        (options: UseButtonOptions) => useButton(options),
+        {
+          initialProps: {
+            htmlAttributes: {},
+            intent: 'brand',
+            onClick,
+            size: 'm',
+            variant: 'filled',
+          },
+        },
+      );
+      const firstHandler = result.current.buttonProps.onClick;
+      expect(firstHandler).toBeTypeOf('function');
+
+      rerender({
+        htmlAttributes: {},
+        intent: 'brand',
+        onClick,
+        size: 'm',
+        variant: 'filled',
+      });
+
+      expect(result.current.buttonProps.onClick).toBe(firstHandler);
+    });
   });
 
-  describe('guarding pointer presses', () => {
-    const PRESS_HANDLERS = [
+  describe('guarding activation-derived handlers', () => {
+    const GUARDED_HANDLERS = [
+      'onClickCapture',
+      'onDoubleClick',
       'onMouseDown',
       'onMouseUp',
       'onPointerDown',
       'onPointerUp',
     ] satisfies readonly (keyof UseButtonOptions)[];
 
-    it.each(PRESS_HANDLERS)('calls %s when enabled', (handlerName) => {
+    it.each(GUARDED_HANDLERS)(
+      'passes %s through unchanged when enabled',
+      (handlerName) => {
+        const handler = vi.fn();
+        const { event, preventDefault } = createClickEvent();
+        const { buttonProps } = renderUseButton({ [handlerName]: handler });
+
+        expect(buttonProps[handlerName]).toBe(handler);
+        buttonProps[handlerName]?.(event);
+        expect(handler).toHaveBeenCalledExactlyOnceWith(event);
+        expect(preventDefault).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each(GUARDED_HANDLERS)('leaves %s out when disabled', (handlerName) => {
       const handler = vi.fn();
-      const { buttonProps } = renderUseButton({ [handlerName]: handler });
-
-      buttonProps[handlerName]?.(createClickEvent().event);
-
-      expect(handler).toHaveBeenCalledOnce();
-    });
-
-    it.each(PRESS_HANDLERS)('skips %s when disabled', (handlerName) => {
-      const handler = vi.fn();
-      const { event, preventDefault } = createClickEvent();
       const { buttonProps } = renderUseButton({
         isDisabled: true,
         [handlerName]: handler,
       });
 
-      buttonProps[handlerName]?.(event);
-
+      expect(buttonProps[handlerName]).toBeUndefined();
       expect(handler).not.toHaveBeenCalled();
-      expect(preventDefault).not.toHaveBeenCalled();
     });
 
-    it('still passes move, enter and leave handlers when disabled', () => {
+    it('still passes every other handler when disabled', () => {
+      const onAuxClick = vi.fn();
+      const onContextMenu = vi.fn();
+      const onMouseEnter = vi.fn();
       const onMouseMove = vi.fn();
+      const onPointerCancel = vi.fn();
       const onPointerEnter = vi.fn();
       const onPointerLeave = vi.fn();
+      const onTouchStart = vi.fn();
       const { buttonProps } = renderUseButton({
-        htmlAttributes: { onMouseMove, onPointerEnter, onPointerLeave },
+        htmlAttributes: {
+          onAuxClick,
+          onContextMenu,
+          onMouseEnter,
+          onMouseMove,
+          onPointerCancel,
+          onPointerEnter,
+          onPointerLeave,
+          onTouchStart,
+        },
         isDisabled: true,
       });
 
+      expect(buttonProps.onAuxClick).toBe(onAuxClick);
+      expect(buttonProps.onContextMenu).toBe(onContextMenu);
+      expect(buttonProps.onMouseEnter).toBe(onMouseEnter);
       expect(buttonProps.onMouseMove).toBe(onMouseMove);
+      expect(buttonProps.onPointerCancel).toBe(onPointerCancel);
       expect(buttonProps.onPointerEnter).toBe(onPointerEnter);
       expect(buttonProps.onPointerLeave).toBe(onPointerLeave);
+      expect(buttonProps.onTouchStart).toBe(onTouchStart);
     });
   });
 
@@ -222,17 +273,17 @@ describe('useButton', () => {
   });
 
   describe('resolving classes', () => {
-    it('resolves the button class from each variant', () => {
+    it('resolves the button class from each prop', () => {
       const { buttonProps } = renderUseButton({
-        emphasis: 'tertiary',
         intent: 'subtle',
         size: 'l',
+        variant: 'ghost',
       });
 
       expect(buttonProps.className).toContain('button');
-      expect(buttonProps.className).toContain('emphasis-tertiary');
       expect(buttonProps.className).toContain('intent-subtle');
       expect(buttonProps.className).toContain('size-l');
+      expect(buttonProps.className).toContain('variant-ghost');
     });
 
     it('resolves the label class', () => {

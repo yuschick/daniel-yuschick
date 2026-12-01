@@ -19,8 +19,9 @@
     display: inline-flex;
     /* The label wraps inside its own span, so an icon stays beside it. */
     flex-wrap: nowrap;
+    /* The line height of Figma's body strong text styles (D46). */
     font: var(--dy-font-weight-strong) var(--button-font-size) /
-      var(--dy-font-line-height-tight) var(--dy-font-family-body);
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
     justify-content: center;
     max-inline-size: 100%;
     min-block-size: var(--button-size-block-min);
@@ -94,7 +95,7 @@
       --button-color-text-hover: var(--dy-color-text-action-subtle-hover);
     }
 
-    &.emphasis-primary {
+    &.variant-filled {
       --button-color-border-active: transparent;
       --button-color-border-default: transparent;
       --button-color-surface-active: var(--button-color-surface-intent-active);
@@ -104,28 +105,31 @@
       --button-color-surface-hover: var(--button-color-surface-intent-hover);
     }
 
-    &.emphasis-primary:is(.intent-brand, .intent-strong) {
+    &.variant-filled:is(.intent-brand, .intent-strong) {
       --button-color-text-active: var(--dy-color-text-on-action);
       --button-color-text-default: var(--dy-color-text-on-action);
       --button-color-text-hover: var(--dy-color-text-on-action);
     }
 
-    &.emphasis-secondary {
+    /* No fill at rest; hover and pressed use the subtle action fills (D50). */
+    &:is(.variant-outlined, .variant-ghost) {
+      --button-color-surface-active: var(
+        --dy-color-surface-action-subtle-active
+      );
+      --button-color-surface-default: transparent;
+      --button-color-surface-hover: var(--dy-color-surface-action-subtle-hover);
+    }
+
+    &.variant-outlined {
       --button-color-border-active: var(--button-color-border-intent-active);
       --button-color-border-default: var(--button-color-border-intent-default);
       --button-color-border-disabled: var(--dy-color-border-subtle);
-      --button-color-surface-active: var(--dy-color-surface-sunken);
-      --button-color-surface-default: var(--dy-color-surface-page);
-      --button-color-surface-hover: var(--dy-color-surface-raised);
     }
 
-    &.emphasis-tertiary {
+    &.variant-ghost {
       --button-color-border-active: transparent;
       --button-color-border-default: transparent;
-      --button-color-surface-active: var(--dy-color-surface-sunken);
-      --button-color-surface-default: transparent;
       --button-color-surface-disabled: transparent;
-      --button-color-surface-hover: var(--dy-color-surface-raised);
     }
 
     &.size-l {
