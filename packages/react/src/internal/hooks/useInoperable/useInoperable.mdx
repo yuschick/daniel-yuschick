@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Internal/Hooks/useInoperable" />
+
+# useInoperable
+
+The `useInoperable` hook gives an interactive element a disabled state that assistive technology can still perceive. It resolves whether the element is disabled, sets `aria-disabled`, and stops activation while disabled, without the native `disabled` attribute. The element stays in the focus order and the accessibility tree, as A11Y-05 requires.
+
+Button and IconButton share it, so both stay disabled in exactly the same way. It's internal and isn't exported from `@dy/react`.
+
+## Import
+
+```tsx
+import { useInoperable } from '@package-internal/hooks/useInoperable';
+```
+
+## Usage
+
+Pass the three disabled inputs and the consumer's activation handlers, then put `inoperableProps` in the element's `internalProps` before `mergeProps` runs (RX-10). Destructure every handler you pass in out of `htmlAttributes`, so `mergeProps` can't chain the consumer's copy back in.
+
+```tsx
+const { inoperableProps } = useInoperable({
+  ariaDisabled,
+  disabled,
+  isDisabled,
+  onClick,
+  onClickCapture,
+  onDoubleClick,
+  onMouseDown,
+  onMouseUp,
+  onPointerDown,
+  onPointerUp,
+});
+
+const internalProps = {
+  ...inoperableProps,
+  ref: buttonRef,
+  type: 'button',
+  className: styles.button,
+} satisfies React.ComponentPropsWithRef<'button'>;
+
+return { buttonProps: mergeProps(internalProps, htmlAttributes) };
+```
+
+## Behavior
+
+### Resolving the state
+
+The state resolves as `isDisabled ?? disabled ?? aria-disabled`, so the first input that's set wins, even when it's `false`. `aria-disabled` counts as disabled only when it's `true` or `'true'`.
+
+| `isDisabled` | `disabled` | `aria-disabled` | Disabled |
+| ------------ | ---------- | --------------- | -------- |
+|              |            |                 | No       |
+| `true`       |            |                 | Yes      |
+|              | `true`     |                 | Yes      |
+|              |            | `'true'`        | Yes      |
+| `false`      | `true`     |                 | No       |
+| `false`      |            | `'true'`        | No       |
+|              | `false`    | `true`          | No       |
+
+The native `disabled` attribute is never returned. `disabled` is a native-style input only.
+
+### Stopping activation
+
+While disabled:
+
+- `onClick` is wrapped to call `preventDefault` and `stopPropagation` instead of the consumer's handler. A native `<button>` fires `click` for Enter and Space, so this one guard covers the keyboard too.
+- `onClickCapture`, `onDoubleClick`, `onMouseDown`, `onMouseUp`, `onPointerDown` and `onPointerUp` are left out, with no wrapper and no `preventDefault`, so focus on click stays native.
+- Every other handler is untouched, because it never passes through the hook. Hover, focus and context menu handlers keep working, so tooltips still work on a disabled element.
+
+While enabled, the six handlers pass through unchanged. `onClick` is always a wrapper, memoized on the consumer's handler and the state.
+
+## Parameters
+
+| Name             | Type                                    | Description                                       | Default |
+| ---------------- | --------------------------------------- | ------------------------------------------------- | ------- |
+| `isDisabled`     | `boolean`                               | The documented disabled prop, resolved first      |         |
+| `disabled`       | `boolean`                               | A native-style input, resolved after `isDisabled` |         |
+| `ariaDisabled`   | `React.AriaAttributes['aria-disabled']` | The consumer's `aria-disabled`, resolved last     |         |
+| `onClick`        | `React.MouseEventHandler`               | Called only while enabled                         |         |
+| `onClickCapture` | `React.MouseEventHandler`               | Left out while disabled                           |         |
+| `onDoubleClick`  | `React.MouseEventHandler`               | Left out while disabled                           |         |
+| `onMouseDown`    | `React.MouseEventHandler`               | Left out while disabled                           |         |
+| `onMouseUp`      | `React.MouseEventHandler`               | Left out while disabled                           |         |
+| `onPointerDown`  | `React.PointerEventHandler`             | Left out while disabled                           |         |
+| `onPointerUp`    | `React.PointerEventHandler`             | Left out while disabled                           |         |
+
+The hook takes an element type parameter, which defaults to `HTMLButtonElement`.
+
+## Return Value
+
+| Name              | Type      | Description                                                                              |
+| ----------------- | --------- | ---------------------------------------------------------------------------------------- |
+| `isDisabled`      | `boolean` | Whether the element is disabled                                                          |
+| `inoperableProps` | `object`  | `aria-disabled`, the wrapped `onClick` and the six guarded handlers, for `internalProps` |
