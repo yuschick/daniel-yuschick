@@ -128,20 +128,21 @@ WAI-ARIA pattern: [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/), th
 
 Anything here appearing in the build is scope creep and fails review.
 
-| Item                                                                                                                                                                   | Figma | Source |
-| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---- | :----- |
-| `state` as a prop; it maps to CSS and `isDisabled`                                                                                                                     | state | D9     |
-| Icon-only buttons and Icon Button                                                                                                                                      | -     | D34    |
-| A leading and a trailing icon on the same button                                                                                                                       | -     | D37    |
-| Icon props that accept an `<Icon>` element or any other `ReactNode`, or a label on a Button's icon                                                                     | -     | D36    |
-| Rendering as a link, or any polymorphism such as `as` or `href`                                                                                                        | -     | D11    |
-| Pending state, `isPending`, `aria-busy`                                                                                                                                | -     | D12    |
-| `fit`, `shape`, `gap` and other registry props                                                                                                                         | -     | D13    |
-| Any change to `common.ts` or the Shared Type Registry                                                                                                                  | -     | D65    |
-| Light mode; the tokens ship only a dark mode so far                                                                                                                    | -     | D54    |
-| `brand` or `subtle` intent on `--dy-color-surface-brand`                                                                                                               | -     | D53    |
-| Loading Inclusive Sans; the token is used and a later fonts or CSS package will load it. Until then, Storybook shows the fallback                                      | -     | D18    |
-| Concentric radius read from a container's custom properties. The root uses `--dy-border-radius-rounded`, as Figma draws, until the `@dy/css` concentric utility exists | -     | D48    |
+| Item                                                                                                                                                               | Figma | Source |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---- | :----- |
+| `state` as a prop; it maps to CSS and `isDisabled`                                                                                                                 | state | D9     |
+| Icon-only buttons and Icon Button                                                                                                                                  | -     | D34    |
+| A leading and a trailing icon on the same button                                                                                                                   | -     | D37    |
+| Icon props that accept an `<Icon>` element or any other `ReactNode`, or a label on a Button's icon                                                                 | -     | D36    |
+| Rendering as a link, or any polymorphism such as `as` or `href`                                                                                                    | -     | D11    |
+| Pending state, `isPending`, `aria-busy`                                                                                                                            | -     | D12    |
+| `fit`, `shape`, `gap` and other registry props                                                                                                                     | -     | D13    |
+| Any change to `common.ts` or the Shared Type Registry                                                                                                              | -     | D65    |
+| Light mode; the tokens ship only a dark mode so far                                                                                                                | -     | D54    |
+| `brand` or `subtle` intent on `--dy-color-surface-brand`                                                                                                           | -     | D53    |
+| Loading Inclusive Sans; the token is used and a later fonts or CSS package will load it. Until then, Storybook shows the fallback                                  | -     | D18    |
+| Concentric radius read from a container's custom properties. The root uses the rounded radius token, as Figma draws, until the `@dy/css` concentric utility exists | -     | D48    |
+| `--dy-border-radius-rounded-focus` in code; the native outline follows the button's border radius and grows with its offset                                        | -     | D49    |
 
 ## Decisions
 
