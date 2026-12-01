@@ -27,9 +27,11 @@ const COMPONENTS = project.paths.components;
 const dataRows = (section) => section?.rows.slice(1) ?? [];
 
 /**
- * The tokens a component must use: every Figma row whose property isn't out of
- * scope, plus the additional tokens. Exact in both directions, so a missing
- * token and an invented one both fail.
+ * The tokens a component must use: every Figma row whose property and token
+ * aren't out of scope, plus the additional tokens. Exact in both directions, so
+ * a missing token and an invented one both fail. A token Out of scope names is
+ * design-only, such as a focus ring radius that code draws with `outline`, so
+ * the CSS must not use it either.
  *
  * @param {{ sections: Map<string, { text: string[], rows: string[][] }> }} spec
  * @returns {Set<string>}
@@ -38,10 +40,12 @@ export function expectedTokens({ sections }) {
   const outOfScope = sections.get('Out of scope')?.text.join('\n') ?? '';
   const tokens = new Set();
   for (const [, property, , token] of dataRows(sections.get('Figma tokens'))) {
-    // Backticks, so a word in the prose can't silently drop a required token.
+    // Backticks, so a word in the prose can't silently drop a required token,
+    // and a token can't drop a longer one it prefixes.
     if (
       token.startsWith(project.tokens.prefix) &&
-      !outOfScope.includes(`\`${property}\``)
+      !outOfScope.includes(`\`${property}\``) &&
+      !outOfScope.includes(`\`${token}\``)
     ) {
       tokens.add(token);
     }

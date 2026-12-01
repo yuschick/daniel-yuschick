@@ -147,6 +147,39 @@ describe('component checks', () => {
     assert.ok(expectedTokens(prose).has('--dy-color-a'));
   });
 
+  it('leaves out a design-only token that Out of scope names, and keeps the token it prefixes', () => {
+    const designOnly = parseSpec(
+      SPEC.replace(
+        '| root | itemSpacing |',
+        '| root | radius | all | `--dy-radius-a` | figma |\n| Focus ring | radius | all | `--dy-radius-a-focus` | figma |\n| root | itemSpacing |',
+      ).replace(
+        '| `itemSpacing`, until icons | - | D1 |',
+        '| `itemSpacing`, until icons | - | D1 |\n| `--dy-radius-a-focus` in code; the outline follows the radius | - | D1 |',
+      ),
+    );
+    const expected = expectedTokens(designOnly);
+
+    assert.ok(expected.has('--dy-radius-a'));
+    assert.ok(!expected.has('--dy-radius-a-focus'));
+    assert.match(
+      checkTokens({
+        expected,
+        css: '.a { border-radius: var(--dy-radius-a-focus); }',
+      }).join('\n'),
+      /uses --dy-radius-a-focus, which isn't in the spec/,
+    );
+  });
+
+  it('keeps a required token when Out of scope mentions it without backticks', () => {
+    const prose = parseSpec(
+      SPEC.replace(
+        '| Item | Figma',
+        'Nothing should use --dy-color-a here.\n\n| Item | Figma',
+      ),
+    );
+    assert.ok(expectedTokens(prose).has('--dy-color-a'));
+  });
+
   it('requires every default in the signature', () => {
     assert.deepEqual(
       checkDefaults({ sections: spec.sections, source: "size = 'm'" }),
