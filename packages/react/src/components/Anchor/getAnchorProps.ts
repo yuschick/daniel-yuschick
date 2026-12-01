@@ -52,7 +52,6 @@ function getHiddenText({
  * @returns The finished props for the `<a>`, its label, its icon slot and Icon, and the hidden text.
  */
 export function getAnchorProps({
-  emphasis,
   href,
   htmlAttributes,
   iconLeading,
@@ -70,7 +69,7 @@ export function getAnchorProps({
       styles.anchor,
       styles[`variant-${variant}`],
       styles[`intent-${intent}`],
-      !isInline && styles[`emphasis-${emphasis}`],
+      // Inline links take no size (D28), so the RX-03 default is ignored there.
       !isInline && styles[`size-${size}`],
     ),
   } satisfies React.ComponentPropsWithoutRef<'a'>;

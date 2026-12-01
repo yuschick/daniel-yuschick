@@ -7,19 +7,17 @@ import { getAnchorProps } from './getAnchorProps';
 export const Anchor = function Anchor({
   ref: externalRef,
   children,
-  emphasis = 'primary',
   href,
   // Intentionally `undefined` by default: no icon renders (RX-03).
   iconLeading,
   iconTrailing,
   intent = 'brand',
   size = 'm',
-  variant = 'default',
+  variant = 'filled',
   ...htmlAttributes
 }: AnchorProps) {
   const { anchorProps, hiddenText, iconProps, iconSlotProps, labelProps } =
     getAnchorProps({
-      emphasis,
       href,
       htmlAttributes,
       iconLeading,

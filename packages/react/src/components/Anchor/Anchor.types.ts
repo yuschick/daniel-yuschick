@@ -2,7 +2,7 @@ import type {
   SanitizedHTMLAttributes,
   WithChildren,
 } from '@package-internal/types/type-helpers';
-import type { Emphasis, Intent, Size, Variant } from '@package-types/common';
+import type { Intent, Size, Variant } from '@package-types/common';
 
 import type { IconComponent } from '@dy/icons/react';
 
@@ -24,18 +24,15 @@ interface AnchorBaseProps extends WithChildren<
 }
 
 interface AnchorDefaultProps extends AnchorBaseProps {
-  /** The priority of the link within a screen region. */
-  emphasis?: Emphasis;
   /** The scale of the link's dimensions. */
   size?: Extract<Size, 's' | 'm' | 'l'>;
-  /** Recolored text inside a run of prose, or the button-styled link. */
-  variant?: 'default';
+  /** The visual style of the link, and with it its priority within a screen region. */
+  variant?: Exclude<Variant, 'inline'>;
 }
 
 interface AnchorInlineProps extends AnchorBaseProps {
-  emphasis?: never;
   size?: never;
-  /** Recolored text inside a run of prose, or the button-styled link. */
+  /** Recolored text inside a run of prose. */
   variant: Extract<Variant, 'inline'>;
 }
 
@@ -54,15 +51,14 @@ interface AnchorTrailingIconProps {
 }
 
 /**
- * Inline links take no emphasis or size, and an anchor has at most one icon on
- * either form, so both invalid combinations fail type-checking (TS-08, D23).
+ * Inline links take no size, and an anchor has at most one icon on either
+ * form, so both invalid combinations fail type-checking (TS-08, D23, D28).
  */
 export type AnchorProps = (AnchorDefaultProps | AnchorInlineProps) &
   (AnchorLeadingIconProps | AnchorTrailingIconProps);
 
 type AnchorOwnProps =
   | 'children'
-  | 'emphasis'
   | 'href'
   | 'iconLeading'
   | 'iconTrailing'
@@ -72,7 +68,6 @@ type AnchorOwnProps =
   | 'variant';
 
 export interface GetAnchorPropsOptions {
-  emphasis: Emphasis;
   href: string;
   htmlAttributes: Omit<AnchorProps, AnchorOwnProps>;
   /** The icon before the label. Set, it puts the icon slot before the label (D25). */
