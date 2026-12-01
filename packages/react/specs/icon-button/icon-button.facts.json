@@ -1,0 +1,325 @@
+{
+  "hash": "55f23ca9",
+  "payload": {
+    "source": {
+      "id": "318:2944",
+      "name": "IconButton",
+      "type": "COMPONENT_SET"
+    },
+    "description": "The icon-only sibling of Button: 3 intents, 3 variants, 3 sizes, 5 interaction states, and exactly one icon — 135 variants in one set.\nPURPOSE: Actions whose meaning is clear from a single icon, where a visible text label would not fit or would add noise (close, menu, next, download). intent and variant mean exactly what they mean on Button. When the icon alone is not universally understood, use Button with a label instead.\nBEHAVIOR: The state axis documents default, hover, focus, active and disabled. These are presentation states, not a runtime prop — see CODE GENERATION NOTES. The focus variant adds a dedicated &quot;Focus ring&quot; circle offset -4px from the button bounds, bound to border/focus and border-width/focus.\nCOMPOSITION: Always a circle: width and height are both bound to size/component (s 36px, m 44px, l 56px), there is no padding, and the corner radius is border-radius/circle. One Icon instance named icon sits centered; swap its glyph through the icon property. Icon size steps with the button size: s → Icon s (16px), m → Icon m (20px), l → Icon l (24px). Variant styling matches Button: filled is a solid fill (brand and strong use an inverse icon, text/on-action; subtle is the tonal surface/action/subtle fill); outlined has no fill and a 1px intent border (border/primary for brand, border/strong for strong, border/default for subtle); ghost is the icon only. Outlined and ghost hover and pressed use surface/action/subtle hover/active, so every variant works on page, raised, sunken and brand surfaces. Disabled keeps surface/neutral/disabled for filled and outlined.\nUSAGE: Same rules as Button. intent = meaning (brand for an ask, strong for wayfinding or for anything on surface/brand, subtle for supplementary controls such as menu and close). variant = priority (filled for the region&#39;s single action, outlined for an alternative beside it, ghost for utility controls). Pair an IconButton with a Button of the same size when they sit side by side.\nACCESSIBILITY: Renders as &lt;button&gt;. The icon is decorative, so the accessible name comes only from aria-label, which is required and must describe the action, not the glyph (&quot;Close dialog&quot;, not &quot;X&quot;). Keyboard: reachable via Tab, activated by Enter and Space. Implement the focus ring as outline with outline-offset on :focus-visible, never as a layout-affecting border. The state variants are visual documentation, not props: hover/focus/pressed/disabled map to CSS pseudo-classes. Disabled uses aria-disabled, never the native disabled attribute, so the button stays focusable and announced (A11Y-05). The 36px small size meets the WCAG 2.2 AA 24px minimum target size.\nCODE GENERATION NOTES: This maps to ONE IconButton component. intent (brand | subtle | strong) and variant (filled | outlined | ghost) are independent props that select tokens; do not emit a component or class per combination. variant is the shared Variant type; IconButton does not accept inline, which belongs to Anchor. size maps to l/m/s (56/44/36px, equal width and height). Do not emit state as a prop. Bind every color to the named token rather than a literal hex so Light and Dark modes all resolve. icon is a required prop typed as the Icon type (IconComponent from @dy/icons/react, e.g. XIcon), never ReactNode: IconButton renders the Icon component itself, so it never inlines SVG. The icon inherits the button&#39;s foreground color. aria-label is a required string prop. There is no children, iconLeading or iconTrailing.",
+    "properties": {
+      "aria-label#318:0": { "type": "TEXT", "defaultValue": "Close" },
+      "intent": {
+        "type": "VARIANT",
+        "defaultValue": "brand",
+        "variantOptions": ["brand", "subtle", "strong"]
+      },
+      "variant": {
+        "type": "VARIANT",
+        "defaultValue": "filled",
+        "variantOptions": ["filled", "outlined", "ghost"]
+      },
+      "size": {
+        "type": "VARIANT",
+        "defaultValue": "m",
+        "variantOptions": ["l", "m", "s"]
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "hover", "focus", "active", "disabled"]
+      }
+    },
+    "axes": ["intent", "variant", "size", "state"],
+    "variantCount": 135,
+    "coverage": {
+      "walked": 567,
+      "summarized": 567,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "intent=brand, variant=filled, size=m, state=default",
+        "type": "COMPONENT",
+        "visibleInVariants": 135,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/size/component/m",
+              "l": "token:dy/size/component/l",
+              "s": "token:dy/size/component/s"
+            }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/size/component/m",
+              "l": "token:dy/size/component/l",
+              "s": "token:dy/size/component/s"
+            }
+          },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:CENTER" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/circle" },
+          {
+            "field": "fill",
+            "dependsOn": ["intent", "variant", "state"],
+            "values": {
+              "brand|filled|default": "token:dy/color/surface/action/brand/default",
+              "brand|filled|hover": "token:dy/color/surface/action/brand/hover",
+              "brand|filled|focus": "token:dy/color/surface/action/brand/default",
+              "brand|filled|active": "token:dy/color/surface/action/brand/active",
+              "brand|filled|disabled": "token:dy/color/surface/neutral/disabled",
+              "brand|outlined|default": "none",
+              "brand|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "brand|outlined|focus": "none",
+              "brand|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "brand|outlined|disabled": "token:dy/color/surface/neutral/disabled",
+              "brand|ghost|default": "none",
+              "brand|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "brand|ghost|focus": "none",
+              "brand|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "brand|ghost|disabled": "none",
+              "subtle|filled|default": "token:dy/color/surface/action/subtle/default",
+              "subtle|filled|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|filled|focus": "token:dy/color/surface/action/subtle/default",
+              "subtle|filled|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|filled|disabled": "token:dy/color/surface/neutral/disabled",
+              "subtle|outlined|default": "none",
+              "subtle|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|outlined|focus": "none",
+              "subtle|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|outlined|disabled": "token:dy/color/surface/neutral/disabled",
+              "subtle|ghost|default": "none",
+              "subtle|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|ghost|focus": "none",
+              "subtle|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|ghost|disabled": "none",
+              "strong|filled|default": "token:dy/color/surface/action/strong/default",
+              "strong|filled|hover": "token:dy/color/surface/action/strong/hover",
+              "strong|filled|focus": "token:dy/color/surface/action/strong/default",
+              "strong|filled|active": "token:dy/color/surface/action/strong/active",
+              "strong|filled|disabled": "token:dy/color/surface/neutral/disabled",
+              "strong|outlined|default": "none",
+              "strong|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "strong|outlined|focus": "none",
+              "strong|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "strong|outlined|disabled": "token:dy/color/surface/neutral/disabled",
+              "strong|ghost|default": "none",
+              "strong|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "strong|ghost|focus": "none",
+              "strong|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "strong|ghost|disabled": "none"
+            }
+          },
+          {
+            "field": "stroke",
+            "dependsOn": ["intent", "variant", "state"],
+            "values": {
+              "brand|filled|default": "none",
+              "brand|filled|hover": "none",
+              "brand|filled|focus": "none",
+              "brand|filled|active": "none",
+              "brand|filled|disabled": "none",
+              "brand|outlined|default": "token:dy/color/border/primary",
+              "brand|outlined|hover": "token:dy/color/border/primary",
+              "brand|outlined|focus": "token:dy/color/border/primary",
+              "brand|outlined|active": "token:dy/color/border/primary",
+              "brand|outlined|disabled": "token:dy/color/border/subtle",
+              "brand|ghost|default": "none",
+              "brand|ghost|hover": "none",
+              "brand|ghost|focus": "none",
+              "brand|ghost|active": "none",
+              "brand|ghost|disabled": "none",
+              "subtle|filled|default": "none",
+              "subtle|filled|hover": "none",
+              "subtle|filled|focus": "none",
+              "subtle|filled|active": "none",
+              "subtle|filled|disabled": "none",
+              "subtle|outlined|default": "token:dy/color/border/default",
+              "subtle|outlined|hover": "token:dy/color/border/default",
+              "subtle|outlined|focus": "token:dy/color/border/default",
+              "subtle|outlined|active": "token:dy/color/border/strong",
+              "subtle|outlined|disabled": "token:dy/color/border/subtle",
+              "subtle|ghost|default": "none",
+              "subtle|ghost|hover": "none",
+              "subtle|ghost|focus": "none",
+              "subtle|ghost|active": "none",
+              "subtle|ghost|disabled": "none",
+              "strong|filled|default": "none",
+              "strong|filled|hover": "none",
+              "strong|filled|focus": "none",
+              "strong|filled|active": "none",
+              "strong|filled|disabled": "none",
+              "strong|outlined|default": "token:dy/color/border/strong",
+              "strong|outlined|hover": "token:dy/color/border/strong",
+              "strong|outlined|focus": "token:dy/color/border/strong",
+              "strong|outlined|active": "token:dy/color/border/strong",
+              "strong|outlined|disabled": "token:dy/color/border/subtle",
+              "strong|ghost|default": "none",
+              "strong|ghost|hover": "none",
+              "strong|ghost|focus": "none",
+              "strong|ghost|active": "none",
+              "strong|ghost|disabled": "none"
+            }
+          },
+          {
+            "field": "strokeWidth",
+            "dependsOn": ["variant"],
+            "values": {
+              "filled": "none",
+              "outlined": "token:dy/border-width/default",
+              "ghost": "none"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:icon",
+        "name": "icon",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 135,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/size/icon/m",
+              "l": "token:dy/size/icon/l",
+              "s": "token:dy/size/icon/s"
+            }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/size/icon/m",
+              "l": "token:dy/size/icon/l",
+              "s": "token:dy/size/icon/s"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": { "mainComponent": "icon#259:0" },
+        "mainComponent": "x",
+        "visibleInVariants": 135,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["size"],
+            "values": { "m": "raw:20", "l": "raw:24", "s": "raw:16" }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["size"],
+            "values": { "m": "raw:20", "l": "raw:24", "s": "raw:16" }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 135,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["size"],
+            "values": { "m": "raw:10", "l": "raw:12", "s": "raw:8" }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["size"],
+            "values": { "m": "raw:10", "l": "raw:12", "s": "raw:8" }
+          },
+          { "field": "fill", "value": "none" },
+          {
+            "field": "stroke",
+            "dependsOn": ["intent", "variant", "state"],
+            "values": {
+              "brand|filled|default": "token:dy/color/text/on-action",
+              "brand|filled|hover": "token:dy/color/text/on-action",
+              "brand|filled|focus": "token:dy/color/text/on-action",
+              "brand|filled|active": "token:dy/color/text/on-action",
+              "brand|filled|disabled": "token:dy/color/text/disabled",
+              "brand|outlined|default": "token:dy/color/text/action/brand/default",
+              "brand|outlined|hover": "token:dy/color/text/action/brand/hover",
+              "brand|outlined|focus": "token:dy/color/text/action/brand/default",
+              "brand|outlined|active": "token:dy/color/text/action/brand/active",
+              "brand|outlined|disabled": "token:dy/color/text/disabled",
+              "brand|ghost|default": "token:dy/color/text/action/brand/default",
+              "brand|ghost|hover": "token:dy/color/text/action/brand/hover",
+              "brand|ghost|focus": "token:dy/color/text/action/brand/default",
+              "brand|ghost|active": "token:dy/color/text/action/brand/active",
+              "brand|ghost|disabled": "token:dy/color/text/disabled",
+              "subtle|filled|default": "token:dy/color/text/action/subtle/default",
+              "subtle|filled|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|filled|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|filled|active": "token:dy/color/text/action/subtle/active",
+              "subtle|filled|disabled": "token:dy/color/text/disabled",
+              "subtle|outlined|default": "token:dy/color/text/action/subtle/default",
+              "subtle|outlined|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|outlined|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|outlined|active": "token:dy/color/text/action/subtle/active",
+              "subtle|outlined|disabled": "token:dy/color/text/disabled",
+              "subtle|ghost|default": "token:dy/color/text/action/subtle/default",
+              "subtle|ghost|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|ghost|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|ghost|active": "token:dy/color/text/action/subtle/active",
+              "subtle|ghost|disabled": "token:dy/color/text/disabled",
+              "strong|filled|default": "token:dy/color/text/on-action",
+              "strong|filled|hover": "token:dy/color/text/on-action",
+              "strong|filled|focus": "token:dy/color/text/on-action",
+              "strong|filled|active": "token:dy/color/text/on-action",
+              "strong|filled|disabled": "token:dy/color/text/disabled",
+              "strong|outlined|default": "token:dy/color/text/action/strong/default",
+              "strong|outlined|hover": "token:dy/color/text/action/strong/hover",
+              "strong|outlined|focus": "token:dy/color/text/action/strong/default",
+              "strong|outlined|active": "token:dy/color/text/action/strong/active",
+              "strong|outlined|disabled": "token:dy/color/text/disabled",
+              "strong|ghost|default": "token:dy/color/text/action/strong/default",
+              "strong|ghost|hover": "token:dy/color/text/action/strong/hover",
+              "strong|ghost|focus": "token:dy/color/text/action/strong/default",
+              "strong|ghost|active": "token:dy/color/text/action/strong/active",
+              "strong|ghost|disabled": "token:dy/color/text/disabled"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/1:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 27,
+        "facts": [
+          { "field": "x", "value": "raw:-4" },
+          { "field": "y", "value": "raw:-4" },
+          { "field": "radius", "value": "token:dy/border-radius/circle" },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/border/focus" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/focus" }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
