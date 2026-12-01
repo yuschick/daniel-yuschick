@@ -78,7 +78,7 @@ Fix every failure and rerun. **Never invent a tracking issue to pass a check:** 
 
 Only on `GATES: PASS`. Commit first, so each round is recoverable, unless this is `--staging`.
 
-1. `node .claude/skills/implement/scripts/capture-story.js --story components-<component>--conformance --output node_modules/.cache/implement/<component>/story.png`, then `node .claude/skills/implement/scripts/implement-ledger.js --component <component> --screenshot node_modules/.cache/implement/<component>/story.png`.
+1. `node .claude/skills/implement/scripts/capture-story.js --story components-<folder>--conformance --output node_modules/.cache/implement/<component>/story.png`, then `node .claude/skills/implement/scripts/implement-ledger.js --component <component> --screenshot node_modules/.cache/implement/<component>/story.png`. `<folder>` is the component's folder name lowercased, because Storybook derives the id from the story's title: `icon-button` builds into `IconButton/`, so its id is `components-iconbutton--conformance`.
 2. Start a **new** `<reviewers.component>` subagent with the contents of the `reviewer-prompt.txt` the ledger printed as its entire prompt. The hook refuses any other wording, a model override, code that hasn't passed the gates, and a reviewer past the limits, so don't describe the work, your reasoning or earlier rounds.
 3. A hook saves the report and records its verdict when the reviewer stops, so you never handle it, and changing the code can't undo a failed round. Read the result with `node .claude/skills/implement/scripts/check-review.js --component <component>`:
    - **`MISSING`**: the hook saved no report. Stop and tell the approver. Never write one yourself.
