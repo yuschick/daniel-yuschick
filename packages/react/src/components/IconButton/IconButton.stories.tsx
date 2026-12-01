@@ -9,6 +9,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/icon-button/icon-button.facts.json';
@@ -116,22 +117,6 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     },
   },
 });
-
-/** Measures what a size token resolves to, by laying out a probe. */
-function measureToken({
-  canvasElement,
-  token,
-}: {
-  canvasElement: HTMLElement;
-  token: string;
-}) {
-  const probe = document.createElement('div');
-  probe.style.inlineSize = `var(${token})`;
-  canvasElement.append(probe);
-  const width = probe.offsetWidth;
-  probe.remove();
-  return width;
-}
 
 /** The IconButton's Icon root, the button's only child. */
 function readIcon(button: HTMLElement) {
@@ -454,11 +439,11 @@ export const Sizes: Story = {
       const button = canvas.getByRole('button', { name: size });
       const icon = readIcon(button);
       const buttonSize = measureToken({
-        canvasElement,
+        container: canvasElement,
         token: SIZE_TOKENS[size].button,
       });
       const iconSize = measureToken({
-        canvasElement,
+        container: canvasElement,
         token: SIZE_TOKENS[size].icon,
       });
 
@@ -536,7 +521,7 @@ export const Layout: Story = {
     await expect(readButtonStyle('gap')).toBe('normal');
     await expect(readButtonStyle('flex-shrink')).toBe('0');
     await expect(crowded.offsetWidth).toBe(
-      measureToken({ canvasElement, token: SIZE_TOKENS.m.button }),
+      measureToken({ container: canvasElement, token: SIZE_TOKENS.m.button }),
     );
     await expect(
       Math.abs(
