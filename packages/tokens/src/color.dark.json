@@ -402,7 +402,7 @@
           "brand": {
             "active": {
               "$type": "color",
-              "$value": "{dy.color.primary.500}",
+              "$value": "{dy.color.primary.200}",
               "$description": "Brand intent action label and icon when pressed.",
               "$extensions": {
                 "com.figma": {
