@@ -224,7 +224,7 @@ const meta: Meta<IconButtonAriaLabelProps> = {
     }),
     ...createAdditionalTableGroups({
       htmlAttributes:
-        'SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>>',
+        "SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'>",
     }),
   },
   parameters: {
@@ -532,6 +532,8 @@ export const Layout: Story = {
     await expect(readButtonStyle('align-items')).toBe('center');
     await expect(readButtonStyle('justify-content')).toBe('center');
     await expect(readButtonStyle('padding')).toBe('0px');
+    // Figma's item spacing is 0, so no gap is set and both axes stay at `normal`.
+    await expect(readButtonStyle('gap')).toBe('normal');
     await expect(readButtonStyle('flex-shrink')).toBe('0');
     await expect(crowded.offsetWidth).toBe(
       measureToken({ canvasElement, token: SIZE_TOKENS.m.button }),
