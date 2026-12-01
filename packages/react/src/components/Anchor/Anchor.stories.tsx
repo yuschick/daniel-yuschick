@@ -10,10 +10,10 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/anchor/anchor.facts.json';
-import { EMPHASES } from '@package-types/common';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -37,8 +37,17 @@ const ANCHOR_SIZES = ['l', 'm', 's'] as const satisfies readonly NonNullable<
 >[];
 
 const ANCHOR_VARIANTS = [
-  'default',
   'inline',
+  'filled',
+  'outlined',
+  'ghost',
+] as const satisfies readonly NonNullable<AnchorProps['variant']>[];
+
+/** The button-styled variants, which the spec calls the default form. */
+const ANCHOR_DEFAULT_VARIANTS = [
+  'filled',
+  'outlined',
+  'ghost',
 ] as const satisfies readonly NonNullable<AnchorProps['variant']>[];
 
 const DESTINATION = '#destination';
@@ -46,15 +55,19 @@ const DESTINATION = '#destination';
 // Inline facts this story can't compare, each proved by its own story instead.
 // root paddingTop and paddingBottom: the inline form has invisible block padding
 // for its target size (D10, InlineTarget). fontStyle: it inherits every font
-// property (D3, InlineInheritsTypography). height: it has no minimum height (D3,
-// Inline), and `auto` computes differently on a flex item, as this story renders
-// it, than on the block-level probe the check resolves against. itemSpacing:
-// the inline gap is the icon slot's margin, not the root's (D25, InlineIcons).
+// property (D3, InlineInheritsTypography). minHeight: it has no minimum height
+// (D3, Inline), and `auto` computes differently on a flex item, as this story
+// renders it, than on the block-level probe the check resolves against.
+// itemSpacing: the inline gap is the icon slot's margin, not the root's (D25,
+// InlineIcons). stroke and strokeWidth: the check reads Figma's none as CSS-08's
+// transparent border, but the inline form has no border at all (D14, Inline).
 const OVERRULED_INLINE_FACTS = new Set([
-  'root height',
+  'root minHeight',
   'root itemSpacing',
   'root paddingTop',
   'root paddingBottom',
+  'root stroke',
+  'root strokeWidth',
   'root/1:Anchor fontStyle',
 ]);
 
@@ -67,8 +80,10 @@ const CONFORMANCE_FACTS = {
         ? {
             ...fact,
             values: Object.fromEntries(
+              // A key lists one value per axis the fact depends on, in any
+              // order, and only the variant axis has an `inline` value.
               Object.entries(fact.values).filter(
-                ([key]) => !key.startsWith('inline'),
+                ([key]) => !key.split('|').includes('inline'),
               ),
             ),
           }
@@ -83,7 +98,8 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     root: {
       fields: {
         ...CONFORMANCE_BOX_FIELDS,
-        height: 'min-block-size',
+        // Figma's minimum heights (D9, D35).
+        minHeight: 'min-block-size',
         // The gap between the icon and the label on the default form (D20).
         itemSpacing: 'column-gap',
       },
@@ -96,22 +112,24 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     'root/1:Anchor': {
       fields: CONFORMANCE_TEXT_FIELDS,
       // letterSpacing: stays unset, because Figma's value is 0 (Anatomy).
-      // lineHeight: Figma holds an unbound value, and the token comes from D4.
+      // lineHeight and textStyle: Figma holds an unbound 150% and a text style
+      // with no CSS equivalent, so the label uses --dy-font-line-height-default
+      // and the style's bound tokens (D29), checked by the Sizes story.
       // textDecoration: the underline keyword has no token, and the Inline story checks it (D7).
-      ignored: ['letterSpacing', 'lineHeight', 'textDecoration'],
+      ignored: ['letterSpacing', 'lineHeight', 'textDecoration', 'textStyle'],
       part: 'span',
     },
     'root/3:Focus ring': {
       fields: {
-        radius: CONFORMANCE_BOX_FIELDS.radius,
         stroke: 'outline-color',
         strokeWidth: 'outline-width',
       },
       // fill: the ring is the anchor's own outline, which has no fill (D8).
+      // radius: the outline follows the anchor's border-radius, so code doesn't
+      // use --dy-border-radius-rounded-focus (D31). The root radius rows check
+      // the border-radius it follows.
       // x and y: the offset is --dy-space-2xs from the border edge (D8).
-      ignored: ['fill', 'x', 'y'],
-      // radius: the inline form has none, so neither does its outline (D3).
-      none: { radius: '0px' },
+      ignored: ['fill', 'radius', 'x', 'y'],
       part: 'root',
       state: 'focus',
     },
@@ -125,10 +143,6 @@ const handleClick = fn((event: React.MouseEvent<HTMLAnchorElement>) => {
 const meta: Meta<typeof Anchor> = {
   title: 'Components/Anchor',
   component: Anchor,
-  // TODO: remove with the rebuild on implement/anchor. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: 'Anchor',
     href: DESTINATION,
@@ -139,13 +153,6 @@ const meta: Meta<typeof Anchor> = {
       control: 'text',
       description: 'The label, which is also the accessible name. Required.',
       type: 'React.ReactNode',
-    }),
-    emphasis: createArgType({
-      defaultValue: 'primary',
-      description:
-        'The priority of the link within a screen region. Not available when `variant` is `inline`.',
-      options: EMPHASES,
-      type: 'Emphasis',
     }),
     href: createArgType({
       control: 'text',
@@ -185,9 +192,9 @@ const meta: Meta<typeof Anchor> = {
       type: 'Size',
     }),
     variant: createArgType({
-      defaultValue: 'default',
+      defaultValue: 'filled',
       description:
-        '`default` is the button-styled link, and `inline` is recolored text inside a run of prose.',
+        'The visual style of the link, and with it its priority within a screen region. `filled`, `outlined` and `ghost` are button-styled, and `inline` is recolored text inside a run of prose.',
       options: ANCHOR_VARIANTS,
       type: 'Variant',
     }),
@@ -203,14 +210,14 @@ const meta: Meta<typeof Anchor> = {
 
 Pass an icon component, not an element, to \`iconLeading\` or \`iconTrailing\`. The anchor sizes and colors it and hides it from assistive technology, so the label alone names the link. On an inline link the icon scales with the surrounding text and never wraps onto a line by itself. An icon never replaces the new-tab or download text in the name.
 
-Use one primary-emphasis anchor per screen region, and step everything else down to secondary or tertiary. The label names the destination. Anchor has no disabled state: if a destination is unavailable, don't render the link.
+Use one filled anchor per screen region, and step everything else down to outlined or ghost. The label names the destination. Anchor has no disabled state: if a destination is unavailable, don't render the link.
 
 A link with \`target="_blank"\` or \`download\` says so in its accessible name, in English. Pass \`aria-label\` to replace that text, and include both the visible label and the new-tab or download cue.
 
 \`\`\`tsx
 import { Anchor } from '@dy/react';
 
-<Anchor href="/work" intent="brand" emphasis="primary" size="m">
+<Anchor href="/work" intent="brand" variant="filled" size="m">
   See the work
 </Anchor>;
 
@@ -227,7 +234,7 @@ export default meta;
 type Story = StoryObj<typeof Anchor>;
 
 /**
- * The anchor in its bare minimum use and default state: `brand`, `primary` and
+ * The anchor in its bare minimum use and default state: `brand`, `filled` and
  * `m`, with a label and a destination. It renders one native `<a>` whose only
  * child is the label's `<span>`.
  */
@@ -246,7 +253,7 @@ export const Default: Story = {
 };
 
 /**
- * Every intent at `primary` emphasis. Each one renders its own fill.
+ * Every intent at the `filled` variant. Each one renders its own fill.
  */
 export const Intents: Story = {
   render: (args) => (
@@ -271,20 +278,16 @@ export const Intents: Story = {
 };
 
 /**
- * Every emphasis at `brand` intent. All three keep a border, and where Figma has
- * none, it's transparent. Tertiary has no fill at rest.
+ * Every button-styled variant at `brand` intent. Filled is a solid fill,
+ * outlined has a visible border and no fill at rest, and ghost has neither. All
+ * three keep a border, and where Figma has none, it's transparent.
  */
-export const Emphases: Story = {
+export const Variants: Story = {
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
-      {EMPHASES.map((emphasis) => (
-        <Anchor
-          key={emphasis}
-          emphasis={emphasis}
-          href={href}
-          onClick={onClick}
-        >
-          {emphasis}
+      {ANCHOR_DEFAULT_VARIANTS.map((variant) => (
+        <Anchor key={variant} href={href} onClick={onClick} variant={variant}>
+          {variant}
         </Anchor>
       ))}
     </div>
@@ -304,8 +307,10 @@ export const Emphases: Story = {
       });
     const readBorderColor = (name: string) =>
       readAnchorStyle({ cssProperty: 'border-block-start-color', name });
+    const readFill = (name: string) =>
+      readAnchorStyle({ cssProperty: 'background-color', name });
 
-    for (const name of EMPHASES) {
+    for (const name of ANCHOR_DEFAULT_VARIANTS) {
       await expect(
         readAnchorStyle({ cssProperty: 'border-block-start-style', name }),
       ).toBe('solid');
@@ -313,17 +318,19 @@ export const Emphases: Story = {
         readAnchorStyle({ cssProperty: 'border-block-start-width', name }),
       ).not.toBe('0px');
     }
-    await expect(readBorderColor('primary')).toBe(TRANSPARENT);
-    await expect(readBorderColor('secondary')).not.toBe(TRANSPARENT);
-    await expect(readBorderColor('tertiary')).toBe(TRANSPARENT);
-    await expect(
-      readAnchorStyle({ cssProperty: 'background-color', name: 'tertiary' }),
-    ).toBe(TRANSPARENT);
+    await expect(readBorderColor('filled')).toBe(TRANSPARENT);
+    await expect(readBorderColor('outlined')).not.toBe(TRANSPARENT);
+    await expect(readBorderColor('ghost')).toBe(TRANSPARENT);
+    await expect(readFill('filled')).not.toBe(TRANSPARENT);
+    await expect(readFill('outlined')).toBe(TRANSPARENT);
+    await expect(readFill('ghost')).toBe(TRANSPARENT);
   },
 };
 
 /**
- * Every size, each taller than the one below it, and each at least 24px tall.
+ * Every size, at the block size its minimum height, its label line and its
+ * padding and border give: `s` 39px, `m` 44px and `l` 56px, each at least
+ * 24px tall. The label's line height is 1.5 times its font size (D29, D35).
  */
 export const Sizes: Story = {
   render: ({ href, onClick }) => (
@@ -342,12 +349,32 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const readHeight = (name: string) =>
-      canvas.getByRole('link', { name }).offsetHeight;
+    const BLOCK_SIZES = {
+      l: 56,
+      m: 44,
+      s: 39,
+    } satisfies Record<(typeof ANCHOR_SIZES)[number], number>;
 
-    await expect(readHeight('l')).toBeGreaterThan(readHeight('m'));
-    await expect(readHeight('m')).toBeGreaterThan(readHeight('s'));
-    await expect(readHeight('s')).toBeGreaterThanOrEqual(24);
+    for (const size of ANCHOR_SIZES) {
+      const anchor = canvas.getByRole('link', { name: size });
+      const label = anchor.querySelector('span');
+      if (!label) {
+        throw new Error('Expected the label to render.');
+      }
+      const fontSize = Number.parseFloat(
+        readStyle({ cssProperty: 'font-size', element: label }),
+      );
+
+      await expect(anchor.getBoundingClientRect().height).toBeCloseTo(
+        BLOCK_SIZES[size],
+        0,
+      );
+      await expect(
+        Number.parseFloat(
+          readStyle({ cssProperty: 'line-height', element: label }),
+        ),
+      ).toBeCloseTo(fontSize * 1.5, 1);
+    }
   },
 };
 
@@ -417,21 +444,6 @@ export const LongLabel: Story = {
 };
 
 /**
- * Reads a token's length in pixels, as the browser resolves it.
- *
- * @param token - The custom property, such as `--dy-space-xs`.
- * @returns Its resolved inline size.
- */
-function readTokenLength(token: string): number {
-  const probe = document.createElement('div');
-  probe.style.inlineSize = `var(${token})`;
-  document.body.append(probe);
-  const length = probe.getBoundingClientRect().width;
-  probe.remove();
-  return length;
-}
-
-/**
  * The default form with a leading and a trailing icon. Each Icon sits in an
  * `aria-hidden` slot that lays out as `display: contents`, so the Icon itself is
  * the flex item, `--dy-space-xs` from the label. The Icon is decorative, takes
@@ -449,9 +461,15 @@ export const Icons: Story = {
       </Anchor>
     </div>
   ),
-  play: async ({ canvas, step }) => {
-    const gap = readTokenLength('--dy-space-xs');
-    const iconSize = readTokenLength('--dy-size-icon-l');
+  play: async ({ canvas, canvasElement, step }) => {
+    const gap = measureToken({
+      container: canvasElement,
+      token: '--dy-space-xs',
+    });
+    const iconSize = measureToken({
+      container: canvasElement,
+      token: '--dy-size-icon-l',
+    });
 
     for (const [name, isLeading] of [
       ['Download the report', true],
@@ -517,7 +535,7 @@ export const IconSizes: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const expectedTokens = {
       l: '--dy-size-icon-l',
       m: '--dy-size-icon-l',
@@ -533,7 +551,7 @@ export const IconSizes: Story = {
       }
 
       await expect(icon.getBoundingClientRect().width).toBeCloseTo(
-        readTokenLength(expectedTokens[size]),
+        measureToken({ container: canvasElement, token: expectedTokens[size] }),
         1,
       );
     }
@@ -605,14 +623,17 @@ export const InlineIcons: Story = {
       .
     </p>
   ),
-  play: async ({ canvas, step }) => {
+  play: async ({ canvas, canvasElement, step }) => {
     const fontSize = Number.parseFloat(
       readStyle({
         cssProperty: 'font-size',
         element: canvas.getByTestId('prose'),
       }),
     );
-    const gap = readTokenLength('--dy-space-2xs');
+    const gap = measureToken({
+      container: canvasElement,
+      token: '--dy-space-2xs',
+    });
 
     for (const [name, isLeading] of [
       ['the report', true],
@@ -1179,14 +1200,9 @@ export const StatePrecedence: Story = {
 export const ForcedColors: Story = {
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
-      {EMPHASES.map((emphasis) => (
-        <Anchor
-          key={emphasis}
-          emphasis={emphasis}
-          href={href}
-          onClick={onClick}
-        >
-          {emphasis}
+      {ANCHOR_DEFAULT_VARIANTS.map((variant) => (
+        <Anchor key={variant} href={href} onClick={onClick} variant={variant}>
+          {variant}
         </Anchor>
       ))}
       <p>
@@ -1207,7 +1223,7 @@ export const ForcedColors: Story = {
       reducedMotion: 'reduce',
     });
     try {
-      for (const name of EMPHASES) {
+      for (const name of ANCHOR_DEFAULT_VARIANTS) {
         await step(`${name} keeps its boundary and outline`, async () => {
           const element = canvas.getByRole('link', { name });
           const readAnchorStyle = (cssProperty: string) =>
@@ -1308,11 +1324,6 @@ export const Conformance: Story = {
           <Anchor
             key={key}
             data-conformance={key}
-            emphasis={getConformanceAxis({
-              axes,
-              name: 'emphasis',
-              options: EMPHASES,
-            })}
             href={href}
             intent={intent}
             onClick={onClick}
@@ -1320,6 +1331,11 @@ export const Conformance: Story = {
               axes,
               name: 'size',
               options: ANCHOR_SIZES,
+            })}
+            variant={getConformanceAxis({
+              axes,
+              name: 'variant',
+              options: ANCHOR_DEFAULT_VARIANTS,
             })}
           >
             {key}

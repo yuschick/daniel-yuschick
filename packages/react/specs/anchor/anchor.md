@@ -150,6 +150,7 @@ Anything here appearing in the build is scope creep and fails review.
 | Light mode; the tokens ship only a dark mode so far                                                                                                                | -     | D34    |
 | Concentric radius read from a container's custom properties. The root uses the rounded radius token, as Figma draws, until the `@dy/css` concentric utility exists | -     | D30    |
 | `--dy-border-radius-rounded-focus` in code; the native outline follows the anchor's border radius and grows with its offset                                        | -     | D31    |
+| `--dy-font-weight-body` in code; the inline form inherits its font weight from the surrounding text                                                                | -     | D3     |
 
 ## Decisions
 

@@ -7,12 +7,11 @@ import { getAnchorProps } from './getAnchorProps';
 
 function renderAnchorProps(options: Partial<GetAnchorPropsOptions> = {}) {
   return getAnchorProps({
-    emphasis: 'primary',
     href: '/destination',
     htmlAttributes: {},
     intent: 'brand',
     size: 'm',
-    variant: 'default',
+    variant: 'filled',
     ...options,
   });
 }
@@ -98,24 +97,22 @@ describe('getAnchorProps', () => {
   describe('resolving classes', () => {
     it('resolves every class on the default form', () => {
       const { anchorProps } = renderAnchorProps({
-        emphasis: 'secondary',
         intent: 'subtle',
         size: 'l',
+        variant: 'outlined',
       });
 
       expect(anchorProps.className).toContain('anchor');
-      expect(anchorProps.className).toContain('variant-default');
+      expect(anchorProps.className).toContain('variant-outlined');
       expect(anchorProps.className).toContain('intent-subtle');
-      expect(anchorProps.className).toContain('emphasis-secondary');
       expect(anchorProps.className).toContain('size-l');
     });
 
-    it('leaves emphasis and size off the inline form', () => {
+    it('leaves size off the inline form, despite the default size', () => {
       const { anchorProps } = renderAnchorProps({ variant: 'inline' });
 
       expect(anchorProps.className).toContain('variant-inline');
       expect(anchorProps.className).toContain('intent-brand');
-      expect(anchorProps.className).not.toContain('emphasis-');
       expect(anchorProps.className).not.toContain('size-');
     });
 

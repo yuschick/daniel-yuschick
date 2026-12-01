@@ -122,14 +122,16 @@
       --anchor-color-text-hover: var(--dy-color-text-action-subtle-hover);
     }
 
-    &.variant-default {
+    /* The button-styled variants, which the spec calls the default form. */
+    &:is(.variant-filled, .variant-outlined, .variant-ghost) {
       --anchor-align-items: center;
       --anchor-border: var(--dy-border-width-default) solid
         var(--anchor-color-border);
       --anchor-border-radius: var(--dy-border-radius-rounded);
       --anchor-display: inline-flex;
+      /* The line height of Figma's body strong text styles (D29). */
       --anchor-font: var(--dy-font-weight-strong) var(--anchor-font-size) /
-        var(--dy-font-line-height-tight) var(--dy-font-family-body);
+        var(--dy-font-line-height-default) var(--dy-font-family-body);
       /* The Icon itself is the flex item, so column-gap spaces it (D25). */
       --anchor-icon-display: contents;
       --anchor-icon-joiner: none;
@@ -177,7 +179,7 @@
       }
     }
 
-    &.emphasis-primary {
+    &.variant-filled {
       --anchor-color-border-active: transparent;
       --anchor-color-border-default: transparent;
       --anchor-color-surface-active: var(--anchor-color-surface-intent-active);
@@ -187,26 +189,29 @@
       --anchor-color-surface-hover: var(--anchor-color-surface-intent-hover);
     }
 
-    &.emphasis-primary:is(.intent-brand, .intent-strong) {
+    &.variant-filled:is(.intent-brand, .intent-strong) {
       --anchor-color-text-active: var(--dy-color-text-on-action);
       --anchor-color-text-default: var(--dy-color-text-on-action);
       --anchor-color-text-hover: var(--dy-color-text-on-action);
     }
 
-    &.emphasis-secondary {
-      --anchor-color-border-active: var(--anchor-color-border-intent-active);
-      --anchor-color-border-default: var(--anchor-color-border-intent-default);
-      --anchor-color-surface-active: var(--dy-color-surface-sunken);
-      --anchor-color-surface-default: var(--dy-color-surface-page);
-      --anchor-color-surface-hover: var(--dy-color-surface-raised);
+    /* No fill at rest; hover and pressed use the subtle action fills (D32). */
+    &:is(.variant-outlined, .variant-ghost) {
+      --anchor-color-surface-active: var(
+        --dy-color-surface-action-subtle-active
+      );
+      --anchor-color-surface-default: transparent;
+      --anchor-color-surface-hover: var(--dy-color-surface-action-subtle-hover);
     }
 
-    &.emphasis-tertiary {
+    &.variant-outlined {
+      --anchor-color-border-active: var(--anchor-color-border-intent-active);
+      --anchor-color-border-default: var(--anchor-color-border-intent-default);
+    }
+
+    &.variant-ghost {
       --anchor-color-border-active: transparent;
       --anchor-color-border-default: transparent;
-      --anchor-color-surface-active: var(--dy-color-surface-sunken);
-      --anchor-color-surface-default: transparent;
-      --anchor-color-surface-hover: var(--dy-color-surface-raised);
     }
 
     &.size-l {
