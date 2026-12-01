@@ -211,6 +211,44 @@ describe('checkSpec', () => {
     );
   });
 
+  it('requires an Out of scope row starting with a token Figma marks Figma only', () => {
+    const figmaOnly = {
+      tokens: {
+        ...manifest.tokens,
+        'dy-size-l': {
+          description: 'Large. Figma only: the outline follows the radius.',
+        },
+      },
+    };
+    const check = (outRows) => {
+      const markdown = specMarkdown({ outRows });
+      return checkSpec({
+        spec: parseSpec(markdown),
+        facts,
+        manifest: figmaOnly,
+        ruleIds,
+        markdown,
+      }).join('\n');
+    };
+
+    assert.match(
+      check('| state as a prop | state | D1 |'),
+      /--dy-size-l is Figma only.*Add this row: \| `--dy-size-l` in code; the outline follows the radius \| - \| figma \|/,
+    );
+    assert.match(
+      check(
+        '| state as a prop | state | D1 |\n| Anything beside `--dy-size-l` | - | D1 |',
+      ),
+      /--dy-size-l is Figma only/,
+    );
+    assert.doesNotMatch(
+      check(
+        '| state as a prop | state | D1 |\n| `--dy-size-l` in code; the outline follows the radius | - | figma |',
+      ),
+      /Figma only/,
+    );
+  });
+
   it('rejects a token that does not exist anywhere in the spec', () => {
     const errors = run({ additionalRows: '| `--dy-fake` | Hover | D1 |' });
     assert.ok(errors.includes("Token --dy-fake doesn't exist in @dy/tokens."));
