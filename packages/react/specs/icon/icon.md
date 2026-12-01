@@ -91,18 +91,18 @@ WAI-ARIA pattern: none. Icon is not a widget, so no APG pattern applies. A decor
 
 Anything here appearing in the build is scope creep and fails review.
 
-| Item                                                                                                                                             | Figma | Source |
-| :----------------------------------------------------------------------------------------------------------------------------------------------- | :---- | :----- |
-| A `2xl` size, or any size outside the shared `Size` and `inherit`; adding `inherit` to the shared `Size`                                         | -     | D1     |
-| A color, intent or stroke-width prop; color comes from the parent                                                                                | -     | D3     |
-| Accepting a string icon name, a `ReactNode` or an element as `icon`                                                                              | -     | D6     |
-| One React component per glyph or per size in `@dy/react`, or inline SVG markup in Icon                                                           | -     | D6     |
-| Naming through `aria-labelledby`, a separate `label` prop or SVG `<title>`; event handlers or any other interactivity on Icon                    | -     | D2     |
-| Adding `icon` props to Button or Anchor; each changes through its own spec PR                                                                    | -     | D6     |
-| Adding, removing or changing glyphs; that's a `/sync-icons` PR                                                                                   | -     | D6     |
-| Animation, such as a spinning icon                                                                                                               | -     | D3     |
-| Applying the Vector `stroke` token, `--dy-color-text-default`: it's Figma's preview color, and the glyph's stroke is its parent's `currentColor` | -     | D3     |
-| `className` and `style`                                                                                                                          | -     | D2     |
+| Item                                                                                                                                | Figma | Source |
+| :---------------------------------------------------------------------------------------------------------------------------------- | :---- | :----- |
+| A `2xl` size, or any size outside the shared `Size` and `inherit`; adding `inherit` to the shared `Size`                            | -     | D1     |
+| A color, intent or stroke-width prop; color comes from the parent                                                                   | -     | D3     |
+| Accepting a string icon name, a `ReactNode` or an element as `icon`                                                                 | -     | D6     |
+| One React component per glyph or per size in `@dy/react`, or inline SVG markup in Icon                                              | -     | D6     |
+| Naming through `aria-labelledby`, a separate `label` prop or SVG `<title>`; event handlers or any other interactivity on Icon       | -     | D2     |
+| Adding `icon` props to Button or Anchor; each changes through its own spec PR                                                       | -     | D6     |
+| Adding, removing or changing glyphs; that's a `/sync-icons` PR                                                                      | -     | D6     |
+| Animation, such as a spinning icon                                                                                                  | -     | D3     |
+| `--dy-color-text-default` on the Vector `stroke`: it's Figma's preview color, and the glyph's stroke is its parent's `currentColor` | -     | D3     |
+| `className` and `style`                                                                                                             | -     | D2     |
 
 ## Decisions
 
