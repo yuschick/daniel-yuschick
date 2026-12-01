@@ -3,12 +3,12 @@
   "collections": {
     "VariableCollectionId:112:407": {
       "name": "Portfolio Color",
-      "fingerprint": "b7d41aed",
+      "fingerprint": "c04b77d9",
       "files": ["color.dark.json"]
     },
     "VariableCollectionId:115:407": {
       "name": "Portfolio Foundation",
-      "fingerprint": "f9357135",
+      "fingerprint": "26ac633f",
       "files": ["foundation.json"]
     },
     "VariableCollectionId:107:440": {
@@ -18,7 +18,7 @@
     },
     "VariableCollectionId:114:414": {
       "name": "Portfolio Shape",
-      "fingerprint": "79effa59",
+      "fingerprint": "06f20ddc",
       "files": ["shape.json"]
     },
     "VariableCollectionId:114:408": {

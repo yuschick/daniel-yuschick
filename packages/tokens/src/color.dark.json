@@ -518,7 +518,7 @@
         },
         "default": {
           "$type": "color",
-          "$value": "{dy.color.neutral.100}",
+          "$value": "{dy.color.neutral.50}",
           "$description": "Body and heading text. Dark: dy/color/neutral/100.",
           "$extensions": {
             "com.figma": {

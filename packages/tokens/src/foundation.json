@@ -257,6 +257,21 @@
             }
           }
         }
+      },
+      "prose": {
+        "inline": {
+          "max": {
+            "$type": "dimension",
+            "$value": { "value": 600, "unit": "px" },
+            "$description": "Prose inline size: the reading measure for running text. 600 (≈60ch at body/m in Inclusive Sans, ~80 characters per line, the WCAG 1.4.8 limit). Apply to the prose container, not the page. PRIMITIVE — reference from components rather than typing raw numbers, so the scale stays consistent.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["WIDTH_HEIGHT"],
+                "variableId": "VariableID:358:17347"
+              }
+            }
+          }
+        }
       }
     }
   }
