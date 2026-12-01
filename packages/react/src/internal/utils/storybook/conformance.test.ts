@@ -52,7 +52,9 @@ const layers: ConformanceLayers = { root: rootLayer, 'root/ring': ringLayer };
 
 describe('deriveConformanceCases', () => {
   it('expands facts into variants, filling unset axes with defaults', () => {
-    const cases = deriveConformanceCases({ facts, layers });
+    const { cases, error } = deriveConformanceCases({ facts, layers });
+
+    expect(error).toBeNull();
 
     expect(
       cases.map(({ axes, cssProperty, expected }) => [
@@ -77,21 +79,22 @@ describe('deriveConformanceCases', () => {
   });
 
   it('throws on a layer with no mapping', () => {
-    expect(() =>
-      deriveConformanceCases({ facts, layers: { root: rootLayer } }),
-    ).toThrow('root/ring');
+    expect(
+      deriveConformanceCases({ facts, layers: { root: rootLayer } }).error
+        ?.message,
+    ).toContain('root/ring');
   });
 
   it('throws on a field that is neither mapped nor ignored', () => {
-    expect(() =>
+    expect(
       deriveConformanceCases({
         facts,
         layers: {
           ...layers,
           root: { ...rootFields, none: rootLayer.none },
         },
-      }),
-    ).toThrow('root layoutMode');
+      }).error?.message,
+    ).toContain('root layoutMode');
   });
 
   describe('pinning a layer to the variants it is visible in', () => {
@@ -122,7 +125,7 @@ describe('deriveConformanceCases', () => {
     };
 
     it('resolves its facts to the pinned axes, not the defaults', () => {
-      const cases = deriveConformanceCases({
+      const { cases } = deriveConformanceCases({
         facts: pinnedFacts,
         layers: { 'root/name': nameLayer },
       });
@@ -135,34 +138,34 @@ describe('deriveConformanceCases', () => {
     });
 
     it('throws on a pin to an axis the facts do not have', () => {
-      expect(() =>
+      expect(
         deriveConformanceCases({
           facts: pinnedFacts,
           layers: { 'root/name': { ...nameLayer, axes: { lockups: 'full' } } },
-        }),
-      ).toThrow('root/name pins the axis lockups');
+        }).error?.message,
+      ).toContain('root/name pins the axis lockups');
     });
 
     it('throws when a fact names a variant the pin excludes', () => {
-      expect(() =>
+      expect(
         deriveConformanceCases({
           facts: pinnedFacts,
           layers: { 'root/name': { ...nameLayer, axes: { size: 'l' } } },
-        }),
-      ).toThrow('root/name fontSize holds a value for size m');
+        }).error?.message,
+      ).toContain('root/name fontSize holds a value for size m');
     });
   });
 
   it('throws on a "none" with no CSS value to compare', () => {
-    expect(() =>
+    expect(
       deriveConformanceCases({
         facts,
         layers: {
           ...layers,
           root: { ...rootFields, ignored: rootLayer.ignored },
         },
-      }),
-    ).toThrow('No "none" value');
+      }).error?.message,
+    ).toContain('No "none" value');
   });
 });
 
@@ -189,6 +192,16 @@ describe('getConformanceVariants', () => {
     );
 
     expect(variants).toHaveLength(3);
+  });
+
+  it('throws the error derivation held back, so only the Conformance story fails', () => {
+    const conformanceCases = deriveConformanceCases({
+      facts,
+      layers: { root: rootLayer },
+    });
+
+    expect(conformanceCases.cases).toEqual([]);
+    expect(() => getConformanceVariants(conformanceCases)).toThrow('root/ring');
     expect(getConformanceKey({ state: 'hover', intent: 'brand' })).toBe(
       getConformanceKey({ intent: 'brand', state: 'hover' }),
     );

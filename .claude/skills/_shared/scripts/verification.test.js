@@ -124,6 +124,25 @@ describe('component checks', () => {
     assert.match(joined, /Conformance/);
   });
 
+  it("fails while the stories still carry /spec's '!test' skip", () => {
+    const check = (storySource) =>
+      checkStructure({
+        name: 'Chip',
+        files: [],
+        indexSource: '',
+        specText: '',
+        storySource,
+      }).join('\n');
+    const conformance =
+      'export const Conformance = {}; checkConformance({ cases });';
+
+    assert.match(
+      check(`const meta = { tags: ['!test'] };\n${conformance}`),
+      /still skip tests/,
+    );
+    assert.doesNotMatch(check(conformance), /still skip tests/);
+  });
+
   it('holds hook-free logic in get[Name]Props to the same checks (RX-09)', () => {
     const errors = checkStructure({
       name: 'Chip',
