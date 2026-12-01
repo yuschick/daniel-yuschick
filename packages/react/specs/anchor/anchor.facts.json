@@ -1,26 +1,21 @@
 {
-  "hash": "f4a6d0a7",
+  "hash": "17c48c38",
   "payload": {
     "source": { "id": "222:1022", "name": "Anchor", "type": "COMPONENT_SET" },
-    "description": "The single link component for the system, in two variants: default (styled as a button — 3 intents, 3 emphasis levels, 3 sizes, 4 interaction states, optional leading/trailing icons; 108 variants) and inline (a text link within prose — 3 intents, 4 interaction states, optional leading/trailing icons; 12 variants). 120 variants in one set. The default variant matches Button visually; semantically every variant is a link.\n\n\nPURPOSE: Every control that navigates — to another page, another site, a file, or a fragment on the same page — and carries a text label. Use Anchor when activation changes the URL; use Button when it performs an action in place (submit, open, toggle). intent communicates meaning (brand for the product&#39;s primary path, strong for navigation with no brand weight, subtle for supplementary links). emphasis communicates priority within a screen region (primary for the single most important destination, secondary for supporting ones, tertiary for incidental ones in dense surfaces).\n\n\nBEHAVIOR: The state axis documents default, hover, focus and active. These are presentation states, not a runtime prop — see CODE GENERATION NOTES. There is no disabled state: an &lt;a&gt; cannot be disabled. If a destination is unavailable, don&#39;t render the link, or render plain text that explains why. The focus variant adds a dedicated &quot;Focus ring&quot; rectangle offset -4px from the anchor bounds, bound to border/focus and border-width/focus.\n\n\nCOMPOSITION (variant=default): Primary emphasis is a solid fill with an inverse label. Secondary is a light surface with a 1px intent-colored border and matching label. Tertiary has no fill or border — label only, with a background wash on hover and active. All sizes use corner-radius/rounded. Optional Icon instances sit either side of the label, toggled by the iconLeading and iconTrailing booleans; label text is the children text property.\n\n\nCOMPOSITION (variant=inline): No padding, fill, border, radius or minimum height — the label and an optional icon, the label always underlined. Optional Icon instances sit either side of the label, toggled by the same iconLeading and iconTrailing booleans (for example an external-link icon after the label). In code the icon is 1em square, so it scales with the inherited font-size; 1em has no token, by design. The Figma variants draw it at Icon size s (16px) to match body/m. The icon is separated from the label by space/2xs, inherits the label color, is not underlined, and never wraps onto a line by itself: it stays with the adjacent word. In code it inherits every font style from the surrounding text, including font-family, font-size, font-weight, font-style, line-height and letter-spacing, and sets none of its own. It renders display: inline so it wraps across lines with the sentence. The Figma variants use body/m only to have something to draw; that text style does not apply in code. Color is text/action/{intent}/{state}. Hover and active thicken the underline from 1px to 2px, because the strong intent has no color change between states. Focus uses the same Focus ring offset 2px (not 4px, so it doesn&#39;t collide with adjacent lines). The emphasis=primary and size=m values on inline variants are placeholders Figma requires; they do not apply. Inline is recolored inherited text: it defines only the color intent and the link&#39;s interactivity and accessibility, so its variants are intentionally not a full grid across emphasis and size.\n\n\nUSAGE: Use variant=inline only inside a run of text (a paragraph, list item or caption); a link that stands on its own uses the default variant. One primary-emphasis anchor per screen region; everything else steps down to secondary or tertiary. Do not mix intents within a group to signal hierarchy — change emphasis instead, and change intent only when the meaning changes. The label names the destination (&quot;Read the case study&quot;), never &quot;Click here&quot;.\n\n\nACCESSIBILITY: Renders as &lt;a&gt; with an href; without an href it is not a link and must not be used. Keyboard: reachable via Tab, activated by Enter only (Space scrolls the page, as with every native link — do not add a Space handler to make it behave like a button). Implement the focus ring as outline with outline-offset on :focus-visible, never as a layout-affecting border. The state variants are visual documentation, not props: hover/focus/active map to CSS pseudo-classes. A link that opens a new tab or downloads a file must say so in its accessible name. Icons are decorative, so an external-link icon never replaces that text. Icon-only usage is not supported: the label is always visible text. Inline links keep the underline in every state: subtle and strong are close to body text color, so color alone would fail WCAG 1.4.1 (Use of Color).\n\n\nCODE GENERATION NOTES: This maps to ONE Anchor component rendering a native &lt;a&gt;. intent (brand | subtle | strong) and emphasis (primary | secondary | tertiary) are independent props that select tokens; do not emit a component or class per combination. size maps to l/m/s (56/44/36px heights). Do not emit state as a prop, and do not emit a disabled prop. Bind every color to the named token rather than a literal hex so Light and Dark modes all resolve. iconLeading and iconTrailing are optional props typed as the Icon type (IconComponent from @dy/icons/react, e.g. ArrowRightIcon), never ReactNode: Anchor renders the Icon component itself, so it never inlines SVG. Icons are decorative and inherit the anchor&#39;s foreground color. An Anchor has at most one icon: never both iconLeading and iconTrailing at the same time. variant is optional and accepts only &#39;inline&#39; (from the shared Variant type); unset means the default, button-styled anchor. Model it as a discriminated union (TS-08): when variant=&#39;inline&#39;, emphasis and size are never. intent, iconLeading and iconTrailing apply to both, with the same one-icon rule. When variant=&#39;inline&#39;, emit no typography styles or tokens: all font properties inherit from the parent.",
+    "description": "The single link component for the system. variant selects the form: filled, outlined and ghost are button-styled (3 intents, 3 sizes, 4 states, optional leading or trailing icon; 108 variants), and inline is recoloured text (3 intents, 4 states; 12 variants). 120 variants in one set. The button-styled variants match Button token for token; semantically every variant is a link.\n\nPURPOSE: Every control that navigates and carries a text label. intent communicates meaning and variant communicates priority within a region; see USAGE.\n\nBEHAVIOR: The state axis documents default, hover, focus and active. These are presentation states, not a runtime prop. There is no disabled state: an &lt;a&gt; cannot be disabled; if a destination is unavailable, don&#39;t render the link, or render plain text that explains why. Focus variants add a &quot;Focus ring&quot; rectangle 4px outside the bounds (outside stroke), bound to border/focus and border-width/focus.\n\nCOMPOSITION (filled, outlined, ghost): filled is a solid fill: brand and strong use text/on-action, subtle uses surface/action/subtle with text/action/subtle. outlined has no fill and a 1px border (border/primary for brand, border/strong for strong, border/default for subtle) with an intent-coloured label. ghost is label only. outlined and ghost hover and pressed use surface/action/subtle hover/active. All sizes use border-radius/rounded standalone; see RADIUS.\n\nCOMPOSITION (inline): No padding, fill, border, radius or minimum height: the label and an optional icon, the label always underlined. In code it inherits every font property from the surrounding text and renders display: inline; the Figma variants use body/m only to have something to draw. The icon is 1em in code (Icon size s in Figma), separated by space/2xs, inherits the label colour, is not underlined and never wraps onto a line by itself. Colour is text/action/{intent}/{state}; hover and active thicken the underline from 1px to 2px. Focus ring offset is 2px. size=m on inline variants is a placeholder Figma requires.\n\nRADIUS (concentric, after Diego Haz): Standalone, the root uses border-radius/rounded (8px). Nested in a rounded container (a Card, ticket or panel on border-radius/rounded-container, 16px), its corners must share a centre with the container&#39;s, so the radius is calculated, not picked: inner = max(outer − border − padding, outer ÷ 2), where outer is the container&#39;s radius, border its border width, and padding the distance from the container&#39;s inner edge to this element. Once the element sits more than 2 × outer from the container&#39;s edge the curves no longer read as nested, and it keeps rounded. Because rounded-container ÷ 2 = rounded, the floor never drops below rounded in a standard container: a Card at 16px with a 1px border and an 8px inset gives max(16 − 1 − 8, 8) = 8. Only a larger or custom outer radius produces a different value. The focus ring is concentric outward: ring radius = element radius + focus offset (space/2xs), which is what border-radius/rounded-focus (8 + 4 = 12px) draws in Figma. In code, rounded-focus is not used: the outline follows the calculated border-radius and grows with outline-offset, so the ring stays concentric with whatever radius the calculation produced. Inline is excluded: it has no radius (sharp) and never takes part in the calculation, and its focus ring stays sharp.\n\nUSAGE — WHICH ELEMENT: Anchor when activation navigates: a page, a fragment, mailto:, tel:, an external site or a download. Button when it acts in place: copy, toggle, open a menu or dialog, submit. They look identical; pick by behaviour, never by looks.\nUSAGE — INTENT (meaning): brand = a conversion ask, the region&#39;s route to hiring, booking a talk or commissioning writing (Let&#39;s talk, Invite me to speak, Commission an article, Email me). strong = wayfinding to another part of the site that is not an ask (See how I work, All work, All talks and events), and the ask itself on surface/brand, where brand pink is too weak. subtle = supplementary: global navigation, footer, metadata, and secondary or external links (Read on Smashing Magazine, Event site). On surface/brand use strong only, never brand.\nUSAGE — VARIANT (priority): filled = the single ask of a region (a section); in a group of sibling cards, only the priority card&#39;s ask is filled. outlined = an alternative ask beside the filled one, in strong intent so the pair reads as primary and secondary (Book me to speak, strong outlined, next to Let&#39;s talk, brand filled); a brand outlined ask stands alone, as in a non-priority sibling card or the ticket&#39;s Get tickets. ghost = navigation and wayfinding (global nav, footer, section &quot;see all&quot; links). inline (Anchor only) = a link inside running text, or in a card&#39;s or row&#39;s text column so it aligns flush with the copy (Read the case study, Slides, Video).\nUSAGE — SIZE: l in the hero only; m by default; s in the site header and footer.\nUSAGE — ICONS: trailing arrow-right for wayfinding within the site; trailing arrow-up-right when the link leaves the site; none in navigation, the footer or for mailto:. Never both icons.\nUSAGE — SURFACES: outlined and ghost have no resting fill, and hover and pressed use surface/action/subtle hover/active, so every variant works on page, raised, sunken and brand surfaces.\n\nACCESSIBILITY: Renders as &lt;a href&gt;; without an href it is not a link and must not be used. Reachable via Tab, activated by Enter only (never add a Space handler). Focus ring is outline with outline-offset on :focus-visible, never a layout-affecting border. A link that opens a new tab or downloads a file says so in its accessible name; icons are decorative and never replace that text. The label names the destination, never &quot;Click here&quot;, and repeated labels (Slides, Video) get visually hidden context (&quot;Slides for &lt;talk&gt;&quot;). Inline links keep the underline in every state (WCAG 1.4.1).\n\nCODE GENERATION NOTES: ONE Anchor component rendering a native &lt;a&gt;. intent (brand | subtle | strong) and variant (filled | outlined | ghost | inline) are independent props that select tokens; never emit a component or class per combination. variant is the shared Variant type, default filled. size maps to l/m/s (56/44/36px). Model it as a discriminated union (TS-08): when variant is &#39;inline&#39;, size is never. Do not emit state or disabled props. Radius is calculated in CSS, never tokenized per context and never a prop (no shape or radius prop): the container exposes its radius, border width and padding as custom properties from the @dy/css concentric utility, and the root reads them with fallbacks so that with no container it resolves to --dy-border-radius-rounded. Figma draws the standalone value only. Inline sets no border-radius. Bind every colour to its token. iconLeading and iconTrailing are optional IconComponent props (never ReactNode), at most one at a time. When variant=&#39;inline&#39;, emit no typography: all font properties inherit.",
     "properties": {
       "iconLeading#6660:112": { "type": "BOOLEAN", "defaultValue": false },
       "iconTrailing#6660:113": { "type": "BOOLEAN", "defaultValue": false },
       "children#6660:114": { "type": "TEXT", "defaultValue": "Anchor" },
-      "variant": {
-        "type": "VARIANT",
-        "defaultValue": "default",
-        "variantOptions": ["default", "inline"]
-      },
       "intent": {
         "type": "VARIANT",
         "defaultValue": "brand",
         "variantOptions": ["brand", "subtle", "strong"]
       },
-      "emphasis": {
+      "variant": {
         "type": "VARIANT",
-        "defaultValue": "primary",
-        "variantOptions": ["primary", "secondary", "tertiary"]
+        "defaultValue": "filled",
+        "variantOptions": ["inline", "filled", "outlined", "ghost"]
       },
       "size": {
         "type": "VARIANT",
@@ -33,28 +28,35 @@
         "variantOptions": ["default", "hover", "focus", "active"]
       }
     },
-    "axes": ["variant", "intent", "emphasis", "size", "state"],
+    "axes": ["intent", "variant", "size", "state"],
     "variantCount": 120,
     "coverage": {
       "walked": 510,
       "summarized": 270,
       "hidden": 240,
-      "insideHidden": 480
+      "insideHidden": 480,
+      "insideIllustrations": 0
     },
     "summarized": [
       {
         "path": "root",
-        "name": "variant=default, intent=brand, emphasis=primary, size=m, state=default",
+        "name": "intent=brand, variant=filled, size=m, state=default",
         "type": "COMPONENT",
         "visibleInVariants": 120,
         "facts": [
           {
-            "field": "height",
+            "field": "minHeight",
             "dependsOn": ["variant", "size"],
             "values": {
-              "default|m": "token:dy/size/component/m",
-              "default|l": "token:dy/size/component/l",
-              "default|s": "token:dy/size/component/s",
+              "filled|m": "token:dy/size/component/m",
+              "filled|l": "token:dy/size/component/l",
+              "filled|s": "token:dy/size/component/s",
+              "outlined|m": "token:dy/size/component/m",
+              "outlined|l": "token:dy/size/component/l",
+              "outlined|s": "token:dy/size/component/s",
+              "ghost|m": "token:dy/size/component/m",
+              "ghost|l": "token:dy/size/component/l",
+              "ghost|s": "token:dy/size/component/s",
               "inline|m": "none"
             }
           },
@@ -64,30 +66,52 @@
           {
             "field": "paddingTop",
             "dependsOn": ["variant"],
-            "values": { "default": "token:dy/space/xs", "inline": "raw:0" }
+            "values": {
+              "filled": "token:dy/space/xs",
+              "outlined": "token:dy/space/xs",
+              "ghost": "token:dy/space/xs",
+              "inline": "raw:0"
+            }
           },
           {
             "field": "paddingRight",
             "dependsOn": ["variant", "size"],
             "values": {
-              "default|m": "token:dy/space/m",
-              "default|l": "token:dy/space/l",
-              "default|s": "token:dy/space/s",
+              "filled|m": "token:dy/space/m",
+              "filled|l": "token:dy/space/l",
+              "filled|s": "token:dy/space/s",
+              "outlined|m": "token:dy/space/m",
+              "outlined|l": "token:dy/space/l",
+              "outlined|s": "token:dy/space/s",
+              "ghost|m": "token:dy/space/m",
+              "ghost|l": "token:dy/space/l",
+              "ghost|s": "token:dy/space/s",
               "inline|m": "raw:0"
             }
           },
           {
             "field": "paddingBottom",
             "dependsOn": ["variant"],
-            "values": { "default": "token:dy/space/xs", "inline": "raw:0" }
+            "values": {
+              "filled": "token:dy/space/xs",
+              "outlined": "token:dy/space/xs",
+              "ghost": "token:dy/space/xs",
+              "inline": "raw:0"
+            }
           },
           {
             "field": "paddingLeft",
             "dependsOn": ["variant", "size"],
             "values": {
-              "default|m": "token:dy/space/m",
-              "default|l": "token:dy/space/l",
-              "default|s": "token:dy/space/s",
+              "filled|m": "token:dy/space/m",
+              "filled|l": "token:dy/space/l",
+              "filled|s": "token:dy/space/s",
+              "outlined|m": "token:dy/space/m",
+              "outlined|l": "token:dy/space/l",
+              "outlined|s": "token:dy/space/s",
+              "ghost|m": "token:dy/space/m",
+              "ghost|l": "token:dy/space/l",
+              "ghost|s": "token:dy/space/s",
               "inline|m": "raw:0"
             }
           },
@@ -95,7 +119,9 @@
             "field": "itemSpacing",
             "dependsOn": ["variant"],
             "values": {
-              "default": "token:dy/space/xs",
+              "filled": "token:dy/space/xs",
+              "outlined": "token:dy/space/xs",
+              "ghost": "token:dy/space/xs",
               "inline": "token:dy/space/2xs"
             }
           },
@@ -103,113 +129,128 @@
             "field": "radius",
             "dependsOn": ["variant"],
             "values": {
-              "default": "token:dy/border-radius/rounded",
+              "filled": "token:dy/border-radius/rounded",
+              "outlined": "token:dy/border-radius/rounded",
+              "ghost": "token:dy/border-radius/rounded",
               "inline": "none"
             }
           },
           {
             "field": "fill",
-            "dependsOn": ["variant", "intent", "emphasis", "state"],
+            "dependsOn": ["intent", "variant", "state"],
             "values": {
-              "default|brand|primary|default": "token:dy/color/surface/action/brand/default",
-              "default|brand|primary|hover": "token:dy/color/surface/action/brand/hover",
-              "default|brand|primary|focus": "token:dy/color/surface/action/brand/default",
-              "default|brand|primary|active": "token:dy/color/surface/action/brand/active",
-              "default|brand|secondary|default": "token:dy/color/surface/page",
-              "default|brand|secondary|hover": "token:dy/color/surface/raised",
-              "default|brand|secondary|focus": "token:dy/color/surface/page",
-              "default|brand|secondary|active": "token:dy/color/surface/sunken",
-              "default|brand|tertiary|default": "none",
-              "default|brand|tertiary|hover": "token:dy/color/surface/raised",
-              "default|brand|tertiary|focus": "none",
-              "default|brand|tertiary|active": "token:dy/color/surface/sunken",
-              "default|subtle|primary|default": "token:dy/color/surface/action/subtle/default",
-              "default|subtle|primary|hover": "token:dy/color/surface/action/subtle/hover",
-              "default|subtle|primary|focus": "token:dy/color/surface/action/subtle/default",
-              "default|subtle|primary|active": "token:dy/color/surface/action/subtle/active",
-              "default|subtle|secondary|default": "token:dy/color/surface/page",
-              "default|subtle|secondary|hover": "token:dy/color/surface/raised",
-              "default|subtle|secondary|focus": "token:dy/color/surface/page",
-              "default|subtle|secondary|active": "token:dy/color/surface/sunken",
-              "default|subtle|tertiary|default": "none",
-              "default|subtle|tertiary|hover": "token:dy/color/surface/raised",
-              "default|subtle|tertiary|focus": "none",
-              "default|subtle|tertiary|active": "token:dy/color/surface/sunken",
-              "default|strong|primary|default": "token:dy/color/surface/action/strong/default",
-              "default|strong|primary|hover": "token:dy/color/surface/action/strong/hover",
-              "default|strong|primary|focus": "token:dy/color/surface/action/strong/default",
-              "default|strong|primary|active": "token:dy/color/surface/action/strong/active",
-              "default|strong|secondary|default": "token:dy/color/surface/page",
-              "default|strong|secondary|hover": "token:dy/color/surface/raised",
-              "default|strong|secondary|focus": "token:dy/color/surface/page",
-              "default|strong|secondary|active": "token:dy/color/surface/sunken",
-              "default|strong|tertiary|default": "none",
-              "default|strong|tertiary|hover": "token:dy/color/surface/raised",
-              "default|strong|tertiary|focus": "none",
-              "default|strong|tertiary|active": "token:dy/color/surface/sunken",
-              "inline|brand|primary|default": "none",
-              "inline|brand|primary|hover": "none",
-              "inline|brand|primary|focus": "none",
-              "inline|brand|primary|active": "none",
-              "inline|subtle|primary|default": "none",
-              "inline|subtle|primary|hover": "none",
-              "inline|subtle|primary|focus": "none",
-              "inline|subtle|primary|active": "none",
-              "inline|strong|primary|default": "none",
-              "inline|strong|primary|hover": "none",
-              "inline|strong|primary|focus": "none",
-              "inline|strong|primary|active": "none"
+              "brand|filled|default": "token:dy/color/surface/action/brand/default",
+              "brand|filled|hover": "token:dy/color/surface/action/brand/hover",
+              "brand|filled|focus": "token:dy/color/surface/action/brand/default",
+              "brand|filled|active": "token:dy/color/surface/action/brand/active",
+              "brand|outlined|default": "none",
+              "brand|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "brand|outlined|focus": "none",
+              "brand|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "brand|ghost|default": "none",
+              "brand|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "brand|ghost|focus": "none",
+              "brand|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|filled|default": "token:dy/color/surface/action/subtle/default",
+              "subtle|filled|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|filled|focus": "token:dy/color/surface/action/subtle/default",
+              "subtle|filled|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|outlined|default": "none",
+              "subtle|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|outlined|focus": "none",
+              "subtle|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "subtle|ghost|default": "none",
+              "subtle|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "subtle|ghost|focus": "none",
+              "subtle|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "strong|filled|default": "token:dy/color/surface/action/strong/default",
+              "strong|filled|hover": "token:dy/color/surface/action/strong/hover",
+              "strong|filled|focus": "token:dy/color/surface/action/strong/default",
+              "strong|filled|active": "token:dy/color/surface/action/strong/active",
+              "strong|outlined|default": "none",
+              "strong|outlined|hover": "token:dy/color/surface/action/subtle/hover",
+              "strong|outlined|focus": "none",
+              "strong|outlined|active": "token:dy/color/surface/action/subtle/active",
+              "strong|ghost|default": "none",
+              "strong|ghost|hover": "token:dy/color/surface/action/subtle/hover",
+              "strong|ghost|focus": "none",
+              "strong|ghost|active": "token:dy/color/surface/action/subtle/active",
+              "brand|inline|default": "none",
+              "brand|inline|hover": "none",
+              "brand|inline|focus": "none",
+              "brand|inline|active": "none",
+              "subtle|inline|default": "none",
+              "subtle|inline|hover": "none",
+              "subtle|inline|focus": "none",
+              "subtle|inline|active": "none",
+              "strong|inline|default": "none",
+              "strong|inline|hover": "none",
+              "strong|inline|focus": "none",
+              "strong|inline|active": "none"
             }
           },
           {
             "field": "stroke",
-            "dependsOn": ["intent", "emphasis", "state"],
+            "dependsOn": ["intent", "variant", "state"],
             "values": {
-              "brand|primary|default": "none",
-              "brand|primary|hover": "none",
-              "brand|primary|focus": "none",
-              "brand|primary|active": "none",
-              "brand|secondary|default": "token:dy/color/border/primary",
-              "brand|secondary|hover": "token:dy/color/border/primary",
-              "brand|secondary|focus": "token:dy/color/border/primary",
-              "brand|secondary|active": "token:dy/color/border/primary",
-              "brand|tertiary|default": "none",
-              "brand|tertiary|hover": "none",
-              "brand|tertiary|focus": "none",
-              "brand|tertiary|active": "none",
-              "subtle|primary|default": "none",
-              "subtle|primary|hover": "none",
-              "subtle|primary|focus": "none",
-              "subtle|primary|active": "none",
-              "subtle|secondary|default": "token:dy/color/border/default",
-              "subtle|secondary|hover": "token:dy/color/border/default",
-              "subtle|secondary|focus": "token:dy/color/border/default",
-              "subtle|secondary|active": "token:dy/color/border/strong",
-              "subtle|tertiary|default": "none",
-              "subtle|tertiary|hover": "none",
-              "subtle|tertiary|focus": "none",
-              "subtle|tertiary|active": "none",
-              "strong|primary|default": "none",
-              "strong|primary|hover": "none",
-              "strong|primary|focus": "none",
-              "strong|primary|active": "none",
-              "strong|secondary|default": "token:dy/color/border/strong",
-              "strong|secondary|hover": "token:dy/color/border/strong",
-              "strong|secondary|focus": "token:dy/color/border/strong",
-              "strong|secondary|active": "token:dy/color/border/strong",
-              "strong|tertiary|default": "none",
-              "strong|tertiary|hover": "none",
-              "strong|tertiary|focus": "none",
-              "strong|tertiary|active": "none"
+              "brand|filled|default": "none",
+              "brand|filled|hover": "none",
+              "brand|filled|focus": "none",
+              "brand|filled|active": "none",
+              "brand|outlined|default": "token:dy/color/border/primary",
+              "brand|outlined|hover": "token:dy/color/border/primary",
+              "brand|outlined|focus": "token:dy/color/border/primary",
+              "brand|outlined|active": "token:dy/color/border/primary",
+              "brand|ghost|default": "none",
+              "brand|ghost|hover": "none",
+              "brand|ghost|focus": "none",
+              "brand|ghost|active": "none",
+              "subtle|filled|default": "none",
+              "subtle|filled|hover": "none",
+              "subtle|filled|focus": "none",
+              "subtle|filled|active": "none",
+              "subtle|outlined|default": "token:dy/color/border/default",
+              "subtle|outlined|hover": "token:dy/color/border/default",
+              "subtle|outlined|focus": "token:dy/color/border/default",
+              "subtle|outlined|active": "token:dy/color/border/strong",
+              "subtle|ghost|default": "none",
+              "subtle|ghost|hover": "none",
+              "subtle|ghost|focus": "none",
+              "subtle|ghost|active": "none",
+              "strong|filled|default": "none",
+              "strong|filled|hover": "none",
+              "strong|filled|focus": "none",
+              "strong|filled|active": "none",
+              "strong|outlined|default": "token:dy/color/border/strong",
+              "strong|outlined|hover": "token:dy/color/border/strong",
+              "strong|outlined|focus": "token:dy/color/border/strong",
+              "strong|outlined|active": "token:dy/color/border/strong",
+              "strong|ghost|default": "none",
+              "strong|ghost|hover": "none",
+              "strong|ghost|focus": "none",
+              "strong|ghost|active": "none",
+              "brand|inline|default": "none",
+              "brand|inline|hover": "none",
+              "brand|inline|focus": "none",
+              "brand|inline|active": "none",
+              "subtle|inline|default": "none",
+              "subtle|inline|hover": "none",
+              "subtle|inline|focus": "none",
+              "subtle|inline|active": "none",
+              "strong|inline|default": "none",
+              "strong|inline|hover": "none",
+              "strong|inline|focus": "none",
+              "strong|inline|active": "none"
             }
           },
           {
             "field": "strokeWidth",
-            "dependsOn": ["emphasis"],
+            "dependsOn": ["variant"],
             "values": {
-              "primary": "none",
-              "secondary": "token:dy/border-width/default",
-              "tertiary": "none"
+              "filled": "none",
+              "outlined": "token:dy/border-width/default",
+              "ghost": "none",
+              "inline": "none"
             }
           }
         ]
@@ -223,56 +264,56 @@
         "facts": [
           {
             "field": "fill",
-            "dependsOn": ["variant", "intent", "emphasis", "state"],
+            "dependsOn": ["intent", "variant", "state"],
             "values": {
-              "default|brand|primary|default": "token:dy/color/text/on-action",
-              "default|brand|primary|hover": "token:dy/color/text/on-action",
-              "default|brand|primary|focus": "token:dy/color/text/on-action",
-              "default|brand|primary|active": "token:dy/color/text/on-action",
-              "default|brand|secondary|default": "token:dy/color/text/action/brand/default",
-              "default|brand|secondary|hover": "token:dy/color/text/action/brand/hover",
-              "default|brand|secondary|focus": "token:dy/color/text/action/brand/default",
-              "default|brand|secondary|active": "token:dy/color/text/action/brand/active",
-              "default|brand|tertiary|default": "token:dy/color/text/action/brand/default",
-              "default|brand|tertiary|hover": "token:dy/color/text/action/brand/hover",
-              "default|brand|tertiary|focus": "token:dy/color/text/action/brand/default",
-              "default|brand|tertiary|active": "token:dy/color/text/action/brand/active",
-              "default|subtle|primary|default": "token:dy/color/text/action/subtle/default",
-              "default|subtle|primary|hover": "token:dy/color/text/action/subtle/hover",
-              "default|subtle|primary|focus": "token:dy/color/text/action/subtle/default",
-              "default|subtle|primary|active": "token:dy/color/text/action/subtle/active",
-              "default|subtle|secondary|default": "token:dy/color/text/action/subtle/default",
-              "default|subtle|secondary|hover": "token:dy/color/text/action/subtle/hover",
-              "default|subtle|secondary|focus": "token:dy/color/text/action/subtle/default",
-              "default|subtle|secondary|active": "token:dy/color/text/action/subtle/active",
-              "default|subtle|tertiary|default": "token:dy/color/text/action/subtle/default",
-              "default|subtle|tertiary|hover": "token:dy/color/text/action/subtle/hover",
-              "default|subtle|tertiary|focus": "token:dy/color/text/action/subtle/default",
-              "default|subtle|tertiary|active": "token:dy/color/text/action/subtle/active",
-              "default|strong|primary|default": "token:dy/color/text/on-action",
-              "default|strong|primary|hover": "token:dy/color/text/on-action",
-              "default|strong|primary|focus": "token:dy/color/text/on-action",
-              "default|strong|primary|active": "token:dy/color/text/on-action",
-              "default|strong|secondary|default": "token:dy/color/text/action/strong/default",
-              "default|strong|secondary|hover": "token:dy/color/text/action/strong/hover",
-              "default|strong|secondary|focus": "token:dy/color/text/action/strong/default",
-              "default|strong|secondary|active": "token:dy/color/text/action/strong/active",
-              "default|strong|tertiary|default": "token:dy/color/text/action/strong/default",
-              "default|strong|tertiary|hover": "token:dy/color/text/action/strong/hover",
-              "default|strong|tertiary|focus": "token:dy/color/text/action/strong/default",
-              "default|strong|tertiary|active": "token:dy/color/text/action/strong/active",
-              "inline|brand|primary|default": "token:dy/color/text/action/brand/default",
-              "inline|brand|primary|hover": "token:dy/color/text/action/brand/hover",
-              "inline|brand|primary|focus": "token:dy/color/text/action/brand/default",
-              "inline|brand|primary|active": "token:dy/color/text/action/brand/active",
-              "inline|subtle|primary|default": "token:dy/color/text/action/subtle/default",
-              "inline|subtle|primary|hover": "token:dy/color/text/action/subtle/hover",
-              "inline|subtle|primary|focus": "token:dy/color/text/action/subtle/default",
-              "inline|subtle|primary|active": "token:dy/color/text/action/subtle/active",
-              "inline|strong|primary|default": "token:dy/color/text/action/strong/default",
-              "inline|strong|primary|hover": "token:dy/color/text/action/strong/hover",
-              "inline|strong|primary|focus": "token:dy/color/text/action/strong/default",
-              "inline|strong|primary|active": "token:dy/color/text/action/strong/active"
+              "brand|filled|default": "token:dy/color/text/on-action",
+              "brand|filled|hover": "token:dy/color/text/on-action",
+              "brand|filled|focus": "token:dy/color/text/on-action",
+              "brand|filled|active": "token:dy/color/text/on-action",
+              "brand|outlined|default": "token:dy/color/text/action/brand/default",
+              "brand|outlined|hover": "token:dy/color/text/action/brand/hover",
+              "brand|outlined|focus": "token:dy/color/text/action/brand/default",
+              "brand|outlined|active": "token:dy/color/text/action/brand/active",
+              "brand|ghost|default": "token:dy/color/text/action/brand/default",
+              "brand|ghost|hover": "token:dy/color/text/action/brand/hover",
+              "brand|ghost|focus": "token:dy/color/text/action/brand/default",
+              "brand|ghost|active": "token:dy/color/text/action/brand/active",
+              "subtle|filled|default": "token:dy/color/text/action/subtle/default",
+              "subtle|filled|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|filled|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|filled|active": "token:dy/color/text/action/subtle/active",
+              "subtle|outlined|default": "token:dy/color/text/action/subtle/default",
+              "subtle|outlined|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|outlined|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|outlined|active": "token:dy/color/text/action/subtle/active",
+              "subtle|ghost|default": "token:dy/color/text/action/subtle/default",
+              "subtle|ghost|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|ghost|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|ghost|active": "token:dy/color/text/action/subtle/active",
+              "strong|filled|default": "token:dy/color/text/on-action",
+              "strong|filled|hover": "token:dy/color/text/on-action",
+              "strong|filled|focus": "token:dy/color/text/on-action",
+              "strong|filled|active": "token:dy/color/text/on-action",
+              "strong|outlined|default": "token:dy/color/text/action/strong/default",
+              "strong|outlined|hover": "token:dy/color/text/action/strong/hover",
+              "strong|outlined|focus": "token:dy/color/text/action/strong/default",
+              "strong|outlined|active": "token:dy/color/text/action/strong/active",
+              "strong|ghost|default": "token:dy/color/text/action/strong/default",
+              "strong|ghost|hover": "token:dy/color/text/action/strong/hover",
+              "strong|ghost|focus": "token:dy/color/text/action/strong/default",
+              "strong|ghost|active": "token:dy/color/text/action/strong/active",
+              "brand|inline|default": "token:dy/color/text/action/brand/default",
+              "brand|inline|hover": "token:dy/color/text/action/brand/hover",
+              "brand|inline|focus": "token:dy/color/text/action/brand/default",
+              "brand|inline|active": "token:dy/color/text/action/brand/active",
+              "subtle|inline|default": "token:dy/color/text/action/subtle/default",
+              "subtle|inline|hover": "token:dy/color/text/action/subtle/hover",
+              "subtle|inline|focus": "token:dy/color/text/action/subtle/default",
+              "subtle|inline|active": "token:dy/color/text/action/subtle/active",
+              "strong|inline|default": "token:dy/color/text/action/strong/default",
+              "strong|inline|hover": "token:dy/color/text/action/strong/hover",
+              "strong|inline|focus": "token:dy/color/text/action/strong/default",
+              "strong|inline|active": "token:dy/color/text/action/strong/active"
             }
           },
           { "field": "fontFamily", "value": "token:dy/font/family/body" },
@@ -280,8 +321,10 @@
             "field": "fontStyle",
             "dependsOn": ["variant"],
             "values": {
-              "default": "token:dy/font/weight/strong",
-              "inline": "raw:Regular"
+              "filled": "token:dy/font/weight/strong",
+              "outlined": "token:dy/font/weight/strong",
+              "ghost": "token:dy/font/weight/strong",
+              "inline": "token:dy/font/weight/body"
             }
           },
           {
@@ -295,16 +338,37 @@
           },
           {
             "field": "lineHeight",
-            "value": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}"
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
           },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
           },
           {
+            "field": "textStyle",
+            "dependsOn": ["variant", "size"],
+            "values": {
+              "filled|m": "raw:body/m-strong",
+              "filled|l": "raw:body/l-strong",
+              "filled|s": "raw:body/s-strong",
+              "outlined|m": "raw:body/m-strong",
+              "outlined|l": "raw:body/l-strong",
+              "outlined|s": "raw:body/s-strong",
+              "ghost|m": "raw:body/m-strong",
+              "ghost|l": "raw:body/l-strong",
+              "ghost|s": "raw:body/s-strong",
+              "inline|m": "raw:body/m"
+            }
+          },
+          {
             "field": "textDecoration",
             "dependsOn": ["variant"],
-            "values": { "default": "none", "inline": "raw:UNDERLINE" }
+            "values": {
+              "filled": "none",
+              "outlined": "none",
+              "ghost": "none",
+              "inline": "raw:UNDERLINE"
+            }
           }
         ]
       },
@@ -317,18 +381,30 @@
           {
             "field": "x",
             "dependsOn": ["variant"],
-            "values": { "default": "raw:-4", "inline": "raw:-2" }
+            "values": {
+              "filled": "raw:-4",
+              "outlined": "raw:-4",
+              "ghost": "raw:-4",
+              "inline": "raw:-2"
+            }
           },
           {
             "field": "y",
             "dependsOn": ["variant"],
-            "values": { "default": "raw:-4", "inline": "raw:-2" }
+            "values": {
+              "filled": "raw:-4",
+              "outlined": "raw:-4",
+              "ghost": "raw:-4",
+              "inline": "raw:-2"
+            }
           },
           {
             "field": "radius",
             "dependsOn": ["variant"],
             "values": {
-              "default": "token:dy/border-radius/rounded",
+              "filled": "token:dy/border-radius/rounded-focus",
+              "outlined": "token:dy/border-radius/rounded-focus",
+              "ghost": "token:dy/border-radius/rounded-focus",
               "inline": "none"
             }
           },
