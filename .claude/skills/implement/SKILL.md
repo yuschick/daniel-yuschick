@@ -66,7 +66,7 @@ Read the spec in full. The standards load on their own when you touch matching f
 
 ## 4. Implement
 
-Write the real component until its tests pass, following the spec row by row. Keep literal types with `satisfies`, not casts (TS-09), and default to CSS shorthands (CSS-14). Change only the component folder, the barrels, and registry files when a Decision calls for it.
+Write the real component until its tests pass, following the spec row by row. If `/spec` tagged the stories `!test` for this rebuild, remove the tag and its TODO: the component check fails while it's there. Keep literal types with `satisfies`, not casts (TS-09), and default to CSS shorthands (CSS-14). Change only the component folder, the barrels, and registry files when a Decision calls for it.
 
 ## 5. Gates
 

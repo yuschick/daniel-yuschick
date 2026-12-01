@@ -203,6 +203,13 @@ export function checkStructure({
       'The stories need a Conformance story that calls checkConformance.',
     );
   }
+  // /spec skips a built component's stories when a re-spec changes its facts;
+  // the rebuild is what makes them pass again, so it can't ship with the skip.
+  if (/['"]!test['"]/.test(storySource)) {
+    errors.push(
+      "The stories still skip tests with '!test'. Remove the tag: this build is what makes them pass.",
+    );
+  }
   return errors;
 }
 

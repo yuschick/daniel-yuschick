@@ -11,6 +11,7 @@ export {
 } from './conformance';
 export type {
   ConformanceCase,
+  ConformanceCases,
   ConformanceFacts,
   ConformanceLayers,
 } from './conformance';

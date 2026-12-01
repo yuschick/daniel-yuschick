@@ -92,14 +92,52 @@ function toCssValue(value: string): string {
 }
 
 /**
- * Turns Figma facts into the rendered styles a component must have. It throws
- * on any layer or field it wasn't told about, so a new Figma fact can't go
- * unchecked without someone deciding that it should.
+ * The cases a Conformance story checks, or why they couldn't be derived. The
+ * error is thrown only when the cases are used, so a re-spec that changes the
+ * facts fails the Conformance story, not every story in the file.
+ */
+export interface ConformanceCases {
+  cases: ConformanceCase[];
+  error: Error | null;
+}
+
+/**
+ * Turns Figma facts into the rendered styles a component must have. Any layer
+ * or field it wasn't told about is an error, so a new Figma fact can't go
+ * unchecked without someone deciding that it should. The error waits in the
+ * result until `getConformanceVariants` or `checkConformance` reads it.
  *
  * @param options - The facts payload and how its layers map to the DOM.
- * @returns One case per fact and variant.
+ * @returns One case per fact and variant, or the error that stopped them.
  */
-export function deriveConformanceCases({
+export function deriveConformanceCases(
+  options: DeriveConformanceCasesOptions,
+): ConformanceCases {
+  try {
+    return { cases: collectConformanceCases(options), error: null };
+  } catch (unknownError) {
+    return {
+      cases: [],
+      error:
+        unknownError instanceof Error
+          ? unknownError
+          : new Error(String(unknownError)),
+    };
+  }
+}
+
+/** The cases, or the error `deriveConformanceCases` held back. */
+function readConformanceCases({
+  cases,
+  error,
+}: ConformanceCases): ConformanceCase[] {
+  if (error) {
+    throw error;
+  }
+  return cases;
+}
+
+function collectConformanceCases({
   facts,
   layers,
 }: DeriveConformanceCasesOptions): ConformanceCase[] {
@@ -195,14 +233,17 @@ export function getConformanceKey(axes: Record<string, string>): string {
 }
 
 /**
- * @param cases - The cases from `deriveConformanceCases`.
+ * @param conformanceCases - The result of `deriveConformanceCases`.
  * @returns Each distinct variant that has to be rendered.
  */
 export function getConformanceVariants(
-  cases: ConformanceCase[],
+  conformanceCases: ConformanceCases,
 ): Record<string, string>[] {
   const variants = new Map(
-    cases.map(({ axes }) => [getConformanceKey(axes), axes]),
+    readConformanceCases(conformanceCases).map(({ axes }) => [
+      getConformanceKey(axes),
+      axes,
+    ]),
   );
   return [...variants.values()];
 }
@@ -247,7 +288,7 @@ function resolveExpected(
 
 export interface CheckConformanceOptions {
   canvasElement: HTMLElement;
-  cases: ConformanceCase[];
+  cases: ConformanceCases;
 }
 
 /**
@@ -261,6 +302,7 @@ export async function checkConformance({
   canvasElement,
   cases,
 }: CheckConformanceOptions): Promise<string[] | null> {
+  const derivedCases = readConformanceCases(cases);
   const commands = getBrowserCommands();
   if (!commands) {
     return null;
@@ -288,7 +330,7 @@ export async function checkConformance({
       const pseudoClasses = FORCED_PSEUDO_CLASSES[axes.state ?? ''] ?? [];
       await commands.forcePseudoState(selector, pseudoClasses);
 
-      for (const testCase of cases) {
+      for (const testCase of derivedCases) {
         if (getConformanceKey(testCase.axes) !== key) {
           continue;
         }

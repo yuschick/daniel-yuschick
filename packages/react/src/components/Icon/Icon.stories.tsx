@@ -39,7 +39,7 @@ const INHERIT_FIELDS = ['block-size', 'inline-size'];
 const GLYPH_FIELDS = { fill: 'fill' };
 const GLYPH_NONE = { fill: 'none' };
 
-const CONFORMANCE_CASES = deriveConformanceCases({
+const DERIVED_CASES = deriveConformanceCases({
   facts: facts.payload,
   layers: {
     root: {
@@ -69,13 +69,17 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       part: 'svg > :first-child',
     },
   },
-}).map((testCase) =>
-  testCase.axes.size === 'inherit' &&
-  testCase.part === 'root' &&
-  INHERIT_FIELDS.includes(testCase.cssProperty)
-    ? { ...testCase, expected: '1em' }
-    : testCase,
-);
+});
+const CONFORMANCE_CASES = {
+  ...DERIVED_CASES,
+  cases: DERIVED_CASES.cases.map((testCase) =>
+    testCase.axes.size === 'inherit' &&
+    testCase.part === 'root' &&
+    INHERIT_FIELDS.includes(testCase.cssProperty)
+      ? { ...testCase, expected: '1em' }
+      : testCase,
+  ),
+};
 
 const meta: Meta<typeof Icon> = {
   title: 'Components/Icon',
