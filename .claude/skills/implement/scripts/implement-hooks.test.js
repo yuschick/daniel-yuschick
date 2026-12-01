@@ -25,7 +25,11 @@ import {
   readReport,
   readReportFromTranscript,
 } from '../../_shared/scripts/check-review.js';
-import { classifyPath, treeHash } from '../../_shared/scripts/verification.js';
+import {
+  classifyPath,
+  toComponentFolderKey,
+  treeHash,
+} from '../../_shared/scripts/verification.js';
 
 const HOOKS = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -63,6 +67,34 @@ describe('what a build may touch', () => {
   ]) {
     it(`${expected}: ${path}`, () => {
       assert.equal(classifyPath(path, 'chip'), expected);
+    });
+  }
+
+  // A kebab-case spec name builds into its PascalCase folder (FS-03).
+  for (const [path, expected] of [
+    ['packages/react/src/components/IconButton/IconButton.tsx', 'allow'],
+    ['packages/react/src/components/IconButton/useIconButton.ts', 'allow'],
+    ['packages/react/src/components/Icon/Icon.tsx', 'deny'],
+    ['packages/react/src/components/Button/Button.tsx', 'deny'],
+    ['packages/react/specs/icon-button/icon-button.md', 'ask'],
+    ['packages/react/specs/icon-button/icon-button.facts.json', 'deny'],
+    ['node_modules/.cache/skills/implement/icon-button/body.md', 'allow'],
+  ]) {
+    it(`${expected} for icon-button: ${path}`, () => {
+      assert.equal(classifyPath(path, 'icon-button'), expected);
+    });
+  }
+});
+
+describe('component folder keys', () => {
+  for (const [name, key] of [
+    ['icon-button', 'iconbutton'],
+    ['IconButton', 'iconbutton'],
+    ['chip', 'chip'],
+    ['Chip', 'chip'],
+  ]) {
+    it(`${name} → ${key}`, () => {
+      assert.equal(toComponentFolderKey(name), key);
     });
   }
 });

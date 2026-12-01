@@ -29,19 +29,29 @@ const SHARED_RULES = [project.paths.standards, project.paths.typeRegistry].map(
 );
 
 /**
+ * A spec is named in kebab case and its component folder in PascalCase (FS-03),
+ * so `icon-button` lives in `IconButton/`. Both reduce to the same key.
+ *
+ * @param {string} name A spec name such as `icon-button`, or a folder name such as `IconButton`
+ * @returns {string} The name lowercased, without hyphens: `iconbutton`
+ */
+export const toComponentFolderKey = (name) =>
+  name.toLowerCase().replaceAll('-', '');
+
+/**
  * The one table of what a build may touch, used by the hooks before a write and
  * by the scope gate after it. Anything unlisted is denied. Lowercased because
  * macOS treats `Specs/` and `specs/` as the same folder. The build's PR body is
  * open too: it's prose for /pr, which verifies the build itself.
  *
  * @param {string} file Path relative to the repo root
- * @param {string} component Lowercase component name
+ * @param {string} component Lowercase component name, as in the spec's file name
  * @returns {'allow' | 'ask' | 'deny'} `ask` means only a person can approve it.
  */
 export function classifyPath(file, component) {
   const path = file.toLowerCase();
   if (
-    path.startsWith(`${COMPONENTS}/${component}/`) ||
+    path.startsWith(`${COMPONENTS}/${toComponentFolderKey(component)}/`) ||
     BARRELS.includes(path) ||
     path === `node_modules/.cache/skills/implement/${component}/body.md`
   ) {

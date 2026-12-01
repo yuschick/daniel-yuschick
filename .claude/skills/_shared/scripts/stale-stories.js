@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, project } from './project.js';
-import { componentPaths, git } from './verification.js';
+import { componentPaths, git, toComponentFolderKey } from './verification.js';
 
 /*
  ** A component's stories test it against its spec's facts. When a re-spec
@@ -56,11 +56,13 @@ export function addTestSkip({ source, component }) {
   };
 }
 
-/** The component's stories file, matched by folder name in any case. */
+/** The component's stories file, matched by folder name in any case, so `icon-button` finds `IconButton/`. */
 function findStories(component) {
   const root = project.paths.components;
   const folder = readdirSync(resolve(root), { withFileTypes: true }).find(
-    (entry) => entry.isDirectory() && entry.name.toLowerCase() === component,
+    (entry) =>
+      entry.isDirectory() &&
+      toComponentFolderKey(entry.name) === toComponentFolderKey(component),
   );
   if (!folder) return null;
   const file = join(root, folder.name, `${folder.name}.stories.tsx`);

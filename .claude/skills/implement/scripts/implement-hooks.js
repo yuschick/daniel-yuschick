@@ -39,6 +39,7 @@ import {
   hashFile,
   hasPassingReview,
   isReportRecorded,
+  toComponentFolderKey,
   latestReport,
   nextReport,
   readApprovals,
@@ -621,7 +622,10 @@ function hasComponentFolder(component) {
   const directory = resolve(project.paths.components);
   return (
     existsSync(directory) &&
-    readdirSync(directory).some((entry) => entry.toLowerCase() === component)
+    readdirSync(directory).some(
+      (entry) =>
+        toComponentFolderKey(entry) === toComponentFolderKey(component),
+    )
   );
 }
 
