@@ -70,7 +70,7 @@ Every fact question, and anything else no source settles, goes to the approver o
 node .claude/skills/spec/scripts/check-spec.js --facts <facts> --spec <paths.specs>/<component>/<component>.md
 ```
 
-Fix every error by correcting the spec or asking. Never loosen the validator to pass. A spec has no `status` field: it's approved by being merged into `<defaultBranch>`, so nothing in the file can claim it.
+Fix every error by correcting the spec or asking. When an error says to add a row, such as the Out of scope row for a token Figma marks `Figma only:`, add it as printed, without asking. Never loosen the validator to pass. A spec has no `status` field: it's approved by being merged into `<defaultBranch>`, so nothing in the file can claim it.
 
 ## 5. Cold review
 

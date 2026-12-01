@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, TOKEN_REFERENCE, project } from './project.js';
-import { parseSpec } from './spec.js';
+import { outOfScopeItems, parseSpec } from './spec.js';
 import { checkApiTypes } from './check-api.js';
 import {
   classifyPath,
@@ -25,24 +25,6 @@ const MANIFEST = project.paths.tokensManifest;
 const COMPONENTS = project.paths.components;
 
 const dataRows = (section) => section?.rows.slice(1) ?? [];
-
-/**
- * The raw Item cell of each Out of scope row, backticks kept, since `parseSpec`
- * strips them from its rows. The header and divider rows are left out.
- *
- * @param {{ text: string[] } | undefined} section
- * @returns {string[]}
- */
-const outOfScopeItems = (section) =>
-  (section?.text ?? [])
-    .filter((line) => /^\|/.test(line) && !/^\|\s*:?-/.test(line))
-    .map((line) =>
-      line
-        .slice(1)
-        .split(/(?<!\\)\|/)[0]
-        .trim(),
-    )
-    .slice(1);
 
 /**
  * The tokens a component must use: every Figma row whose property and token

@@ -37,3 +37,21 @@ export function parseSpec(markdown) {
   }
   return { meta, sections };
 }
+
+/**
+ * The raw Item cell of each Out of scope row, backticks kept, since `parseSpec`
+ * strips them from its rows. A design-only token is one that starts an Item.
+ *
+ * @param {{ text: string[] } | undefined} section
+ * @returns {string[]}
+ */
+export const outOfScopeItems = (section) =>
+  (section?.text ?? [])
+    .filter((line) => /^\|/.test(line) && !/^\|\s*:?-/.test(line))
+    .map((line) =>
+      line
+        .slice(1)
+        .split(/(?<!\\)\|/)[0]
+        .trim(),
+    )
+    .slice(1);

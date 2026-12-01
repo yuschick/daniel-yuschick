@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { RULE_ID, TOKEN_REFERENCE, project } from './project.js';
-import { parseSpec } from './spec.js';
+import { outOfScopeItems, parseSpec } from './spec.js';
 import { checkFacts, toManifestName } from './check-facts.js';
 
 const REQUIRED_SECTIONS = [
@@ -19,6 +19,9 @@ const REQUIRED_SECTIONS = [
 ];
 
 const DECISION_ID = /^D\d+$/;
+// A token whose Figma description says it's Figma only is drawn in design but
+// expressed another way in CSS, such as a focus ring radius the outline follows.
+const FIGMA_ONLY = /\bFigma only:\s*([^.]*)/i;
 const TOKEN_FIELDS_WITH_NONE = new Set(['fill', 'stroke', 'strokeWidth']);
 
 const propertyName = (name) => name.split('#')[0];
@@ -220,6 +223,23 @@ export function checkSpec({
   for (const row of actual) {
     if (!expected.includes(row)) {
       errors.push(`Figma tokens: "${row}" isn't in the facts.`);
+    }
+  }
+
+  // Figma marks a token design-only in its description, so the spec can't miss
+  // the Out of scope row that tells /implement not to use it.
+  const outOfScopeStarts = outOfScopeItems(sections.get('Out of scope'));
+  const figmaTokens = new Set(renderTokenRows(payload).map((row) => row[3]));
+  for (const token of figmaTokens) {
+    const description = manifest.tokens[token.slice(2)]?.description ?? '';
+    const [, reason] = description.match(FIGMA_ONLY) ?? [];
+    if (
+      reason !== undefined &&
+      !outOfScopeStarts.some((item) => item.startsWith(`\`${token}\``))
+    ) {
+      errors.push(
+        `Out of scope: ${token} is Figma only, per its description, so code must not use it. Add this row: | \`${token}\` in code; ${reason.trim() || 'design only'} | - | figma |`,
+      );
     }
   }
 
