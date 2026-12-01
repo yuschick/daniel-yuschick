@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkSpecApproval } from './approval.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
@@ -322,6 +323,91 @@ describe('component checks', () => {
         ],
       }).length,
       2,
+    );
+  });
+
+  it('accepts an approved spec amendment, but never a facts change', () => {
+    const options = {
+      component: 'chip',
+      spec: 'packages/react/specs/chip/chip.md',
+      facts: 'packages/react/specs/chip/chip.facts.json',
+    };
+    const spec = ['packages/react/specs/chip/chip.md'];
+    assert.match(
+      checkScope({
+        ...options,
+        changedFiles: spec,
+        isApproved: () => false,
+      })[0],
+      /without Daniel's approval/,
+    );
+    assert.deepEqual(
+      checkScope({ ...options, changedFiles: spec, isApproved: () => true }),
+      [],
+    );
+    assert.match(
+      checkScope({
+        ...options,
+        changedFiles: ['packages/react/specs/chip/chip.facts.json'],
+        isApproved: () => true,
+      })[0],
+      /Figma facts/,
+    );
+  });
+});
+
+describe('spec approval', () => {
+  const approved = { local: 'a', approved: 'a' };
+  const spec = (text) =>
+    `## Purpose\n\n${text}\n\n## Open questions\n\nNone.\n`;
+
+  it('accepts the copy on main, or an amendment approved at the prompt', () => {
+    assert.deepEqual(
+      checkSpecApproval({
+        spec: { local: spec('a'), approved: spec('a') },
+        facts: approved,
+      }),
+      [],
+    );
+    assert.deepEqual(
+      checkSpecApproval({
+        spec: {
+          local: spec('amended'),
+          approved: spec('a'),
+          isAmendmentApproved: true,
+        },
+        facts: approved,
+      }),
+      [],
+    );
+  });
+
+  it('rejects an unapproved amendment, changed facts and a spec not on main', () => {
+    const errors = (options) => checkSpecApproval(options).join('\n');
+    assert.match(
+      errors({
+        spec: { local: spec('amended'), approved: spec('a') },
+        facts: approved,
+      }),
+      /spec differs/,
+    );
+    assert.match(
+      errors({
+        spec: {
+          local: spec('a'),
+          approved: spec('a'),
+          isAmendmentApproved: true,
+        },
+        facts: { local: 'b', approved: 'a' },
+      }),
+      /facts differs/,
+    );
+    assert.match(
+      errors({
+        spec: { local: spec('a'), approved: null, isAmendmentApproved: true },
+        facts: approved,
+      }),
+      /isn't on/,
     );
   });
 });

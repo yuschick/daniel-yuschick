@@ -340,10 +340,16 @@ export function checkScope({
   const errors = [];
   for (const file of changedFiles) {
     const access = classifyPath(file, component);
-    if (file === spec || file === facts) {
+    if (file === facts) {
       errors.push(
-        `${file} is the approved spec: amend it in its own PR, never here.`,
+        `${file} holds the Figma facts: change them in Figma and rerun /spec, never here.`,
       );
+    } else if (file === spec && !isApproved(file)) {
+      errors.push(
+        `${file} changed without ${project.approver}'s approval. Amend the spec only with an edit they approve at the prompt.`,
+      );
+    } else if (file === spec) {
+      continue;
     } else if (access === 'deny') {
       errors.push(`${file} is outside the build's scope.`);
     } else if (access === 'ask' && !isApproved(file)) {

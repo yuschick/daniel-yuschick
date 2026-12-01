@@ -80,9 +80,9 @@ export function checkHandoffShape(handoff) {
 }
 
 /**
- * @param {{ skill: string, draft?: boolean }} options `draft` forces the value, as /implement does.
+ * @param {{ skill: string, draft?: boolean, extend?: (body: Record<string, string>, branch: string) => Record<string, string> }} options `draft` forces the value, as /implement does. `extend` adds sections a script, not the author, must write.
  */
-export function main({ skill, draft: forcedDraft } = { skill: '' }) {
+export function main({ skill, draft: forcedDraft, extend } = { skill: '' }) {
   const { values } = parseArgs({
     options: {
       title: { type: 'string' },
@@ -117,6 +117,7 @@ export function main({ skill, draft: forcedDraft } = { skill: '' }) {
   if (errors.length === 0) {
     try {
       body = parseSections(readFileSync(resolve(bodyPath), 'utf8'));
+      if (extend) body = extend(body, branch);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
     }

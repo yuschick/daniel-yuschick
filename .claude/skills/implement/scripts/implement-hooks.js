@@ -402,9 +402,13 @@ export function decideTool({
         'Run preflight.js first: nothing is written until the spec is proven approved and Figma unchanged.',
       );
     }
-    return access === 'ask'
-      ? ask(`${repoPath} is a shared rule. Approve this edit?`, mode)
-      : allow();
+    if (access !== 'ask') return allow();
+    return repoPath.endsWith(`${component}/${component}.md`)
+      ? ask(
+          `${repoPath} is the approved spec. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
+          mode,
+        )
+      : ask(`${repoPath} is a shared rule. Approve this edit?`, mode);
   }
 
   if (tool === 'Bash') {
@@ -459,7 +463,8 @@ export function decideTool({
         repoPath !== null &&
         repoPath !== '' &&
         (token.includes('/') || existsSync(resolve(cwd, token))) &&
-        classifyPath(repoPath, component) === 'deny'
+        // A shared rule or the spec too: only an edit tool reaches the prompt.
+        classifyPath(repoPath, component) !== 'allow'
       );
     };
     // A branch name isn't a path, and a person still approves leaving the branch.
