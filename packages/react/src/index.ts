@@ -1,7 +1,8 @@
-export { Anchor, Button, Icon, Logo } from './components';
+export { Anchor, Button, Icon, IconButton, Logo } from './components';
 export type {
   AnchorProps,
   ButtonProps,
+  IconButtonProps,
   IconComponent,
   IconProps,
   Lockup,

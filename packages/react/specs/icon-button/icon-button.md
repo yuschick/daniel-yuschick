@@ -28,7 +28,7 @@ A `<button>` containing one `Icon` and nothing else: no label `<span>`, no child
 | disabled          | `boolean`, a native-style input only, removed from `htmlAttributes` and never rendered, resolved after `isDisabled`; a deliberate PROP-05 exception, intentionally `undefined` by default (RX-03) | -                       | -       | -          | D2, D9                      |
 | aria-disabled     | `React.AriaAttributes['aria-disabled']`, accepted as an input only, removed from `htmlAttributes` so it can't override the resolved value, intentionally `undefined` by default (RX-03)           | -                       | -       | -          | D2                          |
 | ref               | `React.Ref<HTMLButtonElement>`, intentionally `undefined` by default: no ref is attached (RX-03)                                                                                                  | -                       | -       | -          | TS-01, RX-01                |
-| ...htmlAttributes | `SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>>`, without `className`, `style` or `children`                                                                              | -                       | -       | -          | TS-01, D1, D2               |
+| ...htmlAttributes | `SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'>`, so without `className`, `style` or `children`                                                               | -                       | -       | -          | TS-01, D1, D2               |
 
 ## Figma tokens
 
@@ -139,6 +139,9 @@ Anything here appearing in the build is scope creep and fails review.
 | Light mode; the tokens ship only a dark mode so far. This is a named exemption from the AGENTS.md light-and-dark rule and A11Y-08, adopted from Button D54 | -     | D2     |
 | `brand` or `subtle` intent on `--dy-color-surface-brand`                                                                                                   | -     | D2     |
 | A minimum size that grows with content; the circle is fixed                                                                                                | -     | D4     |
+| `--dy-size-icon-s` in IconButton's CSS; the Icon component applies it through its `size` prop                                                              | -     | D5     |
+| `--dy-size-icon-m` in IconButton's CSS; the Icon component applies it through its `size` prop                                                              | -     | D5     |
+| `--dy-size-icon-l` in IconButton's CSS; the Icon component applies it through its `size` prop                                                              | -     | D5     |
 
 ## Decisions
 

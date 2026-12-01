@@ -1,0 +1,193 @@
+@layer dy.react {
+  .icon-button {
+    --icon-button-color-border: var(--icon-button-color-border-default);
+    --icon-button-color-border-disabled: transparent;
+    --icon-button-color-surface: var(--icon-button-color-surface-default);
+    --icon-button-color-surface-disabled: var(
+      --dy-color-surface-neutral-disabled
+    );
+    --icon-button-color-text: var(--icon-button-color-text-default);
+    --icon-button-cursor: default;
+    --icon-button-outline-style: none;
+
+    align-items: center;
+    background-color: var(--icon-button-color-surface);
+    /* Both axes take the size token, so it's always a circle (D4). */
+    block-size: var(--icon-button-size);
+    /* Every variant keeps a border, transparent where Figma has none (D2). */
+    border: var(--dy-border-width-default) solid var(--icon-button-color-border);
+    border-radius: var(--dy-border-radius-circle);
+    /* The icon draws with currentColor, so this is its color in every state (D5). */
+    color: var(--icon-button-color-text);
+    cursor: var(--icon-button-cursor);
+    display: inline-flex;
+    /* A fixed circle never gives up its size in a crowded flex row (D4). */
+    flex-shrink: 0;
+    /* One icon and nothing else, so nothing wraps. */
+    flex-wrap: nowrap;
+    inline-size: var(--icon-button-size);
+    justify-content: center;
+    outline: var(--dy-border-width-focus) var(--icon-button-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard),
+        border-color var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard),
+        color var(--dy-motion-duration-fast) var(--dy-motion-easing-standard);
+    }
+
+    &.intent-brand {
+      --icon-button-color-border-intent-active: var(--dy-color-border-primary);
+      --icon-button-color-border-intent-default: var(--dy-color-border-primary);
+      --icon-button-color-surface-intent-active: var(
+        --dy-color-surface-action-brand-active
+      );
+      --icon-button-color-surface-intent-default: var(
+        --dy-color-surface-action-brand-default
+      );
+      --icon-button-color-surface-intent-hover: var(
+        --dy-color-surface-action-brand-hover
+      );
+      --icon-button-color-text-active: var(--dy-color-text-action-brand-active);
+      --icon-button-color-text-default: var(
+        --dy-color-text-action-brand-default
+      );
+      --icon-button-color-text-hover: var(--dy-color-text-action-brand-hover);
+    }
+
+    &.intent-strong {
+      --icon-button-color-border-intent-active: var(--dy-color-border-strong);
+      --icon-button-color-border-intent-default: var(--dy-color-border-strong);
+      --icon-button-color-surface-intent-active: var(
+        --dy-color-surface-action-strong-active
+      );
+      --icon-button-color-surface-intent-default: var(
+        --dy-color-surface-action-strong-default
+      );
+      --icon-button-color-surface-intent-hover: var(
+        --dy-color-surface-action-strong-hover
+      );
+      --icon-button-color-text-active: var(
+        --dy-color-text-action-strong-active
+      );
+      --icon-button-color-text-default: var(
+        --dy-color-text-action-strong-default
+      );
+      --icon-button-color-text-hover: var(--dy-color-text-action-strong-hover);
+    }
+
+    &.intent-subtle {
+      --icon-button-color-border-intent-active: var(--dy-color-border-strong);
+      --icon-button-color-border-intent-default: var(--dy-color-border-default);
+      --icon-button-color-surface-intent-active: var(
+        --dy-color-surface-action-subtle-active
+      );
+      --icon-button-color-surface-intent-default: var(
+        --dy-color-surface-action-subtle-default
+      );
+      --icon-button-color-surface-intent-hover: var(
+        --dy-color-surface-action-subtle-hover
+      );
+      --icon-button-color-text-active: var(
+        --dy-color-text-action-subtle-active
+      );
+      --icon-button-color-text-default: var(
+        --dy-color-text-action-subtle-default
+      );
+      --icon-button-color-text-hover: var(--dy-color-text-action-subtle-hover);
+    }
+
+    &.variant-filled {
+      --icon-button-color-border-active: transparent;
+      --icon-button-color-border-default: transparent;
+      --icon-button-color-surface-active: var(
+        --icon-button-color-surface-intent-active
+      );
+      --icon-button-color-surface-default: var(
+        --icon-button-color-surface-intent-default
+      );
+      --icon-button-color-surface-hover: var(
+        --icon-button-color-surface-intent-hover
+      );
+    }
+
+    &.variant-filled:is(.intent-brand, .intent-strong) {
+      --icon-button-color-text-active: var(--dy-color-text-on-action);
+      --icon-button-color-text-default: var(--dy-color-text-on-action);
+      --icon-button-color-text-hover: var(--dy-color-text-on-action);
+    }
+
+    /* No fill at rest; hover and pressed use the subtle action fills (D2). */
+    &:is(.variant-outlined, .variant-ghost) {
+      --icon-button-color-surface-active: var(
+        --dy-color-surface-action-subtle-active
+      );
+      --icon-button-color-surface-default: transparent;
+      --icon-button-color-surface-hover: var(
+        --dy-color-surface-action-subtle-hover
+      );
+    }
+
+    &.variant-outlined {
+      --icon-button-color-border-active: var(
+        --icon-button-color-border-intent-active
+      );
+      --icon-button-color-border-default: var(
+        --icon-button-color-border-intent-default
+      );
+      --icon-button-color-border-disabled: var(--dy-color-border-subtle);
+    }
+
+    &.variant-ghost {
+      --icon-button-color-border-active: transparent;
+      --icon-button-color-border-default: transparent;
+      --icon-button-color-surface-disabled: transparent;
+    }
+
+    &.size-l {
+      --icon-button-size: var(--dy-size-component-l);
+    }
+
+    &.size-m {
+      --icon-button-size: var(--dy-size-component-m);
+    }
+
+    &.size-s {
+      --icon-button-size: var(--dy-size-component-s);
+    }
+
+    &:focus-visible {
+      --icon-button-outline-style: solid;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([aria-disabled='true']) {
+        --icon-button-color-surface: var(--icon-button-color-surface-hover);
+        --icon-button-color-text: var(--icon-button-color-text-hover);
+      }
+    }
+
+    &:active:not([aria-disabled='true']) {
+      --icon-button-color-border: var(--icon-button-color-border-active);
+      --icon-button-color-surface: var(--icon-button-color-surface-active);
+      --icon-button-color-text: var(--icon-button-color-text-active);
+    }
+
+    &[aria-disabled='true'] {
+      --icon-button-color-border: var(--icon-button-color-border-disabled);
+      --icon-button-color-surface: var(--icon-button-color-surface-disabled);
+      --icon-button-color-text: var(--dy-color-text-disabled);
+      --icon-button-cursor: not-allowed;
+
+      @media (forced-colors: active) {
+        --icon-button-color-border: GrayText;
+        --icon-button-color-surface: Canvas;
+        --icon-button-color-text: GrayText;
+      }
+    }
+  }
+}
