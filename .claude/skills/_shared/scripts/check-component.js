@@ -27,25 +27,46 @@ const COMPONENTS = project.paths.components;
 const dataRows = (section) => section?.rows.slice(1) ?? [];
 
 /**
+ * The raw Item cell of each Out of scope row, backticks kept, since `parseSpec`
+ * strips them from its rows. The header and divider rows are left out.
+ *
+ * @param {{ text: string[] } | undefined} section
+ * @returns {string[]}
+ */
+const outOfScopeItems = (section) =>
+  (section?.text ?? [])
+    .filter((line) => /^\|/.test(line) && !/^\|\s*:?-/.test(line))
+    .map((line) =>
+      line
+        .slice(1)
+        .split(/(?<!\\)\|/)[0]
+        .trim(),
+    )
+    .slice(1);
+
+/**
  * The tokens a component must use: every Figma row whose property and token
  * aren't out of scope, plus the additional tokens. Exact in both directions, so
- * a missing token and an invented one both fail. A token Out of scope names is
- * design-only, such as a focus ring radius that code draws with `outline`, so
+ * a missing token and an invented one both fail. A token that starts an Out of
+ * scope Item is design-only, such as a focus ring radius that code draws with `outline`, so
  * the CSS must not use it either.
  *
  * @param {{ sections: Map<string, { text: string[], rows: string[][] }> }} spec
  * @returns {Set<string>}
  */
 export function expectedTokens({ sections }) {
-  const outOfScope = sections.get('Out of scope')?.text.join('\n') ?? '';
+  const outOfScope = outOfScopeItems(sections.get('Out of scope'));
+  // Only an Item that starts with the name in backticks counts, so prose that
+  // names a used token can't silently drop it, and a token can't drop a longer
+  // one it prefixes.
+  const isOutOfScope = (name) =>
+    outOfScope.some((item) => item.startsWith(`\`${name}\``));
   const tokens = new Set();
   for (const [, property, , token] of dataRows(sections.get('Figma tokens'))) {
-    // Backticks, so a word in the prose can't silently drop a required token,
-    // and a token can't drop a longer one it prefixes.
     if (
       token.startsWith(project.tokens.prefix) &&
-      !outOfScope.includes(`\`${property}\``) &&
-      !outOfScope.includes(`\`${token}\``)
+      !isOutOfScope(property) &&
+      !isOutOfScope(token)
     ) {
       tokens.add(token);
     }

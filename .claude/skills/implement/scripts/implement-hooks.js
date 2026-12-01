@@ -67,33 +67,98 @@ const SYSTEM_TOKEN = TOKEN_REFERENCE;
 const PROMPTING_MODES = new Set(['auto', 'default']);
 
 const READ_ONLY_COMMANDS = new Set([
+  'basename',
   'cat',
   'cut',
+  'diff',
+  'dirname',
+  'echo',
+  'file',
   'grep',
   'head',
+  'jq',
   'ls',
+  'nl',
+  'printf',
   'pwd',
+  'realpath',
+  'rg',
+  'stat',
   'tail',
+  'tr',
   'wc',
+  'which',
 ]);
 const GIT_COMMANDS = new Set([
   'add',
+  'blame',
+  'cat-file',
   'commit',
   'diff',
   'fetch',
+  'grep',
   'log',
   'ls-files',
+  'merge-base',
+  'rev-list',
   'rev-parse',
   'show',
+  'show-ref',
   'status',
 ]);
+// `sed -n` that only prints line ranges, such as `1,40p` or `10p;$p`: a script
+// with any other command could write (`w`) or run one (`e`).
+const SED_PRINT_SCRIPT = /^(?:(?:\d+|\$)(?:,(?:\d+|\$))?p;?)+$/;
+// Programs that can change a file they name. Any other command that names a
+// protected path only asks, since a read of it is harmless.
+const WRITING_COMMANDS = new Set([
+  'chmod',
+  'chown',
+  'cp',
+  'dd',
+  'install',
+  'ln',
+  'mkdir',
+  'mv',
+  'node',
+  'patch',
+  'perl',
+  'python',
+  'python3',
+  'rm',
+  'rmdir',
+  'rsync',
+  'ruby',
+  'tee',
+  'touch',
+  'truncate',
+]);
+const GIT_WRITING_COMMANDS = new Set([
+  'am',
+  'apply',
+  'checkout',
+  'cherry-pick',
+  'clean',
+  'merge',
+  'mv',
+  'pull',
+  'rebase',
+  'reset',
+  'restore',
+  'revert',
+  'rm',
+  'stash',
+]);
+const WRITING_FLAG =
+  /^(-i|--in-place|--write|--fix|-delete|-exec|-execdir|-ok)\b/;
 
 /**
- * Splits a shell command into its simple commands. Anything this can't be sure
- * of counts as unsafe, which only means a person is asked.
+ * Splits a shell command into its simple commands, and the files its
+ * redirects write to. Anything this can't be sure of counts as unsafe, which
+ * only means a person is asked.
  *
  * @param {string} command
- * @returns {{ commands: string[][], isUnsafe: boolean }}
+ * @returns {{ commands: string[][], isUnsafe: boolean, writesTo: string[] }}
  */
 export function parseCommand(command) {
   const commands = [];
@@ -102,9 +167,15 @@ export function parseCommand(command) {
   let hasToken = false;
   let quote = null;
   let isUnsafe = false;
+  let isRedirecting = false;
+  const writesTo = [];
 
   const endToken = () => {
-    if (hasToken) tokens.push(token);
+    if (hasToken) {
+      tokens.push(token);
+      if (isRedirecting) writesTo.push(token);
+      isRedirecting = false;
+    }
     token = '';
     hasToken = false;
   };
@@ -150,6 +221,8 @@ export function parseCommand(command) {
       } else {
         isUnsafe = true;
         endToken();
+        isRedirecting = true;
+        if (command[index + 1] === '>') index += 1;
       }
     } else if (/[;|&\n]/.test(character)) {
       endCommand();
@@ -161,7 +234,7 @@ export function parseCommand(command) {
     }
   }
   endCommand();
-  return { commands, isUnsafe: isUnsafe || quote !== null };
+  return { commands, isUnsafe: isUnsafe || quote !== null, writesTo };
 }
 
 /**
@@ -178,13 +251,24 @@ export function isExpectedCommand(tokens, component) {
 
   if (args.includes(RESET_FLAG)) return false;
   if (READ_ONLY_COMMANDS.has(program)) return true;
+  if (program === 'sed') {
+    const [script, ...rest] = args.filter((arg) => arg !== '-n');
+    return (
+      args.includes('-n') &&
+      SED_PRINT_SCRIPT.test(script ?? '') &&
+      rest.every((arg) => !arg.startsWith('-'))
+    );
+  }
   if (program === 'find') {
     return !args.some((arg) => /^-(exec|ok|delete|fprint|fls)/.test(arg));
   }
   if (program === 'git') {
     if (GIT_COMMANDS.has(first)) {
-      return !args.some((arg) => arg.startsWith('--output'));
+      return !args.some((arg) =>
+        /^(--output|-O|--open-files-in-pager)/.test(arg),
+      );
     }
+    if (first === 'stash') return second === 'list' || second === 'show';
     if (first === 'branch') return second === '--show-current';
     if (first === 'switch') {
       return args
@@ -235,6 +319,22 @@ export function isExpectedCommand(tokens, component) {
     return first === 'pr' && (second === 'view' || second === 'create');
   }
   return false;
+}
+
+/**
+ * Whether a command can change a file it names. Unknown programs that merely
+ * read get a prompt, never a denial.
+ *
+ * @param {string[]} tokens
+ * @returns {boolean}
+ */
+export function isWritingCommand([program = '', first, ...rest]) {
+  const name = program.split('/').at(-1) ?? '';
+  if (WRITING_COMMANDS.has(name)) return true;
+  if (name === 'git') {
+    return GIT_WRITING_COMMANDS.has(first ?? '') || first === '-C';
+  }
+  return [first, ...rest].some((arg) => WRITING_FLAG.test(arg ?? ''));
 }
 
 const toPathCandidates = (tokens) =>
@@ -308,7 +408,7 @@ export function decideTool({
   }
 
   if (tool === 'Bash') {
-    const { commands, isUnsafe } = parseCommand(input.command ?? '');
+    const { commands, isUnsafe, writesTo } = parseCommand(input.command ?? '');
     if (
       run?.staging &&
       commands.some(
@@ -352,22 +452,25 @@ export function decideTool({
     );
     if (!isUnsafe && unexpected.length === 0) return allow();
 
+    const isProtected = (token) => {
+      if (token.startsWith('-') || token.includes('://')) return false;
+      const repoPath = toRepoPath(token);
+      return (
+        repoPath !== null &&
+        repoPath !== '' &&
+        (token.includes('/') || existsSync(resolve(cwd, token))) &&
+        classifyPath(repoPath, component) === 'deny'
+      );
+    };
     // A branch name isn't a path, and a person still approves leaving the branch.
-    const touchesProtected = commands
-      .flatMap(toPathCandidates)
-      .some((token) => {
-        if (token.startsWith('-') || token.includes('://')) return false;
-        const repoPath = toRepoPath(token);
-        return (
-          repoPath !== null &&
-          repoPath !== '' &&
-          (token.includes('/') || existsSync(resolve(cwd, token))) &&
-          classifyPath(repoPath, component) === 'deny'
-        );
-      });
-    return touchesProtected
+    const writesProtected =
+      writesTo.some(isProtected) ||
+      unexpected
+        .filter(isWritingCommand)
+        .some((tokens) => toPathCandidates(tokens).some(isProtected));
+    return writesProtected
       ? deny(
-          'This command names a path /implement may not change, and it is not one a build expects, so it is denied even if it only reads. Use the Read tool, or a command from the skill.',
+          'This command can write to a path /implement may not change. Reading one is fine: use a read-only command or the Read tool.',
         )
       : ask('This command is outside what /implement normally runs.', mode);
   }

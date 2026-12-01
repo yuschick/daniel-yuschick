@@ -170,6 +170,19 @@ describe('component checks', () => {
     );
   });
 
+  it('keeps a required token that Out of scope names in backticks anywhere but the start of an Item', () => {
+    const named = parseSpec(
+      SPEC.replace(
+        '| Item | Figma',
+        'Nothing should replace `--dy-color-a` here.\n\n| Item | Figma',
+      ).replace(
+        '| `itemSpacing`, until icons | - | D1 |',
+        '| `itemSpacing`, until icons | - | D1 |\n| A second fill beside `--dy-color-a` | - | D1 |',
+      ),
+    );
+    assert.ok(expectedTokens(named).has('--dy-color-a'));
+  });
+
   it('keeps a required token when Out of scope mentions it without backticks', () => {
     const prose = parseSpec(
       SPEC.replace(

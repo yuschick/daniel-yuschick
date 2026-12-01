@@ -50,7 +50,7 @@ Name the WAI-ARIA pattern. Commonly missed, so settle each one that applies:
 
 Anything here appearing in the build is scope creep and fails review.
 
-A Figma tokens row whose token code must not use, because design draws something CSS expresses another way, gets a row here naming that token in backticks and citing the Decision, such as `` `--dy-border-radius-rounded-focus` in code; the outline follows the border-radius ``. `/implement` then neither requires that token in the CSS nor allows it.
+A Figma tokens row whose token code must not use, because design draws something CSS expresses another way, gets a row here whose Item starts with that token in backticks and cites the Decision, such as `` `--dy-border-radius-rounded-focus` in code; the outline follows the border-radius ``. `/implement` then neither requires that token in the CSS nor allows it.
 
 | Item | Figma | Source |
 | :--- | :---- | :----- |
