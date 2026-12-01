@@ -57,7 +57,7 @@ if (!branch || branch === project.defaultBranch) {
   console.log(
     [
       `NO HANDOFF: no skill handed off ${branch}.`,
-      `Draft a title and body from \`git log origin/${project.defaultBranch}..HEAD\`, and confirm both with ${project.approver}.`,
+      `Draft a title and body from \`git log origin/${project.defaultBranch}..HEAD\`. ${project.approver} edits them on the PR, so don't stop to confirm.`,
       `Then write the body to ${directory}/body.md, with "## " sections, and rerun with --title "<title>".`,
     ].join('\n'),
   );

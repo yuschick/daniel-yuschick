@@ -59,7 +59,7 @@ A skill that ends at a branch hands it to `/pr` in two parts:
 1. It writes the PR body, as `## ` sections, to `node_modules/.cache/skills/<branch>/body.md`: the sections it owes the PR, such as Decisions, Findings by round, Controls and Manual checks.
 2. It runs its own `scripts/write-handoff.js --title "<title>"` (with `--base` or `--draft` when they apply), a wrapper over [`_shared/scripts/handoff.js`](_shared/scripts/handoff.js). That writes `handoff.json` beside the body with the facts nobody types by hand: `skill`, `branch`, the commit (`head`), `base`, `title`, `draft` (always true for `/implement`) and the parsed `body`.
 
-The handoff carries content, never a command. `/pr` verifies each skill's branch by that skill's own standard, which it alone defines, and refuses if the branch moved since the handoff. It fills the repo's PR template from the body, matching sections by heading, adds the attribution line, and prints the exact push and PR commands; a guard hook allows only those, on that commit. It never edits code, and a branch with no handoff gets a PR only after the human confirms its title and body.
+The handoff carries content, never a command. `/pr` verifies each skill's branch by that skill's own standard, which it alone defines, and refuses if the branch moved since the handoff. It fills the repo's PR template from the body, matching sections by heading, adds the attribution line, and prints the exact push and PR commands; a guard hook allows only those, on that commit. It never edits code. A branch with no handoff gets a title and body drafted from its commits, which the human edits on the PR.
 
 ### The project profile
 
