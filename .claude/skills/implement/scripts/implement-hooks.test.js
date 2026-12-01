@@ -89,6 +89,16 @@ describe('shell commands', () => {
     'node .claude/skills/pr/scripts/prepare-pr.js --footer "attribution"',
     'grep -n token packages/react/specs/chip/chip.md > /dev/null',
     '/opt/homebrew/bin/gh pr create --draft --title a',
+    'sed -n 1,40p packages/react/specs/chip/chip.md',
+    "sed -n '10p;$p' packages/react/specs/chip/chip.md",
+    'grep -n token packages/react/specs/chip/chip.md | sed -n 1,5p',
+    'git grep -n --dy-color packages/react/specs',
+    'git stash list',
+    'git stash show -p',
+    'git blame packages/react/specs/chip/chip.md',
+    'echo done',
+    'rg token packages/react/specs | wc -l',
+    'jq .tokens packages/tokens/dist/manifest.json',
   ]) {
     it(`expects: ${command}`, () => {
       assert.equal(expected(command), true);
@@ -119,7 +129,13 @@ describe('shell commands', () => {
     'git switch main',
     'git reset --hard',
     'git stash',
+    'git stash pop',
+    'git grep -O vim token',
     'git diff --output=a.md',
+    'sed -n "1p;w out.md" a.md',
+    'sed -n 1p -i a.md',
+    'sed s/a/b/ a.md',
+    'echo hacked >> packages/react/specs/chip/chip.md',
     'git push origin main',
     'git push -u origin implement/other',
     'pnpm add left-pad',
@@ -356,6 +372,29 @@ describe('hook decisions', () => {
       decide('Bash', { command: `git status && ${command}` }).decision,
       'allow',
     );
+  });
+
+  it('asks about an unexpected command that only reads a protected path', () => {
+    for (const command of [
+      "awk '{ print }' packages/react/specs/chip/chip.md",
+      'sort packages/react/specs/chip/chip.md',
+      'grep -c token $(ls packages/react/specs/chip/chip.md)',
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'ask', command);
+    }
+  });
+
+  it('denies a command that writes a protected path, through a redirect or a writer', () => {
+    for (const command of [
+      'cat a.md >> packages/react/specs/chip/chip.md',
+      'git show main:a.md > packages/react/specs/chip/chip.md',
+      'git restore packages/react/specs/chip/chip.md',
+      'git stash push packages/react/specs/chip/chip.md',
+      'pnpm exec eslint --fix packages/configs/eslint/index.js',
+      'node build.js packages/tokens/dist/manifest.json',
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'deny', command);
+    }
   });
 
   it('asks about an unexpected command and denies one naming a protected path', () => {
