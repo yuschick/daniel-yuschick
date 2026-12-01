@@ -1,8 +1,8 @@
 'use client';
 
+import { useInoperable } from '@package-internal/hooks/useInoperable';
 import { cx } from '@package-internal/utils/cx';
 import { mergeProps } from '@package-internal/utils/mergeProps';
-import { useCallback } from 'react';
 
 import styles from './Button.module.css';
 import type { UseButtonOptions, UseButtonReturn } from './useButton.types';
@@ -41,45 +41,32 @@ export function useButton({
   size,
   variant,
 }: UseButtonOptions): UseButtonReturn {
-  const resolvedIsDisabled =
-    isDisabled ??
-    disabled ??
-    (ariaDisabled === true || ariaDisabled === 'true');
-
-  // Native Enter and Space activation fire `click` on a `<button>`, so this one
-  // guard also covers the keyboard (D28).
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (resolvedIsDisabled) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-      onClick?.(event);
-    },
-    [onClick, resolvedIsDisabled],
-  );
+  // Resolves disabled, guards the click (which also covers Enter and Space,
+  // D28) and leaves out the other activation-derived handlers while disabled,
+  // so focus on click stays native and tooltips still work (D57, D64).
+  const { inoperableProps } = useInoperable({
+    ariaDisabled,
+    disabled,
+    isDisabled,
+    onClick,
+    onClickCapture,
+    onDoubleClick,
+    onMouseDown,
+    onMouseUp,
+    onPointerDown,
+    onPointerUp,
+  });
 
   const internalProps = {
     ref: buttonRef,
     type: 'button',
-    'aria-disabled': resolvedIsDisabled ? 'true' : undefined,
     className: cx(
       styles.button,
       styles[`intent-${intent}`],
       styles[`size-${size}`],
       styles[`variant-${variant}`],
     ),
-    onClick: handleClick,
-    // While disabled, the other activation-derived handlers are left out, with
-    // no wrapper and no `preventDefault`, so focus on click stays native. Every
-    // other handler stays in `htmlAttributes`, so tooltips still work (D57, D64).
-    onClickCapture: resolvedIsDisabled ? undefined : onClickCapture,
-    onDoubleClick: resolvedIsDisabled ? undefined : onDoubleClick,
-    onMouseDown: resolvedIsDisabled ? undefined : onMouseDown,
-    onMouseUp: resolvedIsDisabled ? undefined : onMouseUp,
-    onPointerDown: resolvedIsDisabled ? undefined : onPointerDown,
-    onPointerUp: resolvedIsDisabled ? undefined : onPointerUp,
+    ...inoperableProps,
   } satisfies React.ComponentPropsWithRef<'button'>;
 
   return {
