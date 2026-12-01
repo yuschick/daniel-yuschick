@@ -23,6 +23,7 @@ const REVIEWED_PATHS = [
 const lower = (path) => path.toLowerCase();
 const COMPONENTS = lower(project.paths.components);
 const BARRELS = project.paths.barrels.map(lower);
+const SPECS = lower(project.paths.specs);
 const SHARED_RULES = [project.paths.standards, project.paths.typeRegistry].map(
   (path) => `${lower(path)}/`,
 );
@@ -46,6 +47,9 @@ export function classifyPath(file, component) {
   ) {
     return 'allow';
   }
+  // The build's own spec Markdown is an amendment the approver approves at the
+  // prompt, as a shared rule is. Its facts come from Figma, so they never change here.
+  if (path === `${SPECS}/${component}/${component}.md`) return 'ask';
   return SHARED_RULES.some((prefix) => path.startsWith(prefix))
     ? 'ask'
     : 'deny';

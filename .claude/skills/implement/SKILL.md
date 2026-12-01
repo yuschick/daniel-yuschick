@@ -33,7 +33,7 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 
 ## The rules behind every step
 
-- **The spec is the contract.** Build what it says, nothing more. If it's wrong, ambiguous or silent, stop and ask the approver with a recommendation. Never guess, and never edit the spec or its facts here.
+- **The spec is the contract.** Build what it says, nothing more. If it's wrong, ambiguous or silent, stop and ask the approver with a recommendation. Never guess. If they agree the spec must change, amend its Markdown here with an edit tool: the hook asks them to approve each edit, and the PR shows the diff. Never edit its facts; a Figma change goes through `/spec`.
 - **Facts win over memory.** Take every value from the spec and `*.facts.json`, and never read the design. Keeping them current with Figma is `/spec`'s job, and tests run against the build's output.
 - **The author can't dismiss a finding.** Only the approver can, and the PR records it.
 - **Never loosen a check to pass.** That includes gates, stories and the reviewer's instructions. If a check is itself wrong, stop and show the approver.
@@ -92,7 +92,7 @@ There are **3 review rounds at most, and never a fourth**: the script counts the
 | Flag                              | What to do                                                                                                |
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | `FAIL`, the code is wrong         | Make a targeted fix, then return to step 5. All gates rerun, then a new reviewer checks the whole ledger. |
-| `QUESTION`, or the spec is wrong  | Stop and ask the approver. If the spec must change, it goes through its own PR, then this build resumes.  |
+| `QUESTION`, or the spec is wrong  | Stop and ask the approver. If the spec must change, amend it here once they agree; the hook prompts them. |
 | You believe the reviewer is wrong | Stop and ask the approver. Only they can dismiss a finding, and it's recorded in the PR.                  |
 | `REPEAT` printed for a row        | Stop and show the approver. The same row failing after a fix won't be solved by another round.            |
 | `STOP` printed                    | Stop and show the approver every open flag, with your recommendation. **There is no PR.**                 |

@@ -307,10 +307,16 @@ const SEEDED_DEFECTS = [
     expected: /without human approval/,
   },
   {
-    name: 'an edited spec',
+    name: 'a spec amendment no one approved',
     file: 'packages/react/specs/chip/chip.md',
     edit: (source) => source.replace('A chip.', 'A better chip.'),
-    expected: /approved spec/,
+    expected: /without Daniel's approval/,
+  },
+  {
+    name: 'edited facts',
+    file: 'packages/react/specs/chip/chip.facts.json',
+    edit: () => '{ "edited": true }\n',
+    expected: /Figma facts/,
   },
 ];
 

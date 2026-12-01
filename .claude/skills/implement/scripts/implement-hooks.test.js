@@ -42,7 +42,8 @@ describe('what a build may touch', () => {
     ['packages/react/src/types/common.ts', 'ask'],
     ['packages/react/src/components/Other/Other.tsx', 'deny'],
     ['packages/react/src/internal/utils/cx/cx.ts', 'deny'],
-    ['packages/react/specs/chip/chip.md', 'deny'],
+    ['packages/react/specs/chip/chip.md', 'ask'],
+    ['packages/react/specs/other/other.md', 'deny'],
     ['Packages/React/Specs/chip.md', 'deny'],
     ['packages/react/specs/chip/chip.facts.json', 'deny'],
     ['packages/tokens/src/color.json', 'deny'],
@@ -318,9 +319,9 @@ describe('hook decisions', () => {
 
   it('denies a write to a protected file, however it is addressed', () => {
     for (const file_path of [
-      '/repo/packages/react/specs/chip/chip.md',
-      'packages/react/specs/chip/chip.md',
-      '/repo/packages/react/src/../specs/chip/chip.md',
+      '/repo/packages/react/specs/chip/chip.facts.json',
+      'packages/react/specs/chip/chip.facts.json',
+      '/repo/packages/react/src/../specs/chip/chip.facts.json',
       '/repo/node_modules/.cache/implement/chip/gates.json',
     ]) {
       assert.equal(decide('Edit', { file_path }).decision, 'deny', file_path);
@@ -668,15 +669,37 @@ describe('the hooks, as Claude Code runs them', () => {
       const { output } = runHook('pre', {
         tool_name: 'Write',
         tool_input: {
-          file_path: join(repo, 'packages/react/specs/chip/chip.md'),
+          file_path: join(repo, 'packages/tokens/dist/manifest.json'),
         },
       });
       assert.equal(output.hookSpecificOutput.permissionDecision, 'deny');
     });
 
+    it('asks about a spec amendment, then records only what passed the prompt', () => {
+      const file = join(repo, 'packages/react/specs/chip/chip.md');
+      const pre = runHook('pre', {
+        tool_name: 'Edit',
+        tool_input: { file_path: file },
+      });
+      assert.equal(pre.output.hookSpecificOutput.permissionDecision, 'ask');
+      assert.match(
+        pre.output.hookSpecificOutput.permissionDecisionReason,
+        /approved spec\. Approve this amendment\?/,
+      );
+
+      runHook('post', { tool_name: 'Edit', tool_input: { file_path: file } });
+      const approvals = JSON.parse(
+        readFileSync(
+          join(repo, 'node_modules/.cache/implement/chip/approvals.json'),
+          'utf8',
+        ),
+      );
+      assert.ok(approvals['packages/react/specs/chip/chip.md']);
+    });
+
     it('sees through a symlink to a protected file', () => {
       symlinkSync(
-        join(repo, 'packages/react/specs/chip/chip.md'),
+        join(repo, 'packages/tokens/dist/manifest.json'),
         join(tmpdir(), `dy-link-${process.pid}.md`),
       );
       try {
