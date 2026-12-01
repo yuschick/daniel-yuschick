@@ -17,5 +17,7 @@ export type {
 } from './conformance';
 export { createAdditionalTableGroups } from './createAdditionalTableGroups';
 export { createArgType } from './createArgType';
+export { measureToken } from './measureToken';
+export type { MeasureTokenOptions } from './measureToken';
 export { readStyle } from './readStyle';
 export type { ReadStyleOptions } from './readStyle';

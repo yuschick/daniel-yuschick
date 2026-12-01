@@ -10,6 +10,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/button/button.facts.json';
@@ -434,22 +435,6 @@ function readIconButtonParts(button: HTMLElement) {
   return { icon, label };
 }
 
-/** Measures what an Icon size token resolves to, by laying out a probe. */
-function measureIconSize({
-  canvasElement,
-  token,
-}: {
-  canvasElement: HTMLElement;
-  token: string;
-}) {
-  const probe = document.createElement('div');
-  probe.style.inlineSize = `var(${token})`;
-  canvasElement.append(probe);
-  const width = probe.offsetWidth;
-  probe.remove();
-  return width;
-}
-
 /**
  * `iconLeading` renders a decorative Icon before the label, separated by a gap.
  * The Icon is hidden from assistive technology, so the label alone names the
@@ -528,8 +513,8 @@ export const IconSizes: Story = {
       const { icon } = readIconButtonParts(
         canvas.getByRole('button', { name: size }),
       );
-      const expected = measureIconSize({
-        canvasElement,
+      const expected = measureToken({
+        container: canvasElement,
         token: ICON_SIZE_TOKENS[size],
       });
 
@@ -560,8 +545,8 @@ export const IconWithLongLabel: Story = {
     const iconBox = icon.getBoundingClientRect();
     const labelBox = label.getBoundingClientRect();
     const buttonBox = button.getBoundingClientRect();
-    const iconSize = measureIconSize({
-      canvasElement,
+    const iconSize = measureToken({
+      container: canvasElement,
       token: '--dy-size-icon-l',
     });
 
