@@ -46,11 +46,11 @@ It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was wr
 | `/sync-icons`  | `<commands.buildIcons>`                                                |
 | `/retro`       | `<commands.verify>`                                                    |
 | `/tidy`        | Only spec Markdown changed, each changed spec is ready, and formatting |
-| No handoff     | `<commands.verify>`, after the approver confirms the title and body    |
+| No handoff     | `<commands.verify>`, on a title and body drafted from the commits      |
 
 - **`READY`**: go to step 2.
 - **`ERROR`**: report each error and stop. A moved branch means the skill's last step must run again.
-- **`NO HANDOFF`**: no skill handed this branch off. Draft a title and body from the commits it lists, and show both to the approver. Only once they confirm, write the body to `node_modules/.cache/skills/<branch>/body.md` as `## ` sections and rerun with `--title "<title>"`, adding `--base <branch>` or `--draft` if they asked for either.
+- **`NO HANDOFF`**: no skill handed this branch off. Draft a title and body from the commits it lists and the session's context, write the body to `node_modules/.cache/skills/<branch>/body.md` as `## ` sections, and rerun with `--title "<title>"`, adding `--base <branch>` or `--draft` if the approver asked for either. Don't stop to confirm them: the approver edits the PR itself.
 
 ## 2. Push and open
 
