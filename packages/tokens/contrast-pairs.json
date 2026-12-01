@@ -407,6 +407,76 @@
       "minimum": 4.5
     },
     {
+      "foreground": "dy-color-text-action-brand-hover",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-brand-hover",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-brand-active",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-brand-active",
+      "background": "dy-color-surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-hover",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-hover",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-hover",
+      "background": "dy-color-surface-brand",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-active",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-active",
+      "background": "dy-color-surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-strong-active",
+      "background": "dy-color-surface-brand",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-hover",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-hover",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-active",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-active",
+      "background": "dy-color-surface-raised",
+      "minimum": 4.5
+    },
+    {
       "foreground": "dy-color-border-primary",
       "background": "dy-color-surface-brand",
       "minimum": 3
