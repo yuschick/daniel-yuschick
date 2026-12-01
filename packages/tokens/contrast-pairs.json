@@ -430,6 +430,51 @@
       "foreground": "dy-color-border-focus",
       "background": "dy-color-surface-brand",
       "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-brand-default",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-default",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-default",
+      "background": "dy-color-surface-brand",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-brand-hover",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-hover",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-hover",
+      "background": "dy-color-surface-brand",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-brand-active",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-active",
+      "background": "dy-color-surface-sunken",
+      "minimum": 3
+    },
+    {
+      "foreground": "dy-color-surface-action-strong-active",
+      "background": "dy-color-surface-brand",
+      "minimum": 3
     }
   ]
 }
