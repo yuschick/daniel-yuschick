@@ -6,9 +6,9 @@ import { useButton } from './useButton';
 
 export const Button = function Button({
   ref: externalRef,
-  emphasis = 'primary',
   intent = 'brand',
   size = 'm',
+  variant = 'filled',
   children,
   // Intentionally `undefined` by default: no icon renders (RX-03).
   iconLeading,
@@ -18,6 +18,8 @@ export const Button = function Button({
   disabled,
   'aria-disabled': ariaDisabled,
   onClick,
+  onClickCapture,
+  onDoubleClick,
   onMouseDown,
   onMouseUp,
   onPointerDown,
@@ -28,16 +30,18 @@ export const Button = function Button({
     ariaDisabled,
     buttonRef: externalRef,
     disabled,
-    emphasis,
     htmlAttributes,
     intent,
     isDisabled,
     onClick,
+    onClickCapture,
+    onDoubleClick,
     onMouseDown,
     onMouseUp,
     onPointerDown,
     onPointerUp,
     size,
+    variant,
   });
 
   return (

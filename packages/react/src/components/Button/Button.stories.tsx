@@ -13,7 +13,6 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/button/button.facts.json';
-import { EMPHASES } from '@package-types/common';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -33,12 +32,19 @@ const BUTTON_SIZES = ['l', 'm', 's'] as const satisfies readonly NonNullable<
   ButtonProps['size']
 >[];
 
+const BUTTON_VARIANTS = [
+  'filled',
+  'outlined',
+  'ghost',
+] as const satisfies readonly NonNullable<ButtonProps['variant']>[];
+
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
   layers: {
     root: {
       fields: {
         ...CONFORMANCE_BOX_FIELDS,
+        // Figma's fixed heights are minimum heights (D8).
         minHeight: 'min-block-size',
         // The gap between the icon and the label (D34).
         itemSpacing: 'column-gap',
@@ -51,20 +57,22 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     'root/1:Button': {
       fields: CONFORMANCE_TEXT_FIELDS,
       // letterSpacing: stays unset, because Figma's value is 0 (Anatomy).
-      // lineHeight and textStyle: Figma holds an unbound value and a text style
-      // with no CSS equivalent (D46).
+      // lineHeight and textStyle: Figma holds an unbound 150% and a text style
+      // with no CSS equivalent, so the label uses --dy-font-line-height-default
+      // and the style's bound tokens (D46), checked by the Sizes story.
       ignored: ['letterSpacing', 'lineHeight', 'textStyle'],
       part: 'span',
     },
     'root/3:Focus ring': {
       fields: {
-        radius: CONFORMANCE_BOX_FIELDS.radius,
         stroke: 'outline-color',
         strokeWidth: 'outline-width',
       },
       // fill: the ring is the button's own outline, which has no fill (D30).
+      // radius: the outline follows the button's border-radius, so code doesn't
+      // use --dy-border-radius-rounded-focus (D33, D49).
       // x and y: the offset is --dy-space-2xs from the border edge (D5, D30).
-      ignored: ['fill', 'x', 'y'],
+      ignored: ['fill', 'radius', 'x', 'y'],
       part: 'root',
       state: 'focus',
     },
@@ -74,11 +82,6 @@ const CONFORMANCE_CASES = deriveConformanceCases({
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
-  // TODO: remove with the Button rebuild on implement/button. The approved
-  // spec (#149) renamed `emphasis` to `variant`, so these stories can't pass
-  // against its facts until the component matches. Skipped from test runs only;
-  // the Documentation page stays.
-  tags: ['!test'],
   args: {
     children: 'Button',
     onClick: fn(),
@@ -99,12 +102,6 @@ const meta: Meta<typeof Button> = {
       description:
         'Accepted as an input and resolved after `isDisabled`, so native-style usage works. The native attribute is never rendered.',
       type: 'boolean',
-    }),
-    emphasis: createArgType({
-      defaultValue: 'primary',
-      description: 'The priority of the button within a screen region.',
-      options: EMPHASES,
-      type: 'Emphasis',
     }),
     iconLeading: createArgType({
       description:
@@ -144,6 +141,13 @@ const meta: Meta<typeof Button> = {
       options: BUTTON_SIZES,
       type: 'Size',
     }),
+    variant: createArgType({
+      defaultValue: 'filled',
+      description:
+        "The visual style, and with it the button's priority within a screen region.",
+      options: BUTTON_VARIANTS,
+      type: 'Variant',
+    }),
     ...createAdditionalTableGroups({
       htmlAttributes:
         'SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>>',
@@ -152,16 +156,16 @@ const meta: Meta<typeof Button> = {
   parameters: {
     docs: {
       description: {
-        component: `Every action that carries a text label, optionally with one decorative icon before or after it. It renders a native \`<button>\` and nothing else. \`intent\` communicates meaning and \`emphasis\` communicates priority within a screen region.
+        component: `Every action that carries a text label, optionally with one decorative icon before or after it. It renders a native \`<button>\` and nothing else. \`intent\` communicates meaning and \`variant\` sets the visual style, and with it the button's priority within a screen region.
 
-Use one primary-emphasis action per screen region, and step everything else down to secondary or tertiary. A disabled button keeps its focus and its name, so a keyboard or screen reader user can still find it and learn that it's unavailable.
+Use one \`filled\` action per screen region, and step everything else down to \`outlined\` or \`ghost\`. A disabled button keeps its focus and its name, so a keyboard or screen reader user can still find it and learn that it's unavailable.
 
 Pass an icon component, not an element, to \`iconLeading\` or \`iconTrailing\`. The button sizes and colors it and hides it from assistive technology, so the label alone names the button.
 
 \`\`\`tsx
 import { Button } from '@dy/react';
 
-<Button intent="brand" emphasis="primary" size="m" onClick={handleSave}>
+<Button intent="brand" variant="filled" size="m" onClick={handleSave}>
   Save
 </Button>;
 
@@ -178,7 +182,7 @@ export default meta;
 type Story = StoryObj<typeof Button>;
 
 /**
- * The button in its bare minimum use and default state: `brand`, `primary` and
+ * The button in its bare minimum use and default state: `brand`, `filled` and
  * `m`, with a label and nothing else. It renders one native `<button>` of type
  * `button`, whose only child is the label's `<span>`.
  */
@@ -196,7 +200,7 @@ export const Default: Story = {
 };
 
 /**
- * Every intent at `primary` emphasis. Each one renders its own fill.
+ * Every intent at the `filled` variant. Each one renders its own fill.
  */
 export const Intents: Story = {
   render: (args) => (
@@ -221,16 +225,16 @@ export const Intents: Story = {
 };
 
 /**
- * Every emphasis at `brand` intent. Primary is a solid fill, secondary adds a
- * visible border, and tertiary has no fill at rest. All three keep a border, and
- * where Figma has none, it's transparent.
+ * Every variant at `brand` intent. Filled is a solid fill, outlined has a
+ * visible border and no fill at rest, and ghost has neither. All three keep a
+ * border, and where Figma has none, it's transparent.
  */
-export const Emphases: Story = {
+export const Variants: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
-      {EMPHASES.map((emphasis) => (
-        <Button key={emphasis} {...args} emphasis={emphasis}>
-          {emphasis}
+      {BUTTON_VARIANTS.map((variant) => (
+        <Button key={variant} {...args} variant={variant}>
+          {variant}
         </Button>
       ))}
     </div>
@@ -251,7 +255,10 @@ export const Emphases: Story = {
     const readBorderColor = (name: string) =>
       readButtonStyle({ cssProperty: 'border-block-start-color', name });
 
-    for (const name of EMPHASES) {
+    const readFill = (name: string) =>
+      readButtonStyle({ cssProperty: 'background-color', name });
+
+    for (const name of BUTTON_VARIANTS) {
       await expect(
         readButtonStyle({ cssProperty: 'border-block-start-style', name }),
       ).toBe('solid');
@@ -259,17 +266,19 @@ export const Emphases: Story = {
         readButtonStyle({ cssProperty: 'border-block-start-width', name }),
       ).not.toBe('0px');
     }
-    await expect(readBorderColor('primary')).toBe(TRANSPARENT);
-    await expect(readBorderColor('secondary')).not.toBe(TRANSPARENT);
-    await expect(readBorderColor('tertiary')).toBe(TRANSPARENT);
-    await expect(
-      readButtonStyle({ cssProperty: 'background-color', name: 'tertiary' }),
-    ).toBe(TRANSPARENT);
+    await expect(readBorderColor('filled')).toBe(TRANSPARENT);
+    await expect(readBorderColor('outlined')).not.toBe(TRANSPARENT);
+    await expect(readBorderColor('ghost')).toBe(TRANSPARENT);
+    await expect(readFill('filled')).not.toBe(TRANSPARENT);
+    await expect(readFill('outlined')).toBe(TRANSPARENT);
+    await expect(readFill('ghost')).toBe(TRANSPARENT);
   },
 };
 
 /**
- * Every size, each taller than the one below it.
+ * Every size, at the block size its minimum height, its label line and its
+ * padding and border give: `s` 39px, `m` 44px and `l` 56px. The label's line
+ * height is 1.5 times its font size.
  */
 export const Sizes: Story = {
   render: (args) => (
@@ -288,11 +297,32 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const readHeight = (name: string) =>
-      canvas.getByRole('button', { name }).offsetHeight;
+    const BLOCK_SIZES = {
+      l: 56,
+      m: 44,
+      s: 39,
+    } satisfies Record<(typeof BUTTON_SIZES)[number], number>;
 
-    await expect(readHeight('l')).toBeGreaterThan(readHeight('m'));
-    await expect(readHeight('m')).toBeGreaterThan(readHeight('s'));
+    for (const size of BUTTON_SIZES) {
+      const button = canvas.getByRole('button', { name: size });
+      const label = button.querySelector('span');
+      if (!label) {
+        throw new Error('Expected the label to render.');
+      }
+      const fontSize = Number.parseFloat(
+        readStyle({ cssProperty: 'font-size', element: label }),
+      );
+
+      await expect(button.getBoundingClientRect().height).toBeCloseTo(
+        BLOCK_SIZES[size],
+        0,
+      );
+      await expect(
+        Number.parseFloat(
+          readStyle({ cssProperty: 'line-height', element: label }),
+        ),
+      ).toBeCloseTo(fontSize * 1.5, 1);
+    }
   },
 };
 
@@ -553,10 +583,10 @@ export const IconWithLongLabel: Story = {
 /**
  * The icon follows the button's text color in every state: at rest, on hover
  * and press, when disabled, and when disabled in forced-colors mode. It uses
- * `secondary` emphasis, whose text color changes on hover and press.
+ * the `outlined` variant, whose text color changes on hover and press.
  */
 export const IconStates: Story = {
-  args: { emphasis: 'secondary', iconLeading: DownloadIcon },
+  args: { iconLeading: DownloadIcon, variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button {...args} data-icon-state="enabled">
@@ -619,13 +649,15 @@ export const IconStates: Story = {
 };
 
 /**
- * While disabled, a press never reaches the consumer's pointer and mouse down
- * and up handlers, but focus on click stays native, and move and enter handlers
- * still fire, so a tooltip can explain why the button is unavailable. An
- * enabled button calls every handler.
+ * While disabled, a press never reaches the consumer's click capture, double
+ * click, or pointer and mouse down and up handlers, but focus on click stays
+ * native, and move and enter handlers still fire, so a tooltip can explain why
+ * the button is unavailable. An enabled button calls every handler once.
  */
 export const DisabledPointerHandlers: Story = {
   args: {
+    onClickCapture: fn(),
+    onDoubleClick: fn(),
     onMouseDown: fn(),
     onMouseMove: fn(),
     onMouseUp: fn(),
@@ -643,33 +675,40 @@ export const DisabledPointerHandlers: Story = {
   ),
   play: async ({ args, canvas, step }) => {
     const pressHandlers = [
+      args.onClickCapture,
       args.onMouseDown,
       args.onMouseUp,
       args.onPointerDown,
       args.onPointerUp,
     ];
 
-    await step('A disabled press skips down and up handlers', async () => {
+    await step('A disabled press skips the guarded handlers', async () => {
       const button = canvas.getByRole('button', { name: 'Disabled' });
       await userEvent.hover(button);
       await userEvent.click(button);
+      await userEvent.dblClick(button);
 
       await expect(button).toHaveFocus();
       for (const handler of pressHandlers) {
         await expect(handler).not.toHaveBeenCalled();
       }
+      await expect(args.onDoubleClick).not.toHaveBeenCalled();
       await expect(args.onPointerEnter).toHaveBeenCalled();
       await expect(args.onMouseMove).toHaveBeenCalled();
       await expect(args.onClick).not.toHaveBeenCalled();
     });
 
-    await step('An enabled press calls them', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Enabled' }));
+    await step('An enabled press calls each once', async () => {
+      const button = canvas.getByRole('button', { name: 'Enabled' });
+      await userEvent.click(button);
 
       for (const handler of pressHandlers) {
         await expect(handler).toHaveBeenCalledOnce();
       }
       await expect(args.onClick).toHaveBeenCalledOnce();
+
+      await userEvent.dblClick(button);
+      await expect(args.onDoubleClick).toHaveBeenCalledOnce();
     });
   },
 };
@@ -945,20 +984,20 @@ export const StatePrecedence: Story = {
 
 /**
  * In forced-colors mode, a disabled button uses `GrayText` for its text and border
- * and `Canvas` for its surface. An enabled button of each emphasis relies on the
+ * and `Canvas` for its surface. An enabled button of each variant relies on the
  * browser's defaults, and keeps its border and its focus outline.
  */
 export const ForcedColors: Story = {
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
-      {EMPHASES.map((emphasis) => (
-        <Button key={emphasis} {...args} emphasis={emphasis}>
-          {emphasis}
+      {BUTTON_VARIANTS.map((variant) => (
+        <Button key={variant} {...args} variant={variant}>
+          {variant}
         </Button>
       ))}
-      {EMPHASES.map((emphasis) => (
-        <Button key={emphasis} {...args} emphasis={emphasis} isDisabled>
-          {`disabled ${emphasis}`}
+      {BUTTON_VARIANTS.map((variant) => (
+        <Button key={variant} {...args} isDisabled variant={variant}>
+          {`disabled ${variant}`}
         </Button>
       ))}
     </div>
@@ -980,10 +1019,10 @@ export const ForcedColors: Story = {
       reducedMotion: 'reduce',
     });
     try {
-      for (const emphasis of EMPHASES) {
-        await step(`Disabled ${emphasis} uses system colors`, async () => {
+      for (const variant of BUTTON_VARIANTS) {
+        await step(`Disabled ${variant} uses system colors`, async () => {
           const element = canvas.getByRole('button', {
-            name: `disabled ${emphasis}`,
+            name: `disabled ${variant}`,
           });
           const readButtonStyle = (cssProperty: string) =>
             readStyle({ cssProperty, element });
@@ -997,8 +1036,8 @@ export const ForcedColors: Story = {
           );
         });
 
-        await step(`Enabled ${emphasis} keeps its boundary`, async () => {
-          const element = canvas.getByRole('button', { name: emphasis });
+        await step(`Enabled ${variant} keeps its boundary`, async () => {
+          const element = canvas.getByRole('button', { name: variant });
           const readButtonStyle = (cssProperty: string) =>
             readStyle({ cssProperty, element });
 
@@ -1014,11 +1053,11 @@ export const ForcedColors: Story = {
         });
       }
 
-      // The enabled buttons render first, in EMPHASES order, so each Tab
+      // The enabled buttons render first, in BUTTON_VARIANTS order, so each Tab
       // reaches the next one.
-      for (const emphasis of EMPHASES) {
-        await step(`Focus on ${emphasis} keeps its outline`, async () => {
-          const element = canvas.getByRole('button', { name: emphasis });
+      for (const variant of BUTTON_VARIANTS) {
+        await step(`Focus on ${variant} keeps its outline`, async () => {
+          const element = canvas.getByRole('button', { name: variant });
           const readButtonStyle = (cssProperty: string) =>
             readStyle({ cssProperty, element });
 
@@ -1084,11 +1123,6 @@ export const Conformance: Story = {
             key={key}
             {...args}
             data-conformance={key}
-            emphasis={getConformanceAxis({
-              axes,
-              name: 'emphasis',
-              options: EMPHASES,
-            })}
             intent={getConformanceAxis({
               axes,
               name: 'intent',
@@ -1099,6 +1133,11 @@ export const Conformance: Story = {
               axes,
               name: 'size',
               options: BUTTON_SIZES,
+            })}
+            variant={getConformanceAxis({
+              axes,
+              name: 'variant',
+              options: BUTTON_VARIANTS,
             })}
           >
             {key}
