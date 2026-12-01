@@ -10,6 +10,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/anchor/anchor.facts.json';
@@ -443,21 +444,6 @@ export const LongLabel: Story = {
 };
 
 /**
- * Reads a token's length in pixels, as the browser resolves it.
- *
- * @param token - The custom property, such as `--dy-space-xs`.
- * @returns Its resolved inline size.
- */
-function readTokenLength(token: string): number {
-  const probe = document.createElement('div');
-  probe.style.inlineSize = `var(${token})`;
-  document.body.append(probe);
-  const length = probe.getBoundingClientRect().width;
-  probe.remove();
-  return length;
-}
-
-/**
  * The default form with a leading and a trailing icon. Each Icon sits in an
  * `aria-hidden` slot that lays out as `display: contents`, so the Icon itself is
  * the flex item, `--dy-space-xs` from the label. The Icon is decorative, takes
@@ -475,9 +461,15 @@ export const Icons: Story = {
       </Anchor>
     </div>
   ),
-  play: async ({ canvas, step }) => {
-    const gap = readTokenLength('--dy-space-xs');
-    const iconSize = readTokenLength('--dy-size-icon-l');
+  play: async ({ canvas, canvasElement, step }) => {
+    const gap = measureToken({
+      container: canvasElement,
+      token: '--dy-space-xs',
+    });
+    const iconSize = measureToken({
+      container: canvasElement,
+      token: '--dy-size-icon-l',
+    });
 
     for (const [name, isLeading] of [
       ['Download the report', true],
@@ -543,7 +535,7 @@ export const IconSizes: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const expectedTokens = {
       l: '--dy-size-icon-l',
       m: '--dy-size-icon-l',
@@ -559,7 +551,7 @@ export const IconSizes: Story = {
       }
 
       await expect(icon.getBoundingClientRect().width).toBeCloseTo(
-        readTokenLength(expectedTokens[size]),
+        measureToken({ container: canvasElement, token: expectedTokens[size] }),
         1,
       );
     }
@@ -631,14 +623,17 @@ export const InlineIcons: Story = {
       .
     </p>
   ),
-  play: async ({ canvas, step }) => {
+  play: async ({ canvas, canvasElement, step }) => {
     const fontSize = Number.parseFloat(
       readStyle({
         cssProperty: 'font-size',
         element: canvas.getByTestId('prose'),
       }),
     );
-    const gap = readTokenLength('--dy-space-2xs');
+    const gap = measureToken({
+      container: canvasElement,
+      token: '--dy-space-2xs',
+    });
 
     for (const [name, isLeading] of [
       ['the report', true],
