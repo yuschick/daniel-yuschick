@@ -10,6 +10,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  measureBlockSize,
   measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
@@ -329,8 +330,10 @@ export const Variants: Story = {
 
 /**
  * Every size, at the block size its minimum height, its label line and its
- * padding and border give: `s` 39px, `m` 44px and `l` 56px, each at least
- * 24px tall. The label's line height is 1.5 times its font size (D29, D35).
+ * padding and border give, growing from `s` to `l`, each at least 24px tall.
+ * At 1440px that's `s` 39px, `m` 44px and `l` 56px; label sizes are fluid, so
+ * `s` and `l` shift by a pixel or two across viewports. The label's line height
+ * is 1.5 times its font size (D29, D35).
  */
 export const Sizes: Story = {
   render: ({ href, onClick }) => (
@@ -349,11 +352,7 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const BLOCK_SIZES = {
-      l: 56,
-      m: 44,
-      s: 39,
-    } satisfies Record<(typeof ANCHOR_SIZES)[number], number>;
+    const heights = new Map<string, number>();
 
     for (const size of ANCHOR_SIZES) {
       const anchor = canvas.getByRole('link', { name: size });
@@ -365,16 +364,21 @@ export const Sizes: Story = {
         readStyle({ cssProperty: 'font-size', element: label }),
       );
 
-      await expect(anchor.getBoundingClientRect().height).toBeCloseTo(
-        BLOCK_SIZES[size],
+      const { height } = anchor.getBoundingClientRect();
+      await expect(height).toBeCloseTo(
+        measureBlockSize({ content: label, element: anchor }),
         0,
       );
+      await expect(height).toBeGreaterThanOrEqual(24);
+      heights.set(size, height);
       await expect(
         Number.parseFloat(
           readStyle({ cssProperty: 'line-height', element: label }),
         ),
       ).toBeCloseTo(fontSize * 1.5, 1);
     }
+    await expect(heights.get('s')).toBeLessThan(heights.get('m') ?? 0);
+    await expect(heights.get('m')).toBeLessThan(heights.get('l') ?? 0);
   },
 };
 
