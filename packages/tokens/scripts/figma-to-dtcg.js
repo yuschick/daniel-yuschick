@@ -33,7 +33,7 @@ const FONT_WEIGHTS = new Map([
 ]);
 
 const DIMENSION_NAME =
-  /\/(border-radius|border-width|corner-radius|size|space|spacing)\//;
+  /\/(border-radius|border-width|corner-radius|size|space|spacing|viewport)\//;
 
 /**
  * @typedef {{ alias: string } | string | number | boolean} FigmaValue

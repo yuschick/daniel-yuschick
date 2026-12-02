@@ -227,6 +227,21 @@ describe('toDtcgType', () => {
     );
   });
 
+  it('maps the fluid range and compact ends to dimensions', () => {
+    assert.equal(
+      typeOf({ name: 'dy/viewport/compact', type: 'FLOAT' }),
+      'dimension',
+    );
+    assert.equal(
+      typeOf({ name: 'dy/compact/font/size/display/xl', type: 'FLOAT' }),
+      'dimension',
+    );
+    assert.equal(
+      typeOf({ name: 'dy/compact/space/layout/page-inline', type: 'FLOAT' }),
+      'dimension',
+    );
+  });
+
   it('refuses a FLOAT it has no mapping for', () => {
     assert.throws(
       () => typeOf({ name: 'dy/font/word-spacing/000', type: 'FLOAT' }),

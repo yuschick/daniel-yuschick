@@ -23,7 +23,40 @@ export const VALUE_OVERRIDES = new Map([
 export const PX_DIMENSION = /^dy-border-width-/;
 
 /** Source files that resolve references but never ship to CSS. */
-export const HIDDEN_FILE = /^(primitives|theme\.[^.]+)\.json$/;
+export const HIDDEN_FILE = /^(primitives|compact|theme\.[^.]+)\.json$/;
+
+/**
+ * Fluid tokens. Figma's "Portfolio Compact" collection holds the 390px value of
+ * each fluid token as `dy/compact/<path>`; the usual collections hold the
+ * 1440px value at `<path>`. The build pairs the two into one clamp() under the
+ * usual name, so components never see either endpoint.
+ */
+export const COMPACT_PREFIX = 'dy-compact-';
+
+/** Foundation tokens holding the fluid range. Build-only, never shipped. */
+export const FLUID_RANGE = {
+  compact: 'dy-viewport-compact',
+  wide: 'dy-viewport-wide',
+};
+
+/** Tokens the build reads but never ships, wherever they live. */
+export const BUILD_ONLY_TOKEN = /^dy-viewport-/;
+
+/** The viewport unit fluid values scale with: the logical inline size. */
+export const FLUID_UNIT = 'vi';
+
+/** Fluid tokens whose range must stay zoom-safe (WCAG 1.4.4). */
+export const FLUID_FONT_SIZE = /^dy-font-size-/;
+
+/**
+ * The largest end of a fluid font size may be at most 2.5 times its smallest.
+ * At 500% zoom the smallest end grows 5×, and WCAG 1.4.4 needs 2× the largest,
+ * so 5 × min ≥ 2 × max. The same limit and reasoning as Daniel Yuschick's
+ * `defensive-css/no-unsafe-clamp-font-size` Stylelint rule, which can't see
+ * through var() to check these tokens itself. Research:
+ * https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/
+ */
+export const MAX_FLUID_FONT_RATIO = 2.5;
 
 /** Source files holding theme- and mode-dependent color. */
 export const COLOR_FILE = /^color\.[^.]+\.json$/;

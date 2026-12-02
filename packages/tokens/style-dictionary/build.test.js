@@ -47,6 +47,8 @@ const primitives = collection({
       type: 'FLOAT',
       value: 0.019999999552965164,
     }),
+    variable({ name: 'dy/spacing/300', type: 'FLOAT', value: 24 }),
+    variable({ name: 'dy/spacing/600', type: 'FLOAT', value: 48 }),
   ],
 });
 const [
@@ -59,6 +61,8 @@ const [
   family,
   lineHeight150,
   letterSpacing002,
+  spacing300,
+  spacing600,
 ] = primitives.variables;
 /** @param {ReturnType<typeof variable> | undefined} target */
 const alias = (target) => ({ alias: target?.id ?? '' });
@@ -129,6 +133,11 @@ const exportedCollections = [
     name: 'Portfolio Space',
     variables: [
       variable({ name: 'dy/space/m', type: 'FLOAT', value: alias(spacing200) }),
+      variable({
+        name: 'dy/space/layout/page-inline',
+        type: 'FLOAT',
+        value: alias(spacing600),
+      }),
     ],
   }),
   collection({
@@ -165,6 +174,18 @@ const exportedCollections = [
     name: 'Portfolio Foundation',
     variables: [
       variable({ name: 'dy/border-width/focus', type: 'FLOAT', value: 2 }),
+      variable({ name: 'dy/viewport/compact', type: 'FLOAT', value: 390 }),
+      variable({ name: 'dy/viewport/wide', type: 'FLOAT', value: 1440 }),
+    ],
+  }),
+  collection({
+    name: 'Portfolio Compact',
+    variables: [
+      variable({
+        name: 'dy/compact/space/layout/page-inline',
+        type: 'FLOAT',
+        value: alias(spacing300),
+      }),
     ],
   }),
 ];
@@ -236,6 +257,7 @@ describe('buildTokens', () => {
   it('never ships primitive or theme-role tokens', () => {
     assert.doesNotMatch(css, /--dy-color-(rhubarb|gray|white|primary|neutral)/);
     assert.doesNotMatch(css, /--dy-(spacing|corner-radius)-/);
+    assert.doesNotMatch(css, /--dy-(compact|viewport)-/);
     assert.doesNotMatch(
       css,
       /--dy-font-(family-default|line-height-150|letter-spacing-002)/,
@@ -248,7 +270,7 @@ describe('buildTokens', () => {
     );
     assert.equal(manifest.defaultTheme, 'rhubarb');
     assert.deepEqual(manifest.modes, ['light']);
-    assert.equal(Object.keys(manifest.tokens).length, 10);
+    assert.equal(Object.keys(manifest.tokens).length, 11);
   });
 
   it('documents descriptions, and color values per mode', async () => {
@@ -265,6 +287,29 @@ describe('buildTokens', () => {
       type: 'dimension',
       value: '1rem',
     });
+  });
+
+  it('pairs a compact token with its wide twin as one fluid clamp()', () => {
+    assert.match(
+      css,
+      /--dy-space-layout-page-inline: clamp\(1\.5rem, 0\.9429rem \+ 2\.2857vi, 3rem\);/,
+    );
+  });
+
+  it('documents fluid ends and the range they scale across', async () => {
+    const { tokens, fluidRange } = JSON.parse(
+      await readFile(join(workDir, 'dist/manifest.json'), 'utf8'),
+    );
+    assert.deepEqual(fluidRange, {
+      compact: '24.375rem',
+      wide: '90rem',
+      unit: 'vi',
+    });
+    assert.deepEqual(tokens['dy-space-layout-page-inline'].fluid, {
+      compact: '1.5rem',
+      wide: '3rem',
+    });
+    assert.equal(tokens['dy-space-m'].fluid, undefined);
   });
 
   it('documents every contrast pair with its ratio per mode, rounded down', async () => {
