@@ -658,9 +658,14 @@ export const Reflow: Story = {
             container.getBoundingClientRect().right,
           );
         }
-        await expect(
-          canvas.getByTestId(`long-${size}`).getClientRects().length,
-        ).toBeGreaterThan(0);
+        // A block box has one client rect, so wrapping shows in its height.
+        const title = canvas.getByTestId(`long-${size}`);
+        const lineHeight = Number.parseFloat(
+          readStyle({ cssProperty: 'line-height', element: title }),
+        );
+        await expect(title.getBoundingClientRect().height).toBeGreaterThan(
+          lineHeight * 1.5,
+        );
       }
     } finally {
       textSpacing.remove();
