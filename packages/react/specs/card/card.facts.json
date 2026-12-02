@@ -1,0 +1,474 @@
+{
+  "hash": "80114839",
+  "payload": {
+    "source": { "id": "349:7852", "name": "Card", "type": "COMPONENT_SET" },
+    "description": "Surface container for one self-contained piece of content. Compound: Card · Card.Media (optional) · Card.Title · Card.Content · Card.Actions (all three required). Every part renders a div, and Card has no as prop. Semantics come from the content (a Heading inside Card.Title) and from the parent, such as a list.\nLAYOUT: CSS grid areas in a fixed order — media, title, content, actions (no eyebrow ever sits above media). Media and Title hug; Content is the fill area (1fr), which pins Actions to the bottom so cards in a row line up. Areas are separated by gap only (space/m); never padding or margin between areas.\nPADDING (edge only): without Media the root has padding space/xl. With Media the root has space/xs (the media inset) and Title, Content and Actions add space/l on the inline sides, Actions also on the block end, so content sits 32px from the edge either way.\nCARD OWNS: surface/sunken background, border/subtle 1px border, border-radius/rounded-container, the grid and gap. It never styles its content: headings, text, links and buttons come from the app (Heading, Typography, Stack, Anchor, Button).\nPARTS: Card.Media (a wrapper for an img, picture or video; objectFit cover | contain, default cover; aspectRatio, default 16 / 9; inset space/xs; concentric radius max(outer − border − inset, outer ÷ 2) = 8px). Card.Title (eyebrow, heading, subtitle). Card.Content (body). Card.Actions (links and buttons only).\nFIGMA: variant media (false | true). Slots Title, Content, Actions (and Media) hold primitives; slot order is fixed and matches the grid.\nCODE GENERATION NOTES: ONE Card with sub-components in their own files (RX-08); validate children at runtime (Title, Content and Actions required, Media optional, fixed order). Not a Card: lists of rows (Recently → List) and the event ticket (EventTicket pattern).",
+    "properties": {
+      "Title#349:9": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "Content#349:10": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "Actions#349:11": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "Media#349:12": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "media": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": ["false", "true"]
+      }
+    },
+    "axes": ["media"],
+    "variantCount": 2,
+    "coverage": {
+      "walked": 22,
+      "summarized": 22,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "media=false",
+        "type": "COMPONENT",
+        "visibleInVariants": 2,
+        "facts": [
+          { "field": "width", "value": "raw:400" },
+          { "field": "height", "value": "raw:420" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          {
+            "field": "paddingTop",
+            "dependsOn": ["media"],
+            "values": {
+              "false": "token:dy/space/xl",
+              "true": "token:dy/space/xs"
+            }
+          },
+          {
+            "field": "paddingRight",
+            "dependsOn": ["media"],
+            "values": {
+              "false": "token:dy/space/xl",
+              "true": "token:dy/space/xs"
+            }
+          },
+          {
+            "field": "paddingBottom",
+            "dependsOn": ["media"],
+            "values": {
+              "false": "token:dy/space/xl",
+              "true": "token:dy/space/xs"
+            }
+          },
+          {
+            "field": "paddingLeft",
+            "dependsOn": ["media"],
+            "values": {
+              "false": "token:dy/space/xl",
+              "true": "token:dy/space/xs"
+            }
+          },
+          { "field": "itemSpacing", "value": "token:dy/space/m" },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          { "field": "fill", "value": "token:dy/color/surface/sunken" },
+          { "field": "stroke", "value": "token:dy/color/border/subtle" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/default" }
+        ]
+      },
+      {
+        "path": "root/0:Title",
+        "name": "Title",
+        "type": "SLOT",
+        "references": { "slotContentId": "Title#349:9" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Title/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:24" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Title/0:Placeholder/0:Title",
+        "name": "Title",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": { "slotContentId": "Content#349:10" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/1:Content/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:60" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content/0:Placeholder/0:Content",
+        "name": "Content",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Actions",
+        "name": "Actions",
+        "type": "SLOT",
+        "references": { "slotContentId": "Actions#349:11" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/2:Actions/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:24" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Actions/0:Placeholder/0:Actions",
+        "name": "Actions",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Media",
+        "name": "Media",
+        "type": "SLOT",
+        "references": { "slotContentId": "Media#349:12" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Media/0:Image",
+        "name": "Image",
+        "type": "RECTANGLE",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:200" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Title",
+        "name": "Title",
+        "type": "SLOT",
+        "references": { "slotContentId": "Title#349:9" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "token:dy/space/l" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "token:dy/space/l" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/1:Title/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:24" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Title/0:Placeholder/0:Title",
+        "name": "Title",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": { "slotContentId": "Content#349:10" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "token:dy/space/l" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "token:dy/space/l" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:60" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Placeholder/0:Content",
+        "name": "Content",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Actions",
+        "name": "Actions",
+        "type": "SLOT",
+        "references": { "slotContentId": "Actions#349:11" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "token:dy/space/l" },
+          { "field": "paddingBottom", "value": "token:dy/space/l" },
+          { "field": "paddingLeft", "value": "token:dy/space/l" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/3:Actions/0:Placeholder",
+        "name": "Placeholder",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "height", "value": "raw:24" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/xs" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/xs" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Actions/0:Placeholder/0:Actions",
+        "name": "Actions",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
+          { "field": "fontStyle", "value": "raw:Regular" },
+          { "field": "fontSize", "value": "raw:12" },
+          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
