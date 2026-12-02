@@ -545,6 +545,41 @@
       "foreground": "dy-color-surface-action-strong-active",
       "background": "dy-color-surface-brand",
       "minimum": 3
+    },
+    {
+      "foreground": "dy-color-text-default",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-default",
+      "background": "dy-color-surface-overlay",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-default",
+      "background": "dy-color-surface-brand",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-strong",
+      "background": "dy-color-surface-brand",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-subtle",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-subtle",
+      "background": "dy-color-surface-overlay",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-subtle",
+      "background": "dy-color-surface-brand",
+      "minimum": 4.5
     }
   ]
 }
