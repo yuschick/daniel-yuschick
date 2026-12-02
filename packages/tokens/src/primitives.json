@@ -1110,32 +1110,32 @@
         }
       },
       "weight": {
-        "bold": {
-          "$type": "fontWeight",
-          "$value": 700,
-          "$extensions": {
-            "com.figma": { "scopes": [], "variableId": "VariableID:107:470" }
-          }
-        },
-        "light": {
+        "300": {
           "$type": "fontWeight",
           "$value": 300,
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:107:483" }
           }
         },
-        "regular": {
+        "400": {
           "$type": "fontWeight",
           "$value": 400,
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:107:462" }
           }
         },
-        "semi-bold": {
+        "600": {
           "$type": "fontWeight",
           "$value": 600,
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:107:466" }
+          }
+        },
+        "700": {
+          "$type": "fontWeight",
+          "$value": 700,
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:107:470" }
           }
         }
       }

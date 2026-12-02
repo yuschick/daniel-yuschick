@@ -3,7 +3,7 @@
   "collections": {
     "VariableCollectionId:112:407": {
       "name": "Portfolio Color",
-      "fingerprint": "c04b77d9",
+      "fingerprint": "e5ca3f45",
       "files": ["color.dark.json"]
     },
     "VariableCollectionId:389:1970": {
@@ -18,7 +18,7 @@
     },
     "VariableCollectionId:107:440": {
       "name": "Portfolio Primitives",
-      "fingerprint": "92941072",
+      "fingerprint": "cc6ecb6d",
       "files": ["primitives.json"]
     },
     "VariableCollectionId:114:414": {
@@ -38,7 +38,7 @@
     },
     "VariableCollectionId:114:419": {
       "name": "Portfolio Typography",
-      "fingerprint": "23d386e5",
+      "fingerprint": "26d46f1d",
       "files": ["typography.json"]
     }
   }
