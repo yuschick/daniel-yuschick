@@ -1,5 +1,5 @@
 {
-  "hash": "7e61f25d",
+  "hash": "e3722b6a",
   "payload": {
     "source": { "id": "344:7937", "name": "Heading", "type": "COMPONENT_SET" },
     "description": "Headings for the system, built on the display/* text styles. Renders &lt;h1&gt;–&lt;h6&gt;.\nPROPS: as (h1–h6, REQUIRED in code, not a Figma property: semantics are chosen by document outline and never by size) · size (xs | s | m | l | xl; default m) → display/{size} text style · intent (strong | neutral; default strong) → text/strong, text/default.\nPILLAR ISOLATION (PROP-01): level is semantics, size is style. An h2 can be display/m or display/xs; pick the level from the outline and the size from the design. Instances on pages carry their level as an annotation.\nUSAGE: Hero name (h1, xl) · section titles (h2, m) · card, feature and list titles (h3, xs or s). display/l and xl are statement sizes; a statement figure that is not a heading (the ticket date) stays Text-less styled text until a decision is made.\nACCESSIBILITY: Keep one h1 per page and never skip a level. Uppercase comes only from text-transform (display/m–xl).\nCODE GENERATION NOTES: ONE Heading component; never emit a component per level or size.",
@@ -70,7 +70,7 @@
             }
           },
           { "field": "fontFamily", "value": "token:dy/font/family/heading" },
-          { "field": "fontStyle", "value": "token:dy/font/weight/heading" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/bold" },
           {
             "field": "fontSize",
             "dependsOn": ["size"],

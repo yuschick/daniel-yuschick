@@ -51,7 +51,7 @@ Each layer beats the ones before it, whatever the specificity, and unlayered CSS
 1. **`box-sizing: border-box`, no margin or padding**, on every element and pseudo-element. Spacing comes only from tokens a component sets on purpose. This includes padding, so native controls, fieldsets, dialogs and lists start at zero and get their spacing from their component.
 2. **No iOS text inflation.** `text-size-adjust: none` stops Safari enlarging text in landscape. Pinch-zoom still works.
 3. **Keyword sizes can transition.** `interpolate-size: allow-keywords` lets `block-size` animate to `auto`, only when the user allows motion (CSS-03).
-4. **Body type from tokens.** `font` uses `--dy-font-weight-body`, `--dy-font-size-body-m`, `--dy-font-line-height-default` and `--dy-font-family-body`, so every element inherits the system's font.
+4. **Body type from tokens.** `font` uses `--dy-font-weight-regular`, `--dy-font-size-body-m`, `--dy-font-line-height-default` and `--dy-font-family-body`, so every element inherits the system's font.
 5. **Font smoothing** on macOS.
 6. **Media** (`img`, `picture`, `video`, `canvas`, `svg`) is block-level and never wider than its container.
 7. **Form controls inherit** `font`, `color` and `letter-spacing` instead of using the browser's own.

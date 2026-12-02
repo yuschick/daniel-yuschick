@@ -1,7 +1,7 @@
 ---
 component: Heading
 figmaNode: 344:7937
-factsHash: 7e61f25d
+factsHash: e3722b6a
 ---
 
 # Heading
@@ -46,7 +46,7 @@ In the props table (FS-07), `as`'s Type is `HeadingElement` with `HEADING_ELEMEN
 | Label | fill       | strong  | `--dy-color-text-strong`    | figma  |
 | Label | fill       | neutral | `--dy-color-text-default`   | figma  |
 | Label | fontFamily | all     | `--dy-font-family-heading`  | figma  |
-| Label | fontStyle  | all     | `--dy-font-weight-heading`  | figma  |
+| Label | fontStyle  | all     | `--dy-font-weight-bold`     | figma  |
 | Label | fontSize   | m       | `--dy-font-size-display-m`  | figma  |
 | Label | fontSize   | xs      | `--dy-font-size-display-xs` | figma  |
 | Label | fontSize   | s       | `--dy-font-size-display-s`  | figma  |

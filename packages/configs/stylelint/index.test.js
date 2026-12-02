@@ -50,7 +50,7 @@ describe('shorthands (CSS-14)', () => {
   it('accepts font longhands the shorthand cannot express alone', async () => {
     assert.deepEqual(
       await lint(
-        'font-weight: var(--dy-font-weight-strong);\n line-height: var(--dy-font-line-height-tight);',
+        'font-weight: var(--dy-font-weight-semi-bold);\n line-height: var(--dy-font-line-height-tight);',
       ),
       [],
     );
@@ -61,7 +61,7 @@ describe('shorthands (CSS-14)', () => {
       await lint(
         [
           'border: var(--dy-border-width-default) solid var(--box-color-border);',
-          'font: var(--dy-font-weight-strong) var(--box-font-size) / var(--dy-font-line-height-tight) var(--dy-font-family-body);',
+          'font: var(--dy-font-weight-semi-bold) var(--box-font-size) / var(--dy-font-line-height-tight) var(--dy-font-family-body);',
           'outline: var(--dy-border-width-focus) var(--box-outline-style) var(--dy-color-border-focus);',
           'padding: var(--dy-space-xs) var(--box-space-padding-inline);',
           'transition: color var(--dy-motion-duration-fast) var(--dy-motion-easing-standard);',

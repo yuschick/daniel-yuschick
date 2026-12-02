@@ -130,7 +130,7 @@
       --anchor-border-radius: var(--dy-border-radius-rounded);
       --anchor-display: inline-flex;
       /* The line height of Figma's body strong text styles (D29). */
-      --anchor-font: var(--dy-font-weight-strong) var(--anchor-font-size) /
+      --anchor-font: var(--dy-font-weight-semi-bold) var(--anchor-font-size) /
         var(--dy-font-line-height-default) var(--dy-font-family-body);
       /* The Icon itself is the flex item, so column-gap spaces it (D25). */
       --anchor-icon-display: contents;

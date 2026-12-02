@@ -16,7 +16,7 @@
 
     /* The name, in the full lockup. */
     & > span {
-      font: var(--dy-font-weight-heading) var(--logo-font-size) /
+      font: var(--dy-font-weight-bold) var(--logo-font-size) /
         var(--dy-font-line-height-none) var(--dy-font-family-heading);
       text-transform: uppercase;
       white-space: nowrap;

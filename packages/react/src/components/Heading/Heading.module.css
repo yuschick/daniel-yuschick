@@ -2,7 +2,7 @@
   .heading {
     color: var(--heading-color-text);
     display: block;
-    font: var(--dy-font-weight-heading) var(--heading-font-size) /
+    font: var(--dy-font-weight-bold) var(--heading-font-size) /
       var(--heading-font-line-height) var(--dy-font-family-heading);
     letter-spacing: calc(var(--heading-font-letter-spacing) * 1em);
     overflow-wrap: break-word;

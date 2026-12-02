@@ -1,7 +1,7 @@
 ---
 component: Logo
 figmaNode: 203:990
-factsHash: aa03234a
+factsHash: b71f3dad
 ---
 
 # Logo
@@ -50,7 +50,7 @@ In the props table (FS-07), `lockup`'s Type is `Lockup` with `LOCKUPS` as its op
 | Logo Initials   | fill        | all                | `none`                      | figma  |
 | Daniel Yuschick | fill        | all                | `--dy-color-text-strong`    | figma  |
 | Daniel Yuschick | fontFamily  | all                | `--dy-font-family-heading`  | figma  |
-| Daniel Yuschick | fontStyle   | all                | `--dy-font-weight-heading`  | figma  |
+| Daniel Yuschick | fontStyle   | all                | `--dy-font-weight-bold`     | figma  |
 | Daniel Yuschick | fontSize    | m; s               | `--dy-font-size-wordmark-m` | figma  |
 | Daniel Yuschick | fontSize    | l                  | `--dy-font-size-wordmark-l` | figma  |
 
