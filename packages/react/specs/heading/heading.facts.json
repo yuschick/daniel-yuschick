@@ -1,0 +1,134 @@
+{
+  "hash": "7e61f25d",
+  "payload": {
+    "source": { "id": "344:7937", "name": "Heading", "type": "COMPONENT_SET" },
+    "description": "Headings for the system, built on the display/* text styles. Renders &lt;h1&gt;–&lt;h6&gt;.\nPROPS: as (h1–h6, REQUIRED in code, not a Figma property: semantics are chosen by document outline and never by size) · size (xs | s | m | l | xl; default m) → display/{size} text style · intent (strong | neutral; default strong) → text/strong, text/default.\nPILLAR ISOLATION (PROP-01): level is semantics, size is style. An h2 can be display/m or display/xs; pick the level from the outline and the size from the design. Instances on pages carry their level as an annotation.\nUSAGE: Hero name (h1, xl) · section titles (h2, m) · card, feature and list titles (h3, xs or s). display/l and xl are statement sizes; a statement figure that is not a heading (the ticket date) stays Text-less styled text until a decision is made.\nACCESSIBILITY: Keep one h1 per page and never skip a level. Uppercase comes only from text-transform (display/m–xl).\nCODE GENERATION NOTES: ONE Heading component; never emit a component per level or size.",
+    "properties": {
+      "children#344:53": { "type": "TEXT", "defaultValue": "How I can help" },
+      "size": {
+        "type": "VARIANT",
+        "defaultValue": "m",
+        "variantOptions": ["xs", "s", "m", "l", "xl"]
+      },
+      "intent": {
+        "type": "VARIANT",
+        "defaultValue": "strong",
+        "variantOptions": ["strong", "neutral"]
+      }
+    },
+    "axes": ["size", "intent"],
+    "variantCount": 10,
+    "coverage": {
+      "walked": 20,
+      "summarized": 20,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "size=m, intent=strong",
+        "type": "COMPONENT",
+        "visibleInVariants": 10,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "raw:360",
+              "xs": "raw:360",
+              "s": "raw:360",
+              "l": "raw:720",
+              "xl": "raw:720"
+            }
+          },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": { "characters": "children#344:53" },
+        "visibleInVariants": 10,
+        "facts": [
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "strong": "token:dy/color/text/strong",
+              "neutral": "token:dy/color/text/default"
+            }
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/heading" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/heading" },
+          {
+            "field": "fontSize",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/font/size/display/m",
+              "xs": "token:dy/font/size/display/xs",
+              "s": "token:dy/font/size/display/s",
+              "l": "token:dy/font/size/display/l",
+              "xl": "token:dy/font/size/display/xl"
+            }
+          },
+          {
+            "field": "lineHeight",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}",
+              "xs": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}",
+              "s": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}",
+              "l": "raw:{\"unit\":\"PERCENT\",\"value\":100}",
+              "xl": "raw:{\"unit\":\"PERCENT\",\"value\":100}"
+            }
+          },
+          {
+            "field": "letterSpacing",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "raw:{\"unit\":\"PERCENT\",\"value\":2}",
+              "xs": "raw:{\"unit\":\"PERCENT\",\"value\":0}",
+              "s": "raw:{\"unit\":\"PERCENT\",\"value\":0}",
+              "l": "raw:{\"unit\":\"PERCENT\",\"value\":2}",
+              "xl": "raw:{\"unit\":\"PERCENT\",\"value\":2}"
+            }
+          },
+          {
+            "field": "textCase",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "raw:UPPER",
+              "xs": "none",
+              "s": "none",
+              "l": "raw:UPPER",
+              "xl": "raw:UPPER"
+            }
+          },
+          {
+            "field": "textStyle",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "raw:display/m",
+              "xs": "raw:display/xs",
+              "s": "raw:display/s",
+              "l": "raw:display/l",
+              "xl": "raw:display/xl"
+            }
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
