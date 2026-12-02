@@ -90,7 +90,7 @@
           "l": {
             "$type": "dimension",
             "$value": "{dy.font.size.300}",
-            "$description": "Lead paragraphs: font size. → dy/font/size/300.",
+            "$description": "Lead paragraphs: font size. Fluid: 17px at 390px → 18px at 1440px (compact end: dy/compact/font/size/body/l). → dy/font/size/300.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -101,7 +101,7 @@
           "m": {
             "$type": "dimension",
             "$value": "{dy.font.size.200}",
-            "$description": "Default body text: font size. → dy/font/size/200.",
+            "$description": "Default body text: font size. Static at every viewport: the anchor the fluid sizes tighten around. → dy/font/size/200.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -112,7 +112,7 @@
           "s": {
             "$type": "dimension",
             "$value": "{dy.font.size.100}",
-            "$description": "Small body text, captions and helper text: font size. → dy/font/size/100.",
+            "$description": "Small body text, captions and helper text: font size. Fluid: 15px at 390px → 14px at 1440px (compact end: dy/compact/font/size/body/s). → dy/font/size/100.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -123,7 +123,7 @@
           "xl": {
             "$type": "dimension",
             "$value": "{dy.font.size.400}",
-            "$description": "Body xl, 20px: lead paragraphs. → dy/font/size/400.",
+            "$description": "Body xl, 20px: lead paragraphs. Fluid: 18px at 390px → 20px at 1440px (compact end: dy/compact/font/size/body/xl). → dy/font/size/400.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -134,7 +134,7 @@
           "xs": {
             "$type": "dimension",
             "$value": "{dy.font.size.050}",
-            "$description": "Body xs, 12px: fine print. → dy/font/size/050.",
+            "$description": "Body xs, 12px: fine print. Fluid: 13px at 390px → 12px at 1440px (compact end: dy/compact/font/size/body/xs). → dy/font/size/050.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -147,7 +147,7 @@
           "l": {
             "$type": "dimension",
             "$value": "{dy.font.size.1000}",
-            "$description": "Display l, 72px: statement figures (the ticket date). → dy/font/size/1000.",
+            "$description": "Display l, 72px: statement figures (the ticket date). Fluid: 40px at 390px → 72px at 1440px (compact end: dy/compact/font/size/display/l). → dy/font/size/1000.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -158,7 +158,7 @@
           "m": {
             "$type": "dimension",
             "$value": "{dy.font.size.700}",
-            "$description": "Display m, 32px: section titles. → dy/font/size/700.",
+            "$description": "Display m, 32px: section titles. Fluid: 24px at 390px → 32px at 1440px (compact end: dy/compact/font/size/display/m). → dy/font/size/700.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -169,7 +169,7 @@
           "s": {
             "$type": "dimension",
             "$value": "{dy.font.size.500}",
-            "$description": "Display s, 24px: feature titles. → dy/font/size/500.",
+            "$description": "Display s, 24px: feature titles. Fluid: 20px at 390px → 24px at 1440px (compact end: dy/compact/font/size/display/s). → dy/font/size/500.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -180,7 +180,7 @@
           "xl": {
             "$type": "dimension",
             "$value": "{dy.font.size.1100}",
-            "$description": "Display xl, 112px: the hero name. → dy/font/size/1100.",
+            "$description": "Display xl, 112px: the hero name. Fluid: 48px at 390px → 112px at 1440px (compact end: dy/compact/font/size/display/xl). → dy/font/size/1100.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
@@ -191,11 +191,35 @@
           "xs": {
             "$type": "dimension",
             "$value": "{dy.font.size.400}",
-            "$description": "Display xs, 20px: card titles. → dy/font/size/400.",
+            "$description": "Display xs, 20px: card titles. Fluid: 18px at 390px → 20px at 1440px (compact end: dy/compact/font/size/display/xs). → dy/font/size/400.",
             "$extensions": {
               "com.figma": {
                 "scopes": ["FONT_SIZE"],
                 "variableId": "VariableID:344:7771"
+              }
+            }
+          }
+        },
+        "wordmark": {
+          "l": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.500}",
+            "$description": "Logo wordmark at Logo size l, 24px. Fixed at every viewport, so the brand lockup never changes size with the screen and doubles exactly when the reader doubles their text size. → dy/font/size/500.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:402:1958"
+              }
+            }
+          },
+          "m": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.400}",
+            "$description": "Logo wordmark at Logo sizes s and m, 20px. Fixed at every viewport, so the brand lockup never changes size with the screen and doubles exactly when the reader doubles their text size. → dy/font/size/400.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:402:1957"
               }
             }
           }

@@ -1003,11 +1003,25 @@
             "com.figma": { "scopes": [], "variableId": "VariableID:107:477" }
           }
         },
+        "150": {
+          "$type": "dimension",
+          "$value": { "value": 15, "unit": "px" },
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:389:1963" }
+          }
+        },
         "200": {
           "$type": "dimension",
           "$value": { "value": 16, "unit": "px" },
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:107:482" }
+          }
+        },
+        "250": {
+          "$type": "dimension",
+          "$value": { "value": 17, "unit": "px" },
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:389:1964" }
           }
         },
         "300": {
@@ -1052,6 +1066,13 @@
             "com.figma": { "scopes": [], "variableId": "VariableID:107:507" }
           }
         },
+        "850": {
+          "$type": "dimension",
+          "$value": { "value": 40, "unit": "px" },
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:389:1965" }
+          }
+        },
         "900": {
           "$type": "dimension",
           "$value": { "value": 48, "unit": "px" },
@@ -1078,6 +1099,13 @@
           "$value": { "value": 12, "unit": "px" },
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:344:7763" }
+          }
+        },
+        "075": {
+          "$type": "dimension",
+          "$value": { "value": 13, "unit": "px" },
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:389:1962" }
           }
         }
       },
