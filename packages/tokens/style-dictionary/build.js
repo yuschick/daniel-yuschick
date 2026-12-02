@@ -11,7 +11,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import StyleDictionary from 'style-dictionary';
 
-import { COLOR_FILE, DEFAULT_THEME, HIDDEN_FILE } from './config.js';
+import {
+  BUILD_ONLY_TOKEN,
+  COLOR_FILE,
+  DEFAULT_THEME,
+  FLUID_UNIT,
+  HIDDEN_FILE,
+} from './config.js';
+import { applyFluidTokens } from './fluid.js';
 import { transforms } from './transforms.js';
 import {
   findContrastFailures,
@@ -26,7 +33,13 @@ const HEADER =
 /**
  * @typedef {{ name: string, $type?: string, $value: unknown, $description?: string, filePath: string }} BuiltToken
  * @typedef {import('./verify.js').ContrastPair} ContrastPair
+ * @typedef {import('./fluid.js').FluidEnds} FluidEnds
  */
+
+/** @param {{ token: BuiltToken }} options */
+const isHidden = ({ token }) =>
+  HIDDEN_FILE.test(basename(token.filePath)) ||
+  BUILD_ONLY_TOKEN.test(token.name);
 
 /**
  * Resolves and transforms one theme × mode combination with Style Dictionary.
@@ -68,7 +81,10 @@ export function formatLayer({ layer, selector, tokens }) {
  * contrast of every verified pair. Colors and ratios are keyed by mode, so a
  * second mode adds a key rather than changing the shape.
  *
- * @param {{ modes: string[], themes: string[], neutralTokens: BuiltToken[], colorTokens: BuiltToken[], mode: string, pairs: ContrastPair[] }} options
+ * Fluid tokens also document their two ends, and the manifest the viewport
+ * range they scale across.
+ *
+ * @param {{ modes: string[], themes: string[], neutralTokens: BuiltToken[], colorTokens: BuiltToken[], mode: string, pairs: ContrastPair[], fluid?: Map<string, FluidEnds>, fluidRange?: FluidEnds }} options
  */
 export function formatManifest({
   modes,
@@ -77,6 +93,8 @@ export function formatManifest({
   colorTokens,
   mode,
   pairs,
+  fluid = new Map(),
+  fluidRange,
 }) {
   /** @param {{ token: BuiltToken, isColor: boolean }} options */
   const toEntry = ({ token, isColor }) => ({
@@ -84,6 +102,7 @@ export function formatManifest({
     value: token.$value,
     ...(token.$description ? { description: token.$description } : {}),
     ...(isColor ? { modes: { [mode]: token.$value } } : {}),
+    ...(fluid.has(token.name) ? { fluid: fluid.get(token.name) } : {}),
   });
   const colors = new Map(
     colorTokens.map((token) => [token.name, String(token.$value)]),
@@ -93,6 +112,7 @@ export function formatManifest({
     defaultTheme: DEFAULT_THEME,
     themes,
     modes,
+    ...(fluidRange ? { fluidRange: { ...fluidRange, unit: FLUID_UNIT } } : {}),
     tokens: Object.fromEntries(
       [
         ...neutralTokens.map((token) => ({ token, isColor: false })),
@@ -167,28 +187,31 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
   const hiddenNames = new Set();
   /** @type {Map<string, BuiltToken[]>} */
   const colorTokensByTheme = new Map();
+  /** @type {{ fluid: Map<string, FluidEnds>, range: FluidEnds | undefined, problems: string[] } | undefined} */
+  let fluidResult;
 
   for (const theme of themes) {
-    const tokens = await resolveTokens({
+    const resolved = await resolveTokens({
       sources: [
         ...sharedFiles,
         `theme.${theme}.json`,
         `color.${String(mode)}.json`,
       ].map((fileName) => join(srcDir, fileName)),
     });
+    const fluidTokens = applyFluidTokens({ tokens: resolved });
+    const { tokens } = fluidTokens;
     for (const token of tokens) {
-      if (HIDDEN_FILE.test(basename(token.filePath))) {
+      if (isHidden({ token })) {
         hiddenNames.add(token.name);
       }
     }
-    const shipped = tokens.filter(
-      (token) => !HIDDEN_FILE.test(basename(token.filePath)),
-    );
+    const shipped = tokens.filter((token) => !isHidden({ token }));
     colorTokensByTheme.set(
       theme,
       shipped.filter((token) => COLOR_FILE.test(basename(token.filePath))),
     );
     if (theme === DEFAULT_THEME) {
+      fluidResult = fluidTokens;
       neutralTokens = shipped.filter(
         (token) => !COLOR_FILE.test(basename(token.filePath)),
       );
@@ -220,6 +243,7 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
   // Verify before writing, so a failing build never leaves partial output
   const defaultColors = colorTokensByTheme.get(DEFAULT_THEME) ?? [];
   const problems = [
+    ...(fluidResult?.problems ?? []).map((problem) => `Fluid: ${problem}`),
     ...findHiddenTokens({ css: bundle, hiddenNames: [...hiddenNames] }).map(
       (name) => `Hidden token shipped: --${name}`,
     ),
@@ -265,6 +289,8 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
           colorTokens: defaultColors,
           mode: String(mode),
           pairs,
+          fluid: fluidResult?.fluid,
+          fluidRange: fluidResult?.range,
         }),
         null,
         2,
