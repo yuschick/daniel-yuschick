@@ -1,0 +1,58 @@
+@layer dy.react {
+  .heading {
+    color: var(--heading-color-text);
+    display: block;
+    font: var(--dy-font-weight-heading) var(--heading-font-size) /
+      var(--heading-font-line-height) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--heading-font-letter-spacing) * 1em);
+    overflow-wrap: break-word;
+    text-transform: var(--heading-text-transform);
+    text-wrap: balance;
+
+    &.intent-neutral {
+      --heading-color-text: var(--dy-color-text-default);
+    }
+
+    &.intent-strong {
+      --heading-color-text: var(--dy-color-text-strong);
+    }
+
+    &:is(.size-xs, .size-s) {
+      --heading-font-letter-spacing: var(--dy-font-letter-spacing-none);
+      --heading-text-transform: none;
+    }
+
+    &:is(.size-m, .size-l, .size-xl) {
+      --heading-font-letter-spacing: var(--dy-font-letter-spacing-tight);
+      --heading-text-transform: uppercase;
+    }
+
+    &:is(.size-xs, .size-s, .size-m) {
+      --heading-font-line-height: var(--dy-font-line-height-tight);
+    }
+
+    &:is(.size-l, .size-xl) {
+      --heading-font-line-height: var(--dy-font-line-height-none);
+    }
+
+    &.size-xs {
+      --heading-font-size: var(--dy-font-size-display-xs);
+    }
+
+    &.size-s {
+      --heading-font-size: var(--dy-font-size-display-s);
+    }
+
+    &.size-m {
+      --heading-font-size: var(--dy-font-size-display-m);
+    }
+
+    &.size-l {
+      --heading-font-size: var(--dy-font-size-display-l);
+    }
+
+    &.size-xl {
+      --heading-font-size: var(--dy-font-size-display-xl);
+    }
+  }
+}
