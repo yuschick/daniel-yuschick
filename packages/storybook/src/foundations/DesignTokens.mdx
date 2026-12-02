@@ -87,11 +87,33 @@ Boundaries, dividers and the focus indicator. `border-focus` is the same in ever
 
 <ColorTokenTable prefix="dy-color-border" labelText="Border color tokens" />
 
+## Fluid tokens
+
+Font sizes and layout space are fluid: each scales smoothly with the viewport, so pages need no media queries to resize type or spacing. Each fluid token has two ends, set in Figma: its value in a 390px frame and its value in a 1440px frame. The token build writes one `clamp()` between them, in `rem` plus `vi`, the viewport's inline size, and holds each end outside the range. Components use the token as usual and never see either end.
+
+- Font sizes tighten around a 16px anchor on narrow screens: sizes above it shrink and sizes below it grow, following compact = 16 × (wide ÷ 16)^0.6. `body-m` is the anchor, so it stays static.
+- No fluid font size's larger end is more than 2.5 times its smaller, so text still reaches 200% at 500% zoom (WCAG 1.4.4). The build fails any that is, with the same limit as the `defensive-css/no-unsafe-clamp-font-size` Stylelint rule.
+- Space inside components stays static. Only layout space, which the page decides, is fluid.
+
 ## Space
 
 Gaps, padding and margins. Spacing is set in `rem`, so it scales with the reader's font size.
 
-<DimensionTokenTable prefix="dy-space" labelText="Space tokens" />
+### Component
+
+Space inside and between components. It's static at every viewport.
+
+<DimensionTokenTable
+  prefix="dy-space"
+  excludePrefixes={['dy-space-layout']}
+  labelText="Component space tokens"
+/>
+
+### Layout
+
+Space the page decides: its gutters and the padding around each section. Layout space is fluid, so a page tightens on narrow screens without a media query.
+
+<DimensionTokenTable prefix="dy-space-layout" labelText="Layout space tokens" />
 
 ## Size
 
@@ -159,7 +181,7 @@ Border widths stay in `px`, so a hairline stays a hairline when text is zoomed.
 
 ### Size
 
-Body sizes are for running text. Heading sizes are for headings, whatever their level.
+Body sizes are for running text. Heading sizes are for headings, whatever their level. Every size but `body-m` is fluid: widen or narrow the window to watch the specimens scale.
 
 <TypographyTokenTable kind="size" labelText="Font size tokens" />
 

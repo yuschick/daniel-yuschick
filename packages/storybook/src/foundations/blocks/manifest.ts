@@ -3,11 +3,24 @@ import manifest from '@dy/tokens/manifest.json' with { type: 'json' };
 /** One shipped token, as `@dy/tokens` documents it in its manifest. */
 export interface ManifestToken {
   description?: string;
+  /** Fluid tokens only: the value at each end of the fluid range. */
+  fluid?: FluidEnds;
   /** Colors only: the value in each color mode, keyed by mode. */
   modes?: Record<string, string>;
   type: string;
   /** Font weights are numbers; every other value is a CSS string. */
   value: number | string;
+}
+
+/** A fluid token's two ends, or the viewport range itself, as CSS lengths. */
+export interface FluidEnds {
+  compact: string;
+  wide: string;
+}
+
+/** The viewport range fluid tokens scale across, and the unit they use. */
+export interface FluidRange extends FluidEnds {
+  unit: string;
 }
 
 /** One verified contrast pair, with its ratio in each color mode. */
@@ -38,6 +51,12 @@ export const DEFAULT_THEME: string = manifest.defaultTheme;
 export const THEMES: string[] = manifest.themes;
 /** Every color mode the build emits. Docs render one column per mode. */
 export const MODES: string[] = manifest.modes;
+/** Absent until a fluid token ships. */
+// The JSON import's type is inferred from today's built manifest, which has no
+// fluidRange key until a fluid token ships, so only a cast can read it.
+export const FLUID_RANGE: FluidRange | undefined = (
+  manifest as { fluidRange?: FluidRange }
+).fluidRange;
 
 /**
  * Prefixes the Design Tokens page documents. A shipped token outside all of
@@ -62,10 +81,23 @@ function hasPrefix({ name, prefix }: { name: string; prefix: string }) {
   return name === prefix || name.startsWith(`${prefix}-`);
 }
 
-/** Every shipped token whose name starts with `prefix`, sorted by name. */
-export function getTokens({ prefix }: { prefix: string }): DocumentedToken[] {
+/**
+ * Every shipped token whose name starts with `prefix`, sorted by name, leaving
+ * out any under an `exclude` prefix.
+ */
+export function getTokens({
+  prefix,
+  exclude = [],
+}: {
+  exclude?: readonly string[];
+  prefix: string;
+}): DocumentedToken[] {
   return Object.entries(TOKENS)
-    .filter(([name]) => hasPrefix({ name, prefix }))
+    .filter(
+      ([name]) =>
+        hasPrefix({ name, prefix }) &&
+        !exclude.some((excluded) => hasPrefix({ name, prefix: excluded })),
+    )
     .map(([name, token]) => ({ ...token, name, value: String(token.value) }))
     .sort((first, second) => first.name.localeCompare(second.name));
 }
@@ -141,6 +173,28 @@ export function groupTokens({ prefix }: { prefix: string }): TokenGroup[] {
 export function toPixels({ value }: { value: string }): string | undefined {
   const match = /^(-?[\d.]+)rem$/.exec(value);
   return match?.[1] ? `${String(Number(match[1]) * 16)}px` : undefined;
+}
+
+/**
+ * A length to sort tokens by: a fluid token sorts by its wide end, the value
+ * the 1440px designs use.
+ */
+export function toSortValue({ token }: { token: DocumentedToken }): number {
+  return Number.parseFloat(token.fluid?.wide ?? token.value);
+}
+
+/** `13px at 390px → 12px at 1440px`, or undefined for a static token. */
+export function formatFluidEnds({
+  token,
+}: {
+  token: DocumentedToken;
+}): string | undefined {
+  if (!token.fluid || !FLUID_RANGE) {
+    return undefined;
+  }
+  const at = ({ value, viewport }: { value: string; viewport: string }) =>
+    `${toPixels({ value }) ?? value} at ${toPixels({ value: viewport }) ?? viewport}`;
+  return `${at({ value: token.fluid.compact, viewport: FLUID_RANGE.compact })} → ${at({ value: token.fluid.wide, viewport: FLUID_RANGE.wide })}`;
 }
 
 /** The four control points of a `cubic-bezier()` value. */

@@ -2,9 +2,10 @@ import { Unstyled } from '@storybook/addon-docs/blocks';
 
 import styles from './blocks.module.css';
 import { customProperties } from './customProperties';
-import { getTokens, toPixels } from './manifest';
+import { getTokens, toSortValue } from './manifest';
 import type { DocumentedToken } from './manifest';
 import { TokenName } from './TokenName';
+import { TokenValue } from './TokenValue';
 
 export const DIMENSION_VISUALS = [
   'bar',
@@ -16,6 +17,8 @@ export const DIMENSION_VISUALS = [
 export type DimensionVisual = (typeof DIMENSION_VISUALS)[number];
 
 export interface DimensionTokenTableProps {
+  /** Leaves out tokens under these prefixes, for a sub-group documented on its own. */
+  excludePrefixes?: readonly string[];
   /** Names the table for assistive technology. */
   labelText: string;
   /** Documents every token under this prefix, e.g. `dy-space`. */
@@ -42,17 +45,20 @@ function sortByValue({ tokens }: { tokens: DocumentedToken[] }) {
   const measure = (token: DocumentedToken) =>
     token.value.endsWith('%')
       ? Number.POSITIVE_INFINITY
-      : Number.parseFloat(token.value);
+      : toSortValue({ token });
   return [...tokens].sort((first, second) => measure(first) - measure(second));
 }
 
 /** Dimension tokens with their CSS value, px equivalent and a drawing of each. */
 export const DimensionTokenTable = function DimensionTokenTable({
+  excludePrefixes,
   prefix,
   labelText,
   visual = 'bar',
 }: DimensionTokenTableProps) {
-  const tokens = sortByValue({ tokens: getTokens({ prefix }) });
+  const tokens = sortByValue({
+    tokens: getTokens({ prefix, exclude: excludePrefixes }),
+  });
 
   return (
     <Unstyled>
@@ -73,17 +79,13 @@ export const DimensionTokenTable = function DimensionTokenTable({
           </thead>
           <tbody>
             {tokens.map((token) => {
-              const pixels = toPixels({ value: token.value });
               return (
                 <tr key={token.name}>
                   <th scope="row">
                     <TokenName name={token.name} />
                   </th>
                   <td>
-                    <code className={styles.value}>{token.value}</code>
-                    {pixels && (
-                      <span className={styles.description}> · {pixels}</span>
-                    )}
+                    <TokenValue token={token} />
                   </td>
                   {visual !== 'none' && (
                     <td>

@@ -2,8 +2,9 @@ import { Unstyled } from '@storybook/addon-docs/blocks';
 
 import styles from './blocks.module.css';
 import { customProperties } from './customProperties';
-import { getTokens, toPixels } from './manifest';
+import { getTokens, toSortValue } from './manifest';
 import { TokenName } from './TokenName';
+import { TokenValue } from './TokenValue';
 
 export const TYPOGRAPHY_KINDS = [
   'family',
@@ -41,7 +42,7 @@ export const TypographyTokenTable = function TypographyTokenTable({
     (first, second) =>
       kind === 'family'
         ? 0
-        : Number.parseFloat(first.value) - Number.parseFloat(second.value),
+        : toSortValue({ token: first }) - toSortValue({ token: second }),
   );
 
   return (
@@ -58,7 +59,6 @@ export const TypographyTokenTable = function TypographyTokenTable({
           </thead>
           <tbody>
             {tokens.map((token) => {
-              const pixels = toPixels({ value: token.value });
               return (
                 <tr key={token.name}>
                   <th scope="row">
@@ -68,10 +68,7 @@ export const TypographyTokenTable = function TypographyTokenTable({
                     )}
                   </th>
                   <td>
-                    <code className={styles.value}>{token.value}</code>
-                    {pixels && (
-                      <span className={styles.description}> · {pixels}</span>
-                    )}
+                    <TokenValue token={token} />
                   </td>
                   <td>
                     <p
