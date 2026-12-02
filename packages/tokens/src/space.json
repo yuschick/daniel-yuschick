@@ -25,6 +25,30 @@
           "com.figma": { "scopes": ["GAP"], "variableId": "VariableID:114:412" }
         }
       },
+      "layout": {
+        "page-inline": {
+          "$type": "dimension",
+          "$value": "{dy.spacing.600}",
+          "$description": "Page gutter: the inline padding between the viewport edge and page content. Fluid, 24px at 390px to 48px at 1440px. → dy/spacing/600.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["GAP"],
+              "variableId": "VariableID:389:1968"
+            }
+          }
+        },
+        "section-block": {
+          "$type": "dimension",
+          "$value": "{dy.spacing.600}",
+          "$description": "Section padding: the block padding at the start and end of each page section. Fluid, 32px at 390px to 48px at 1440px. → dy/spacing/600.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["GAP"],
+              "variableId": "VariableID:389:1969"
+            }
+          }
+        }
+      },
       "m": {
         "$type": "dimension",
         "$value": "{dy.spacing.200}",

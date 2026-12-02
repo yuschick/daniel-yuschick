@@ -6,14 +6,19 @@
       "fingerprint": "c04b77d9",
       "files": ["color.dark.json"]
     },
+    "VariableCollectionId:389:1970": {
+      "name": "Portfolio Compact",
+      "fingerprint": "77a79149",
+      "files": ["compact.json"]
+    },
     "VariableCollectionId:115:407": {
       "name": "Portfolio Foundation",
-      "fingerprint": "26ac633f",
+      "fingerprint": "d307a262",
       "files": ["foundation.json"]
     },
     "VariableCollectionId:107:440": {
       "name": "Portfolio Primitives",
-      "fingerprint": "3e50881c",
+      "fingerprint": "92941072",
       "files": ["primitives.json"]
     },
     "VariableCollectionId:114:414": {
@@ -23,7 +28,7 @@
     },
     "VariableCollectionId:114:408": {
       "name": "Portfolio Space",
-      "fingerprint": "7db59723",
+      "fingerprint": "3aa7fc6f",
       "files": ["space.json"]
     },
     "VariableCollectionId:111:452": {
@@ -33,7 +38,7 @@
     },
     "VariableCollectionId:114:419": {
       "name": "Portfolio Typography",
-      "fingerprint": "1c121572",
+      "fingerprint": "8a02db80",
       "files": ["typography.json"]
     }
   }

@@ -273,6 +273,24 @@
           }
         }
       }
+    },
+    "viewport": {
+      "compact": {
+        "$type": "dimension",
+        "$value": { "value": 390, "unit": "px" },
+        "$description": "Fluid range start, 390px: the viewport where fluid tokens reach their dy/compact/* value. Build-only: read by the token build to write clamp(), never emitted as CSS.",
+        "$extensions": {
+          "com.figma": { "scopes": [], "variableId": "VariableID:389:1966" }
+        }
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": { "value": 1440, "unit": "px" },
+        "$description": "Fluid range end, 1440px: the viewport where fluid tokens reach their wide value. Build-only: read by the token build to write clamp(), never emitted as CSS.",
+        "$extensions": {
+          "com.figma": { "scopes": [], "variableId": "VariableID:389:1967" }
+        }
+      }
     }
   }
 }
