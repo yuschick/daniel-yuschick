@@ -199,6 +199,30 @@
               }
             }
           }
+        },
+        "wordmark": {
+          "l": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.500}",
+            "$description": "Logo wordmark at Logo size l, 24px. Fixed at every viewport, so the brand lockup never changes size with the screen and doubles exactly when the reader doubles their text size. → dy/font/size/500.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:402:1958"
+              }
+            }
+          },
+          "m": {
+            "$type": "dimension",
+            "$value": "{dy.font.size.400}",
+            "$description": "Logo wordmark at Logo sizes s and m, 20px. Fixed at every viewport, so the brand lockup never changes size with the screen and doubles exactly when the reader doubles their text size. → dy/font/size/400.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["FONT_SIZE"],
+                "variableId": "VariableID:402:1957"
+              }
+            }
+          }
         }
       },
       "weight": {
