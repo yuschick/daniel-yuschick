@@ -2,6 +2,15 @@ export { Anchor } from './Anchor';
 export type { AnchorProps } from './Anchor';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
+export { Card } from './Card';
+export type {
+  CardActionsProps,
+  CardContentProps,
+  CardMediaObjectFit,
+  CardMediaProps,
+  CardProps,
+  CardTitleProps,
+} from './Card';
 export { Heading } from './Heading';
 export type { HeadingElement, HeadingProps } from './Heading';
 export { Icon } from './Icon';
