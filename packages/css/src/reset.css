@@ -44,7 +44,7 @@
 
   /* 4. Set body type from tokens, so everything inherits the system font */
   body {
-    font: var(--dy-font-weight-body) var(--dy-font-size-body-m) /
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-m) /
       var(--dy-font-line-height-default) var(--dy-font-family-body);
 
     /* 5. Improve text rendering on macOS */

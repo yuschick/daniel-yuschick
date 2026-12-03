@@ -516,6 +516,17 @@
             }
           }
         },
+        "brand": {
+          "$type": "color",
+          "$value": "{dy.color.primary.400}",
+          "$description": "Brand-coloured text that is not an action, such as a tagline or eyebrow. Not for links or buttons: use text/link or text/action. Passes 4.5:1 on page, raised and sunken. Dark: dy/color/primary/400.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["TEXT_FILL"],
+              "variableId": "VariableID:415:1958"
+            }
+          }
+        },
         "default": {
           "$type": "color",
           "$value": "{dy.color.neutral.50}",

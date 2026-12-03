@@ -580,6 +580,36 @@
       "foreground": "dy-color-text-subtle",
       "background": "dy-color-surface-brand",
       "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-highlight",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-highlight",
+      "background": "dy-color-surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-highlight",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-brand",
+      "background": "dy-color-surface-page",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-brand",
+      "background": "dy-color-surface-raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-brand",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
     }
   ]
 }

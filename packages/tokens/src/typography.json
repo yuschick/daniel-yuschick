@@ -226,21 +226,10 @@
         }
       },
       "weight": {
-        "body": {
+        "bold": {
           "$type": "fontWeight",
-          "$value": "{dy.font.weight.regular}",
-          "$description": "Body text weight. → dy/font/weight/regular.",
-          "$extensions": {
-            "com.figma": {
-              "scopes": ["FONT_STYLE"],
-              "variableId": "VariableID:114:422"
-            }
-          }
-        },
-        "heading": {
-          "$type": "fontWeight",
-          "$value": "{dy.font.weight.bold}",
-          "$description": "Heading weight. → dy/font/weight/bold.",
+          "$value": "{dy.font.weight.700}",
+          "$description": "Bold weight, 700. → dy/font/weight/700.",
           "$extensions": {
             "com.figma": {
               "scopes": ["FONT_STYLE"],
@@ -248,10 +237,32 @@
             }
           }
         },
-        "strong": {
+        "light": {
           "$type": "fontWeight",
-          "$value": "{dy.font.weight.semi-bold}",
-          "$description": "Emphasis within body text. → dy/font/weight/semi-bold.",
+          "$value": "{dy.font.weight.300}",
+          "$description": "Light weight, 300. Avoid at small sizes, where thin strokes lose legibility. → dy/font/weight/300.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["FONT_STYLE"],
+              "variableId": "VariableID:415:1957"
+            }
+          }
+        },
+        "regular": {
+          "$type": "fontWeight",
+          "$value": "{dy.font.weight.400}",
+          "$description": "Regular weight, 400. → dy/font/weight/400.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["FONT_STYLE"],
+              "variableId": "VariableID:114:422"
+            }
+          }
+        },
+        "semi-bold": {
+          "$type": "fontWeight",
+          "$value": "{dy.font.weight.600}",
+          "$description": "Semi-bold weight, 600. → dy/font/weight/600.",
           "$extensions": {
             "com.figma": {
               "scopes": ["FONT_STYLE"],

@@ -502,7 +502,7 @@ export function Button({
 @layer dy.react {
   .button {
     border: var(--dy-border-width-default) solid var(--button-color-border);
-    font: var(--dy-font-weight-strong) var(--button-font-size) /
+    font: var(--dy-font-weight-semi-bold) var(--button-font-size) /
       var(--dy-font-line-height-tight) var(--dy-font-family-body);
     outline: var(--dy-border-width-focus) var(--button-outline-style)
       var(--dy-color-border-focus);
