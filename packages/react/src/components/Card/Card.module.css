@@ -1,0 +1,73 @@
+@layer dy.react {
+  .card {
+    /* The values that change when a Card.Media child is present (D6, D15). */
+    --card-space-padding-root: var(--dy-space-xl);
+    --card-space-padding-inline-part: 0;
+    --card-space-padding-block-end-actions: 0;
+    --card-grid-template-areas: "title" "content" "actions";
+    --card-grid-template-rows: auto 1fr auto;
+
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: grid;
+    gap: var(--dy-space-m);
+    grid-template: var(--card-grid-template-rows) / minmax(0, 1fr);
+    grid-template-areas: var(--card-grid-template-areas);
+    overflow-wrap: break-word;
+    padding: var(--card-space-padding-root);
+
+    &:has(> .media) {
+      --card-space-padding-root: var(--dy-space-xs);
+      --card-space-padding-inline-part: var(--dy-space-l);
+      --card-space-padding-block-end-actions: var(--dy-space-l);
+      --card-grid-template-areas: "media" "title" "content" "actions";
+      --card-grid-template-rows: auto auto 1fr auto;
+    }
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--dy-border-radius-rounded);
+    grid-area: media;
+    overflow: clip;
+
+    /* The objectFit classes only redefine the custom property (CSS-07, D9). */
+    &.object-fit-cover {
+      --card-media-object-fit: cover;
+    }
+
+    &.object-fit-contain {
+      --card-media-object-fit: contain;
+    }
+
+    & > picture {
+      block-size: 100%;
+      display: block;
+    }
+
+    & > img,
+    & > video,
+    & > picture > img {
+      block-size: 100%;
+      inline-size: 100%;
+      object-fit: var(--card-media-object-fit);
+    }
+  }
+
+  .title {
+    grid-area: title;
+    padding: 0 var(--card-space-padding-inline-part);
+  }
+
+  .content {
+    grid-area: content;
+    padding: 0 var(--card-space-padding-inline-part);
+  }
+
+  .actions {
+    grid-area: actions;
+    padding: 0 var(--card-space-padding-inline-part)
+      var(--card-space-padding-block-end-actions);
+  }
+}
