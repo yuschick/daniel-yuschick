@@ -28,6 +28,9 @@ export function createReactConfig({ tsconfigRootDir }) {
         dy: dyPlugin,
       },
       rules: {
+        // RX-08: compound components validate their direct children with
+        // React.Children.forEach, which this rule would forbid.
+        '@eslint-react/no-children-for-each': 'off',
         // RX-01: components are named functions, so their display name is derived
         '@eslint-react/no-missing-component-display-name': 'error',
         'dy/one-component-per-file': 'error',
