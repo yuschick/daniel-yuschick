@@ -190,14 +190,11 @@ describe('getCardMediaProps', () => {
 });
 
 describe('getCardPartProps', () => {
-  it.each(CARD_PARTS)(
-    'resolves the %s class',
-    (part) => {
-      const { rootProps } = getCardPartProps({ htmlAttributes: {}, part });
+  it.each(CARD_PARTS)('resolves the %s class', (part) => {
+    const { rootProps } = getCardPartProps({ htmlAttributes: {}, part });
 
-      expect(rootProps.className).toContain(part);
-    },
-  );
+    expect(rootProps.className).toContain(part);
+  });
 
   it('passes other attributes to the root, with no role or tab stop', () => {
     const { rootProps } = getCardPartProps({

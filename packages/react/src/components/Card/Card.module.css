@@ -4,7 +4,7 @@
     --card-space-padding-root: var(--dy-space-xl);
     --card-space-padding-inline-part: 0;
     --card-space-padding-block-end-actions: 0;
-    --card-grid-template-areas: "title" "content" "actions";
+    --card-grid-template-areas: 'title' 'content' 'actions';
     --card-grid-template-rows: auto 1fr auto;
 
     background-color: var(--dy-color-surface-sunken);
@@ -21,7 +21,7 @@
       --card-space-padding-root: var(--dy-space-xs);
       --card-space-padding-inline-part: var(--dy-space-l);
       --card-space-padding-block-end-actions: var(--dy-space-l);
-      --card-grid-template-areas: "media" "title" "content" "actions";
+      --card-grid-template-areas: 'media' 'title' 'content' 'actions';
       --card-grid-template-rows: auto auto 1fr auto;
     }
   }

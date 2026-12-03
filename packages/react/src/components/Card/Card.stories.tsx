@@ -66,7 +66,13 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       // alignCounter, alignPrimary and layoutMode: Figma's vertical auto layout
       // becomes the root's named-area grid, checked by the Layout story (D4).
       // height and width: Figma's 400 × 420 root is a specimen frame (D14).
-      ignored: ['alignCounter', 'alignPrimary', 'height', 'layoutMode', 'width'],
+      ignored: [
+        'alignCounter',
+        'alignPrimary',
+        'height',
+        'layoutMode',
+        'width',
+      ],
       none: CONFORMANCE_BOX_NONE,
       part: 'root',
     },
@@ -921,13 +927,11 @@ export const Layout: Story = {
         inlineSize: '960px',
       }}
     >
-      {['A short body.', BODY, `${BODY} ${BODY} ${BODY}`].map(
-        (body, index) => (
-          <Card key={body} {...args} data-testid={`card-${String(index)}`}>
-            {renderParts({ body })}
-          </Card>
-        ),
-      )}
+      {['A short body.', BODY, `${BODY} ${BODY} ${BODY}`].map((body, index) => (
+        <Card key={body} {...args} data-testid={`card-${String(index)}`}>
+          {renderParts({ body })}
+        </Card>
+      ))}
     </div>
   ),
   play: async ({ canvas }) => {
@@ -1096,7 +1100,10 @@ export const NativeAttributes: Story = {
       const element = canvas.getByTestId(name);
 
       await expect(element).toHaveAttribute('id', name);
-      await expect(element).toHaveAttribute('title', name === 'card' ? 'Card' : name);
+      await expect(element).toHaveAttribute(
+        'title',
+        name === 'card' ? 'Card' : name,
+      );
       await expect(element).toHaveAttribute(
         'aria-describedby',
         'card-description',

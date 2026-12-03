@@ -1,7 +1,21 @@
-export { Anchor, Button, Heading, Icon, IconButton, Logo } from './components';
+export {
+  Anchor,
+  Button,
+  Card,
+  Heading,
+  Icon,
+  IconButton,
+  Logo,
+} from './components';
 export type {
   AnchorProps,
   ButtonProps,
+  CardActionsProps,
+  CardContentProps,
+  CardMediaObjectFit,
+  CardMediaProps,
+  CardProps,
+  CardTitleProps,
   HeadingElement,
   HeadingProps,
   IconButtonProps,
