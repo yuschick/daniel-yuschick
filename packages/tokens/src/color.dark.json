@@ -245,6 +245,17 @@
             }
           }
         },
+        "backdrop": {
+          "$type": "color",
+          "$value": "{dy.color.neutral.950}",
+          "$description": "The scrim behind a modal overlay, such as the Drawer's ::backdrop. Applied at 70% opacity with a blur in code, so the token itself is opaque. Dark: dy/color/neutral/950.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+              "variableId": "VariableID:457:1968"
+            }
+          }
+        },
         "brand": {
           "$type": "color",
           "$value": "{dy.color.primary.800}",
