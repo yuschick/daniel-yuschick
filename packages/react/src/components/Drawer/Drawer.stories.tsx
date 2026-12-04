@@ -1448,6 +1448,9 @@ export const ForwardedRef: Story = {
 export const Conformance: Story = {
   render: (args) => (
     <div ref={conformanceTargetRef}>
+      {/* Every drawer sits in the top layer, so this text gives the story's
+          root a box of its own to render and capture. */}
+      <p>Every mode and placement, open</p>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
         const key = getConformanceKey(axes);
         return (
