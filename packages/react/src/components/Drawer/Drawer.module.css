@@ -1,0 +1,108 @@
+@layer dy.react {
+  .drawer {
+    --drawer-color-surface: var(--dy-color-surface-overlay);
+    /* The edge strip and the unit of the inline size (D10). */
+    --drawer-size-unit: var(--dy-size-component-m);
+    /* The edge strip always wins over the minimum size (D10, A11Y-09). */
+    --drawer-size-inline-cap: calc(100vi - var(--drawer-size-unit));
+
+    background-color: var(--drawer-color-surface);
+    block-size: 100dvb;
+    /*
+     ** A transparent border, inside the root's size and outside the Figma
+     ** paddings, keeps the drawer's shape visible in forced colors, where the
+     ** browser draws it in a system color (D12, CSS-08).
+     */
+    border: var(--dy-border-width-default) solid transparent;
+    border-end-end-radius: var(--drawer-border-radius-end);
+    border-end-start-radius: var(--drawer-border-radius-start);
+    border-start-end-radius: var(--drawer-border-radius-end);
+    border-start-start-radius: var(--drawer-border-radius-start);
+    box-sizing: border-box;
+    color: var(--dy-color-text-default);
+    gap: var(--dy-space-l);
+    inset: 0;
+    /*
+     ** The one inline inset, from the placement. The physical `inset` shorthand
+     ** can't name the inline start or end, so this longhand overrides it (D22, CSS-10).
+     */
+    inset-inline: var(--drawer-inset-inline);
+    margin: 0;
+    max-block-size: 100dvb;
+    max-inline-size: min(
+      calc(9 * var(--drawer-size-unit)),
+      var(--drawer-size-inline-cap)
+    );
+    min-inline-size: min(
+      calc(6 * var(--drawer-size-unit)),
+      var(--drawer-size-inline-cap)
+    );
+    /* Baseline fallback for `overflow-block` (CSS-13). */
+    overflow: auto;
+    /* The whole root scrolls, so the close button keeps it keyboard reachable (A11Y-13). */
+    overflow-block: auto;
+    padding: var(--dy-space-m) var(--dy-space-l) var(--dy-space-l);
+    /* Set explicitly rather than left to the modal-dialog and popover styles (D24). */
+    position: fixed;
+
+    /* A closed root keeps the browser's `display: none` (A11Y-03, CSS-06). */
+    &:is(dialog[open], aside:popover-open) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &.mode-persistent {
+      --drawer-color-surface: var(--dy-color-surface-raised);
+    }
+
+    /* The token is opaque, so `opacity` applies it at 70% (D11). */
+    &.mode-temporary::backdrop {
+      backdrop-filter: blur(var(--dy-space-xs));
+      background-color: var(--dy-color-surface-backdrop);
+      opacity: 0.7;
+    }
+
+    /* `left` and `right` are the inline start and end, so they flip in a right-to-left page (D22). */
+    &.placement-left {
+      --drawer-border-radius-end: var(--dy-border-radius-rounded-container);
+      --drawer-border-radius-start: 0;
+      --drawer-header-justify-content: flex-start;
+      --drawer-inset-inline: 0 auto;
+    }
+
+    &.placement-right {
+      --drawer-border-radius-end: 0;
+      --drawer-border-radius-start: var(--dy-border-radius-rounded-container);
+      --drawer-header-justify-content: flex-end;
+      --drawer-inset-inline: auto 0;
+    }
+  }
+
+  .header {
+    align-items: center;
+    /* Pinned when the content overflows, so it fills with the drawer's surface (D32). */
+    background-color: var(--drawer-color-surface);
+    display: flex;
+    flex-shrink: 0;
+    /* Two items, and the title wraps its own text, so the row never wraps (D7). */
+    flex-wrap: nowrap;
+    gap: var(--dy-space-m);
+    inset-block-start: 0;
+    /* A lone close button sits on the viewport edge (D2). */
+    justify-content: var(--drawer-header-justify-content);
+    position: sticky;
+  }
+
+  /* Heading takes no className, so its wrapper fills and wraps (D7, D31). */
+  .title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+}
