@@ -1,0 +1,161 @@
+{
+  "hash": "2fb5fc2d",
+  "payload": {
+    "source": {
+      "id": "344:7916",
+      "name": "Typography",
+      "type": "COMPONENT_SET"
+    },
+    "description": "Body type for the system, built on the body/* text styles. One Typography component renders a single element (`as`: p, span, dt, dd, figcaption, time, strong, em; default p).\nPROPS: size (xs | s | m | l | xl; default m) → font-size/body/{size}. weight (light | default | strong; default default) → font-weight/light, font-weight/regular, font-weight/semi-bold. casing (default | uppercase; default default): uppercase sets text-transform: uppercase and always brings letter-spacing/loose; default sets letter-spacing/none. Tracking is never a separate prop. Every size allows every weight and casing. intent (neutral | subtle | strong | brand | highlight; default neutral) → text/default, text/subtle, text/strong, text/brand (brand-coloured text that is not an action), text/highlight (highlighted figures and metrics; never a warning).\nUSAGE: Running text, intros, metadata and eyebrows. An eyebrow or label is weight=strong with casing=uppercase, in any intent. Light suits l and xl intros; avoid it at xs and s. Uppercase is for short labels, never running text. Not for headings (use Heading) or links (use Anchor variant=inline).\nACCESSIBILITY: Uppercase comes only from text-transform; source text stays in sentence or title case. Never convey meaning through intent colour alone. weight=strong is visual only; for semantic importance or stress, render as=strong or as=em.\nCODE GENERATION NOTES: ONE Typography component; size, weight, casing and intent select classes bound to tokens; never one component per combination. Children is the content and may hold inline elements such as an inline Anchor.",
+    "properties": {
+      "children#344:0": {
+        "type": "TEXT",
+        "defaultValue": "The quick brown fox jumps over the lazy dog."
+      },
+      "size": {
+        "type": "VARIANT",
+        "defaultValue": "m",
+        "variantOptions": ["xs", "s", "m", "l", "xl"]
+      },
+      "weight": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "strong", "light"]
+      },
+      "casing": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "uppercase"]
+      },
+      "intent": {
+        "type": "VARIANT",
+        "defaultValue": "neutral",
+        "variantOptions": ["neutral", "subtle", "strong", "brand", "highlight"]
+      }
+    },
+    "axes": ["size", "weight", "casing", "intent"],
+    "variantCount": 150,
+    "coverage": {
+      "walked": 300,
+      "summarized": 300,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "size=m, weight=default, casing=default, intent=neutral",
+        "type": "COMPONENT",
+        "visibleInVariants": 150,
+        "facts": [
+          { "field": "width", "value": "raw:360" },
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": { "characters": "children#344:0" },
+        "visibleInVariants": 150,
+        "facts": [
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "neutral": "token:dy/color/text/default",
+              "subtle": "token:dy/color/text/subtle",
+              "strong": "token:dy/color/text/strong",
+              "brand": "token:dy/color/text/brand",
+              "highlight": "token:dy/color/text/highlight"
+            }
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          {
+            "field": "fontStyle",
+            "dependsOn": ["weight"],
+            "values": {
+              "default": "token:dy/font/weight/regular",
+              "light": "token:dy/font/weight/light",
+              "strong": "token:dy/font/weight/semi-bold"
+            }
+          },
+          {
+            "field": "fontSize",
+            "dependsOn": ["size"],
+            "values": {
+              "m": "token:dy/font/size/body/m",
+              "xs": "token:dy/font/size/body/xs",
+              "s": "token:dy/font/size/body/s",
+              "l": "token:dy/font/size/body/l",
+              "xl": "token:dy/font/size/body/xl"
+            }
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "dependsOn": ["casing"],
+            "values": {
+              "default": "raw:{\"unit\":\"PERCENT\",\"value\":0}",
+              "uppercase": "raw:{\"unit\":\"PERCENT\",\"value\":10}"
+            }
+          },
+          {
+            "field": "textStyle",
+            "dependsOn": ["size", "weight", "casing"],
+            "values": {
+              "m|default|default": "raw:body/m",
+              "m|light|default": "raw:body/m-light",
+              "m|strong|default": "raw:body/m-strong",
+              "m|default|uppercase": "raw:body/m-uppercase",
+              "m|light|uppercase": "raw:body/m-light-uppercase",
+              "m|strong|uppercase": "raw:body/m-strong-uppercase",
+              "xs|default|default": "raw:body/xs",
+              "xs|light|default": "raw:body/xs-light",
+              "xs|strong|default": "raw:body/xs-strong",
+              "xs|default|uppercase": "raw:body/xs-uppercase",
+              "xs|light|uppercase": "raw:body/xs-light-uppercase",
+              "xs|strong|uppercase": "raw:body/xs-strong-uppercase",
+              "s|default|default": "raw:body/s",
+              "s|light|default": "raw:body/s-light",
+              "s|strong|default": "raw:body/s-strong",
+              "s|default|uppercase": "raw:body/s-uppercase",
+              "s|light|uppercase": "raw:body/s-light-uppercase",
+              "s|strong|uppercase": "raw:body/s-strong-uppercase",
+              "l|default|default": "raw:body/l",
+              "l|light|default": "raw:body/l-light",
+              "l|strong|default": "raw:body/l-strong",
+              "l|default|uppercase": "raw:body/l-uppercase",
+              "l|light|uppercase": "raw:body/l-light-uppercase",
+              "l|strong|uppercase": "raw:body/l-strong-uppercase",
+              "xl|default|default": "raw:body/xl",
+              "xl|light|default": "raw:body/xl-light",
+              "xl|strong|default": "raw:body/xl-strong",
+              "xl|default|uppercase": "raw:body/xl-uppercase",
+              "xl|light|uppercase": "raw:body/xl-light-uppercase",
+              "xl|strong|uppercase": "raw:body/xl-strong-uppercase"
+            }
+          },
+          {
+            "field": "textCase",
+            "dependsOn": ["casing"],
+            "values": { "default": "none", "uppercase": "raw:UPPER" }
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
