@@ -103,9 +103,6 @@ const LONG_TEXT =
   'Design systems that teams trust, built for every reader and every screen, with documentation people actually read.';
 const DATE_TIME = '2026-12-04';
 
-const readNumber = (cssProperty: string, element: Element) =>
-  Number.parseFloat(readStyle({ cssProperty, element }));
-
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
   layers: {
@@ -341,19 +338,34 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const lineHeight = readNumber('line-height', canvas.getByTestId('probe'));
-    const probeFontSize = readNumber('font-size', canvas.getByTestId('probe'));
+    const probe = canvas.getByTestId('probe');
+    const lineHeight = Number.parseFloat(
+      readStyle({ cssProperty: 'line-height', element: probe }),
+    );
+    const probeFontSize = Number.parseFloat(
+      readStyle({ cssProperty: 'font-size', element: probe }),
+    );
 
     for (const [index, size] of SIZES.entries()) {
       const root = canvas.getByTestId(size);
+      const fontSize = Number.parseFloat(
+        readStyle({ cssProperty: 'font-size', element: root }),
+      );
 
       await expect(
-        readNumber('line-height', root) / readNumber('font-size', root),
+        Number.parseFloat(
+          readStyle({ cssProperty: 'line-height', element: root }),
+        ) / fontSize,
       ).toBeCloseTo(lineHeight / probeFontSize, 2);
       const previous = SIZES[index - 1];
       if (previous) {
-        await expect(readNumber('font-size', root)).toBeGreaterThan(
-          readNumber('font-size', canvas.getByTestId(previous)),
+        await expect(fontSize).toBeGreaterThan(
+          Number.parseFloat(
+            readStyle({
+              cssProperty: 'font-size',
+              element: canvas.getByTestId(previous),
+            }),
+          ),
         );
       }
     }
@@ -811,9 +823,15 @@ export const TextResize: Story = {
     const measure = (size: string) => {
       const element = canvas.getByTestId(size);
       return {
-        fontSize: readNumber('font-size', element),
-        letterSpacing: readNumber('letter-spacing', element),
-        lineHeight: readNumber('line-height', element),
+        fontSize: Number.parseFloat(
+          readStyle({ cssProperty: 'font-size', element }),
+        ),
+        letterSpacing: Number.parseFloat(
+          readStyle({ cssProperty: 'letter-spacing', element }),
+        ),
+        lineHeight: Number.parseFloat(
+          readStyle({ cssProperty: 'line-height', element }),
+        ),
       };
     };
     const rootStyle = document.documentElement.style;
@@ -849,7 +867,7 @@ export const TextResize: Story = {
 };
 
 /**
- * At 320px wide, with the WCAG 1.4.12 text-spacing overrides applied, every
+ * At 320px wide, with all four WCAG 1.4.12 text-spacing overrides applied, every
  * size in both casings renders a long single word, a multi-line paragraph and
  * a multi-line figcaption without overflowing its container. Long words break
  * only when they'd overflow, and text wraps with `text-wrap: pretty`.
@@ -901,12 +919,16 @@ export const Reflow: Story = {
   ),
   play: async ({ canvas }) => {
     const container = canvas.getByTestId('container');
-    // WCAG 1.4.12's overrides, applied the way a user style sheet would.
+    // All four of WCAG 1.4.12's overrides, applied the way a user style sheet would.
     const textSpacing = document.createElement('style');
     textSpacing.textContent = `[data-text-spacing="true"] * {
   letter-spacing: 0.12em !important;
   line-height: 1.5 !important;
   word-spacing: 0.16em !important;
+}
+
+[data-text-spacing="true"] p {
+  margin-block-end: 2em !important;
 }`;
     document.head.append(textSpacing);
 
@@ -930,9 +952,25 @@ export const Reflow: Story = {
             ).toBeLessThanOrEqual(container.getBoundingClientRect().right);
           }
           const paragraph = canvas.getByTestId(`long-${size}-${casing}`);
+          const paragraphFontSize = Number.parseFloat(
+            readStyle({ cssProperty: 'font-size', element: paragraph }),
+          );
+          // Paragraph spacing, the fourth override, reaches the paragraph.
+          await expect(
+            Number.parseFloat(
+              readStyle({
+                cssProperty: 'margin-block-end',
+                element: paragraph,
+              }),
+            ),
+          ).toBeCloseTo(paragraphFontSize * 2, 1);
           await expect(
             paragraph.getBoundingClientRect().height,
-          ).toBeGreaterThan(readNumber('line-height', paragraph) * 1.5);
+          ).toBeGreaterThan(
+            Number.parseFloat(
+              readStyle({ cssProperty: 'line-height', element: paragraph }),
+            ) * 1.5,
+          );
         }
       }
     } finally {
