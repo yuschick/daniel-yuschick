@@ -57,7 +57,7 @@ A Figma tokens row whose token code must not use, because design draws something
 
 ## Decisions
 
-Every fact question must be named under Resolves.
+Every fact question must be named under Resolves. A Source is `figma`, a rule ID, another decision of this spec, the approver, or a built component's decision this one follows, such as `button/D12`.
 
 | ID  | Decision | Resolves | Source |
 | :-- | :------- | :------- | :----- |

@@ -19,6 +19,9 @@ const REQUIRED_SECTIONS = [
 ];
 
 const DECISION_ID = /^D\d+$/;
+// Another component's recorded decision, such as `button/D12`, cited when this
+// spec follows it, so consistency settles a question without asking anyone.
+const PRECEDENT = /^([a-z][a-z0-9-]*)\/(D\d+)$/;
 // A token whose Figma description says it's Figma only is drawn in design but
 // expressed another way in CSS, such as a focus ring radius the outline follows.
 const FIGMA_ONLY = /\bFigma only:\s*([^.]*)/i;
@@ -76,13 +79,18 @@ export function renderTokenRows(payload) {
 
 /**
  * @param {string[]} sources Cells from a Source column
- * @param {{ ruleIds: Set<string>, decisionIds: Set<string> }} known
+ * @param {{ ruleIds: Set<string>, decisionIds: Set<string>, precedents: Map<string, Set<string>> }} known
  */
-function sourceErrors(sources, { ruleIds, decisionIds }) {
+function sourceErrors(sources, { ruleIds, decisionIds, precedents }) {
   const errors = [];
   for (const source of sources) {
     if (source === 'figma') continue;
-    if (DECISION_ID.test(source)) {
+    const precedent = source.match(PRECEDENT);
+    if (precedent) {
+      if (!precedents.get(precedent[1])?.has(precedent[2])) {
+        errors.push(`unknown precedent ${source}`);
+      }
+    } else if (DECISION_ID.test(source)) {
       if (!decisionIds.has(source)) errors.push(`unknown decision ${source}`);
     } else if (RULE_ID.test(source)) {
       if (!ruleIds.has(source)) errors.push(`unknown rule ${source}`);
@@ -106,7 +114,7 @@ const splitSources = (cell) =>
  * A spec is approved by being on `main`, never by a field, so `status` is
  * rejected. `isReady` asks whether it can open a PR: no open questions left.
  *
- * @param {{ spec: ReturnType<typeof parseSpec>, facts: { hash: string, payload: object }, manifest: { tokens: Record<string, unknown> }, ruleIds: Set<string>, markdown: string, isReady?: boolean }} options
+ * @param {{ spec: ReturnType<typeof parseSpec>, facts: { hash: string, payload: object }, manifest: { tokens: Record<string, unknown> }, ruleIds: Set<string>, precedents?: Map<string, Set<string>>, markdown: string, isReady?: boolean }} options
  * @returns {string[]} Errors
  */
 export function checkSpec({
@@ -114,6 +122,7 @@ export function checkSpec({
   facts,
   manifest,
   ruleIds,
+  precedents = new Map(),
   markdown,
   isReady = false,
 }) {
@@ -142,6 +151,7 @@ export function checkSpec({
   const known = {
     ruleIds,
     decisionIds: new Set(decisions.map((row) => row.ID)),
+    precedents,
   };
   const checkRows = (sectionName, rows, label) => {
     for (const row of rows) {
@@ -308,6 +318,28 @@ async function collectRuleIds(directory) {
 }
 
 /**
+ * Every other spec's decision IDs, by component, for `<component>/D<n>` sources.
+ *
+ * @param {string} directory
+ * @returns {Promise<Map<string, Set<string>>>}
+ */
+export async function collectPrecedents(directory) {
+  const precedents = new Map();
+  for (const component of await readdir(directory)) {
+    const file = join(directory, component, `${component}.md`);
+    let markdown;
+    try {
+      markdown = await readFile(file, 'utf8');
+    } catch {
+      continue;
+    }
+    const decisions = tableRows(parseSpec(markdown).sections.get('Decisions'));
+    precedents.set(component, new Set(decisions.map((row) => row.ID)));
+  }
+  return precedents;
+}
+
+/**
  * Everything the spec and facts checks report as errors, read from disk. Used
  * wherever a spec must be ready to build: `/spec`'s last step, the approval
  * gate, and CI through the command-line wrapper.
@@ -336,6 +368,7 @@ export async function readSpecErrors({
       facts: factsJson,
       manifest: manifestJson,
       ruleIds: await collectRuleIds(resolve(standards)),
+      precedents: await collectPrecedents(resolve(project.paths.specs)),
       markdown,
       isReady,
     }),
@@ -381,6 +414,7 @@ export async function main() {
     facts,
     manifest: await readJson(values.manifest),
     ruleIds: await collectRuleIds(resolve(values.standards)),
+    precedents: await collectPrecedents(resolve(project.paths.specs)),
     markdown,
     isReady: values.ready,
   });
