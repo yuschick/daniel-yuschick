@@ -90,6 +90,7 @@ export type Offset = (typeof OFFSETS)[number];
  * Intents represent the purpose or meaning of a component, often used for styling.
  * Attention indicates something that requires the user's focus (e.g.: a warning message).
  * Brand indicates the product's primary path (e.g.: a sign up button).
+ * Highlight indicates a highlighted figure or metric; never a warning.
  * Negative indicates an error or destructive action (e.g.: a delete button).
  * Neutral indicates a neutral or default state (e.g.: a plain button).
  * Notice indicates an informational message (e.g.: an informational callout).
@@ -101,6 +102,7 @@ export type Offset = (typeof OFFSETS)[number];
 export const INTENTS = [
   'attention',
   'brand',
+  'highlight',
   'negative',
   'neutral',
   'notice',

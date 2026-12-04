@@ -6,6 +6,7 @@ export {
   Icon,
   IconButton,
   Logo,
+  Typography,
 } from './components';
 export type {
   AnchorProps,
@@ -23,4 +24,8 @@ export type {
   IconProps,
   Lockup,
   LogoProps,
+  TypographyCasing,
+  TypographyElement,
+  TypographyProps,
+  TypographyWeight,
 } from './components';

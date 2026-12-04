@@ -19,3 +19,10 @@ export { IconButton } from './IconButton';
 export type { IconButtonProps } from './IconButton';
 export { Logo } from './Logo';
 export type { Lockup, LogoProps } from './Logo';
+export { Typography } from './Typography';
+export type {
+  TypographyCasing,
+  TypographyElement,
+  TypographyProps,
+  TypographyWeight,
+} from './Typography';
