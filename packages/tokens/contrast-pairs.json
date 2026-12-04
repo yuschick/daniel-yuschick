@@ -610,6 +610,26 @@
       "foreground": "dy-color-text-brand",
       "background": "dy-color-surface-sunken",
       "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-default",
+      "background": "dy-color-surface-overlay",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-hover",
+      "background": "dy-color-surface-overlay",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-active",
+      "background": "dy-color-surface-overlay",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-border-focus",
+      "background": "dy-color-surface-overlay",
+      "minimum": 3
     }
   ]
 }
