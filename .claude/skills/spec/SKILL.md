@@ -3,7 +3,7 @@ name: spec
 description: Turn a Figma component into a validated, cold-reviewed component spec on a branch, and hand it to /pr for human approval. It never builds code. Run only when the approver invokes /spec.
 disable-model-invocation: true
 argument-hint: '<figma-url>'
-allowed-tools: Bash(node .claude/skills/spec/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(git status *) Bash(git switch *) Bash(git add packages/react/specs/*) Bash(git add packages/react/src/components/*/*.stories.tsx) Bash(git commit *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_figma_skill mcp__claude_ai_Figma__get_screenshot Edit(node_modules/.cache/skills/**)
+allowed-tools: Bash(node .claude/skills/spec/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(pnpm exec prettier --write packages/react/specs/*) Bash(pnpm exec prettier --check *) Bash(git status *) Bash(git switch *) Bash(git fetch *) Bash(git pull --ff-only *) Bash(git log *) Bash(git diff *) Bash(git show *) Bash(git grep *) Bash(git branch --show-current) Bash(git add packages/react/specs/*) Bash(git add packages/react/src/components/*/*.stories.tsx) Bash(git commit *) Bash(grep *) Bash(rg *) Bash(ls *) Bash(cat *) Bash(head *) Bash(tail *) Bash(wc *) Bash(jq *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_figma_skill mcp__claude_ai_Figma__get_screenshot Write(packages/react/specs/**) Edit(packages/react/specs/**) Write(node_modules/.cache/skills/**) Edit(node_modules/.cache/skills/**)
 ---
 
 # Spec
@@ -14,7 +14,9 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 
 ## The rule behind every step
 
-**Uncertainty is a question to the approver, never a guess.** If Figma, the tokens or `<paths.standards>/` don't settle something, ask, with a recommendation and its trade-off. Nothing enters the spec unless a source supports it: Figma facts, a standard, or the approver's recorded decision.
+**Settle what the repo settles, and ask only what it can't.** [../_shared/references/questions.md](../_shared/references/questions.md) says how: accessibility first, then Figma and the standards, then a built component's precedent, then the simplest option. Ask the approver only about function, accessibility, usability or public API that none of them settles, with a recommendation and its trade-off. Nothing enters the spec unless a source supports it: Figma facts, a standard, a precedent such as `button/D12`, or the approver's recorded decision. Never guess.
+
+Every command and file edit this skill needs runs without a prompt, so work through the steps without stopping between them. The one exception is `use_figma`, which can write to Figma.
 
 - Figma wins on names, and `A11Y-*` wins over everything, including Figma.
 - A Figma description is a statement of intent, not a fact. Where it disagrees with the facts or a standard, ask.
@@ -60,9 +62,11 @@ node .claude/skills/spec/scripts/check-spec.js --facts <facts> --print-rows
 
 Read the standards for the component's domain, including what the template lists as commonly missed.
 
-## 3. Ask
+## 3. Settle, then ask
 
-Every fact question, and anything else no source settles, goes to the approver one decision at a time. Record each answer in Decisions. Unanswered ones go under Open questions; never fill them in yourself. Only the Decisions table may cite `the approver`; other rows cite the decision.
+Work through every fact question and every gap the template lists as commonly missed. Settle each one you can from [the policy's](../_shared/references/questions.md) sources, and record it in Decisions with the source that settled it: compare with the built components' specs under `<paths.specs>/` before asking anything. Wording and formatting are never questions.
+
+Then ask the approver about what's left, in batches of up to four independent questions per prompt, each with your recommendation first. Record each answer in Decisions, citing `<approver>`. Unanswered ones go under Open questions; never fill them in yourself. Only the Decisions table may cite `<approver>`; other rows cite the decision.
 
 ## 4. Validate
 
@@ -82,7 +86,7 @@ node .claude/skills/spec/scripts/bundle-review.js --spec <spec> --facts <facts>
 
 Then start a new `spec-reviewer` subagent, with only the spec path, the bundle path it printed and the facts path. Don't describe the work or your reasoning.
 
-Blocking findings go back to step 3, and the review runs again with a fresh agent, **3 rounds at most**. Then stop and show the approver the findings, even if unresolved. A `Question` always goes to the approver.
+Blocking findings go back to step 3, and the review runs again with a fresh agent, **3 rounds at most**. Then stop and show the approver the findings, even if unresolved. Settle a reviewer's `Question` as step 3 does, recording the source in Decisions. Only a `Question` that no source settles goes to the approver.
 
 ## 6. Hand off
 
@@ -90,7 +94,7 @@ Continue only when the validator passes with `--ready`, which also requires Open
 
 1. Re-run the validator with `--ready` added.
 2. Create branch `spec/<component>` from an up-to-date `<defaultBranch>`, then run `node .claude/skills/spec/scripts/skip-stale-stories.js --component <component>`. When a re-spec changes the facts of a component that's already built, it tags that component's stories `!test`, so they don't fail on `<defaultBranch>` before `/implement` rebuilds it. Commit only the spec, its facts and any stories file it printed as `SKIPPED`.
-3. Write the PR body to `node_modules/.cache/skills/spec/<component>/body.md`, as `## ` sections: `What's Changed` (the spec and its facts, and any stories skip, and nothing else), `Decisions` (every Decision, because only a person can confirm that those citing the approver by name are real), `Review` (the number of review rounds and the last review's remaining findings) and `Figma` (the component's URL).
+3. Write the PR body to `node_modules/.cache/skills/spec/<component>/body.md`, as `## ` sections: `What's Changed` (the spec and its facts, and any stories skip, and nothing else), `Decisions` (every Decision, the ones citing the approver first, because only a person can confirm those are real, then the ones settled from a rule or precedent, which the approver can overturn in review), `Review` (the number of review rounds and the last review's remaining findings) and `Figma` (the component's URL).
 4. Run `node .claude/skills/spec/scripts/write-handoff.js --title "docs(specs): add <Name> spec"`.
 
 Report the branch and `Next: /pr`, and stop. Merging is a human decision, and it is the approval: nothing may be built from the spec until it's on `<defaultBranch>`, and nothing edits the spec to record it.

@@ -33,11 +33,11 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 
 ## The rules behind every step
 
-- **The spec is the contract.** Build what it says, nothing more. If it's wrong, ambiguous or silent, stop and ask the approver with a recommendation. Never guess. If they agree the spec must change, amend its Markdown here with an edit tool: the hook asks them to approve each edit, and the PR shows the diff. Never edit its facts; a Figma change goes through `/spec`.
+- **The spec is the contract.** Build what it says, nothing more. If it's ambiguous or silent, settle it as [../_shared/references/questions.md](../_shared/references/questions.md) says, from the standards and the built components' precedent, and amend the spec's Markdown with an edit tool, citing the source. Stop and ask the approver, with a recommendation, only about function, accessibility, usability or public API that no source settles, or when the spec is wrong. Never guess. An editorial amendment, meaning formatting or wording that leaves the spec's contract as approved, runs without a prompt; one that changes the contract asks the approver. The PR shows both. Never edit its facts; a Figma change goes through `/spec`.
 - **Facts win over memory.** Take every value from the spec and `*.facts.json`, and never read the design. Keeping them current with Figma is `/spec`'s job, and tests run against the build's output.
 - **The author can't dismiss a finding.** Only the approver can, and the PR records it.
 - **Never loosen a check to pass.** That includes gates, stories and the reviewer's instructions. If a check is itself wrong, stop and show the approver.
-- **Hooks guard every tool.** Only the component folder and barrels are open, shared rules need the approver, and everything else is denied. [references/hooks.md](references/hooks.md) says exactly what they allow and check. Never try to get around a denial: stop and ask the approver. To stop for them at any point, run `node .claude/skills/implement/scripts/implement-hooks.js pause --reason "<why>"`.
+- **Hooks guard every tool.** Every in-scope command and edit runs without a prompt, so work through the stages without stopping between them. Only the component folder, the barrels and editorial spec amendments are open, shared rules and contract changes need the approver, and everything else is denied. [references/hooks.md](references/hooks.md) says exactly what they allow and check. Never try to get around a denial: stop and ask the approver. To stop for them at any point, run `node .claude/skills/implement/scripts/implement-hooks.js pause --reason "<why>"`.
 
 ## Input
 
@@ -55,7 +55,7 @@ Stop and report on any failure. **Nothing can be written to the component until 
 
 ## 2. Read
 
-Read the spec in full. The standards load on their own when you touch matching files, so read only a cited rule that hasn't loaded. Use existing helpers before writing new ones: `mergeProps`, `cx`, `useMergeRefs`, `useResolvedId`, `createArgType`, `createAdditionalTableGroups` and the Shared Type Registry. If reading raises a question the spec doesn't answer, ask now, before writing code.
+Read the spec in full. The standards load on their own when you touch matching files, so read only a cited rule that hasn't loaded. Use existing helpers before writing new ones: `mergeProps`, `cx`, `useMergeRefs`, `useResolvedId`, `createArgType`, `createAdditionalTableGroups` and the Shared Type Registry. If reading raises a question the spec doesn't answer, settle it now, before writing code, as the first rule says. Ask the approver only what the policy leaves for them, all at once.
 
 ## 3. Tests first
 
@@ -92,7 +92,7 @@ There are **3 review rounds at most, and never a fourth**: the script counts the
 | Flag                              | What to do                                                                                                |
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | `FAIL`, the code is wrong         | Make a targeted fix, then return to step 5. All gates rerun, then a new reviewer checks the whole ledger. |
-| `QUESTION`, or the spec is wrong  | Stop and ask the approver. If the spec must change, amend it here once they agree; the hook prompts them. |
+| `QUESTION`, or the spec is wrong  | Settle it from a source if one does, amending the spec citing it. Otherwise ask the approver.             |
 | You believe the reviewer is wrong | Stop and ask the approver. Only they can dismiss a finding, and it's recorded in the PR.                  |
 | `REPEAT` printed for a row        | Stop and show the approver. The same row failing after a fix won't be solved by another round.            |
 | `STOP` printed                    | Stop and show the approver every open flag, with your recommendation. **There is no PR.**                 |
