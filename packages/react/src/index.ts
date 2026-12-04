@@ -2,11 +2,13 @@ export {
   Anchor,
   Button,
   Card,
+  Drawer,
   Heading,
   Icon,
   IconButton,
   Logo,
   Typography,
+  useDrawer,
 } from './components';
 export type {
   AnchorProps,
@@ -17,6 +19,8 @@ export type {
   CardMediaProps,
   CardProps,
   CardTitleProps,
+  DrawerMode,
+  DrawerProps,
   HeadingElement,
   HeadingProps,
   IconButtonProps,
@@ -28,4 +32,6 @@ export type {
   TypographyElement,
   TypographyProps,
   TypographyWeight,
+  UseDrawerOptions,
+  UseDrawerReturn,
 } from './components';

@@ -11,6 +11,13 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { Drawer, useDrawer } from './Drawer';
+export type {
+  DrawerMode,
+  DrawerProps,
+  UseDrawerOptions,
+  UseDrawerReturn,
+} from './Drawer';
 export { Heading } from './Heading';
 export type { HeadingElement, HeadingProps } from './Heading';
 export { Icon } from './Icon';
