@@ -1,0 +1,75 @@
+@layer dy.react {
+  .typography {
+    color: var(--typography-color);
+    font: var(--typography-font-weight) var(--typography-font-size) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    /* The shorthand resets font-style; revert restores the native one, so em stays italic. */
+    font-style: revert;
+    letter-spacing: calc(var(--typography-letter-spacing) * 1em);
+    overflow-wrap: break-word;
+    text-transform: var(--typography-text-transform);
+    text-wrap: pretty;
+
+    &.size-xs {
+      --typography-font-size: var(--dy-font-size-body-xs);
+    }
+
+    &.size-s {
+      --typography-font-size: var(--dy-font-size-body-s);
+    }
+
+    &.size-m {
+      --typography-font-size: var(--dy-font-size-body-m);
+    }
+
+    &.size-l {
+      --typography-font-size: var(--dy-font-size-body-l);
+    }
+
+    &.size-xl {
+      --typography-font-size: var(--dy-font-size-body-xl);
+    }
+
+    &.weight-light {
+      --typography-font-weight: var(--dy-font-weight-light);
+    }
+
+    &.weight-default {
+      --typography-font-weight: var(--dy-font-weight-regular);
+    }
+
+    &.weight-strong {
+      --typography-font-weight: var(--dy-font-weight-semi-bold);
+    }
+
+    &.casing-default {
+      --typography-letter-spacing: var(--dy-font-letter-spacing-none);
+      --typography-text-transform: none;
+    }
+
+    &.casing-uppercase {
+      --typography-letter-spacing: var(--dy-font-letter-spacing-loose);
+      --typography-text-transform: uppercase;
+    }
+
+    &.intent-neutral {
+      --typography-color: var(--dy-color-text-default);
+    }
+
+    &.intent-subtle {
+      --typography-color: var(--dy-color-text-subtle);
+    }
+
+    &.intent-strong {
+      --typography-color: var(--dy-color-text-strong);
+    }
+
+    &.intent-brand {
+      --typography-color: var(--dy-color-text-brand);
+    }
+
+    &.intent-highlight {
+      --typography-color: var(--dy-color-text-highlight);
+    }
+  }
+}
