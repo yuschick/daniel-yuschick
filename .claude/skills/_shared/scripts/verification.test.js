@@ -144,6 +144,37 @@ describe('component checks', () => {
     assert.doesNotMatch(check(conformance), /still skip tests/);
   });
 
+  it("requires a stateful component's public hook and its export (RX-09)", () => {
+    const check = ({ files, indexSource }) =>
+      checkStructure({
+        name: 'Chip',
+        files,
+        indexSource,
+        specText:
+          '| store | `UseChipReturn` |\n\n`useChipElement` is internal, not exported from `index.ts`.',
+        storySource: '',
+      }).join('\n');
+
+    assert.doesNotMatch(
+      check({
+        files: ['useChip.ts', 'useChip.test.ts'],
+        indexSource: "export { useChip } from './useChip';",
+      }),
+      /RX-09/,
+    );
+    assert.match(
+      check({
+        files: ['useChip.ts', 'useChip.test.ts'],
+        indexSource: "export { Chip } from './Chip';",
+      }),
+      /useChip is a stateful component's public hook, so index\.ts must export it/,
+    );
+    assert.match(
+      check({ files: [], indexSource: '' }),
+      /stateful component needs its public hook, useChip\.ts/,
+    );
+  });
+
   it('holds hook-free logic in get[Name]Props to the same checks (RX-09)', () => {
     const errors = checkStructure({
       name: 'Chip',
@@ -220,6 +251,29 @@ describe('component checks', () => {
     );
     const errors = checkDefaults({ sections: spec.sections, source: 'size' });
     assert.match(errors[0], /RX-03: size/);
+  });
+
+  it('reads a boolean default bare and a fallback default from its comment (RX-03)', () => {
+    const fallbacks = parseSpec(
+      SPEC.replace(
+        '| isDisabled | `boolean` | - | - | - | PROP-05 |',
+        '| isDisabled | `boolean` | - | false | - | PROP-05 |\n| renderInRef | `React.RefObject<HTMLElement>` | - | `document.body` | - | PROP-07 |',
+      ),
+    );
+    const check = (source) =>
+      checkDefaults({ sections: fallbacks.sections, source }).join('\n');
+    const comment =
+      '// Intentionally `undefined` by default: it falls back to document.body.\n  renderInRef,';
+
+    assert.equal(check(`size = 'm', isDisabled = false,\n  ${comment}`), '');
+    assert.match(
+      check(`size = 'm', isDisabled = 'false',\n  ${comment}`),
+      /RX-03: isDisabled must default to false/,
+    );
+    assert.match(
+      check("size = 'm', isDisabled = false, renderInRef,"),
+      /RX-03: renderInRef must default to 'document\.body'.*Intentionally/,
+    );
   });
 
   it('rejects a token that does not exist, even in a story', () => {
