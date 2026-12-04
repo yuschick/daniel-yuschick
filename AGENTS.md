@@ -10,7 +10,7 @@ Personal portfolio for Daniel Yuschick, a design systems architect, public speak
 2. **Accessibility is the baseline.** WCAG 2.2 AA, built to the `A11Y-*` rules. They win over every other rule.
 3. **Nothing ships red.** Lint, types, build, tests and format pass before work is called done.
 
-Ambiguity is a question, not a guess. Ask before making a consequential decision, adding a dependency, or deviating from a standard.
+Ambiguity is a question, not a guess, unless the repo already settles it. Settle what `A11Y-*`, the standards and the built components' precedent answer, choosing the simplest option and citing the source (see [`.claude/skills/_shared/references/questions.md`](.claude/skills/_shared/references/questions.md)). Ask about function, accessibility, usability or public API they don't settle, and before making a consequential decision, adding a dependency, or deviating from a standard or a precedent.
 
 ## Commands
 

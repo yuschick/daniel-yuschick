@@ -1,16 +1,38 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { APPROVAL_REF, project } from './project.js';
 import { parseSpec } from './spec.js';
+import { isSameContract, specContractHash } from './spec-contract.js';
 import { git, hashFile, readApprovals } from './verification.js';
+
+/** The key in approvals.json that holds the contract a person last approved. */
+export const toContractKey = (file) => `${file}#contract`;
+
+/**
+ * Whether a build's change to its spec Markdown stands: the change is editorial,
+ * leaving the approved contract as it was, or the approver approved this exact
+ * file, or its contract, at the build's prompt.
+ *
+ * @param {{ file: string, approved: string | null, approvals: Record<string, string> }} options
+ */
+export function isSpecChangeAccepted({ file, approved, approvals }) {
+  const local = readFileSync(resolve(file), 'utf8');
+  return (
+    isSameContract(local, approved) ||
+    approvals[file] === hashFile(file) ||
+    approvals[toContractKey(file)] === specContractHash(local)
+  );
+}
 
 /**
  * A spec is approved when it is on the default branch: merging its PR is the
  * approval, and nothing in the file records it. Both the spec and its facts
- * must match the approved copies, and no question may be left open. The one
- * exception is an amendment to the spec Markdown that the approver approved at
- * the build's prompt; its diff goes in the build PR, whose merge approves it.
+ * must match the approved copies, and no question may be left open. The
+ * exceptions are an editorial change to the spec Markdown, which leaves its
+ * contract as approved, and an amendment the approver approved at the build's
+ * prompt. Either diff goes in the build PR, whose merge approves it.
  *
  * @param {{ spec: { local: string, approved: string | null, isAmendmentApproved?: boolean }, facts: { local: string, approved: string | null } }} options
  * @returns {string[]}
@@ -24,7 +46,10 @@ export function checkSpecApproval({ spec, facts }) {
       );
     } else if (
       file.approved !== file.local &&
-      !(label === 'spec' && spec.isAmendmentApproved)
+      !(
+        label === 'spec' &&
+        (spec.isAmendmentApproved || isSameContract(file.local, file.approved))
+      )
     ) {
       errors.push(
         `The ${label} differs from the approved copy on ${APPROVAL_REF}.`,
@@ -60,8 +85,11 @@ export async function readApproval(paths) {
     spec: {
       local: await readLocal(paths.spec),
       approved: readApproved(paths.spec),
-      isAmendmentApproved:
-        readApprovals(paths.cache)[paths.spec] === hashFile(paths.spec),
+      isAmendmentApproved: isSpecChangeAccepted({
+        file: paths.spec,
+        approved: readApproved(paths.spec),
+        approvals: readApprovals(paths.cache),
+      }),
     },
     facts: {
       local: await readLocal(paths.facts),

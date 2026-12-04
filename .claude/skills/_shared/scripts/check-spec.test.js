@@ -119,6 +119,7 @@ const run = (options, { isReady = false } = {}) => {
     facts,
     manifest,
     ruleIds,
+    precedents: options?.precedents,
     markdown,
     isReady,
   });
@@ -178,6 +179,23 @@ describe('checkSpec', () => {
   it('rejects a source that names a decision that does not exist', () => {
     const errors = run({ behaviorRows: '| Made up | D9 |' });
     assert.match(errors.join(), /unknown decision D9/);
+  });
+
+  it("accepts another component's decision as a precedent, if it exists", () => {
+    const precedents = new Map([['button', new Set(['D12'])]]);
+    assert.ok(
+      !run({ behaviorRows: '| Follows Button | button/D12 |', precedents })
+        .join()
+        .includes('precedent'),
+    );
+    assert.match(
+      run({ behaviorRows: '| Made up | button/D99 |', precedents }).join(),
+      /unknown precedent button\/D99/,
+    );
+    assert.match(
+      run({ behaviorRows: '| Made up | card/D1 |', precedents }).join(),
+      /unknown precedent card\/D1/,
+    );
   });
 
   it('only accepts Daniel as a source in the decisions table', () => {

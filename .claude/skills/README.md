@@ -46,6 +46,11 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 - Every skill ends by printing what it produced and the next command, for example `Next: /pr`.
 - A stopped skill says why and what would unblock it, so the session can be landed or parked.
 
+### Ask only what the repo can't settle
+
+- A skill settles a question from `A11Y-*`, the standards, Figma and the built components' precedent, in that order, then picks the simplest option, and records the source. It asks the approver only about function, accessibility, usability or public API that none of those settles, in batches. [`_shared/references/questions.md`](_shared/references/questions.md) holds the policy.
+- Every in-scope command and edit runs without a prompt. A prompt means a person is needed: a shared rule, a change to an approved contract, a reset of the review limit, or a write to Figma.
+
 ### Only `/pr` goes outside the machine
 
 - Other skills commit locally and never push or open a PR. `/pr` is the only skill allowed to push or call `gh pr create`.
@@ -88,6 +93,7 @@ Not yet portable: `allowed-tools` can't read the profile, so frontmatter repeats
     README.md             # this page
     project.json          # the project profile
     _shared/              # code used by more than one skill; no SKILL.md, so not a command
+      references/         # policy more than one skill follows, such as when to ask the approver
       scripts/
     <skill>/
       SKILL.md
