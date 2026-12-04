@@ -17,8 +17,17 @@ import {
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { TOKEN_REFERENCE, project } from '../../_shared/scripts/project.js';
+import {
+  APPROVAL_REF,
+  TOKEN_REFERENCE,
+  project,
+} from '../../_shared/scripts/project.js';
 import { parseSpec } from '../../_shared/scripts/spec.js';
+import {
+  isSameContract,
+  specContractHash,
+} from '../../_shared/scripts/spec-contract.js';
+import { toContractKey } from '../../_shared/scripts/approval.js';
 import {
   checkInlineStyles,
   checkSuppressions,
@@ -150,6 +159,8 @@ const GIT_WRITING_COMMANDS = new Set([
   'rm',
   'stash',
 ]);
+// The component package's own scripts, so a check can run before the gates.
+const COMPONENT_SCRIPTS = new Set(['build', 'check-types', 'lint', 'test']);
 const WRITING_FLAG =
   /^(-i|--in-place|--write|--fix|-delete|-exec|-execdir|-ok)\b/;
 
@@ -290,17 +301,23 @@ export function isExpectedCommand(tokens, component) {
     if (first === '--filter') {
       return (
         (second === project.packages.tokens && third === 'build') ||
-        ([project.packages.components, project.packages.storybook].includes(
-          second,
-        ) &&
-          third === 'test')
+        (second === project.packages.storybook && third === 'test') ||
+        (second === project.packages.components && COMPONENT_SCRIPTS.has(third))
       );
     }
     if (first === 'exec' && second === 'prettier') {
+      const files = args.slice(3);
+      // Prettier only reformats, so the spec's contract can't change: its
+      // Markdown may be formatted too, though no other protected file may.
       return (
-        third === '--write' &&
-        args.length > 3 &&
-        args.slice(3).every((arg) => classifyPath(arg, component) === 'allow')
+        (third === '--check' && files.length > 0) ||
+        (third === '--write' &&
+          files.length > 0 &&
+          files.every(
+            (arg) =>
+              classifyPath(arg, component) === 'allow' ||
+              arg === componentPaths(component).spec,
+          ))
       );
     }
     return false;
@@ -348,7 +365,11 @@ function toRealPath(path) {
     : join(toRealPath(dirname(path)), basename(path));
 }
 
+// `allow` approves a call the build needs, so it runs without a prompt; the deny
+// rules in settings.json still apply. `pass` has no opinion, so the normal
+// permission flow decides, as it does for a file outside the repo.
 const allow = () => ({ decision: 'allow', reason: '' });
+const pass = () => ({ decision: 'pass', reason: '' });
 const deny = (reason) => ({ decision: 'deny', reason });
 
 /** `ask` only where a person will see it, because silence must never approve a rule. */
@@ -358,8 +379,8 @@ const ask = (reason, mode) =>
     : deny(`${reason} This needs a person, and ${mode} mode may not ask one.`);
 
 /**
- * @param {{ tool: string, input: Record<string, any>, component: string, mode: string, root: string, cwd: string, run: { staging: boolean } | null, isReadyForPullRequest: () => boolean, findReviewerProblem: (input: Record<string, any>) => string | null }} options
- * @returns {{ decision: 'allow' | 'ask' | 'deny', reason: string }}
+ * @param {{ tool: string, input: Record<string, any>, component: string, mode: string, root: string, cwd: string, run: { staging: boolean } | null, isReadyForPullRequest: () => boolean, findReviewerProblem: (input: Record<string, any>) => string | null, isEditorialSpecEdit?: (input: Record<string, any>) => boolean }} options
+ * @returns {{ decision: 'allow' | 'ask' | 'deny' | 'pass', reason: string }}
  */
 export function decideTool({
   tool,
@@ -371,6 +392,7 @@ export function decideTool({
   run,
   isReadyForPullRequest,
   findReviewerProblem,
+  isEditorialSpecEdit = () => false,
 }) {
   const toRepoPath = (path) => {
     const repoPath = relative(root, toRealPath(resolve(cwd, path)));
@@ -393,7 +415,7 @@ export function decideTool({
 
   if (FILE_TOOLS.has(tool)) {
     const repoPath = toRepoPath(input.file_path ?? input.notebook_path ?? '');
-    if (repoPath === null) return allow();
+    if (repoPath === null) return pass();
     const access = classifyPath(repoPath, component);
     if (access === 'deny') {
       return deny(`${repoPath} is outside what /implement may change.`);
@@ -404,9 +426,12 @@ export function decideTool({
       );
     }
     if (access !== 'ask') return allow();
-    return repoPath.endsWith(`${component}/${component}.md`)
+    const isSpec = repoPath.endsWith(`${component}/${component}.md`);
+    // Formatting and wording that leave the contract as approved need no one.
+    if (isSpec && isEditorialSpecEdit(input)) return allow();
+    return isSpec
       ? ask(
-          `${repoPath} is the approved spec. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
+          `${repoPath} is the approved spec, and this edit changes what it commits the build to. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
           mode,
         )
       : ask(`${repoPath} is a shared rule. Approve this edit?`, mode);
@@ -481,7 +506,39 @@ export function decideTool({
       : ask('This command is outside what /implement normally runs.', mode);
   }
 
-  return allow();
+  return pass();
+}
+
+/**
+ * The spec Markdown an edit tool would leave on disk, or null if it can't tell.
+ *
+ * @param {Record<string, any>} input
+ * @param {string} current
+ */
+export function applyEdit(input, current) {
+  if (typeof input.content === 'string') return input.content;
+  if (typeof input.old_string !== 'string') return null;
+  if (typeof input.new_string !== 'string') return null;
+  if (!current.includes(input.old_string)) return null;
+  return input.replace_all
+    ? current.replaceAll(input.old_string, input.new_string)
+    : current.replace(input.old_string, input.new_string);
+}
+
+/**
+ * Whether an edit leaves the spec's contract as it was approved: on the
+ * default branch, or as the approver last approved it at the prompt.
+ */
+function isEditorialSpecEdit({ input, component, cache }) {
+  const { spec } = componentPaths(component);
+  if (!existsSync(resolve(spec))) return false;
+  const after = applyEdit(input, readFileSync(resolve(spec), 'utf8'));
+  if (after === null) return false;
+  const { ok, output } = git(['show', `${APPROVAL_REF}:${spec}`]);
+  return (
+    (ok && isSameContract(after, output)) ||
+    readApprovals(cache)[toContractKey(spec)] === specContractHash(after)
+  );
 }
 
 function isGatesCurrent(cache) {
@@ -531,7 +588,7 @@ function handleReview({ input, component }) {
 }
 
 function respondToPreToolUse({ decision, reason }) {
-  if (decision === 'allow') return;
+  if (decision === 'pass') return;
   console.log(
     JSON.stringify({
       hookSpecificOutput: {
@@ -546,6 +603,12 @@ function respondToPreToolUse({ decision, reason }) {
 function recordApproval(file, cache) {
   const approvals = readApprovals(cache);
   approvals[file] = hashFile(file);
+  // A spec's contract too, so a later editorial edit to it stays approved.
+  if (file.startsWith(`${project.paths.specs}/`) && file.endsWith('.md')) {
+    approvals[toContractKey(file)] = specContractHash(
+      readFileSync(resolve(file), 'utf8'),
+    );
+  }
   mkdirSync(resolve(cache), { recursive: true });
   writeFileSync(
     resolve(cache, 'approvals.json'),
@@ -717,6 +780,12 @@ function main() {
             hasPassingReview(readReviewState(cache), treeHash())
           );
         },
+        isEditorialSpecEdit: (toolInput) =>
+          isEditorialSpecEdit({
+            input: toolInput,
+            component,
+            cache: componentPaths(component).cache,
+          }),
         findReviewerProblem: (toolInput) =>
           findReviewerProblem({
             input: toolInput,

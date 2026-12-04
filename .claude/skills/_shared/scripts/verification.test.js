@@ -415,10 +415,20 @@ describe('spec approval', () => {
   const spec = (text) =>
     `## Purpose\n\n${text}\n\n## Open questions\n\nNone.\n`;
 
-  it('accepts the copy on main, or an amendment approved at the prompt', () => {
+  it('accepts the copy on main, an editorial change, or an amendment approved at the prompt', () => {
     assert.deepEqual(
       checkSpecApproval({
         spec: { local: spec('a'), approved: spec('a') },
+        facts: approved,
+      }),
+      [],
+    );
+    assert.deepEqual(
+      checkSpecApproval({
+        spec: {
+          local: spec('The `root`  wraps   its label.'),
+          approved: spec('The `root` wraps the label.'),
+        },
         facts: approved,
       }),
       [],
@@ -440,7 +450,10 @@ describe('spec approval', () => {
     const errors = (options) => checkSpecApproval(options).join('\n');
     assert.match(
       errors({
-        spec: { local: spec('amended'), approved: spec('a') },
+        spec: {
+          local: spec('The `root` wraps.'),
+          approved: spec('The `span` wraps.'),
+        },
         facts: approved,
       }),
       /spec differs/,

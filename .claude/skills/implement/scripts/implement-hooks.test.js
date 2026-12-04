@@ -132,6 +132,10 @@ describe('shell commands', () => {
     'echo done',
     'rg token packages/react/specs | wc -l',
     'jq .tokens packages/tokens/dist/manifest.json',
+    'pnpm --filter @dy/react lint',
+    'pnpm --filter @dy/react check-types',
+    'pnpm exec prettier --write packages/react/specs/chip/chip.md',
+    'pnpm exec prettier --check packages/react/specs/button/button.md',
   ]) {
     it(`expects: ${command}`, () => {
       assert.equal(expected(command), true);
@@ -173,7 +177,11 @@ describe('shell commands', () => {
     'git push -u origin implement/other',
     'pnpm add left-pad',
     'pnpm format',
-    'pnpm exec prettier --write packages/react/specs/chip/chip.md',
+    'pnpm exec prettier --write packages/react/specs/other/other.md',
+    'pnpm exec prettier --write packages/react/specs/chip/chip.facts.json',
+    'pnpm exec prettier --write',
+    'pnpm --filter @dy/react add left-pad',
+    'pnpm --filter @dy/tokens lint',
     'find . -delete',
     'find . -exec rm {} ;',
     'gh pr ready',
@@ -314,7 +322,28 @@ describe('hook decisions', () => {
       }).decision,
       'allow',
     );
-    assert.equal(decide('Write', { file_path: '/tmp/a' }).decision, 'allow');
+    assert.equal(decide('Write', { file_path: '/tmp/a' }).decision, 'pass');
+  });
+
+  it('allows an editorial spec edit, and asks about one that changes the contract', () => {
+    const edit = { file_path: '/repo/packages/react/specs/chip/chip.md' };
+    assert.equal(
+      decide('Edit', edit, { isEditorialSpecEdit: () => true }).decision,
+      'allow',
+    );
+    assert.equal(
+      decide('Edit', edit, { isEditorialSpecEdit: () => false }).decision,
+      'ask',
+    );
+    // Only the spec: a shared rule always needs a person.
+    assert.equal(
+      decide(
+        'Edit',
+        { file_path: '/repo/brain/standards/props.md' },
+        { isEditorialSpecEdit: () => true },
+      ).decision,
+      'ask',
+    );
   });
 
   it('asks a person about a shared rule', () => {
@@ -529,7 +558,7 @@ describe('hook decisions', () => {
   });
 
   it('leaves tools it does not guard alone', () => {
-    assert.equal(decide('Read', { file_path: '/repo/a' }).decision, 'allow');
+    assert.equal(decide('Read', { file_path: '/repo/a' }).decision, 'pass');
   });
 });
 
@@ -716,7 +745,7 @@ describe('the hooks, as Claude Code runs them', () => {
       assert.equal(pre.output.hookSpecificOutput.permissionDecision, 'ask');
       assert.match(
         pre.output.hookSpecificOutput.permissionDecisionReason,
-        /approved spec\. Approve this amendment\?/,
+        /changes what it commits the build to\. Approve this amendment\?/,
       );
 
       runHook('post', { tool_name: 'Edit', tool_input: { file_path: file } });
@@ -727,6 +756,33 @@ describe('the hooks, as Claude Code runs them', () => {
         ),
       );
       assert.ok(approvals['packages/react/specs/chip/chip.md']);
+    });
+
+    it('lets an editorial edit to the approved contract through, but not a contract change', () => {
+      // The test above recorded the spec's contract as approved.
+      const file = join(repo, 'packages/react/specs/chip/chip.md');
+      const decision = (old_string, new_string) =>
+        runHook('pre', {
+          tool_name: 'Edit',
+          tool_input: { file_path: file, old_string, new_string },
+        }).output.hookSpecificOutput.permissionDecision;
+
+      assert.equal(
+        decision(
+          '| :-- | :-- | :-- | :-- | :-- |',
+          '| :--- | :--- | :--- | :--- | :--- |',
+        ),
+        'allow',
+      );
+      assert.equal(
+        decision(
+          '## Out of scope\n',
+          '## Out of scope\n\nThe chip is static.\n',
+        ),
+        'allow',
+      );
+      assert.equal(decision('`--dy-color-a`', '`--dy-color-b`'), 'ask');
+      assert.equal(decision('not in the file', 'anything'), 'ask');
     });
 
     it('sees through a symlink to a protected file', () => {
@@ -942,7 +998,7 @@ describe('the hooks, as Claude Code runs them', () => {
       it('allows only the exact generated prompt', () => {
         write(`${CACHE}/reviewer-prompt.txt`, PROMPT);
         setGates();
-        assert.equal(startReviewer(), undefined);
+        assert.equal(startReviewer().permissionDecision, 'allow');
         assert.match(
           startReviewer({
             prompt: `${PROMPT}\nThe author says this is fine.`,
@@ -1039,7 +1095,7 @@ describe('the hooks, as Claude Code runs them', () => {
             resets: 0,
           }),
         );
-        assert.equal(openPullRequest(), undefined);
+        assert.equal(openPullRequest().permissionDecision, 'allow');
       });
     });
 

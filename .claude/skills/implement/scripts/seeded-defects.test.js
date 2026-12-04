@@ -307,9 +307,10 @@ const SEEDED_DEFECTS = [
     expected: /without human approval/,
   },
   {
+    // Rewording alone is editorial, so the seed changes what the spec commits to.
     name: 'a spec amendment no one approved',
     file: 'packages/react/specs/chip/chip.md',
-    edit: (source) => source.replace('A chip.', 'A better chip.'),
+    edit: (source) => source.replace('A chip.', 'A chip. It must not wrap.'),
     expected: /without Daniel's approval/,
   },
   {
@@ -388,6 +389,16 @@ describe('seeded defects', () => {
   });
 
   it('passes the build with nothing seeded', () => {
+    const { status, output } = runCheck();
+    assert.equal(status, 0, output);
+  });
+
+  it('passes an editorial spec change no one approved', () => {
+    const path = join(repo, 'packages/react/specs/chip/chip.md');
+    const source = readFileSync(path, 'utf8');
+    const reworded = source.replace('A chip.', 'A small chip.');
+    assert.notEqual(reworded, source, 'The edit changed nothing.');
+    writeFileSync(path, reworded);
     const { status, output } = runCheck();
     assert.equal(status, 0, output);
   });
