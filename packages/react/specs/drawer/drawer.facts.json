@@ -1,0 +1,543 @@
+{
+  "hash": "4720ebf1",
+  "payload": {
+    "source": {
+      "id": "453:1969",
+      "name": "Drawer",
+      "type": "COMPONENT_SET"
+    },
+    "description": "RESOLVED 2026-12-04. A panel pinned to an edge of the viewport. Code: temporary mode is a native &lt;dialog&gt; opened with showModal(); persistent mode is an &lt;aside popover=&quot;manual&quot;&gt; shown in the top layer. Both overlay the page and take no layout space.\n\nPROPS\n- placement: left | right, meaning the inline start and end edge of the viewport, so they flip in a right-to-left page. The close button always sits on that edge. Left puts it first in the header row; right puts it last. Only the two corners on the side away from the viewport edge are rounded.\n- mode: persistent | temporary. Temporary is modal: a ::backdrop, an inert page, Escape and an outside click close it, and page scroll is locked. Persistent sits over the page and leaves it interactive: no backdrop, no focus trap, and only the close button or Escape (when focus is inside it) closes it. The app reserves inline space so a persistent drawer never covers focusable content. Fill: temporary uses surface/overlay; persistent uses surface/raised. No shadow.\n- Title (text, optional, display/xs): the drawer heading, an h2. When present it is the accessible name (aria-labelledby); without it the drawer needs an aria-label. Show title (boolean) hides it; the close button stays. It sits beside the close button, and long titles wrap with a dy/space/m gap.\n- Content (slot): any children, for example a Navigation. No child components and no sub-variants.\n- Code-only props, no visual: isOpen, defaultIsOpen, onIsOpenChange, store (from the public useDrawer hook), renderInRef (portal target; document.body by default, and also when its current is null, with a logged warning).\n- No i18n props. The close button&#39;s accessible name is a fixed Close.\n\nSIZE\nFigma&#39;s 320 x 844 is a specimen frame. In code the drawer hugs its content, has a block size and max block size of 100dvb, and an inline size between 6x and 9x dy/size/component-m (264px to 396px), never wider than 100vi minus dy/size/component-m, which always wins.\n\nBACKDROP\nTemporary only. At least dy/size/component-m (44px) must remain between the drawer&#39;s outer edge and the opposite viewport edge, so a tap outside can always close it. The ::backdrop uses dy/color/surface/backdrop at 70% with a blur in code. The mobile menu frame&#39;s Scrim shows it.\n\nBORDER\nThe drawer keeps a transparent border in code so its shape stays visible in Forced Colors Mode. Figma draws none.\n\nOUT OF SCOPE\nMotion (duration and easing tokens come later). Page scroll lock is in scope, through the existing public useScrollLock hook.",
+    "properties": {
+      "Content#453:0": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "Title#453:6": {
+        "type": "TEXT",
+        "defaultValue": "Menu"
+      },
+      "Show title#454:0": {
+        "type": "BOOLEAN",
+        "defaultValue": true
+      },
+      "mode": {
+        "type": "VARIANT",
+        "defaultValue": "temporary",
+        "variantOptions": ["temporary", "persistent"]
+      },
+      "placement": {
+        "type": "VARIANT",
+        "defaultValue": "right",
+        "variantOptions": ["right", "left"]
+      }
+    },
+    "axes": ["mode", "placement"],
+    "variantCount": 4,
+    "coverage": {
+      "walked": 32,
+      "summarized": 32,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "mode=temporary, placement=right",
+        "type": "COMPONENT",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:320"
+          },
+          {
+            "field": "height",
+            "value": "raw:844"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "radius",
+            "dependsOn": ["placement"],
+            "values": {
+              "right": "token:dy/border-radius/rounded-container",
+              "left": "none"
+            }
+          },
+          {
+            "field": "fill",
+            "dependsOn": ["mode"],
+            "values": {
+              "temporary": "token:dy/color/surface/overlay",
+              "persistent": "token:dy/color/surface/raised"
+            }
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/subtle"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header",
+        "name": "Header",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MAX"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:Title",
+        "name": "Title",
+        "type": "TEXT",
+        "references": {
+          "visible": "Show title#454:0",
+          "characters": "Title#453:6"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/heading"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/display/xs"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:display/xs"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:IconButton",
+        "name": "IconButton",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=m, state=default",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/circle"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:IconButton/0:icon",
+        "name": "icon",
+        "type": "INSTANCE",
+        "mainComponent": "size=m",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/m"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/m"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:IconButton/0:icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "x",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:20"
+          },
+          {
+            "field": "height",
+            "value": "raw:20"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:IconButton/0:icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10"
+          },
+          {
+            "field": "height",
+            "value": "raw:10"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/subtle/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": {
+          "slotContentId": "Content#453:0"
+        },
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:IconButton",
+        "name": "IconButton",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=m, state=default",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/circle"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:IconButton/0:icon",
+        "name": "icon",
+        "type": "INSTANCE",
+        "mainComponent": "size=m",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/m"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/m"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:IconButton/0:icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "x",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:20"
+          },
+          {
+            "field": "height",
+            "value": "raw:20"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:IconButton/0:icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10"
+          },
+          {
+            "field": "height",
+            "value": "raw:10"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/subtle/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:Title",
+        "name": "Title",
+        "type": "TEXT",
+        "references": {
+          "visible": "Show title#454:0",
+          "characters": "Title#453:6"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/heading"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/display/xs"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":120.00000476837158}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:display/xs"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
