@@ -179,15 +179,31 @@ export function checkStructure({
   }
 
   // RX-09: a stateless component's logic is `use[Name]` when it calls a hook,
-  // and `get[Name]Props` when it calls none. Both get the same checks.
+  // and `get[Name]Props` when it calls none. Both get the same checks. A
+  // stateful component, one with a `store` prop in its API, is the exception:
+  // its `use[Name]` is the public hook, so index.ts must export it.
+  const isStateful = /^\|\s*`?store`?\s*\|/m.test(specText);
+  if (isStateful && !files.includes(`use${name}.ts`)) {
+    errors.push(
+      `RX-09: a stateful component needs its public hook, use${name}.ts.`,
+    );
+  }
   for (const logic of [`use${name}`, `get${name}Props`]) {
     if (!files.includes(`${logic}.ts`)) continue;
     if (!files.includes(`${logic}.test.ts`)) {
       errors.push(`FS-05: ${logic}.test.ts is missing.`);
     }
+    const isPublicHook = isStateful && logic === `use${name}`;
+    const isExported = new RegExp(`\\b${logic}\\b`).test(indexSource);
+    if (isPublicHook && !isExported) {
+      errors.push(
+        `RX-09: ${logic} is a stateful component's public hook, so index.ts must export it.`,
+      );
+    }
     if (
-      specText.includes('not exported from `index.ts`') &&
-      indexSource.includes(logic)
+      !isPublicHook &&
+      isExported &&
+      specText.includes('not exported from `index.ts`')
     ) {
       errors.push(`RX-09: ${logic} must not be exported from index.ts.`);
     }
@@ -213,6 +229,29 @@ export function checkStructure({
   return errors;
 }
 
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** A boolean or number default is written bare in the signature, not quoted. */
+const isBareLiteral = (value) =>
+  value === 'true' || value === 'false' || /^-?\d+(\.\d+)?$/.test(value);
+
+/**
+ * Whether the signature sets `prop` to `defaultValue`. A string default is
+ * quoted (`size = 'm'`), and a boolean or number is bare (`isOpen = false`).
+ * Any other default, such as `document.body`, is a fallback the component
+ * resolves itself, so the prop stays `undefined` in the signature with the
+ * comment RX-03 asks for, `Intentionally `undefined` by default`, directly above it.
+ */
+function hasDefault({ prop, defaultValue, source }) {
+  if (isBareLiteral(defaultValue)) {
+    return source.includes(`${prop} = ${defaultValue}`);
+  }
+  if (source.includes(`${prop} = '${defaultValue}'`)) return true;
+  return new RegExp(
+    `//\\s*Intentionally \`undefined\` by default[^\\n]*\\n\\s*${escapeRegExp(prop)},`,
+  ).test(source);
+}
+
 /**
  * Each default sits in the signature (RX-03). The compiler proves the rest of
  * the API, in `check-api.js`.
@@ -222,15 +261,17 @@ export function checkStructure({
  */
 export function checkDefaults({ sections, source }) {
   return dataRows(sections.get('API'))
+    .map(([prop, , , rawDefault]) => [prop, rawDefault.replaceAll('`', '')])
     .filter(
-      ([prop, , , defaultValue]) =>
+      ([prop, defaultValue]) =>
         !prop.startsWith('...') &&
         defaultValue !== '-' &&
-        !source.includes(`${prop} = '${defaultValue}'`),
+        !hasDefault({ prop, defaultValue, source }),
     )
-    .map(
-      ([prop, , , defaultValue]) =>
-        `RX-03: ${prop} must default to '${defaultValue}' in the signature.`,
+    .map(([prop, defaultValue]) =>
+      isBareLiteral(defaultValue)
+        ? `RX-03: ${prop} must default to ${defaultValue} in the signature.`
+        : `RX-03: ${prop} must default to '${defaultValue}' in the signature, or stay undefined under an "Intentionally \`undefined\` by default" comment when the component resolves the fallback.`,
     );
 }
 
