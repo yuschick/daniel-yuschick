@@ -4,7 +4,7 @@
       "default": {
         "$type": "dimension",
         "$value": { "value": 1, "unit": "px" },
-        "$description": "Stroke weight for ordinary borders — inputs, cards, dividers, outline buttons and chips (1px). The system uses exactly two stroke weights: this one, and border-width/focus at 2px for focus indicators. Scoped to stroke weight so it is never offered for spacing or radius.",
+        "$description": "Stroke weight for ordinary borders — inputs, cards, dividers, outline buttons and chips (1px). The system uses three stroke weights: this one, border-width/focus at 2px for focus indicators, and border-width/strong at 4px for strong indicators. Scoped to stroke weight so it is never offered for spacing or radius.",
         "$extensions": {
           "com.figma": {
             "scopes": ["STROKE_FLOAT"],
@@ -15,11 +15,22 @@
       "focus": {
         "$type": "dimension",
         "$value": { "value": 2, "unit": "px" },
-        "$description": "Stroke weight for focus indicators (2px). Paired with border/focus for color, and the heavier of the two steps in the border-width scale. Keep at or above 2px so the indicator stays perceivable at standard zoom (WCAG 2.4.11).",
+        "$description": "Stroke weight for focus indicators (2px). Paired with border/focus for color, and the middle of the three steps in the border-width scale. Keep at or above 2px so the indicator stays perceivable at standard zoom (WCAG 2.4.11).",
         "$extensions": {
           "com.figma": {
             "scopes": ["STROKE_FLOAT"],
             "variableId": "VariableID:115:408"
+          }
+        }
+      },
+      "strong": {
+        "$type": "dimension",
+        "$value": { "value": 4, "unit": "px" },
+        "$description": "Stroke weight for strong indicators that aren't focus, such as the current-page bar on NavigationItem (4px). The heaviest of the three steps: default 1px, focus 2px, strong 4px.",
+        "$extensions": {
+          "com.figma": {
+            "scopes": ["STROKE_FLOAT"],
+            "variableId": "VariableID:468:8539"
           }
         }
       }
