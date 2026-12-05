@@ -3,6 +3,8 @@
 // - __COLLECTION_ID__ = LIST: lists every collection with its fingerprint
 // - __COLLECTION_ID__ = a collection ID: exports one slice of it, from
 //   __OFFSET__, at most __LIMIT__ variables
+// Local effect styles are listed and exported as one more collection, ID
+// EffectStyles, so they get the same fingerprint, reuse and hash checks.
 const COLLECTION_ID = '__COLLECTION_ID__';
 const OFFSET = Number('__OFFSET__');
 const LIMIT = Number('__LIMIT__');
@@ -38,6 +40,55 @@ const toHex = (channel) =>
     .toString(16)
     .padStart(2, '0');
 
+const toHexColor = ({ r, g, b, a }) =>
+  `#${toHex(r)}${toHex(g)}${toHex(b)}${a < 1 ? toHex(a) : ''}`;
+
+// Effect styles aren't a variable collection in Figma. They're exported in
+// the same shape, one "variable" per style with its visible effects as the
+// value, so the converter, fingerprint and reuse treat them alike.
+const EFFECT_STYLES = {
+  id: 'EffectStyles',
+  name: 'Effects',
+  modes: ['Default'],
+};
+
+function exportEffect(effect) {
+  const bound = effect.boundVariables ?? {};
+  const read = (field, value) =>
+    bound[field] ? { alias: bound[field].id } : value;
+  return {
+    type: effect.type,
+    color: bound.color
+      ? { alias: bound.color.id }
+      : effect.color && toHexColor(effect.color),
+    offsetX: read('offsetX', effect.offset?.x),
+    offsetY: read('offsetY', effect.offset?.y),
+    radius: read('radius', effect.radius),
+    spread: read('spread', effect.spread ?? 0),
+  };
+}
+
+async function exportEffectStyles({ offset, limit }) {
+  const styles = await figma.getLocalEffectStylesAsync();
+  return {
+    collection: EFFECT_STYLES,
+    total: styles.length,
+    offset,
+    variables: styles.slice(offset, offset + limit).map((style) => ({
+      id: style.id,
+      name: style.name,
+      type: 'EFFECT',
+      description: style.description,
+      scopes: [],
+      values: {
+        Default: style.effects
+          .filter((effect) => effect.visible !== false)
+          .map(exportEffect),
+      },
+    })),
+  };
+}
+
 async function exportCollection({ collection, offset, limit }) {
   const modeNames = Object.fromEntries(
     collection.modes.map((mode) => [mode.modeId, mode.name]),
@@ -60,8 +111,7 @@ async function exportCollection({ collection, offset, limit }) {
       ) {
         exported = { alias: value.id };
       } else if (variable.resolvedType === 'COLOR') {
-        const alpha = value.a < 1 ? toHex(value.a) : '';
-        exported = `#${toHex(value.r)}${toHex(value.g)}${toHex(value.b)}${alpha}`;
+        exported = toHexColor(value);
       }
       values[modeNames[modeId]] = exported;
     }
@@ -102,7 +152,17 @@ if (COLLECTION_ID === 'LIST') {
       fingerprint: fingerprint(full),
     });
   }
+  const effects = await exportEffectStyles({ offset: 0, limit: Infinity });
+  if (effects.total > 0) {
+    collections.push({
+      ...effects.collection,
+      total: effects.total,
+      fingerprint: fingerprint(effects),
+    });
+  }
   payload = { collections };
+} else if (COLLECTION_ID === EFFECT_STYLES.id) {
+  payload = await exportEffectStyles({ offset: OFFSET, limit: LIMIT });
 } else {
   const collection =
     await figma.variables.getVariableCollectionByIdAsync(COLLECTION_ID);

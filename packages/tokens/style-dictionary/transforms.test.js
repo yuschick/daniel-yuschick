@@ -8,6 +8,7 @@ import {
   toCssDuration,
   toCssFontFamily,
   toCssNumber,
+  toCssShadow,
   transforms,
 } from './transforms.js';
 
@@ -140,5 +141,48 @@ describe('dy/name', () => {
       transforms['dy/name'].transform({ path: ['dy', 'size', 'icon', '2xl'] }),
       'dy-size-icon-2xl',
     );
+  });
+});
+
+describe('toCssShadow', () => {
+  const shadow = {
+    color: {
+      colorSpace: 'srgb',
+      components: [0, 0, 0],
+      hex: '#000000',
+      alpha: 0.6,
+    },
+    offsetX: { value: 0, unit: 'px' },
+    offsetY: { value: 8, unit: 'px' },
+    blur: { value: 24, unit: 'px' },
+    spread: { value: 0, unit: 'px' },
+  };
+
+  it('writes a box-shadow with lengths in px and the colour in oklch', () => {
+    assert.equal(
+      toCssShadow({ value: shadow }),
+      '0 8px 24px 0 oklch(0 0 0 / 0.6)',
+    );
+  });
+
+  it('writes inset and joins layers with commas', () => {
+    assert.equal(
+      toCssShadow({ value: [{ ...shadow, inset: true }, shadow] }),
+      'inset 0 8px 24px 0 oklch(0 0 0 / 0.6), 0 8px 24px 0 oklch(0 0 0 / 0.6)',
+    );
+  });
+
+  it('keeps parts Style Dictionary has already converted', () => {
+    assert.equal(
+      toCssShadow({
+        value: { ...shadow, color: 'oklch(0 0 0 / 0.6)', blur: '1.5rem' },
+      }),
+      '0 8px 1.5rem 0 oklch(0 0 0 / 0.6)',
+    );
+  });
+
+  it('leaves an already converted value unchanged', () => {
+    const css = '0 8px 24px 0 oklch(0 0 0 / 0.6)';
+    assert.equal(toCssShadow({ value: css }), css);
   });
 });

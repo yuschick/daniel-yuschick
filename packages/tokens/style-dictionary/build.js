@@ -17,6 +17,7 @@ import {
   DEFAULT_THEME,
   FLUID_UNIT,
   HIDDEN_FILE,
+  THEMED_TYPES,
 } from './config.js';
 import { applyFluidTokens } from './fluid.js';
 import { transforms } from './transforms.js';
@@ -40,6 +41,15 @@ const HEADER =
 const isHidden = ({ token }) =>
   HIDDEN_FILE.test(basename(token.filePath)) ||
   BUILD_ONLY_TOKEN.test(token.name);
+
+/**
+ * Whether a token ships in the themes layer: colours, and types built from them.
+ *
+ * @param {{ token: BuiltToken }} options
+ */
+const isThemed = ({ token }) =>
+  COLOR_FILE.test(basename(token.filePath)) ||
+  THEMED_TYPES.has(String(token.$type));
 
 /**
  * Resolves and transforms one theme × mode combination with Style Dictionary.
@@ -208,13 +218,11 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
     const shipped = tokens.filter((token) => !isHidden({ token }));
     colorTokensByTheme.set(
       theme,
-      shipped.filter((token) => COLOR_FILE.test(basename(token.filePath))),
+      shipped.filter((token) => isThemed({ token })),
     );
     if (theme === DEFAULT_THEME) {
       fluidResult = fluidTokens;
-      neutralTokens = shipped.filter(
-        (token) => !COLOR_FILE.test(basename(token.filePath)),
-      );
+      neutralTokens = shipped.filter((token) => !isThemed({ token }));
     }
   }
 

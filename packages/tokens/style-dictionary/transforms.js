@@ -102,6 +102,45 @@ export function toCssFontFamily({ value }) {
   return [quoted, ...FONT_FALLBACK].join(', ');
 }
 
+/**
+ * Shadow lengths stay in px. Like border widths, they're visual weight, not
+ * layout, so they shouldn't grow with the root font size.
+ *
+ * @param {{ value: unknown }} options A DTCG dimension or a converted string
+ * @returns {string}
+ */
+function toCssShadowLength({ value }) {
+  if (typeof value === 'string') {
+    return value;
+  }
+  const { value: pixels } = /** @type {{ value: number }} */ (value);
+  return pixels === 0 ? '0' : `${trim({ value: pixels })}px`;
+}
+
+/**
+ * @param {{ value: unknown }} options A DTCG shadow (one layer or several) or a converted string
+ * @returns {string} A box-shadow value
+ */
+export function toCssShadow({ value }) {
+  if (typeof value === 'string') {
+    return value;
+  }
+  const layers = /** @type {Record<string, unknown>[]} */ (
+    Array.isArray(value) ? value : [value]
+  );
+  return layers
+    .map((layer) =>
+      [
+        ...(layer.inset ? ['inset'] : []),
+        ...[layer.offsetX, layer.offsetY, layer.blur, layer.spread].map(
+          (length) => toCssShadowLength({ value: length }),
+        ),
+        toCssColor({ value: layer.color }),
+      ].join(' '),
+    )
+    .join(', ');
+}
+
 /** @typedef {{ name: string, $type?: string, $value: unknown }} Token */
 
 /** Style Dictionary transform definitions, registered under these names. */
@@ -151,6 +190,14 @@ export const transforms = {
     filter: (token) => token.$type === 'number',
     /** @param {Token} token */
     transform: (token) => toCssNumber({ value: token.$value }),
+  },
+  'dy/shadow': {
+    type: 'value',
+    transitive: true,
+    /** @param {Token} token */
+    filter: (token) => token.$type === 'shadow',
+    /** @param {Token} token */
+    transform: (token) => toCssShadow({ value: token.$value }),
   },
   'dy/font-family': {
     type: 'value',

@@ -8,11 +8,11 @@ allowed-tools: Bash(date *) Bash(mkdir -p node_modules/.cache/sync-tokens/*) Bas
 
 # Sync tokens from Figma
 
-Figma variables are the source of truth. This skill reads them (read-only), writes them as DTCG JSON into `<paths.tokensPackage>/src/`, and hands the branch to `/pr`. It never edits Figma and never edits token files by hand.
+Figma variables and effect styles are the source of truth. This skill reads them (read-only), writes them as DTCG JSON into `<paths.tokensPackage>/src/`, and hands the branch to `/pr`. It never edits Figma and never edits token files by hand.
 
 Placeholders that name a field of [project.json](../project.json), such as `<paths.specs>` or `<defaultBranch>`, stand for its value.
 
-The run follows the approver's order: choose the branch the changes land on, sync and commit, then choose the branch the PR targets. Only collections that changed since the last sync are exported; `<paths.tokensPackage>/figma-sync.json` records each collection's fingerprint and files, and the converter reuses the committed files of the rest.
+The run follows the approver's order: choose the branch the changes land on, sync and commit, then choose the branch the PR targets. The local effect styles are listed and exported as one more collection, `Effects` (ID `EffectStyles`), so they're planned, exported and verified like any other. Only collections that changed since the last sync are exported; `<paths.tokensPackage>/figma-sync.json` records each collection's fingerprint and files, and the converter reuses the committed files of the rest.
 
 - Figma file key: `<figma.fileKey>`
 - Work directory `<work>`: `node_modules/.cache/sync-tokens/<run-id>/`, with `raw/` inside. Use a new `<run-id>` (`date +%Y%m%d-%H%M`) every run.

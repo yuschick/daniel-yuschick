@@ -49,6 +49,11 @@ const primitives = collection({
     }),
     variable({ name: 'dy/spacing/300', type: 'FLOAT', value: 24 }),
     variable({ name: 'dy/spacing/600', type: 'FLOAT', value: 48 }),
+    variable({
+      name: 'dy/color/black-alpha/60',
+      type: 'COLOR',
+      value: '#00000099',
+    }),
   ],
 });
 const [
@@ -63,6 +68,7 @@ const [
   letterSpacing002,
   spacing300,
   spacing600,
+  blackAlpha60,
 ] = primitives.variables;
 /** @param {ReturnType<typeof variable> | undefined} target */
 const alias = (target) => ({ alias: target?.id ?? '' });
@@ -92,6 +98,13 @@ const theme = collection({
   ],
 });
 const [primary600, neutral50, neutral900] = theme.variables;
+
+const shadowColor = variable({
+  name: 'dy/color/shadow',
+  type: 'COLOR',
+  value: alias(blackAlpha60),
+  mode: 'Light',
+});
 
 const exportedCollections = [
   primitives,
@@ -127,6 +140,7 @@ const exportedCollections = [
         value: alias(white),
         mode: 'Light',
       }),
+      shadowColor,
     ],
   }),
   collection({
@@ -176,6 +190,27 @@ const exportedCollections = [
       variable({ name: 'dy/border-width/focus', type: 'FLOAT', value: 2 }),
       variable({ name: 'dy/viewport/compact', type: 'FLOAT', value: 390 }),
       variable({ name: 'dy/viewport/wide', type: 'FLOAT', value: 1440 }),
+    ],
+  }),
+  // Effect styles, exported as the Effects collection
+  collection({
+    name: 'Effects',
+    variables: [
+      {
+        ...variable({ name: 'dy/elevation/high', type: 'EFFECT', value: [] }),
+        values: {
+          Default: [
+            {
+              type: 'DROP_SHADOW',
+              color: alias(shadowColor),
+              offsetX: 0,
+              offsetY: 8,
+              radius: 24,
+              spread: 0,
+            },
+          ],
+        },
+      },
     ],
   }),
   collection({
@@ -254,8 +289,18 @@ describe('buildTokens', () => {
     );
   });
 
+  it('puts shadows in the themes layer, since their colour is themed', () => {
+    const [tokensLayer = '', themesLayer = ''] = css.split('@layer dy.themes');
+    const declaration = '--dy-elevation-high: 0 8px 24px 0 oklch(0 0 0 / 0.6);';
+    assert.ok(themesLayer.includes(declaration));
+    assert.ok(!tokensLayer.includes('--dy-elevation-high'));
+  });
+
   it('never ships primitive or theme-role tokens', () => {
-    assert.doesNotMatch(css, /--dy-color-(rhubarb|gray|white|primary|neutral)/);
+    assert.doesNotMatch(
+      css,
+      /--dy-color-(rhubarb|gray|white|primary|neutral|black-alpha)/,
+    );
     assert.doesNotMatch(css, /--dy-(spacing|corner-radius)-/);
     assert.doesNotMatch(css, /--dy-(compact|viewport)-/);
     assert.doesNotMatch(
@@ -270,7 +315,7 @@ describe('buildTokens', () => {
     );
     assert.equal(manifest.defaultTheme, 'rhubarb');
     assert.deepEqual(manifest.modes, ['light']);
-    assert.equal(Object.keys(manifest.tokens).length, 11);
+    assert.equal(Object.keys(manifest.tokens).length, 13);
   });
 
   it('documents descriptions, and color values per mode', async () => {

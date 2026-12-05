@@ -506,3 +506,95 @@ describe('decodeEntities', () => {
     );
   });
 });
+
+describe('effect styles', () => {
+  /** @param {{ effects: unknown[] }} options */
+  const effectsCollection = ({ effects }) => ({
+    collection: { id: 'EffectStyles', name: 'Effects', modes: ['Default'] },
+    total: 1,
+    offset: 0,
+    variables: [
+      {
+        id: 'S:abc,',
+        name: 'dy/elevation/high',
+        type: 'EFFECT',
+        description: 'Floating elements. Colour: dy/color/shadow.',
+        scopes: [],
+        values: { Default: effects },
+      },
+    ],
+  });
+  const dropShadow = {
+    type: 'DROP_SHADOW',
+    color: { alias: 'V:1' },
+    offsetX: 0,
+    offsetY: 8,
+    radius: 24,
+    spread: 0,
+  };
+  /** @param {{ effects: unknown[] }} options */
+  const convert = ({ effects }) =>
+    buildTokenFiles({
+      collections: [primitives, effectsCollection({ effects })],
+    }).find(({ fileName }) => fileName === 'effects.json')?.tokens;
+
+  it('writes each style as a DTCG shadow, keeping a bound colour as a reference', () => {
+    assert.deepEqual(convert({ effects: [dropShadow] })?.dy.elevation.high, {
+      $type: 'shadow',
+      $value: {
+        color: '{dy.color.rhubarb.600}',
+        offsetX: { value: 0, unit: 'px' },
+        offsetY: { value: 8, unit: 'px' },
+        blur: { value: 24, unit: 'px' },
+        spread: { value: 0, unit: 'px' },
+      },
+      $description: 'Floating elements. Colour: dy/color/shadow.',
+      $extensions: { 'com.figma': { styleId: 'S:abc,' } },
+    });
+  });
+
+  it('converts an unbound colour and marks inner shadows inset', () => {
+    const shadow = convert({
+      effects: [{ ...dropShadow, type: 'INNER_SHADOW', color: '#00000099' }],
+    })?.dy.elevation.high.$value;
+    assert.deepEqual(shadow.color, {
+      colorSpace: 'srgb',
+      components: [0, 0, 0],
+      hex: '#000000',
+      alpha: 0.6,
+    });
+    assert.equal(shadow.inset, true);
+  });
+
+  it('resolves a bound dimension to its token', () => {
+    const shadow = convert({
+      effects: [{ ...dropShadow, radius: { alias: 'V:2' } }],
+    })?.dy.elevation.high.$value;
+    assert.equal(shadow.blur, '{dy.spacing.200}');
+  });
+
+  it('rejects a binding of the wrong type', () => {
+    assert.throws(
+      () => convert({ effects: [{ ...dropShadow, radius: { alias: 'V:1' } }] }),
+      /radius is bound to \{dy\.color\.rhubarb\.600\}, a color, not a dimension/,
+    );
+  });
+
+  it('rejects effects with no shadow equivalent', () => {
+    assert.throws(
+      () => convert({ effects: [{ type: 'LAYER_BLUR', radius: 4 }] }),
+      /no DTCG mapping for a LAYER_BLUR effect/,
+    );
+  });
+
+  it('rejects multi-layer and empty styles until their order is settled', () => {
+    assert.throws(
+      () => convert({ effects: [dropShadow, dropShadow] }),
+      /exactly one visible effect, found 2/,
+    );
+    assert.throws(
+      () => convert({ effects: [] }),
+      /exactly one visible effect, found 0/,
+    );
+  });
+});

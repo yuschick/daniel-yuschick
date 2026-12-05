@@ -80,6 +80,24 @@ describe('describeValue', () => {
     );
     assert.equal(describeValue({ value: [0.4, 0, 0.2, 1] }), '[0.4,0,0.2,1]');
   });
+
+  it('writes a shadow as its parts, in box-shadow order', () => {
+    const shadow = {
+      color: '{dy.color.shadow}',
+      offsetX: { value: 0, unit: 'px' },
+      offsetY: { value: 8, unit: 'px' },
+      blur: { value: 24, unit: 'px' },
+      spread: { value: 0, unit: 'px' },
+    };
+    assert.equal(
+      describeValue({ value: shadow }),
+      '0px 8px 24px 0px {dy.color.shadow}',
+    );
+    assert.equal(
+      describeValue({ value: [{ ...shadow, inset: true }, shadow] }),
+      'inset 0px 8px 24px 0px {dy.color.shadow}, 0px 8px 24px 0px {dy.color.shadow}',
+    );
+  });
 });
 
 describe('compareTokens', () => {

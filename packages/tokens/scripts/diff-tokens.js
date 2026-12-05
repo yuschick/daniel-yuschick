@@ -11,6 +11,13 @@ export const NO_CHANGES = 'No token changes.';
  */
 
 /**
+ * @param {unknown} value
+ * @returns {value is { inset?: boolean, offsetX: unknown, offsetY: unknown, blur: unknown, spread: unknown, color: unknown }}
+ */
+const isShadow = (value) =>
+  value !== null && typeof value === 'object' && 'offsetX' in value;
+
+/**
  * Formats a DTCG `$value` for a one-line summary.
  *
  * @param {{ value: unknown }} options
@@ -19,6 +26,19 @@ export const NO_CHANGES = 'No token changes.';
 export function describeValue({ value }) {
   if (typeof value === 'string' || typeof value === 'number') {
     return String(value);
+  }
+  // A shadow, or a list of shadow layers: `0 8px 24px 0 {dy.color.shadow}`
+  if (Array.isArray(value) && value.every(isShadow)) {
+    return value.map((layer) => describeValue({ value: layer })).join(', ');
+  }
+  if (isShadow(value)) {
+    const { inset, offsetX, offsetY, blur, spread, color } = value;
+    return [
+      ...(inset ? ['inset'] : []),
+      ...[offsetX, offsetY, blur, spread, color].map((part) =>
+        describeValue({ value: part }),
+      ),
+    ].join(' ');
   }
   if (value && typeof value === 'object' && 'hex' in value) {
     return String(value.hex);

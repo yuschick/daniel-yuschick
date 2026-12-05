@@ -105,7 +105,14 @@ async function readFacts(node) {
     await add('strokeWidth', 'strokeTopWeight', node.strokeTopWeight);
   }
   if ('effects' in node && node.effects.length > 0) {
-    facts.effects = `raw:${node.effects.map((effect) => effect.type).join()}`;
+    // An effect style syncs as a token (/sync-tokens), so it reads as one here
+    const style =
+      typeof node.effectStyleId === 'string' && node.effectStyleId
+        ? await figma.getStyleByIdAsync(node.effectStyleId)
+        : null;
+    facts.effects = style
+      ? `token:${style.name}`
+      : `raw:${node.effects.map((effect) => effect.type).join()}`;
   }
   if ('opacity' in node && node.opacity !== 1) {
     await add('opacity', 'opacity', node.opacity);
