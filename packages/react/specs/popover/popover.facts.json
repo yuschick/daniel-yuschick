@@ -1,0 +1,227 @@
+{
+  "hash": "f4d86efe",
+  "payload": {
+    "source": { "id": "468:8710", "name": "Popover", "type": "COMPONENT_SET" },
+    "description": "A trigger button and a non-modal panel of content. Final design 2026-12-05, ready for /spec popover.\n\nCODE GENERATION NOTES\nPURPOSE: a disclosure panel opened from a button: the narrow SiteHeader&#39;s menu (nav items and the &quot;Let&#39;s talk&quot; CTA) and similar. Non-modal, the APG disclosure pattern: no focus trap, no menu or dialog roles. Tooltips are out of scope.\nNATIVE HTML: the panel is popover=&quot;auto&quot; and the trigger a &lt;button popovertarget&gt; (the Trigger is an IconButton or a Button). Opening needs no JS, and works before hydration. Light dismiss and Escape are native. The panel follows its trigger in DOM order, so it comes right after the trigger in the tab order. The browser exposes the trigger&#39;s expanded state.\nPOSITIONING: CSS anchor positioning. The trigger is the anchor (anchor-name), and the panel uses position-anchor and position-area. Keep it straightforward.\nPLACEMENT (prop; default bottom-start): top | top-start | top-end | right | right-start | right-end | bottom | bottom-start | bottom-end | left | left-start | left-end. The side comes first. -start and -end align the panel to the trigger&#39;s start or end edge (follows the writing direction). No suffix centres it. The variants show each placement. /spec settles the exact position-area mapping and whether a position-try-fallbacks flip is added.\nTRIGGER STATE: when open, an IconButton trigger swaps its glyph from menu to x, so the state is visible. Its accessible name stays the same, because expanded/collapsed carries the state (APG disclosure). /spec settles how CSS knows it&#39;s open (e.g. :popover-open on the panel with :has, or the toggle event).\nPANEL: surface/raised (not surface/overlay, whose description names popovers: it resolves to neutral/700, the same as the item hover fill surface/action/subtle/hover, so hover would vanish inside the panel), padding space/m, border-radius/rounded-container, box-shadow dy/elevation/high, plus a border-width/default solid transparent border, so forced colours mode still draws a frame when it removes the shadow (CSS-08). overflow: clip (the site prefers clip to hidden). The gap between the trigger and the panel is space/xs.\nCONTENT: a slot. It adds no padding or gap of its own.\nFIGMA ONLY: open=false has a single placement value. In code, placement applies only while open.\nOPEN FOR /spec: how the narrow SiteHeader gets its full-width panel (the panel spanning the header&#39;s content box, inset by the page gutter, not anchored to the trigger). Recommendation: app-level CSS through className, not a placement value.\nTOKENS PENDING SYNC: dy/elevation/high (an effect style) and dy/color/shadow need /sync-tokens to support effect styles before /spec.",
+    "properties": {
+      "Content#468:34": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "Trigger#468:36": {
+        "type": "INSTANCE_SWAP",
+        "defaultValue": "318:3260",
+        "preferredValues": [
+          {
+            "type": "COMPONENT_SET",
+            "key": "2f36a9ca20e542d464e817747135ed108180ee14"
+          },
+          {
+            "type": "COMPONENT_SET",
+            "key": "bbfcc9254e264dc9d3fc48d5938885effc7d19e0"
+          }
+        ]
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": ["false", "true"]
+      },
+      "placement": {
+        "type": "VARIANT",
+        "defaultValue": "bottom-start",
+        "variantOptions": [
+          "bottom-start",
+          "top-start",
+          "top",
+          "top-end",
+          "right-start",
+          "right",
+          "right-end",
+          "bottom",
+          "bottom-end",
+          "left-start",
+          "left",
+          "left-end"
+        ]
+      }
+    },
+    "axes": ["open", "placement"],
+    "variantCount": 13,
+    "coverage": {
+      "walked": 88,
+      "summarized": 88,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "open=false, placement=bottom-start",
+        "type": "COMPONENT",
+        "visibleInVariants": 13,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["open", "placement"],
+            "values": {
+              "false|bottom-start": "raw:44",
+              "true|top-start": "raw:157",
+              "true|top": "raw:157",
+              "true|top-end": "raw:157",
+              "true|right-start": "raw:209",
+              "true|right": "raw:209",
+              "true|right-end": "raw:209",
+              "true|bottom-start": "raw:157",
+              "true|bottom": "raw:157",
+              "true|bottom-end": "raw:157",
+              "true|left-start": "raw:209",
+              "true|left": "raw:209",
+              "true|left-end": "raw:209"
+            }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["open", "placement"],
+            "values": {
+              "false|bottom-start": "raw:44",
+              "true|top-start": "raw:110",
+              "true|top": "raw:110",
+              "true|top-end": "raw:110",
+              "true|right-start": "raw:58",
+              "true|right": "raw:58",
+              "true|right-end": "raw:58",
+              "true|bottom-start": "raw:110",
+              "true|bottom": "raw:110",
+              "true|bottom-end": "raw:110",
+              "true|left-start": "raw:58",
+              "true|left": "raw:58",
+              "true|left-end": "raw:58"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Trigger",
+        "name": "Trigger",
+        "type": "INSTANCE",
+        "references": { "mainComponent": "Trigger#468:36" },
+        "mainComponent": "intent=subtle, variant=ghost, size=m, state=default",
+        "visibleInVariants": 13,
+        "facts": [
+          { "field": "width", "value": "token:dy/size/component/m" },
+          { "field": "height", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:CENTER" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/circle" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Trigger/0:icon",
+        "name": "icon",
+        "type": "INSTANCE",
+        "mainComponent": "x",
+        "visibleInVariants": 13,
+        "facts": [
+          { "field": "width", "value": "token:dy/size/icon/m" },
+          { "field": "height", "value": "token:dy/size/icon/m" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Trigger/0:icon/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 13,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["open"],
+            "values": { "false": "raw:13.333333015441895", "true": "raw:10" }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["open"],
+            "values": { "false": "raw:11.666666984558105", "true": "raw:10" }
+          },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/text/default" }
+        ]
+      },
+      {
+        "path": "root/1:Panel",
+        "name": "Panel",
+        "type": "FRAME",
+        "visibleInVariants": 12,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/m" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/m" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          { "field": "fill", "value": "token:dy/color/surface/raised" },
+          { "field": "stroke", "value": "raw:#000000" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/default" },
+          { "field": "effects", "value": "token:dy/elevation/high" }
+        ]
+      },
+      {
+        "path": "root/1:Panel/0:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": { "slotContentId": "Content#468:34" },
+        "visibleInVariants": 12,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/1:Panel/0:Content/0:Placeholder",
+        "name": "Placeholder",
+        "type": "TEXT",
+        "visibleInVariants": 12,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/default" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m" }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
