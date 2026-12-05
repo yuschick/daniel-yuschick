@@ -1,0 +1,556 @@
+{
+  "hash": "2ed8ff74",
+  "payload": {
+    "source": {
+      "id": "349:11281",
+      "name": "Navigation",
+      "type": "COMPONENT_SET"
+    },
+    "description": "The site&#39;s primary navigation: a &lt;nav&gt; holding a list of NavigationItems. Final design 2026-12-05, ready for /spec navigation.\n\nCODE GENERATION NOTES\nPURPOSE: &lt;nav aria-label=&quot;Primary&quot;&gt;&lt;ul&gt;…&lt;/ul&gt;&lt;/nav&gt;, each NavigationItem in an &lt;li&gt;. Page links only: the &quot;Let&#39;s talk&quot; CTA and the future theme toggle live in the app&#39;s SiteHeader, outside the nav.\nNO COLLAPSE LOGIC: showing the menu button and Popover is the app SiteHeader&#39;s job, driven by a container query on the header (≈54rem, a raw rem set by the content; refine in the browser). Navigation never renders a menu button.\nLAYOUT (Figma only: the layout axis is NOT a prop). Navigation adapts to its placement automatically in CSS. The app never sets it:\n- inline: the list is a row with a space/xl gap (the wide header).\n- compact: the same row with a space/2xs gap. A middle step before the header collapses, so the visible nav is kept as long as possible (≈84px narrower; it starts at ≈54rem on the header&#39;s content box, and the collapse to the Popover comes at ≈48rem, both estimates to refine in the browser).\n- stacked: the list is a column with a space/2xs gap, filling the inline size of its container (the Popover panel&#39;s padded content box). The NavigationItems switch to their stacked layout with it.\n/spec settles the mechanism (a container query on the list, or a style query if one is reliable enough) and who owns the compact step.\nITEMS: a slot of NavigationItems.\nOPEN FOR /spec: how the current path reaches the items (a prop passed once by the app&#39;s client wrapper, which calls usePathname(), or a router adapter provider). @dy/react is framework-agnostic, so it can&#39;t import next/navigation.",
+    "properties": {
+      "Items#349:25": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "layout": {
+        "type": "VARIANT",
+        "defaultValue": "inline",
+        "variantOptions": ["inline", "compact", "stacked"]
+      }
+    },
+    "axes": ["layout"],
+    "variantCount": 3,
+    "coverage": {
+      "walked": 46,
+      "summarized": 38,
+      "hidden": 8,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "layout=inline",
+        "type": "COMPONENT",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:HORIZONTAL",
+              "compact": "raw:HORIZONTAL",
+              "stacked": "raw:VERTICAL"
+            }
+          },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          {
+            "field": "alignCounter",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" },
+          {
+            "field": "width",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "none",
+              "compact": "none",
+              "stacked": "raw:280"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items",
+        "name": "Items",
+        "type": "SLOT",
+        "references": { "slotContentId": "Items#349:25" },
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:HORIZONTAL",
+              "compact": "raw:HORIZONTAL",
+              "stacked": "raw:VERTICAL"
+            }
+          },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          {
+            "field": "alignCounter",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          {
+            "field": "itemSpacing",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/space/xl",
+              "compact": "token:dy/space/2xs",
+              "stacked": "token:dy/space/2xs"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:NavigationItem",
+        "name": "NavigationItem",
+        "type": "INSTANCE",
+        "mainComponent": "layout=stacked, current=false, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          {
+            "field": "alignPrimary",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/border-radius/rounded",
+              "compact": "token:dy/border-radius/rounded",
+              "stacked": "none"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:NavigationItem/0:Label",
+        "name": "Label",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:NavigationItem/0:Label/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:NavigationItem",
+        "name": "NavigationItem",
+        "type": "INSTANCE",
+        "mainComponent": "layout=stacked, current=false, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          {
+            "field": "alignPrimary",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/border-radius/rounded",
+              "compact": "token:dy/border-radius/rounded",
+              "stacked": "none"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:NavigationItem/0:Label",
+        "name": "Label",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:NavigationItem/0:Label/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/2:NavigationItem",
+        "name": "NavigationItem",
+        "type": "INSTANCE",
+        "mainComponent": "layout=stacked, current=false, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          {
+            "field": "alignPrimary",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/border-radius/rounded",
+              "compact": "token:dy/border-radius/rounded",
+              "stacked": "none"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/2:NavigationItem/0:Label",
+        "name": "Label",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/2:NavigationItem/0:Label/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/3:NavigationItem",
+        "name": "NavigationItem",
+        "type": "INSTANCE",
+        "mainComponent": "layout=stacked, current=false, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          {
+            "field": "alignPrimary",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "raw:CENTER",
+              "compact": "raw:CENTER",
+              "stacked": "raw:MIN"
+            }
+          },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/border-radius/rounded",
+              "compact": "token:dy/border-radius/rounded",
+              "stacked": "none"
+            }
+          },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/3:NavigationItem/0:Label",
+        "name": "Label",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Items/3:NavigationItem/0:Label/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:NavigationItem/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:NavigationItem/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/2:NavigationItem/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Items/3:NavigationItem/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Items/0:NavigationItem/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "hiddenInVariants": 2
+      },
+      {
+        "path": "root/0:Items/1:NavigationItem/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "hiddenInVariants": 2
+      },
+      {
+        "path": "root/0:Items/2:NavigationItem/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "hiddenInVariants": 2
+      },
+      {
+        "path": "root/0:Items/3:NavigationItem/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "hiddenInVariants": 2
+      }
+    ]
+  }
+}
