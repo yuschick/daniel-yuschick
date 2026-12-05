@@ -63,7 +63,7 @@ describe('what a build may touch', () => {
     ['node_modules/.cache/skills/implement/chip/body.md', 'allow'],
     ['node_modules/.cache/skills/implement/chip/handoff.json', 'deny'],
     ['node_modules/.cache/skills/implement/other/body.md', 'deny'],
-    ['apps/web/page.tsx', 'deny'],
+    ['apps/portfolio/page.tsx', 'deny'],
   ]) {
     it(`${expected}: ${path}`, () => {
       assert.equal(classifyPath(path, 'chip'), expected);

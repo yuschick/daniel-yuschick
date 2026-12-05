@@ -26,7 +26,7 @@ Run all of them after every change and report failures plainly, naming what ran.
 
 | Path                   | Holds                                                                                                                                  |
 | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web`             | The portfolio site                                                                                                                     |
+| `apps/portfolio`       | The portfolio site                                                                                                                     |
 | `apps/docs`            | Design system documentation                                                                                                            |
 | `packages/react`       | `@dy/react`, the component library (single entry point, `index.ts`)                                                                    |
 | `packages/storybook`   | `@dy/storybook`: one Storybook for every package; stories run as tests                                                                 |
