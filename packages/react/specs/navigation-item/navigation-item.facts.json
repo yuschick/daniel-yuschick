@@ -1,0 +1,238 @@
+{
+  "hash": "7701c830",
+  "payload": {
+    "source": {
+      "id": "349:11237",
+      "name": "NavigationItem",
+      "type": "COMPONENT_SET"
+    },
+    "description": "One page link in the site&#39;s primary Navigation. Final design 2026-12-05, ready for /spec navigation-item.\n\nCODE GENERATION NOTES\nPURPOSE: a link (&lt;a&gt;, rendered inside an &lt;li&gt; by Navigation) to one page of the site.\nLAYOUT (Figma only: the layout axis is NOT a prop): the item adapts to where it&#39;s placed, automatically in CSS. The app never sets it. inline = the items sit in a row (the wide header). stacked = the items sit in a column, as in the narrow header&#39;s Popover. Drive it from the container: a container query, or a style query if one is reliable enough. Settle the mechanism in /spec.\nCURRENT PAGE (current=true → aria-current=&quot;page&quot;, derived from the route, never a styling prop alone): layered cues, so colour isn&#39;t the only signal (A11Y-08): a surface/sunken fill, strong text, and a brand bar of border-width/strong (4px) in border/primary.\n- inline: the bar is on the block-end edge (border-block-end). The block-end corners are square, and the block-start corners use border-radius/rounded.\n- stacked: the bar is on the inline-start edge (border-inline-start) beside the label. The fill spans the full inline size of the list, which is the Popover panel&#39;s padded content box (the panel keeps its padding). The inline-start corners are square and the inline-end corners use border-radius/rounded. Logical properties, so the bar flips in RTL.\nHOVER:\n- inline: a thin underline (border-width/default) under the label, border/strong, or border/primary on the current item. Code-only motion, only under prefers-reduced-motion: no-preference: it grows from the centre on hover and shrinks back on leave. Static (and reduced motion): it simply appears.\n- stacked: a full-width surface/action/subtle/hover fill instead of the underline. The current item keeps its sunken fill and its text moves to strong/hover, so hovering it still shows a change.\nFOCUS (:focus-visible, an outline of border-width/focus in border/focus, never box-shadow: CSS-08):\n- both layouts: the same ring as Anchor: border-radius/rounded-focus, offset outward. In the stacked layout the Popover panel&#39;s padding leaves room for the outward ring, so it isn&#39;t cut off by the panel&#39;s overflow: clip, and no custom offset is needed.\nSTATES are presentation only: :hover, :focus-visible, :active. Not props.\nOVERFLOW: the site prefers overflow: clip to overflow: hidden wherever possible.\nOPEN FOR /spec: how the current path reaches NavigationItem (a prop passed once to Navigation by the app&#39;s client wrapper, or a router adapter provider); aria-current=&quot;true&quot; on an ancestor section.",
+    "properties": {
+      "children#349:14": { "type": "TEXT", "defaultValue": "Work" },
+      "layout": {
+        "type": "VARIANT",
+        "defaultValue": "inline",
+        "variantOptions": ["inline", "stacked"]
+      },
+      "current": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": ["false", "true"]
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "hover", "focus", "active"]
+      }
+    },
+    "axes": ["layout", "current", "state"],
+    "variantCount": 16,
+    "coverage": {
+      "walked": 52,
+      "summarized": 48,
+      "hidden": 4,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "layout=inline, current=false, state=default",
+        "type": "COMPONENT",
+        "visibleInVariants": 16,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/m" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          {
+            "field": "alignPrimary",
+            "dependsOn": ["layout"],
+            "values": { "inline": "raw:CENTER", "stacked": "raw:MIN" }
+          },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          {
+            "field": "radius",
+            "dependsOn": ["layout"],
+            "values": {
+              "inline": "token:dy/border-radius/rounded",
+              "stacked": "none"
+            }
+          },
+          {
+            "field": "fill",
+            "dependsOn": ["layout", "current", "state"],
+            "values": {
+              "inline|false|default": "none",
+              "inline|false|hover": "none",
+              "inline|false|focus": "none",
+              "inline|false|active": "none",
+              "inline|true|default": "token:dy/color/surface/sunken",
+              "inline|true|hover": "token:dy/color/surface/sunken",
+              "inline|true|focus": "token:dy/color/surface/sunken",
+              "inline|true|active": "token:dy/color/surface/sunken",
+              "stacked|false|default": "none",
+              "stacked|false|hover": "token:dy/color/surface/action/subtle/hover",
+              "stacked|false|focus": "none",
+              "stacked|false|active": "token:dy/color/surface/action/subtle/hover",
+              "stacked|true|default": "token:dy/color/surface/sunken",
+              "stacked|true|hover": "token:dy/color/surface/sunken",
+              "stacked|true|focus": "token:dy/color/surface/sunken",
+              "stacked|true|active": "token:dy/color/surface/sunken"
+            }
+          },
+          {
+            "field": "stroke",
+            "dependsOn": ["current"],
+            "values": {
+              "false": "none",
+              "true": "token:dy/color/border/primary"
+            }
+          },
+          {
+            "field": "strokeWidth",
+            "dependsOn": ["current"],
+            "values": { "false": "none", "true": "raw:0" }
+          },
+          {
+            "field": "width",
+            "dependsOn": ["layout"],
+            "values": { "inline": "none", "stacked": "raw:280" }
+          }
+        ]
+      },
+      {
+        "path": "root/0:Label",
+        "name": "Label",
+        "type": "FRAME",
+        "visibleInVariants": 8,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Label/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "fill",
+            "dependsOn": ["current", "state"],
+            "values": {
+              "false|default": "token:dy/color/text/action/subtle/default",
+              "false|hover": "token:dy/color/text/action/subtle/hover",
+              "false|focus": "token:dy/color/text/action/subtle/default",
+              "false|active": "token:dy/color/text/action/subtle/active",
+              "true|default": "token:dy/color/text/action/strong/default",
+              "true|hover": "token:dy/color/text/action/strong/hover",
+              "true|focus": "token:dy/color/text/action/strong/default",
+              "true|active": "token:dy/color/text/action/strong/active"
+            }
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "visibleInVariants": 4,
+        "facts": [
+          { "field": "height", "value": "token:dy/border-width/default" },
+          {
+            "field": "fill",
+            "dependsOn": ["current"],
+            "values": {
+              "false": "token:dy/color/border/strong",
+              "true": "token:dy/color/border/primary"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/1:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 4,
+        "facts": [
+          { "field": "x", "value": "raw:-4" },
+          { "field": "y", "value": "raw:-4" },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-focus"
+          },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/border/focus" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/focus" }
+        ]
+      },
+      {
+        "path": "root/0:Label text",
+        "name": "Label text",
+        "type": "TEXT",
+        "references": { "characters": "children#349:14" },
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "fill",
+            "dependsOn": ["current", "state"],
+            "values": {
+              "false|default": "token:dy/color/text/action/subtle/default",
+              "false|hover": "token:dy/color/text/action/subtle/hover",
+              "false|focus": "token:dy/color/text/action/subtle/default",
+              "false|active": "token:dy/color/text/action/subtle/active",
+              "true|default": "token:dy/color/text/action/strong/default",
+              "true|hover": "token:dy/color/text/action/strong/hover",
+              "true|focus": "token:dy/color/text/action/strong/default",
+              "true|active": "token:dy/color/text/action/strong/active"
+            }
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/m" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/m-strong" }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Label/1:Hover underline",
+        "name": "Hover underline",
+        "type": "RECTANGLE",
+        "hiddenInVariants": 4
+      }
+    ]
+  }
+}
