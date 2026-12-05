@@ -36,7 +36,9 @@ const DIMENSION_NAME =
   /\/(border-radius|border-width|corner-radius|size|space|spacing|viewport)\//;
 
 /**
- * @typedef {{ alias: string } | string | number | boolean} FigmaValue
+ * @typedef {{ alias: string }} FigmaAlias
+ * @typedef {{ type: string, color?: FigmaAlias | string, offsetX?: FigmaAlias | number, offsetY?: FigmaAlias | number, radius?: FigmaAlias | number, spread?: FigmaAlias | number }} FigmaEffect
+ * @typedef {FigmaAlias | FigmaEffect[] | string | number | boolean} FigmaValue
  * @typedef {{ id: string, name: string, type: string, description: string, scopes: string[], values: Record<string, FigmaValue> }} FigmaVariable
  * @typedef {{ collection: { id: string, name: string, modes: string[] }, total: number, offset: number, variables: FigmaVariable[] }} ExportPayload
  * @typedef {{ hash: string, payload: ExportPayload }} ExportPart
@@ -128,6 +130,10 @@ export function mergeParts({ parts }) {
 export function toDtcgType({ variable }) {
   const { name, type } = variable;
 
+  // An effect style, exported as a variable of the Effects collection
+  if (type === 'EFFECT') {
+    return 'shadow';
+  }
   if (type === 'COLOR') {
     return 'color';
   }
@@ -217,6 +223,72 @@ export function toDtcgValue({ variable, value, type }) {
     default:
       throw new Error(`${variable.name}: unhandled DTCG type ${type}.`);
   }
+}
+
+/** Effect types with a DTCG shadow equivalent, and whether each is inset. */
+const SHADOW_EFFECTS = new Map([
+  ['DROP_SHADOW', false],
+  ['INNER_SHADOW', true],
+]);
+
+/**
+ * Converts an effect style's visible effects into a DTCG shadow. A bound
+ * variable stays a `{dy.…}` reference, so the shadow follows its colour token.
+ *
+ * @param {{ variable: FigmaVariable, effects: FigmaValue, resolveAlias: (options: { alias: string }) => TokenReference }} options
+ * @returns {Record<string, unknown>} The DTCG `$value`
+ */
+export function toDtcgShadow({ variable, effects, resolveAlias }) {
+  if (!Array.isArray(effects) || effects.length !== 1) {
+    // Figma and CSS may stack layers in opposite orders; settle that when a
+    // multi-layer style first exists, rather than guessing now
+    throw new Error(
+      `${variable.name}: needs exactly one visible effect, found ${String(Array.isArray(effects) ? effects.length : 0)}. Multi-layer shadows aren't converted yet.`,
+    );
+  }
+  const [effect] = effects;
+  const inset = SHADOW_EFFECTS.get(effect.type);
+  if (inset === undefined) {
+    throw new Error(
+      `${variable.name}: no DTCG mapping for a ${effect.type} effect. Only drop and inner shadows convert; add one to toDtcgShadow in figma-to-dtcg.js.`,
+    );
+  }
+
+  /** @param {{ field: string, value: unknown, type: string }} options */
+  const read = ({ field, value, type }) => {
+    if (value && typeof value === 'object' && 'alias' in value) {
+      const target = resolveAlias({ alias: String(value.alias) });
+      if (target.type !== type) {
+        throw new Error(
+          `${variable.name}: ${field} is bound to ${target.reference}, a ${target.type}, not a ${type}.`,
+        );
+      }
+      return target.reference;
+    }
+    if (value === undefined) {
+      throw new Error(`${variable.name}: the effect has no ${field}.`);
+    }
+    return type === 'color'
+      ? toDtcgColor({ hex: String(value) })
+      : { value: Number(value), unit: 'px' };
+  };
+
+  return {
+    color: read({ field: 'color', value: effect.color, type: 'color' }),
+    offsetX: read({
+      field: 'offsetX',
+      value: effect.offsetX,
+      type: 'dimension',
+    }),
+    offsetY: read({
+      field: 'offsetY',
+      value: effect.offsetY,
+      type: 'dimension',
+    }),
+    blur: read({ field: 'radius', value: effect.radius, type: 'dimension' }),
+    spread: read({ field: 'spread', value: effect.spread, type: 'dimension' }),
+    ...(inset ? { inset } : {}),
+  };
 }
 
 /**
@@ -314,6 +386,27 @@ export function buildTokenFiles({ collections, reusedFiles = [] }) {
   /** @type {TokenFile[]} */
   const files = [];
 
+  /**
+   * @param {{ variable: FigmaVariable, alias: string }} options
+   * @returns {TokenReference}
+   */
+  const resolveAlias = ({ variable, alias }) => {
+    const target = byId.get(alias);
+    if (target) {
+      return {
+        type: toDtcgType({ variable: target }),
+        reference: `{${target.name.split('/').join('.')}}`,
+      };
+    }
+    const reused = reusedById.get(alias);
+    if (reused) {
+      return reused;
+    }
+    throw new Error(
+      `${variable.name}: references ${alias}, which isn't in this export (a variable from another file or library?).`,
+    );
+  };
+
   for (const { collectionName, fileName, tokens } of reusedFiles) {
     walkTokens({
       node: tokens,
@@ -372,23 +465,24 @@ export function buildTokenFiles({ collections, reusedFiles = [] }) {
           throw new Error(`${variable.name}: no value for mode "${modeName}".`);
         }
 
+        const isEffect = variable.type === 'EFFECT';
         /** @type {Record<string, unknown>} */
         let token;
-        if (typeof value === 'object') {
-          const target = byId.get(value.alias);
-          const reused = reusedById.get(value.alias);
-          if (target) {
-            token = {
-              $type: toDtcgType({ variable: target }),
-              $value: `{${target.name.split('/').join('.')}}`,
-            };
-          } else if (reused) {
-            token = { $type: reused.type, $value: reused.reference };
-          } else {
-            throw new Error(
-              `${variable.name}: references ${value.alias}, which isn't in this export (a variable from another file or library?).`,
-            );
-          }
+        if (isEffect) {
+          token = {
+            $type: toDtcgType({ variable }),
+            $value: toDtcgShadow({
+              variable,
+              effects: value,
+              resolveAlias: ({ alias }) => resolveAlias({ variable, alias }),
+            }),
+          };
+        } else if (typeof value === 'object' && 'alias' in value) {
+          const { type, reference } = resolveAlias({
+            variable,
+            alias: value.alias,
+          });
+          token = { $type: type, $value: reference };
         } else {
           const type = toDtcgType({ variable });
           token = {
@@ -402,7 +496,9 @@ export function buildTokenFiles({ collections, reusedFiles = [] }) {
           token.$description = decodeEntities({ text: variable.description });
         }
         token.$extensions = {
-          'com.figma': { scopes: variable.scopes, variableId: variable.id },
+          'com.figma': isEffect
+            ? { styleId: variable.id }
+            : { scopes: variable.scopes, variableId: variable.id },
         };
 
         setToken({ tree: tokens, path, token, source: fileName });

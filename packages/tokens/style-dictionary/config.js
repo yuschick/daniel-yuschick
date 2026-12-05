@@ -60,3 +60,9 @@ export const MAX_FLUID_FONT_RATIO = 2.5;
 
 /** Source files holding theme- and mode-dependent color. */
 export const COLOR_FILE = /^color\.[^.]+\.json$/;
+
+/**
+ * Token types that ship in the themes layer wherever they're defined: a
+ * shadow's colour is a colour token, so its value depends on the theme too.
+ */
+export const THEMED_TYPES = new Set(['shadow']);
