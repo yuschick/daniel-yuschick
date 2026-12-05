@@ -373,7 +373,7 @@ describe('component checks', () => {
         ...options,
         changedFiles: [
           'packages/react/specs/chip/chip.md',
-          'apps/web/page.tsx',
+          'apps/portfolio/page.tsx',
         ],
       }).length,
       2,

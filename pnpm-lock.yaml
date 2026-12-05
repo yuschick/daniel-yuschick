@@ -55,7 +55,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  apps/web:
+  apps/portfolio:
     dependencies:
       '@dy/react':
         specifier: workspace:*
