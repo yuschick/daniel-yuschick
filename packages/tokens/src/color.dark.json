@@ -113,6 +113,17 @@
           }
         }
       },
+      "shadow": {
+        "$type": "color",
+        "$value": "{dy.color.black-alpha.60}",
+        "$description": "The colour of elevation shadows (dy/elevation/*). Dark: dy/color/black-alpha/60.",
+        "$extensions": {
+          "com.figma": {
+            "scopes": ["EFFECT_COLOR"],
+            "variableId": "VariableID:468:8538"
+          }
+        }
+      },
       "surface": {
         "action": {
           "brand": {
