@@ -3,7 +3,7 @@
  *
  * Storybook keeps Vitest's general `cdp()` API locked, because unlocking it also
  * allows file writes and code execution through the Vitest API. These commands
- * expose only the two abilities the tests need.
+ * expose only the abilities the tests need.
  */
 
 function findFrameDocuments(node, frameDocuments = []) {
@@ -60,4 +60,21 @@ export async function forcePseudoState(context, selector, pseudoClasses) {
     }
   }
   throw new Error(`No element matches ${selector}.`);
+}
+
+/**
+ * Presses a key as trusted input, on whatever has focus. `userEvent` dispatches
+ * synthetic events, which the browser's own behavior, such as Escape closing a
+ * popover, ignores.
+ */
+export async function pressKey(context, key) {
+  await context.page.keyboard.press(key);
+}
+
+/**
+ * Clicks the first match in the test frame as trusted input, moving the mouse
+ * there first, so browser behavior such as a popover's light dismiss runs.
+ */
+export async function clickElement(context, selector) {
+  await context.iframe.locator(selector).first().click();
 }
