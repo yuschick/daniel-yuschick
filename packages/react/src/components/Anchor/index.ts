@@ -1,2 +1,2 @@
 export { Anchor } from './Anchor';
-export type { AnchorProps } from './Anchor.types';
+export type { AnchorAsProps, AnchorProps } from './Anchor.types';
