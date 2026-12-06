@@ -436,14 +436,58 @@ describe('hook decisions', () => {
     );
   });
 
-  it('asks about an unexpected command that only reads a protected path', () => {
+  it('runs an unexpected command that stays inside the build without a prompt', () => {
     for (const command of [
       "awk '{ print }' packages/react/specs/chip/chip.md",
       'sort packages/react/specs/chip/chip.md',
       'grep -c token $(ls packages/react/specs/chip/chip.md)',
+      'for run in 1 2; do pnpm --filter @dy/storybook test Chip; done',
+      "python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('packages/react/src/components/Chip/Chip.tsx')\np.write_text(p.read_text().replace('a', 'b'))\nEOF",
+      'pnpm exec prettier --write packages/react/src/components/Chip',
+      'rm packages/react/src/components/Chip/Chip.old.tsx',
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'allow', command);
+    }
+  });
+
+  it('asks before what is hard to undo, reaches outside, adds a dependency or hides a command', () => {
+    for (const command of [
+      'git reset --hard',
+      'git clean -fd',
+      'git stash',
+      'git rebase main',
+      'git push origin feat/other',
+      'gh issue create --title x',
+      'npx some-tool',
+      'pnpm install',
+      'curl https://example.com',
+      'bash -c "git push origin main"',
+      'echo $(git push origin feat/other)',
+      'ls | xargs rm',
     ]) {
       assert.equal(decide('Bash', { command }).decision, 'ask', command);
+      assert.equal(
+        decide('Bash', { command }, { mode: 'bypassPermissions' }).decision,
+        'deny',
+        command,
+      );
     }
+  });
+
+  it('asks about a script that names a protected path, and denies a direct write to one', () => {
+    assert.equal(
+      decide('Bash', {
+        command:
+          "python3 - <<'EOF'\nimport pathlib\npathlib.Path('packages/react/specs/chip/chip.facts.json').write_text('{}')\nEOF",
+      }).decision,
+      'ask',
+    );
+    assert.equal(
+      decide('Bash', {
+        command: 'echo $(rm packages/tokens/dist/manifest.json)',
+      }).decision,
+      'deny',
+    );
   });
 
   it('denies a command that writes a protected path, through a redirect or a writer', () => {

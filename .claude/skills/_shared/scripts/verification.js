@@ -50,8 +50,10 @@ export const toComponentFolderKey = (name) =>
  */
 export function classifyPath(file, component) {
   const path = file.toLowerCase();
+  const folder = `${COMPONENTS}/${toComponentFolderKey(component)}`;
   if (
-    path.startsWith(`${COMPONENTS}/${toComponentFolderKey(component)}/`) ||
+    path === folder ||
+    path.startsWith(`${folder}/`) ||
     BARRELS.includes(path) ||
     path === `node_modules/.cache/skills/implement/${component}/body.md`
   ) {
