@@ -7,8 +7,10 @@ export {
   Icon,
   IconButton,
   Logo,
+  Popover,
   Typography,
   useDrawer,
+  usePopover,
 } from './components';
 export type {
   AnchorAsProps,
@@ -29,10 +31,17 @@ export type {
   IconProps,
   Lockup,
   LogoProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+  PopoverTriggerRenderProps,
+  PopoverTriggerState,
   TypographyCasing,
   TypographyElement,
   TypographyProps,
   TypographyWeight,
   UseDrawerOptions,
   UseDrawerReturn,
+  UsePopoverOptions,
+  UsePopoverReturn,
 } from './components';

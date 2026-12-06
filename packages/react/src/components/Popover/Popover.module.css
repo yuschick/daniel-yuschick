@@ -1,0 +1,161 @@
+@layer dy.react {
+  /* The root adds no box, so its parent lays out the trigger directly (D23). */
+  .root {
+    display: contents;
+  }
+
+  .panel {
+    /* The placement's region, set by each placement class (D6). */
+    --popover-position-area: block-end span-inline-end;
+    --popover-justify-self: normal;
+    /* Anchored, the panel hugs its content (D9). */
+    --popover-size-inline: max-content;
+    /* 100% of the region its position leaves, less both margins on the gap's axis (D9, D31). */
+    --popover-size-block-max: 100%;
+    --popover-size-inline-max: 100%;
+    /*
+     ** The gap is a margin on both sides of the axis that faces the trigger, so
+     ** a two-value `margin` sets it in either text direction (D31, CSS-10, CSS-14).
+     */
+    --popover-space-block: 0;
+    --popover-space-inline: 0;
+
+    background-color: var(--dy-color-surface-raised);
+    /*
+     ** A transparent border keeps the panel's edge in forced colors, where the
+     ** browser removes the shadow and draws the border in a system color (D11, CSS-08).
+     */
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-rounded-container);
+    box-shadow: var(--dy-elevation-high);
+    /* Replaces the browser's `CanvasText` popover default (D10). */
+    color: var(--dy-color-text-default);
+    /*
+     ** Without anchor positioning, the browser's centered popover, whose
+     ** `margin: auto` the reset removes (D7, CSS-13).
+     */
+    inset: 0;
+    margin: auto;
+    max-block-size: 100%;
+    max-inline-size: 100%;
+    /* Content larger than the panel scrolls rather than being cut off (D9, A11Y-13). */
+    overflow: auto;
+    padding: var(--dy-space-m);
+
+    /* The implicit anchor from `popovertarget` ships with `position-area` (D7, D29). */
+    @supports (position-area: block-end) {
+      inline-size: var(--popover-size-inline);
+      justify-self: var(--popover-justify-self);
+      margin: var(--popover-space-block) var(--popover-space-inline);
+      max-block-size: var(--popover-size-block-max);
+      max-inline-size: var(--popover-size-inline-max);
+      position-area: var(--popover-position-area);
+      /* A panel that would overflow the viewport flips, and its gap margin with it (D6). */
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+
+    /* `left` and `right` are the inline start and end, so they flip in a right-to-left page (D6). */
+    &.placement-top {
+      --popover-position-area: block-start span-all;
+    }
+
+    &.placement-top-start {
+      --popover-position-area: block-start span-inline-end;
+    }
+
+    &.placement-top-end {
+      --popover-position-area: block-start span-inline-start;
+    }
+
+    &.placement-bottom {
+      --popover-position-area: block-end span-all;
+    }
+
+    &.placement-bottom-start {
+      --popover-position-area: block-end span-inline-end;
+    }
+
+    &.placement-bottom-end {
+      --popover-position-area: block-end span-inline-start;
+    }
+
+    &.placement-left {
+      --popover-position-area: inline-start span-all;
+    }
+
+    &.placement-left-start {
+      --popover-position-area: inline-start span-block-end;
+    }
+
+    &.placement-left-end {
+      --popover-position-area: inline-start span-block-start;
+    }
+
+    &.placement-right {
+      --popover-position-area: inline-end span-all;
+    }
+
+    &.placement-right-start {
+      --popover-position-area: inline-end span-block-end;
+    }
+
+    &.placement-right-end {
+      --popover-position-area: inline-end span-block-start;
+    }
+
+    &:is(
+      .placement-top,
+      .placement-top-start,
+      .placement-top-end,
+      .placement-bottom,
+      .placement-bottom-start,
+      .placement-bottom-end
+    ) {
+      --popover-size-block-max: calc(100% - 2 * var(--dy-space-xs));
+      --popover-space-block: var(--dy-space-xs);
+    }
+
+    &:is(
+      .placement-left,
+      .placement-left-start,
+      .placement-left-end,
+      .placement-right,
+      .placement-right-start,
+      .placement-right-end
+    ) {
+      --popover-size-inline-max: calc(100% - 2 * var(--dy-space-xs));
+      --popover-space-inline: var(--dy-space-xs);
+    }
+
+    /*
+     ** Below 48rem, the header's collapse width, the `top` and `bottom`
+     ** placements fill the viewport less the page gutter. It's raw because
+     ** `@media` can't read custom properties (D4).
+     */
+    @media (width < 48rem) {
+      &:is(.placement-top, .placement-top-start, .placement-top-end) {
+        --popover-position-area: block-start span-all;
+      }
+
+      &:is(.placement-bottom, .placement-bottom-start, .placement-bottom-end) {
+        --popover-position-area: block-end span-all;
+      }
+
+      &:is(
+        .placement-top,
+        .placement-top-start,
+        .placement-top-end,
+        .placement-bottom,
+        .placement-bottom-start,
+        .placement-bottom-end
+      ) {
+        --popover-justify-self: stretch;
+        --popover-size-inline: auto;
+        --popover-space-inline: var(--dy-space-layout-page-inline);
+      }
+    }
+  }
+}
