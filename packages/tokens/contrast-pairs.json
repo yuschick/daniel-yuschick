@@ -188,6 +188,11 @@
     },
     {
       "foreground": "dy-color-text-action-subtle-active",
+      "background": "dy-color-surface-action-subtle-hover",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-action-subtle-active",
       "background": "dy-color-surface-action-subtle-active",
       "minimum": 4.5
     },
