@@ -14,7 +14,7 @@ import {
 } from 'react';
 
 import styles from './Popover.module.css';
-import type { PopoverContextValue, PopoverProps } from './Popover.types';
+import type { UsePopoverContextReturn, PopoverProps } from './Popover.types';
 import { PopoverContent } from './PopoverContent';
 import { PopoverTrigger } from './PopoverTrigger';
 import { usePopover } from './usePopover';
@@ -22,7 +22,9 @@ import { usePopover } from './usePopover';
 const SCOPE = 'Popover';
 
 /** What the root shares with `Popover.Trigger` and `Popover.Content` (D1, D27). */
-export const PopoverContext = createContext<PopoverContextValue | null>(null);
+export const PopoverContext = createContext<UsePopoverContextReturn | null>(
+  null,
+);
 
 /**
  * The root's Context, for a part. Without the root a part has no id to
@@ -31,7 +33,7 @@ export const PopoverContext = createContext<PopoverContextValue | null>(null);
  * @param part - The part's name, for the error.
  * @returns The root's Context value.
  */
-export function usePopoverContext(part: string): PopoverContextValue {
+export function usePopoverContext(part: string): UsePopoverContextReturn {
   const context = use(PopoverContext);
   if (!context) {
     throw new Error(`${part} must be rendered inside a Popover.`);

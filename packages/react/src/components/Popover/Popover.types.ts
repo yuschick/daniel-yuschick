@@ -104,8 +104,8 @@ export interface PopoverContentProps extends PopoverContentHTMLAttributes {
   ref?: React.Ref<HTMLDivElement>;
 }
 
-/** What the root shares with its parts (D27). */
-export interface PopoverContextValue {
+/** What the root shares with its parts, returned by `usePopoverContext` (D27, TS-05). */
+export interface UsePopoverContextReturn {
   /** The panel's id, from `useResolvedId()` (D12). */
   id: string;
   /** Whether the panel is actually shown, from its `toggle` events (D13, D27). */
