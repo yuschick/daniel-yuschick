@@ -1,0 +1,225 @@
+@layer dy.react {
+  /* The <nav> is a block with no padding, fill or border (Anatomy). */
+  .navigation {
+    display: block;
+  }
+
+  .list {
+    --navigation-align-items: center;
+    --navigation-flex-direction: row;
+    --navigation-space-gap-column: var(--dy-space-xl);
+    /* The inline row wraps with the stacked gap, so nothing overflows (D7). */
+    --navigation-space-gap-row: var(--dy-space-2xs);
+
+    align-items: var(--navigation-align-items);
+    display: flex;
+    flex-flow: var(--navigation-flex-direction) wrap;
+    gap: var(--navigation-space-gap-row) var(--navigation-space-gap-column);
+
+    /* Figma's ≈54rem content box plus the page gutters (D4). Raw, because
+       @media can't read custom properties. */
+    @media (width < 58rem) {
+      --navigation-space-gap-column: var(--dy-space-2xs);
+    }
+
+    :where([popover]) & {
+      /* Stacked inside a popover, such as Popover.Content (D5). After the
+         media query, so it wins at equal specificity. */
+      --navigation-align-items: stretch;
+      --navigation-flex-direction: column;
+      --navigation-space-gap-column: var(--dy-space-2xs);
+    }
+  }
+
+  .item {
+    /* Layout: inline values here, stacked ones in the [popover] block (D21). */
+    --navigation-item-border-radius-end-end: var(--dy-border-radius-rounded);
+    --navigation-item-border-radius-end-start: var(--dy-border-radius-rounded);
+    --navigation-item-border-radius-start-end: var(--dy-border-radius-rounded);
+    --navigation-item-border-radius-start-start: var(
+      --dy-border-radius-rounded
+    );
+    --navigation-item-border-width-block-end: var(--dy-border-width-strong);
+    --navigation-item-border-width-inline-start: var(--dy-border-width-default);
+    --navigation-item-color-border-block-end: var(--navigation-item-color-bar);
+    --navigation-item-color-border-inline-start: var(
+      --navigation-item-color-border
+    );
+    --navigation-item-justify-content: center;
+    --navigation-item-text-align: center;
+
+    /* Current and the states: the colors and the underline (D16, D21). */
+    --navigation-item-color-bar: var(--navigation-item-color-border);
+    /* Every side's border is transparent at rest (CSS-08, D17). */
+    --navigation-item-color-border: transparent;
+    --navigation-item-color-surface: transparent;
+    --navigation-item-color-text: var(--dy-color-text-action-subtle-default);
+    --navigation-item-color-underline: var(--dy-color-border-strong);
+    --navigation-item-outline-style: none;
+    --navigation-item-transform-underline: scaleX(0);
+
+    align-items: center;
+    background-color: var(--navigation-item-color-surface);
+    border-block-end: var(--navigation-item-border-width-block-end) solid
+      var(--navigation-item-color-border-block-end);
+    border-block-start: var(--dy-border-width-default) solid
+      var(--navigation-item-color-border);
+    /* Logical longhands, so the stacked bar and corners flip in a
+       right-to-left page (CSS-10, D15). */
+    border-end-end-radius: var(--navigation-item-border-radius-end-end);
+    border-end-start-radius: var(--navigation-item-border-radius-end-start);
+    border-inline-end: var(--dy-border-width-default) solid
+      var(--navigation-item-color-border);
+    border-inline-start: var(--navigation-item-border-width-inline-start) solid
+      var(--navigation-item-color-border-inline-start);
+    border-start-end-radius: var(--navigation-item-border-radius-start-end);
+    border-start-start-radius: var(--navigation-item-border-radius-start-start);
+    color: var(--navigation-item-color-text);
+    display: flex;
+    /* The label is the only child, so nothing wraps beside it. */
+    flex-wrap: wrap;
+    /* The line height of Figma's body strong text style (D19). */
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-m) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    justify-content: var(--navigation-item-justify-content);
+    min-block-size: var(--dy-size-component-m);
+    /* Anchor's focus ring, which follows the item's border-radius (D18). */
+    outline: var(--dy-border-width-focus) var(--navigation-item-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+    padding: var(--dy-space-xs) var(--dy-space-m);
+    text-align: var(--navigation-item-text-align);
+    /* Only the hover underline ever shows (D16, anchor/D7). */
+    text-decoration: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard),
+        border-color var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard),
+        color var(--dy-motion-duration-fast) var(--dy-motion-easing-standard);
+    }
+
+    :where([popover]) & {
+      /* The stacked layout (D15, D21). It sets only layout tokens, which no
+         state rule sets, so it sits before the states. */
+      --navigation-item-border-radius-end-end: var(--dy-border-radius-rounded);
+      --navigation-item-border-radius-end-start: 0;
+      --navigation-item-border-radius-start-end: var(
+        --dy-border-radius-rounded
+      );
+      --navigation-item-border-radius-start-start: 0;
+      --navigation-item-border-width-block-end: var(--dy-border-width-default);
+      --navigation-item-border-width-inline-start: var(
+        --dy-border-width-strong
+      );
+      --navigation-item-color-border-block-end: var(
+        --navigation-item-color-border
+      );
+      --navigation-item-color-border-inline-start: var(
+        --navigation-item-color-bar
+      );
+      --navigation-item-justify-content: flex-start;
+      --navigation-item-text-align: start;
+    }
+
+    /* The states, in ascending specificity (D21): :hover, :active,
+       [aria-current], the stacked twins, then the current text colors. */
+    @media (hover: hover) {
+      &:hover {
+        --navigation-item-color-text: var(--dy-color-text-action-subtle-hover);
+        --navigation-item-transform-underline: scaleX(1);
+      }
+    }
+
+    &:active {
+      --navigation-item-color-text: var(--dy-color-text-action-subtle-active);
+      --navigation-item-transform-underline: scaleX(1);
+    }
+
+    &[aria-current] {
+      --navigation-item-border-radius-end-end: 0;
+      --navigation-item-border-radius-end-start: 0;
+      --navigation-item-color-bar: var(--dy-color-border-primary);
+      --navigation-item-color-surface: var(--dy-color-surface-sunken);
+      --navigation-item-color-text: var(--dy-color-text-action-strong-default);
+      --navigation-item-color-underline: var(--dy-color-border-primary);
+    }
+
+    /* The stacked states, after their inline twins and [aria-current], so
+       each wins at equal specificity (D15, D21). Stacked items fill on hover and active, and draw
+       no underline (D16). */
+    @media (hover: hover) {
+      :where([popover]) &:hover {
+        --navigation-item-color-surface: var(
+          --dy-color-surface-action-subtle-hover
+        );
+        --navigation-item-transform-underline: scaleX(0);
+      }
+    }
+
+    :where([popover]) &:active {
+      --navigation-item-color-surface: var(
+        --dy-color-surface-action-subtle-hover
+      );
+      --navigation-item-transform-underline: scaleX(0);
+    }
+
+    /* Keeps the sunken fill and the stacked corners, hovered or not. */
+    :where([popover]) &[aria-current] {
+      --navigation-item-border-radius-end-end: var(--dy-border-radius-rounded);
+      --navigation-item-border-radius-end-start: 0;
+      --navigation-item-color-surface: var(--dy-color-surface-sunken);
+    }
+
+    /* After the stacked states, at (0,3,0): only the current text color. */
+    @media (hover: hover) {
+      &[aria-current]:hover {
+        --navigation-item-color-text: var(--dy-color-text-action-strong-hover);
+      }
+    }
+
+    &[aria-current]:active {
+      --navigation-item-color-text: var(--dy-color-text-action-strong-active);
+    }
+
+    /* Focus changes no color, in either layout (D18). */
+    &:focus-visible {
+      --navigation-item-outline-style: solid;
+    }
+
+    /* The browser repaints every border: the resting sides take the
+       background's color, and only the current bar shows (D17). */
+    @media (forced-colors: active) {
+      --navigation-item-color-border: Canvas;
+
+      &[aria-current] {
+        --navigation-item-color-bar: Highlight;
+      }
+    }
+  }
+
+  .label {
+    /* A long word breaks instead of overflowing (A11Y-13). */
+    overflow-wrap: anywhere;
+    position: relative;
+
+    &::after {
+      /* Figma's Hover underline, at the bottom of the label's line box,
+         growing from the center (D16). */
+      border-block-end: var(--dy-border-width-default) solid
+        var(--navigation-item-color-underline);
+      content: '';
+      inset-block-end: 0;
+      inset-inline: 0;
+      position: absolute;
+      transform: var(--navigation-item-transform-underline);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard);
+      }
+    }
+  }
+}
