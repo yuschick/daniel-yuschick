@@ -7,8 +7,10 @@ import { defineConfig } from 'vitest/config';
 import { ResultsReporter } from '@dy/test-runner/vitest-reporter';
 
 import {
+  clickElement,
   emulateMedia,
   forcePseudoState,
+  pressKey,
 } from './.storybook/browserCommands.mjs';
 
 // Every story is a test: it renders in a real browser, runs its play
@@ -24,7 +26,7 @@ export default defineConfig({
       enabled: true,
       headless: true,
       provider: playwright(),
-      commands: { emulateMedia, forcePseudoState },
+      commands: { clickElement, emulateMedia, forcePseudoState, pressKey },
       instances: [{ browser: 'chromium' }],
     },
     // Writes .test-results/storybook.json for @dy/test-runner

@@ -4,11 +4,15 @@ export interface EmulatedMedia {
 }
 
 export interface BrowserCommands {
+  /** Clicks the first match in the test frame as trusted input, which `userEvent` can't give. */
+  clickElement: (selector: string) => Promise<void>;
   emulateMedia: (media: EmulatedMedia) => Promise<void>;
   forcePseudoState: (
     selector: string,
     pseudoClasses: string[],
   ) => Promise<void>;
+  /** Presses a key as trusted input on whatever has focus, using Playwright's key names, such as `Escape`. */
+  pressKey: (key: string) => Promise<void>;
 }
 
 /**
