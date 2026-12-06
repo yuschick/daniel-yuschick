@@ -143,7 +143,7 @@ interface StoryFrameProps {
 }
 
 /** Copies the page's styles and theme into a same-origin frame, and returns its body. */
-function prepareFrame(frame: HTMLIFrameElement) {
+async function prepareFrame(frame: HTMLIFrameElement) {
   const frameDocument = frame.contentDocument;
   if (!frameDocument) {
     return null;
@@ -155,11 +155,27 @@ function prepareFrame(frame: HTMLIFrameElement) {
         attribute.value,
       );
     }
+    // A built Storybook links its styles, and a copied link loads again in
+    // the frame, so the frame renders only once every copy has loaded.
+    const loads: Promise<void>[] = [];
     for (const sheet of document.querySelectorAll(
       'style, link[rel="stylesheet"]',
     )) {
-      frameDocument.head.append(sheet.cloneNode(true));
+      const copy = sheet.cloneNode(true);
+      if (copy.nodeName === 'LINK') {
+        loads.push(
+          new Promise((resolveLoad) => {
+            const handleSettle = () => {
+              resolveLoad();
+            };
+            copy.addEventListener('load', handleSettle, { once: true });
+            copy.addEventListener('error', handleSettle, { once: true });
+          }),
+        );
+      }
+      frameDocument.head.append(copy);
     }
+    await Promise.all(loads);
   }
   return frameDocument.body;
 }
@@ -182,7 +198,7 @@ function StoryFrame({ children, height, width }: StoryFrameProps) {
         title={`${String(width)}px viewport`}
         width={width}
         onLoad={(event) => {
-          setFrameBody(prepareFrame(event.currentTarget));
+          void prepareFrame(event.currentTarget).then(setFrameBody);
         }}
       />
       {frameBody && createPortal(children, frameBody)}
