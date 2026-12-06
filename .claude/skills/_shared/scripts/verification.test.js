@@ -809,3 +809,120 @@ describe('gates', () => {
     assert.equal(results[0].tail, 'red');
   });
 });
+
+describe('parts with their own Figma component', () => {
+  const partSpec = parseSpec(
+    [
+      '---',
+      'component: Thing',
+      'parts.thing-item: 1:2 abcdef12',
+      '---',
+      '',
+      '## Purpose',
+      '',
+      'A thing.',
+      '',
+      '## Anatomy',
+      '',
+      'A div.',
+      '',
+      '## Figma tokens',
+      '',
+      '| Layer | Property | When | Token | Source |',
+      '| :-- | :-- | :-- | :-- | :-- |',
+      '| root | fill | all | `--dy-color-a` | figma |',
+      '',
+      '## Parts',
+      '',
+      '### Thing.Item',
+      '',
+      '| Prop | Type | Values | Default | Figma | Source |',
+      '| :-- | :-- | :-- | :-- | :-- | :-- |',
+      '| href | string | - | - | - | D1 |',
+      '',
+      '### Thing.Other',
+      '',
+      '| Prop | Type | Values | Default | Figma | Source |',
+      '| :-- | :-- | :-- | :-- | :-- | :-- |',
+      '| label | string | - | - | - | D1 |',
+      '',
+      '## Figma tokens: thing-item',
+      '',
+      '| Layer | Property | When | Token | Source |',
+      '| :-- | :-- | :-- | :-- | :-- |',
+      '| root | fill | all | `--dy-color-b` | figma |',
+      '',
+      '## Out of scope',
+      '',
+      '| Item | Figma | Source |',
+      '| :-- | :-- | :-- |',
+    ].join('\n'),
+  );
+
+  it("adds each part's Figma tokens to the expected tokens", () => {
+    assert.deepEqual([...expectedTokens(partSpec)].sort(), [
+      '--dy-color-a',
+      '--dy-color-b',
+    ]);
+  });
+
+  it("puts each part's props and token table in the review ledger", () => {
+    const ledger = buildLedger(partSpec);
+    assert.deepEqual(
+      ledger
+        .filter((row) => row.section === 'Parts')
+        .map((row) => row.requirement),
+      [
+        '`href`: string; values -; default -',
+        '`label`: string; values -; default -',
+      ],
+    );
+    assert.ok(
+      ledger.some(
+        (row) => row.section === 'Figma tokens: thing-item' && row.id === 'T2',
+      ),
+    );
+  });
+
+  it("holds a part's facts to the approved copy", () => {
+    const text = '## Purpose\n\na\n\n## Open questions\n\nNone.\n';
+    const approvedCopy = { local: 'a', approved: 'a' };
+    assert.deepEqual(
+      checkSpecApproval({
+        spec: { local: text, approved: text },
+        facts: approvedCopy,
+        partFacts: [{ name: 'thing-item', local: 'a', approved: 'a' }],
+      }),
+      [],
+    );
+    assert.match(
+      checkSpecApproval({
+        spec: { local: text, approved: text },
+        facts: approvedCopy,
+        partFacts: [{ name: 'thing-item', local: 'b', approved: 'a' }],
+      }).join('\n'),
+      /thing-item facts differs/,
+    );
+    assert.match(
+      checkSpecApproval({
+        spec: { local: text, approved: text },
+        facts: approvedCopy,
+        partFacts: [{ name: 'thing-item', local: 'a', approved: null }],
+      }).join('\n'),
+      /thing-item facts isn't on/,
+    );
+  });
+
+  it("treats a part's facts as Figma's in the build's scope", () => {
+    assert.match(
+      checkScope({
+        changedFiles: ['packages/react/specs/thing/thing-item.facts.json'],
+        component: 'thing',
+        spec: 'packages/react/specs/thing/thing.md',
+        facts: 'packages/react/specs/thing/thing.facts.json',
+        isApproved: () => false,
+      }).join('\n'),
+      /holds the Figma facts/,
+    );
+  });
+});

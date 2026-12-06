@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, TOKEN_REFERENCE, project } from './project.js';
@@ -45,7 +45,13 @@ export function expectedTokens({ sections }) {
   const isOutOfScope = (name) =>
     outOfScope.some((item) => item.startsWith(`\`${name}\``));
   const tokens = new Set();
-  for (const [, property, , token] of dataRows(sections.get('Figma tokens'))) {
+  // A part with its own Figma component has its own table, `Figma tokens: <part>`.
+  const tokenRows = [...sections]
+    .filter(
+      ([name]) => name === 'Figma tokens' || name.startsWith('Figma tokens: '),
+    )
+    .flatMap(([, section]) => dataRows(section));
+  for (const [, property, , token] of tokenRows) {
     if (
       token.startsWith(project.tokens.prefix) &&
       !isOutOfScope(property) &&
@@ -382,7 +388,11 @@ export function checkScope({
   const errors = [];
   for (const file of changedFiles) {
     const access = classifyPath(file, component);
-    if (file === facts) {
+    // A part's facts sit beside the root's, so every facts file in the folder is Figma's.
+    if (
+      file === facts ||
+      (file.endsWith('.facts.json') && dirname(file) === dirname(facts))
+    ) {
       errors.push(
         `${file} holds the Figma facts: change them in Figma and rerun /spec, never here.`,
       );

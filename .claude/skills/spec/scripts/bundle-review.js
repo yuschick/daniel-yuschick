@@ -5,6 +5,11 @@ import { parseArgs } from 'node:util';
 
 import { project } from '../../_shared/scripts/project.js';
 import { buildBundle } from '../../_shared/scripts/review-bundle.js';
+import {
+  parseSpec,
+  partFactsPath,
+  specParts,
+} from '../../_shared/scripts/spec.js';
 
 async function main() {
   const { values } = parseArgs({
@@ -30,7 +35,15 @@ async function main() {
     }
   }
 
-  const bundle = buildBundle({ markdown, payload, standards });
+  const parts = [];
+  for (const { name } of specParts(parseSpec(markdown).meta)) {
+    const file = resolve(partFactsPath(values.facts, name));
+    parts.push({
+      name,
+      payload: JSON.parse(await readFile(file, 'utf8')).payload,
+    });
+  }
+  const bundle = buildBundle({ markdown, payload, standards, parts });
   const component = basename(values.spec, '.md');
   const output = resolve(
     `node_modules/.cache/spec/${component}/review-bundle.md`,

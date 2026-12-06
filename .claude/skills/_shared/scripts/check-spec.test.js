@@ -379,3 +379,114 @@ describe('checkSpec', () => {
     }
   });
 });
+
+describe('checkSpec with parts', () => {
+  const partPayload = {
+    properties: {
+      current: {
+        type: 'VARIANT',
+        defaultValue: 'false',
+        variantOptions: ['false', 'true'],
+      },
+    },
+    axes: ['current'],
+    variantCount: 2,
+    coverage: { walked: 2, summarized: 2, hidden: 0, insideHidden: 0 },
+    summarized: [
+      {
+        path: 'root',
+        facts: [
+          {
+            field: 'fill',
+            dependsOn: ['current'],
+            values: { false: 'token:dy/size/m', true: 'token:dy/size/l' },
+          },
+        ],
+      },
+    ],
+    hidden: [],
+  };
+  const partFacts = {
+    hash: fnv1a(JSON.stringify(partPayload)),
+    payload: partPayload,
+  };
+  const partTable =
+    '| Layer | Property | When | Token | Source |\n| :-- | :-- | :-- | :-- | :-- |\n| root | fill | false | `--dy-size-m` | figma |\n| root | fill | true | `--dy-size-l` | figma |';
+
+  const runWithPart = ({
+    frontMatter = `parts.item: 1:2 ${partFacts.hash}`,
+    tokens = partTable,
+    partsSection = '## Parts\n\n### Thing.Item\n\n| Prop | Type | Values | Default | Figma | Source |\n| :-- | :-- | :-- | :-- | :-- | :-- |\n| isCurrent | boolean | - | - | current | D1 |',
+    facts: partEntry = partFacts,
+  } = {}) => {
+    const markdown = specMarkdown()
+      .replace('factsHash:', `${frontMatter}\nfactsHash:`)
+      .replace(
+        '## Additional tokens',
+        `${partsSection}\n\n## Figma tokens: item\n\n${tokens}\n\n## Additional tokens`,
+      );
+    return checkSpec({
+      spec: parseSpec(markdown),
+      facts,
+      manifest,
+      ruleIds,
+      markdown,
+      partFacts: new Map([['item', partEntry]]),
+    });
+  };
+
+  it('passes a part whose token table matches its own facts', () => {
+    assert.deepEqual(runWithPart(), []);
+  });
+
+  it('requires the facts of every listed part', () => {
+    assert.deepEqual(runWithPart({ facts: null }), [
+      'Part item: no facts. Save its extraction as item.facts.json beside the spec.',
+    ]);
+  });
+
+  it('rejects a part whose facts changed since the spec', () => {
+    assert.ok(
+      runWithPart({ frontMatter: 'parts.item: 1:2 00000000' }).includes(
+        `Part item: facts hash 00000000 doesn't match the facts (${partFacts.hash}). Re-run the spec from current facts.`,
+      ),
+    );
+  });
+
+  it("holds a part's token table to its facts, not the root's", () => {
+    const errors = runWithPart({
+      tokens:
+        '| Layer | Property | When | Token | Source |\n| :-- | :-- | :-- | :-- | :-- |\n| root | fill | all | `--dy-color-a` | figma |',
+    });
+    assert.ok(
+      errors.includes(
+        'Figma tokens: item: missing "root | fill | false | --dy-size-m | figma".',
+      ),
+    );
+    assert.ok(
+      errors.includes(
+        'Figma tokens: item: "root | fill | all | --dy-color-a | figma" isn\'t in the facts.',
+      ),
+    );
+  });
+
+  it("requires every part's Figma property under Parts or Out of scope", () => {
+    const errors = runWithPart({
+      partsSection:
+        '## Parts\n\n| Prop | Type | Values | Default | Figma | Source |\n| :-- | :-- | :-- | :-- | :-- | :-- |\n| href | string | - | - | - | D1 |',
+    });
+    assert.deepEqual(errors, [
+      'Part item: Figma property "current" is in neither Parts nor Out of scope.',
+    ]);
+  });
+
+  it('requires a Parts section and rejects a token section with no part', () => {
+    const errors = runWithPart({
+      frontMatter: 'component: Thing',
+      partsSection: '',
+    });
+    assert.deepEqual(errors, [
+      'Figma tokens: item: no matching parts.<name> in the front matter.',
+    ]);
+  });
+});

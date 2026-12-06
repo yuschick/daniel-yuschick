@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, project } from './project.js';
+import { parseSpec, partFactsPath, specParts } from './spec.js';
 import { componentPaths, git, toComponentFolderKey } from './verification.js';
 
 /*
@@ -78,10 +79,21 @@ export function main() {
     throw new Error('Usage: skip-stale-stories.js --component <name>');
   }
 
-  const { facts } = componentPaths(component);
-  const approved = git(['show', `${APPROVAL_REF}:${facts}`]);
-  const local = readFileSync(resolve(facts), 'utf8').trim();
-  if (!approved.ok || approved.output === local) {
+  const { spec, facts } = componentPaths(component);
+  const isChanged = (file) => {
+    const approved = git(['show', `${APPROVAL_REF}:${file}`]);
+    return (
+      approved.ok &&
+      existsSync(resolve(file)) &&
+      approved.output !== readFileSync(resolve(file), 'utf8').trim()
+    );
+  };
+  // A part with its own Figma component has its own facts beside the root's.
+  const parts = specParts(parseSpec(readFileSync(resolve(spec), 'utf8')).meta);
+  if (
+    !isChanged(facts) &&
+    !parts.some(({ name }) => isChanged(partFactsPath(facts, name)))
+  ) {
     console.log(
       `UNCHANGED: the facts match ${APPROVAL_REF}, or the spec is new. Nothing to skip.`,
     );

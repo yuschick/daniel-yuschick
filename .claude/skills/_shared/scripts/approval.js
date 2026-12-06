@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import { APPROVAL_REF, project } from './project.js';
-import { parseSpec } from './spec.js';
+import { parseSpec, partFactsPath, specParts } from './spec.js';
 import { isSameContract, specContractHash } from './spec-contract.js';
 import { git, hashFile, readApprovals } from './verification.js';
 
@@ -34,12 +34,19 @@ export function isSpecChangeAccepted({ file, approved, approvals }) {
  * contract as approved, and an amendment the approver approved at the build's
  * prompt. Either diff goes in the build PR, whose merge approves it.
  *
- * @param {{ spec: { local: string, approved: string | null, isAmendmentApproved?: boolean }, facts: { local: string, approved: string | null } }} options
+ * A part with its own Figma component has its own facts, held to the same rule.
+ *
+ * @param {{ spec: { local: string, approved: string | null, isAmendmentApproved?: boolean }, facts: { local: string, approved: string | null }, partFacts?: { name: string, local: string | null, approved: string | null }[] }} options
  * @returns {string[]}
  */
-export function checkSpecApproval({ spec, facts }) {
+export function checkSpecApproval({ spec, facts, partFacts = [] }) {
   const errors = [];
-  for (const [label, file] of Object.entries({ spec, facts })) {
+  const files = [
+    ['spec', spec],
+    ['facts', facts],
+    ...partFacts.map((part) => [`${part.name} facts`, part]),
+  ];
+  for (const [label, file] of files) {
     if (file.approved === null) {
       errors.push(
         `The ${label} isn't on ${APPROVAL_REF}, so it isn't approved.`,
@@ -69,7 +76,7 @@ export function checkSpecApproval({ spec, facts }) {
  * disk and as they were approved.
  *
  * @param {{ spec: string, facts: string, cache: string }} paths
- * @returns {Promise<{ error: string } | { spec: { local: string, approved: string | null, isAmendmentApproved: boolean }, facts: { local: string, approved: string | null } }>}
+ * @returns {Promise<{ error: string } | { spec: { local: string, approved: string | null, isAmendmentApproved: boolean }, facts: { local: string, approved: string | null }, partFacts: { name: string, local: string | null, approved: string | null }[] }>}
  */
 export async function readApproval(paths) {
   if (!git(['fetch', 'origin', project.defaultBranch, '--quiet']).ok) {
@@ -95,5 +102,17 @@ export async function readApproval(paths) {
       local: await readLocal(paths.facts),
       approved: readApproved(paths.facts),
     },
+    partFacts: await Promise.all(
+      specParts(parseSpec(await readLocal(paths.spec)).meta).map(
+        async ({ name }) => {
+          const file = partFactsPath(paths.facts, name);
+          return {
+            name,
+            local: await readLocal(file).catch(() => null),
+            approved: readApproved(file),
+          };
+        },
+      ),
+    ),
   };
 }
