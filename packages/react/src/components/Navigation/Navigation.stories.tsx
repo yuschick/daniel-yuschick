@@ -1256,6 +1256,12 @@ export const LongLabel: Story = {
   },
 };
 
+/** Each inline item's underline color: strong at rest, primary when current (D16). */
+const UNDERLINE_COLORS = [
+  ['about', '--dy-color-border-strong'],
+  ['work', '--dy-color-border-primary'],
+] as const;
+
 /**
  * Inline, hover and active grow an underline under the label: its `::after`,
  * a `--dy-border-width-default` border in `--dy-color-border-strong`, or
@@ -1300,10 +1306,7 @@ export const HoverUnderline: Story = {
 
     await commands.emulateMedia({ reducedMotion: 'reduce' });
     try {
-      for (const [testId, token] of [
-        ['about', '--dy-color-border-strong'],
-        ['work', '--dy-color-border-primary'],
-      ] as const) {
+      for (const [testId, token] of UNDERLINE_COLORS) {
         await step(`${testId}'s underline`, async () => {
           const selector = `[data-testid="${testId}"]`;
           await expect(
