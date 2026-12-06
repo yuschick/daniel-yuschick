@@ -134,6 +134,16 @@ const flushToggle = () =>
     await Promise.resolve();
   });
 
+/**
+ * Marks the panel open as React attaches it, before any effect runs, standing
+ * in for a native open from a click on the trigger before hydration (D32).
+ */
+function markOpenOnAttach(panel: HTMLDivElement | null) {
+  if (panel) {
+    openPanels.add(panel);
+  }
+}
+
 const readPanel = () => screen.getByTestId('panel');
 const readTrigger = () => screen.getByRole('button', { name: 'Menu' });
 const readAboutLink = () => screen.getByRole('link', { name: 'About' });
@@ -342,6 +352,41 @@ describe('usePopoverContent', () => {
       expect(onIsOpenChange).toHaveBeenCalledExactlyOnceWith(false);
       expect(openPanels.has(readPanel())).toBe(true);
       expect(readTrigger().dataset.shown).toBe('true');
+    });
+
+    it('adopts a panel the browser opened before hydration', async () => {
+      const onIsOpenChange = vi.fn();
+      render(
+        createElement(PopoverHarness, {
+          onIsOpenChange,
+          panelRef: markOpenOnAttach,
+        }),
+      );
+      await flushToggle();
+
+      expect(hidePopover).not.toHaveBeenCalled();
+      expect(showPopover).not.toHaveBeenCalled();
+      expect(openPanels.has(readPanel())).toBe(true);
+      expect(readTrigger().dataset.shown).toBe('true');
+      expect(onIsOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+    });
+
+    it('closes an open panel from before hydration when a controlled parent refuses it', async () => {
+      const onIsOpenChange = vi.fn();
+      render(
+        createElement(PopoverHarness, {
+          isOpen: false,
+          onIsOpenChange,
+          panelRef: markOpenOnAttach,
+        }),
+      );
+      await flushToggle();
+      await flushToggle();
+
+      expect(onIsOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+      expect(hidePopover).toHaveBeenCalledOnce();
+      expect(openPanels.has(readPanel())).toBe(false);
+      expect(readTrigger().dataset.shown).toBe('false');
     });
   });
 

@@ -18,6 +18,7 @@ import { PLACEMENTS } from '@package-types/common';
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { hydrateRoot } from 'react-dom/client';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
@@ -833,6 +834,39 @@ export const StartsOpen: Story = {
       );
       await expect(args.onIsOpenChange).not.toHaveBeenCalled();
     });
+  },
+};
+
+/**
+ * A click on the trigger before hydration opens the panel natively, with no
+ * JavaScript, and hydration adopts it rather than closing it: the panel stays
+ * open, the glyph swaps, and `onIsOpenChange` reports it open.
+ */
+export const OpenedBeforeHydration: Story = {
+  render: () => <div data-testid="hydration-host" />,
+  play: async ({ args, canvasElement, step }) => {
+    const host = within(canvasElement).getByTestId('hydration-host');
+    const tree = (
+      <Popover onIsOpenChange={args.onIsOpenChange}>{PARTS}</Popover>
+    );
+    host.innerHTML = renderToString(tree);
+
+    await step('The server HTML opens on a click', async () => {
+      readTrigger(host).click();
+      await expect(isShown(readPanel(host))).toBe(true);
+    });
+
+    const root = hydrateRoot(host, tree);
+    try {
+      await step('Hydration keeps it open and reports it', async () => {
+        await waitFor(() => expect(readGlyph(readTrigger(host))).toBe(X_GLYPH));
+        await expect(isShown(readPanel(host))).toBe(true);
+        await expect(args.onIsOpenChange).toHaveBeenCalledTimes(1);
+        await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(true);
+      });
+    } finally {
+      root.unmount();
+    }
   },
 };
 

@@ -63,6 +63,9 @@ export function usePopoverContent({
   // What the listeners record on `beforetoggle`, for the `toggle` after it (D30).
   const openerRef = useRef<Element | null>(null);
   const wasFocusInsideRef = useRef(false);
+  // Set when the listener effect adopts a panel that's already open, so the
+  // show and hide effect in the same commit doesn't close it (D32).
+  const isAdoptingRef = useRef(false);
 
   // Native opens and closes reach the state, and focus that was inside the
   // panel when it closed returns to the trigger (D13, D25, D30). Declared
@@ -104,6 +107,16 @@ export function usePopoverContent({
 
     panel.addEventListener('beforetoggle', handleBeforeToggle);
     panel.addEventListener('toggle', handleToggle);
+
+    // A click on the trigger before hydration opens the panel natively, before
+    // these listeners exist. The state adopts it rather than closing it, and
+    // a controlled parent decides through `onIsOpenChange` (D7, D27, D32).
+    if (panel.matches(':popover-open')) {
+      isAdoptingRef.current = true;
+      setIsShown(true);
+      setIsOpen(true);
+    }
+
     return () => {
       panel.removeEventListener('beforetoggle', handleBeforeToggle);
       panel.removeEventListener('toggle', handleToggle);
@@ -115,6 +128,12 @@ export function usePopoverContent({
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) {
+      return;
+    }
+    // `isOpen` is still the first render's here; the adopted state arrives
+    // on the next render, which this effect follows as usual (D32).
+    if (isAdoptingRef.current) {
+      isAdoptingRef.current = false;
       return;
     }
     const isPanelOpen = panel.matches(':popover-open');
