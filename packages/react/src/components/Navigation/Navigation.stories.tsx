@@ -608,7 +608,8 @@ const pickLayouts = ({
 });
 
 // These only compile while the types reject an unnamed Navigation, both names
-// at once, `className`, and a consumer `aria-current` on an item (TS-08, D8, D13).
+// at once, the attributes the <nav> removes, and the ones an item removes
+// (TS-01, TS-08, D8, D13).
 interface UnnamedProps {
   children: React.ReactNode;
   currentPath: string;
@@ -622,9 +623,14 @@ const REJECTS_UNNAMED: UnnamedProps extends NavigationProps ? false : true =
 const REJECTS_BOTH_NAMES: DoublyNamedProps extends NavigationProps
   ? false
   : true = true;
-const REJECTS_CLASS_NAME: 'className' extends keyof NavigationProps
-  ? false
-  : true = true;
+/** Every key of every member of a union, so a key one member accepts counts. */
+type KeysOfEach<Union> = Union extends unknown ? keyof Union : never;
+const REJECTS_NAV_ATTRIBUTES: Extract<
+  KeysOfEach<NavigationProps>,
+  'className' | 'dangerouslySetInnerHTML' | 'role' | 'style'
+> extends never
+  ? true
+  : false = true;
 const REJECTS_ITEM_ATTRIBUTES: Extract<
   keyof NavigationItemProps,
   'aria-current' | 'aria-disabled' | 'className' | 'style'
@@ -1347,7 +1353,7 @@ export const HoverUnderline: Story = {
 
 /**
  * Color, background and border changes, and the underline's growth,
- * transition only when motion is welcome, with Anchor's motion tokens.
+ * transition only when motion is welcome; with reduced motion they're instant.
  */
 export const Motion: Story = {
   play: async ({ canvasElement }) => {
@@ -1387,9 +1393,9 @@ export const Motion: Story = {
 };
 
 /**
- * In forced-colors mode the browser repaints every border, so the resting
- * bar takes the background's color and only the current item's bar shows,
- * in `Highlight`.
+ * In forced-colors mode the browser repaints every border. A resting item's
+ * bar matches its other borders, and the current item's bar is a different,
+ * visible color, so only the current item shows a bar.
  */
 export const ForcedColors: Story = {
   play: async ({ canvasElement }) => {
@@ -1473,9 +1479,12 @@ export const AsComponent: Story = {
 };
 
 /**
- * Native attributes merge onto the `<nav>` and each item's `<a>`, and their
- * handlers run. `className`, `style` and `role` aren't accepted, an item's
- * `aria-current` can't be set, and the landmark must be named.
+ * Native attributes merge onto the `<nav>` and each item's `<a>`, beside the
+ * component's own classes and the derived `aria-current`, and their handlers
+ * run. The `<nav>` doesn't accept `className`, `style`, `role` or
+ * `dangerouslySetInnerHTML`, and must be named once, by `aria-label` or
+ * `aria-labelledby`. An item doesn't accept `className`, `style`,
+ * `aria-current` or `aria-disabled`.
  */
 export const NativeAttributes: Story = {
   render: (args) => (
@@ -1499,7 +1508,7 @@ export const NativeAttributes: Story = {
 
     await expect(REJECTS_UNNAMED).toBe(true);
     await expect(REJECTS_BOTH_NAMES).toBe(true);
-    await expect(REJECTS_CLASS_NAME).toBe(true);
+    await expect(REJECTS_NAV_ATTRIBUTES).toBe(true);
     await expect(REJECTS_ITEM_ATTRIBUTES).toBe(true);
     await expect(nav).toHaveAttribute('id', 'site-nav');
     await expect(nav).toHaveAttribute('title', 'Site');
