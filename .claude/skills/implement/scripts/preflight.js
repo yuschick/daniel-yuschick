@@ -18,14 +18,14 @@ import { componentPaths, git } from '../../_shared/scripts/verification.js';
  * @param {{ branch: string, component: string } & Parameters<typeof checkSpecApproval>[0]} options
  * @returns {string[]}
  */
-export function checkApproval({ branch, component, spec, facts }) {
+export function checkApproval({ branch, component, spec, facts, partFacts }) {
   return [
     ...(branch === `implement/${component}`
       ? []
       : [
           `Build on implement/${component}, not ${branch}. The hooks only guard that branch.`,
         ]),
-    ...checkSpecApproval({ spec, facts }),
+    ...checkSpecApproval({ spec, facts, partFacts }),
   ];
 }
 

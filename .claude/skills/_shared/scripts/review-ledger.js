@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, CITED_RULE, project } from './project.js';
 import { buildBundle } from './review-bundle.js';
-import { parseSpec } from './spec.js';
+import { parseSpec, partFactsPath, specParts } from './spec.js';
 import { componentPaths, git, readRun, treeHash } from './verification.js';
 
 const SENTENCE_END = /(?<=\.)\s+(?=[A-Z`])/;
@@ -69,6 +69,22 @@ export function buildLedger({ sections }) {
       requirement:
         'The Conformance story derives every Figma tokens row from the facts, and every field it ignores traces to a Decision or an Anatomy statement.',
     },
+    // A part with its own Figma component has its own token table.
+    ...[...sections.keys()]
+      .filter((name) => name.startsWith('Figma tokens: '))
+      .map((name, index) => ({
+        id: `T${index + 2}`,
+        section: name,
+        requirement: `The ${name.slice('Figma tokens: '.length)} part's Conformance story derives every row of ${name} from that part's facts, and every field it ignores traces to a Decision or an Anatomy statement.`,
+      })),
+    // The API gate checks only the root's props, so the review holds each part's.
+    ...dataRows(sections.get('Parts'))
+      .filter(([, , , , , source]) => source !== 'Source')
+      .map(([prop, type, values, defaultValue], index) => ({
+        id: `P${index + 1}`,
+        section: 'Parts',
+        requirement: `\`${prop}\`: ${type}; values ${values}; default ${defaultValue}`,
+      })),
     ...rows('X', 'Additional tokens', ([token, use]) => `\`${token}\`: ${use}`),
     ...rows('B', 'Behavior and accessibility', ([requirement]) => requirement),
     ...rows('O', 'Out of scope', ([item]) => `Must not be built: ${item}`),
@@ -219,7 +235,13 @@ export function writeComponentReview({
     buildReviewerPrompt({
       spec: paths.spec,
       bundle: bundlePath,
-      facts: paths.facts,
+      // A part with its own Figma component has its own facts beside the root's.
+      facts: [
+        paths.facts,
+        ...specParts(spec.meta).map(({ name }) =>
+          partFactsPath(paths.facts, name),
+        ),
+      ].join(', '),
       screenshots,
     }),
   );

@@ -21,9 +21,17 @@ Every Figma property appears here or under Out of scope. A row citing `figma` mu
 | Prop | Type | Values | Default | Figma | Source |
 | :--- | :--- | :----- | :------ | :---- | :----- |
 
+## Parts
+
+Only for a compound component. Each part is a sibling file exposed as a static property of the root, such as `Popover.Trigger`, with a `### <Root>.<Part>` heading and a props table shaped like API's. A part with its own Figma component is also listed in the front matter as `parts.<part>: <node-id> <facts hash>`, and each of its Figma properties appears in its table's Figma column or under Out of scope.
+
 ## Figma tokens
 
 Paste the output of `check-spec.js --print-rows`. Never edit it by hand.
+
+## Figma tokens: <part>
+
+Only for a part with its own facts: the output of `check-spec.js --print-rows --facts <part facts>`. Never edit it by hand.
 
 ## Additional tokens
 

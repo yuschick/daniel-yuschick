@@ -49,6 +49,7 @@ If it prints `ERROR`, report that and stop. Use only the `fileKey` and `nodeId` 
    - **`QUESTION`**: a gap only the approver can decide. Keep the list for the spec.
 
 6. **Look.** On a first spec, or when the facts changed, call `get_screenshot` on the node with `maxDimension` 800 to compare with the facts. An image never overrides them, but a visible disagreement is a question.
+7. **Parts.** A compound component's part that has its own Figma component, such as a NavigationItem drawn in Navigation's `Items` slot, has states the root's instances don't show. Repeat steps 3 to 6 for its node, saving to `<paths.specs>/<component>/<part>.facts.json` beside the root's, where `<part>` is the part's kebab-case Figma name (`navigation-item`). A part drawn only as layers of the root needs nothing here.
 
 ## 2. Draft
 
@@ -59,6 +60,8 @@ Otherwise, write it from [references/spec-template.md](references/spec-template.
 ```sh
 node .claude/skills/spec/scripts/check-spec.js --facts <facts> --print-rows
 ```
+
+For each part with its own facts, add `parts.<part>: <node-id> <facts hash>` to the front matter, document its props under `## Parts` as the template says, and paste its own `--print-rows` output, run with `--facts` set to the part's facts, under `## Figma tokens: <part>`. Every other check reads the part's facts from beside the root's, so `--facts` always names the root's.
 
 Read the standards for the component's domain, including what the template lists as commonly missed.
 
@@ -84,7 +87,7 @@ Build the review bundle, which holds the cited rules and domain checklists so th
 node .claude/skills/spec/scripts/bundle-review.js --spec <spec> --facts <facts>
 ```
 
-Then start a new `spec-reviewer` subagent, with only the spec path, the bundle path it printed and the facts path. Don't describe the work or your reasoning.
+Then start a new `spec-reviewer` subagent, with only the spec path, the bundle path it printed and the facts paths, the root's and each part's. Don't describe the work or your reasoning.
 
 Blocking findings go back to step 3, and the review runs again with a fresh agent, **3 rounds at most**. Then stop and show the approver the findings, even if unresolved. Settle a reviewer's `Question` as step 3 does, recording the source in Decisions. Only a `Question` that no source settles goes to the approver.
 

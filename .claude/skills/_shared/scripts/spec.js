@@ -38,6 +38,37 @@ export function parseSpec(markdown) {
   return { meta, sections };
 }
 
+// A part with its own Figma component, such as Navigation.Item, is listed in the
+// front matter as `parts.<name>: <figma node> <facts hash>`.
+const PART_KEY = /^parts\.([a-z][a-z0-9-]*)$/;
+
+/**
+ * The spec's parts that have their own Figma component, and so their own facts.
+ *
+ * @param {Record<string, string>} meta The spec's front matter
+ * @returns {{ name: string, figmaNode: string, factsHash: string }[]}
+ */
+export function specParts(meta) {
+  return Object.entries(meta).flatMap(([key, value]) => {
+    const match = key.match(PART_KEY);
+    if (!match) return [];
+    const [figmaNode = '', factsHash = ''] = value.split(/\s+/);
+    return [{ name: match[1], figmaNode, factsHash }];
+  });
+}
+
+/**
+ * A part's facts file, saved beside the root component's.
+ *
+ * @param {string} rootFacts The root component's facts file
+ * @param {string} part The part's name, as in `parts.<name>`
+ */
+export const partFactsPath = (rootFacts, part) =>
+  rootFacts.replace(/[^/]+\.facts\.json$/, `${part}.facts.json`);
+
+/** The Figma tokens section that holds a part's rows. */
+export const partTokensSection = (part) => `Figma tokens: ${part}`;
+
 /**
  * The raw Item cell of each Out of scope row, backticks kept, since `parseSpec`
  * strips them from its rows. A design-only token is one that starts an Item.
