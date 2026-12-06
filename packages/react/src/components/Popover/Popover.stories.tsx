@@ -347,7 +347,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       // height and width: path data in the Icon's viewBox (D14).
       // stroke: the trigger is the consumer's own button, drawn in its own
       // color, here IconButton's subtle ghost text. Figma's text/default is an
-      // override on the specimen, which Popover can't set (D14, Daniel).
+      // override on the specimen, which Popover can't set (D14, D33).
       ignored: ['height', 'stroke', 'width'],
       none: GLYPH_NONE,
       part: ':scope > button > span > svg > :first-child',
@@ -1117,7 +1117,10 @@ export const ButtonTriggers: Story = {
       canvas.getByRole('button', { name: 'Options' }).focus();
       await userEvent.tab();
       await expect(trigger).toHaveFocus();
+      // Checked after each, so an open by one can't be undone by the other.
       await userEvent.keyboard('{Enter}');
+      await new Promise(requestAnimationFrame);
+      await expect(isShown(panel)).toBe(false);
       await userEvent.click(trigger);
       await new Promise(requestAnimationFrame);
       await expect(isShown(panel)).toBe(false);
