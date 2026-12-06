@@ -163,11 +163,34 @@ const GIT_WRITING_COMMANDS = new Set([
 const COMPONENT_SCRIPTS = new Set(['build', 'check-types', 'lint', 'test']);
 const WRITING_FLAG =
   /^(-i|--in-place|--write|--fix|-delete|-exec|-execdir|-ok)\b/;
+// Beyond the commands above, these still reach the approver: they add
+// dependencies, reach the network, or run a command the hooks can't read.
+const PACKAGE_MANAGERS = new Set([
+  'bun',
+  'bunx',
+  'npm',
+  'npx',
+  'pnpm',
+  'pnpx',
+  'yarn',
+]);
+const NETWORK_COMMANDS = new Set(['curl', 'nc', 'scp', 'ssh', 'wget']);
+const WRAPPER_COMMANDS = new Set([
+  'bash',
+  'env',
+  'eval',
+  'exec',
+  'sh',
+  'source',
+  'sudo',
+  'xargs',
+  'zsh',
+]);
 
 /**
  * Splits a shell command into its simple commands, and the files its
  * redirects write to. Anything this can't be sure of counts as unsafe, which
- * only means a person is asked.
+ * only means its paths are checked more closely.
  *
  * @param {string} command
  * @returns {{ commands: string[][], isUnsafe: boolean, writesTo: string[] }}
@@ -250,8 +273,9 @@ export function parseCommand(command) {
 }
 
 /**
- * The commands a build needs. Everything else asks a person, rather than trying
- * to list every way a shell can write to a file.
+ * The commands a build needs, approved without a closer look. Any other
+ * command runs too, unless it can write to a protected path or
+ * `findPersonReason` names a reason the approver must see it.
  *
  * @param {string[]} tokens
  * @param {string} component
@@ -353,6 +377,78 @@ export function isWritingCommand([program = '', first, ...rest]) {
     return GIT_WRITING_COMMANDS.has(first ?? '') || first === '-C';
   }
   return [first, ...rest].some((arg) => WRITING_FLAG.test(arg ?? ''));
+}
+
+/**
+ * Splits out the commands a `$(…)` or backtick substitution runs, so one
+ * can't hide inside another's arguments.
+ *
+ * @param {string[]} tokens
+ * @returns {string[][]}
+ */
+export function toSubcommands(tokens) {
+  const subcommands = [[]];
+  for (const token of tokens) {
+    const match = token.match(/^(?:\$\(|`)+(.*)$/);
+    if (match) {
+      subcommands.push(match[1] ? [match[1]] : []);
+    } else {
+      subcommands.at(-1)?.push(token.replace(/[)`]+$/, ''));
+    }
+  }
+  return subcommands.filter((subcommand) => subcommand.length > 0);
+}
+
+/**
+ * The paths written inside a token, such as `Path(packages/react/a.ts)` in a
+ * script line. URLs are dropped, since they name no file.
+ *
+ * @param {string} token
+ * @returns {string[]}
+ */
+export function findPathsInToken(token) {
+  return (
+    token
+      .replaceAll(/\w+:\/\/\S*/g, '')
+      .match(/\/?[\w@.~-]+(?:\/[\w@.~*-]+)+\/?/g) ?? []
+  );
+}
+
+/**
+ * Why an unexpected command needs the approver, or `null` when it can run on
+ * its own. Only what's hard to undo, reaches outside the machine, adds a
+ * dependency (AGENTS.md) or leaves the hooks behind gets a prompt.
+ *
+ * @param {string[]} tokens
+ * @returns {string | null}
+ */
+export function findPersonReason([program = '', first = '']) {
+  const name = program.split('/').at(-1) ?? '';
+  if (name === 'git') {
+    if (first === 'switch' || first === 'checkout') {
+      return 'Leave the build branch? Off an implement/* branch these hooks stop guarding the build.';
+    }
+    if (GIT_WRITING_COMMANDS.has(first)) {
+      return `git ${first} can discard work. Run it?`;
+    }
+    if (first === 'push' || first === 'remote' || first === '-C') {
+      return 'This git command reaches outside the build. Run it?';
+    }
+    return null;
+  }
+  if (project.gh.includes(program) || name === 'gh') {
+    return 'This gh command reaches GitHub. Run it?';
+  }
+  if (PACKAGE_MANAGERS.has(name)) {
+    return 'Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?';
+  }
+  if (NETWORK_COMMANDS.has(name)) {
+    return 'This command reaches the network. Run it?';
+  }
+  if (WRAPPER_COMMANDS.has(name)) {
+    return `${name} runs another command the hooks can't read. Run it?`;
+  }
+  return null;
 }
 
 const toPathCandidates = (tokens) =>
@@ -477,9 +573,10 @@ export function decideTool({
         );
       }
     }
-    const unexpected = commands.filter(
-      (tokens) => !isExpectedCommand(tokens, component),
-    );
+    // A command inside `$(…)` is judged on its own, so it can't hide behind an expected one.
+    const unexpected = commands
+      .flatMap(toSubcommands)
+      .filter((tokens) => !isExpectedCommand(tokens, component));
     if (!isUnsafe && unexpected.length === 0) return allow();
 
     const isProtected = (token) => {
@@ -499,11 +596,30 @@ export function decideTool({
       unexpected
         .filter(isWritingCommand)
         .some((tokens) => toPathCandidates(tokens).some(isProtected));
-    return writesProtected
-      ? deny(
-          'This command can write to a path /implement may not change. Reading one is fine: use a read-only command or the Read tool.',
-        )
-      : ask('This command is outside what /implement normally runs.', mode);
+    if (writesProtected) {
+      return deny(
+        'This command can write to a path /implement may not change. Reading one is fine: use a read-only command or the Read tool.',
+      );
+    }
+    // A script fed through a heredoc names its files inside the script, where
+    // the hook can't tell a read from a write, so a protected one asks.
+    const scriptNamesProtected =
+      unexpected.some(isWritingCommand) &&
+      commands.flat().flatMap(findPathsInToken).some(isProtected);
+    if (scriptNamesProtected) {
+      return ask(
+        'This script names a path /implement may not change, and the hook can’t tell whether it only reads it. Run it?',
+        mode,
+      );
+    }
+    const needsPerson = unexpected.find(
+      (tokens) => findPersonReason(tokens) !== null,
+    );
+    // Anything else stays inside the build: a stray write outside it still
+    // fails the scope gate, so a prompt here would only cost the approver time.
+    return needsPerson
+      ? ask(findPersonReason(needsPerson) ?? '', mode)
+      : allow();
   }
 
   return pass();
