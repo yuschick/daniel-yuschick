@@ -1,5 +1,5 @@
 export { Anchor } from './Anchor';
-export type { AnchorProps } from './Anchor';
+export type { AnchorAsProps, AnchorProps } from './Anchor';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Card } from './Card';

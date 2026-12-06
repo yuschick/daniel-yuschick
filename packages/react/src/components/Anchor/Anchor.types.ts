@@ -8,6 +8,15 @@ import type { IconComponent } from '@dy/icons/react';
 
 import type { IconProps } from '../Icon';
 
+/**
+ * The finished props the root receives: every attribute `getAnchorProps`
+ * returns, the consumer's ref, and the children Anchor composed (D36, D39).
+ */
+export type AnchorAsProps = React.ComponentPropsWithRef<'a'> & {
+  children: React.ReactNode;
+  href: string;
+};
+
 type AnchorNativeAttributes = Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   'aria-disabled' | 'href'
@@ -16,6 +25,12 @@ type AnchorNativeAttributes = Omit<
 interface AnchorBaseProps extends WithChildren<
   SanitizedHTMLAttributes<AnchorNativeAttributes>
 > {
+  /**
+   * What the root renders as: Anchor's own `<a>`, or a component such as the
+   * app's router link. A component must render an `<a href>` that receives
+   * every prop, and be declared once at module level (D38, D39).
+   */
+  as?: 'a' | React.ComponentType<AnchorAsProps>;
   /** The destination. An `<a>` without one isn't a link. */
   href: string;
   /** The meaning of the link. */
@@ -58,6 +73,7 @@ export type AnchorProps = (AnchorDefaultProps | AnchorInlineProps) &
   (AnchorLeadingIconProps | AnchorTrailingIconProps);
 
 type AnchorOwnProps =
+  | 'as'
   | 'children'
   | 'href'
   | 'iconLeading'

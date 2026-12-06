@@ -11,6 +11,7 @@ export {
   useDrawer,
 } from './components';
 export type {
+  AnchorAsProps,
   AnchorProps,
   ButtonProps,
   CardActionsProps,

@@ -25,7 +25,7 @@ import {
 } from '@dy/icons/react';
 
 import { Anchor } from './Anchor';
-import type { AnchorProps } from './Anchor.types';
+import type { AnchorAsProps, AnchorProps } from './Anchor.types';
 
 const ANCHOR_INTENTS = [
   'brand',
@@ -144,16 +144,18 @@ const handleClick = fn((event: React.MouseEvent<HTMLAnchorElement>) => {
 const meta: Meta<typeof Anchor> = {
   title: 'Components/Anchor',
   component: Anchor,
-  // TODO: remove with the rebuild on implement/anchor. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: 'Anchor',
     href: DESTINATION,
     onClick: handleClick,
   },
   argTypes: {
+    as: createArgType({
+      defaultValue: 'a',
+      description:
+        'What the root renders as: the anchor’s own `<a>`, or a component such as the app’s router link. A component receives the finished props, including `ref` and the composed children, and must render an `<a href>` that spreads every one of them. Declare it once at module level, never inline.',
+      type: "'a' | React.ComponentType<AnchorAsProps>",
+    }),
     children: createArgType({
       control: 'text',
       description: 'The label, which is also the accessible name. Required.',
@@ -216,6 +218,20 @@ const meta: Meta<typeof Anchor> = {
 Pass an icon component, not an element, to \`iconLeading\` or \`iconTrailing\`. The anchor sizes and colors it and hides it from assistive technology, so the label alone names the link. On an inline link the icon scales with the surrounding text and never wraps onto a line by itself. An icon never replaces the new-tab or download text in the name.
 
 Use one filled anchor per screen region, and step everything else down to outlined or ghost. The label names the destination. Anchor has no disabled state: if a destination is unavailable, don't render the link.
+
+To render a router's link, such as Next's Link, pass a component to \`as\`. It receives the finished props: the classes, \`href\`, \`ref\`, ARIA and consumer attributes, and the composed children. It must render an \`<a href>\` that spreads every one of them, or the link loses its styles, its name or its ref; the types can't check this. Declare it once at module level, not inline, or the link remounts on every render.
+
+\`\`\`tsx
+import type { AnchorAsProps } from '@dy/react';
+
+function AppLink(props: AnchorAsProps) {
+  return <NextLink {...props} />;
+}
+
+<Anchor as={AppLink} href="/work">
+  See the work
+</Anchor>;
+\`\`\`
 
 A link with \`target="_blank"\` or \`download\` says so in its accessible name, in English. Pass \`aria-label\` to replace that text, and include both the visible label and the new-tab or download cue.
 
@@ -1021,6 +1037,87 @@ export const NativeAttributes: Story = {
 
     await expect(anchor).toHaveAttribute('id', 'native');
     await expect(anchor).toHaveAttribute('rel', 'author');
+  },
+};
+
+/**
+ * Stands in for a router's link: a module-level component that spreads every
+ * prop it's given on an `<a>`, with a marker that shows it rendered the root.
+ */
+function StandInLink({ children, ...htmlAttributes }: AnchorAsProps) {
+  return (
+    <a data-stand-in="true" {...htmlAttributes}>
+      {children}
+    </a>
+  );
+}
+
+/**
+ * With `as` set to a component, that component is the root, with no wrapper.
+ * It gets the same classes, `href`, attributes and children as the anchor's
+ * own `<a>`, so the name keeps its new-tab text, the ref reaches it, and Enter
+ * activates it.
+ */
+export const AsComponent: Story = {
+  render: function AsComponent({ href, onClick }) {
+    const anchorRef = (element: HTMLAnchorElement | null) => {
+      element?.setAttribute('data-ref-attached', 'true');
+    };
+    return (
+      <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
+        <Anchor
+          href={href}
+          iconTrailing={ArrowRightIcon}
+          onClick={onClick}
+          target="_blank"
+          variant="outlined"
+        >
+          Native
+        </Anchor>
+        <Anchor
+          ref={anchorRef}
+          as={StandInLink}
+          href={href}
+          iconTrailing={ArrowRightIcon}
+          onClick={onClick}
+          target="_blank"
+          variant="outlined"
+        >
+          Rendered
+        </Anchor>
+      </div>
+    );
+  },
+  play: async ({ args, canvas, canvasElement }) => {
+    const native = canvas.getByRole('link', {
+      name: 'Native (opens in new tab)',
+    });
+    const rendered = canvas.getByRole('link', {
+      name: 'Rendered (opens in new tab)',
+    });
+
+    await expect(rendered).toHaveAttribute('data-stand-in', 'true');
+    await expect(rendered.tagName).toBe('A');
+    await expect(rendered).not.toHaveAttribute('as');
+    await expect(rendered.parentElement).toBe(native.parentElement);
+    await expect(rendered).toHaveAttribute('href', DESTINATION);
+    await expect(rendered).toHaveAttribute('target', '_blank');
+    await expect(rendered).toHaveAttribute('data-ref-attached', 'true');
+    await expect(rendered.className).not.toBe('');
+    await expect(rendered.className).toBe(native.className);
+    await expect(rendered.children).toHaveLength(native.children.length);
+    await expect(
+      Array.from(rendered.children, (child) => child.className),
+    ).toEqual(Array.from(native.children, (child) => child.className));
+    await expect(
+      canvasElement.querySelectorAll('[data-stand-in]'),
+    ).toHaveLength(1);
+
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(rendered).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
 

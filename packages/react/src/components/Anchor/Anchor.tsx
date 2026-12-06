@@ -6,6 +6,7 @@ import { getAnchorProps } from './getAnchorProps';
 
 export const Anchor = function Anchor({
   ref: externalRef,
+  as = 'a',
   children,
   href,
   // Intentionally `undefined` by default: no icon renders (RX-03).
@@ -25,12 +26,15 @@ export const Anchor = function Anchor({
       size,
       variant,
     });
+  // JSX treats a lowercase name as an intrinsic tag, so the root needs a PascalCase name.
+  // `'a'` and a component get the same finished props, ref and children (D38, D39).
+  const AnchorRoot = as;
 
   return (
-    <a
+    <AnchorRoot
       ref={externalRef}
-      // `anchorProps` already holds this value. It's repeated because the linter can't see into a spread.
-      href={anchorProps.href}
+      // `anchorProps` already holds this value. It's repeated because the type and the linter can't see into a spread.
+      href={href}
       {...anchorProps}
     >
       {iconLeading ? (
@@ -47,6 +51,6 @@ export const Anchor = function Anchor({
           <Icon icon={iconTrailing} {...iconProps} />
         </span>
       ) : null}
-    </a>
+    </AnchorRoot>
   );
 };
