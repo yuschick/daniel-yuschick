@@ -8,9 +8,13 @@
  */
 @layer dy.base {
   :root {
-    /* The sticky header's block size: its row plus its block padding (D11) */
+    /*
+     * The sticky header's block size, its row plus its block padding (D11),
+     * and a 2xs breathing space. The space also covers the header's 1px
+     * border and a Navigation.Item a pixel taller than the row's minimum.
+     */
     --site-header-space-scroll-offset: calc(
-      var(--dy-size-component-m) + 2 * var(--dy-space-m)
+      var(--dy-size-component-m) + 2 * var(--dy-space-m) + var(--dy-space-2xs)
     );
 
     color-scheme: dark;
