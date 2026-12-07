@@ -42,9 +42,11 @@
    * ask; the link keeps its natural width (D14).
    */
 
-  .action[data-kind='link'] {
-    @container (width < 40rem) {
-      align-self: start;
+  .action {
+    &[data-kind='link'] {
+      @container (width < 40rem) {
+        align-self: start;
+      }
     }
   }
 }

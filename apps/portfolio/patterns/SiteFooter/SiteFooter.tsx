@@ -5,21 +5,8 @@ import { cx } from '@portfolio-utils/cx';
 import { ArrowUpRightIcon } from '@dy/icons/react';
 import { Anchor, Logo, Typography } from '@dy/react';
 
+import { isOtherSite } from './isOtherSite';
 import styles from './SiteFooter.module.css';
-
-/** A scheme (`https:`) or a protocol-relative `//host`. */
-const ABSOLUTE_URL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
-
-/**
- * Tells whether a link leaves for another site, which gets a trailing arrow.
- * A `mailto:` opens the mail client instead, so it gets none (D10).
- *
- * @param href - The link's destination.
- * @returns `true` for another site.
- */
-function isOtherSite(href: string): boolean {
-  return ABSOLUTE_URL.test(href) && !href.startsWith('mailto:');
-}
 
 /** The year the site was built, read once when the module loads. */
 const BUILD_YEAR = new Date().getFullYear();

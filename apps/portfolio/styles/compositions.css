@@ -1,8 +1,8 @@
 /*
  * Layout compositions for the portfolio's patterns. Layout is CSS, not
  * components: these are global classes, imported once by the root layout. A
- * pattern adds one beside its own module class, as in
- * className={`stack ${styles.hero}`}, and configures it by setting the custom
+ * pattern joins one to its own module class with `cx`, as in
+ * className={cx('stack', styles.hero)} (home-shell D3), and configures it by setting the custom
  * properties below in that module.
  *
  * They're global, not a CSS module, because Lightning CSS rejects `composes`
