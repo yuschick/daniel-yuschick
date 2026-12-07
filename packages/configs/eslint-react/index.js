@@ -87,9 +87,10 @@ export function createNextConfig({ tsconfigRootDir }) {
       extends: [nextPlugin.configs['core-web-vitals']],
     },
     {
-      // App Router files must default-export their component
+      // App Router files, and its metadata routes, must default-export
       files: [
         '**/app/**/{default,error,global-error,layout,loading,not-found,page,template}.tsx',
+        '**/app/**/{manifest,robots,sitemap}.ts',
       ],
       rules: {
         'import-x/no-default-export': 'off',
