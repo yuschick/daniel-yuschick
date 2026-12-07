@@ -1,0 +1,60 @@
+'use client';
+
+import { site } from '@portfolio-content/site';
+import { Link } from '@portfolio-patterns/Link';
+import { SiteNavigation } from '@portfolio-patterns/SiteNavigation';
+import { cx } from '@portfolio-utils/cx';
+
+import { MenuIcon, XIcon } from '@dy/icons/react';
+import type { PopoverTriggerRenderProps, PopoverTriggerState } from '@dy/react';
+import { Anchor, IconButton, Popover } from '@dy/react';
+
+import styles from './SiteMenu.module.css';
+
+/**
+ * The menu button: a subtle ghost IconButton, as Figma's SiteHeader draws it,
+ * whose glyph swaps to an x while the panel is shown. Declared once at module
+ * level, so the trigger's `render` stays stable.
+ */
+const renderMenuTrigger = (
+  props: PopoverTriggerRenderProps,
+  { isOpen }: PopoverTriggerState,
+) => (
+  <IconButton
+    {...props}
+    aria-label="Menu"
+    icon={isOpen ? XIcon : MenuIcon}
+    intent="subtle"
+    variant="ghost"
+  />
+);
+
+/**
+ * The narrow header's menu: a Popover holding a second SiteNavigation and the
+ * call to action. It's one client island because `Popover.Trigger`'s `render`
+ * is a function, which a Server Component can't pass (home-shell D9). The
+ * panel opens through the native `popover` attribute, so it works before
+ * hydration.
+ */
+export const SiteMenu = function SiteMenu() {
+  return (
+    <Popover placement="bottom-end">
+      <Popover.Trigger render={renderMenuTrigger} />
+      <Popover.Content>
+        {/* The stack's default stretch gives the CTA the full inline size (D1). */}
+        <div className={cx('stack', styles.menu)}>
+          <SiteNavigation />
+          <Anchor
+            as={Link}
+            href={site.cta.href}
+            intent="brand"
+            size="m"
+            variant="filled"
+          >
+            {site.cta.label}
+          </Anchor>
+        </div>
+      </Popover.Content>
+    </Popover>
+  );
+};

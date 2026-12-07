@@ -1,0 +1,6 @@
+@layer dy.react {
+  /* The panel's content: the stacked navigation, then the CTA. */
+  .menu {
+    --stack-space: var(--dy-space-l);
+  }
+}
