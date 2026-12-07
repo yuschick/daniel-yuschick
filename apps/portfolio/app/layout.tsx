@@ -8,8 +8,16 @@ import type { ReactNode } from 'react';
 import { site } from '../content/site';
 import { SiteFooter, SiteHeader, SkipLink } from '../patterns';
 
+/*
+ * The icons and share image are file conventions in this folder (favicon.ico,
+ * icon.svg, apple-icon.png, opengraph-image.jpg), exported from Figma's "Site
+ * icons & share image" section (home-shell D17). Next adds their tags.
+ */
 export const metadata: Metadata = {
+  description: site.description,
+  openGraph: { siteName: site.name, type: 'website' },
   title: { default: site.name, template: `%s · ${site.name}` },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({

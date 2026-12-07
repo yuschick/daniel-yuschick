@@ -13,6 +13,8 @@ export interface SiteLink {
 
 export interface SiteContent {
   cta: SiteLink;
+  /** The site's summary for search results and link previews. */
+  description: string;
   footer: {
     links: SiteLink[];
     quote: string;
@@ -29,6 +31,8 @@ export const CONTACT_HREF = 'mailto:daniel.yuschick@gmail.com';
 
 export const site = {
   cta: { label: "Let's talk", href: CONTACT_HREF },
+  description:
+    'Design systems lead, architect and engineer. Speaker, author and mentor.',
   footer: {
     links: [
       { label: 'Media kit', href: '/media-kit' },

@@ -17,16 +17,17 @@ These are **app patterns** in `apps/portfolio`, not `@dy/react` components. They
 
 ## Sources
 
-| What                               | Figma node                                          |
-| :--------------------------------- | :-------------------------------------------------- |
-| Home, desktop (1440)               | 340:6542                                            |
-| Home, mobile (390)                 | 349:12505                                           |
-| The shell patterns (Section)       | 496:2401                                            |
-| SiteHeader (`width` × `open`)      | 496:2494                                            |
-| SiteFooter (`width`)               | 496:2581                                            |
-| Section (`background` × `width`)   | 497:2624                                            |
-| SectionHeader (`width` × `action`) | 497:2573                                            |
-| The page grid                      | the annotation on 340:6542 ("Full-bleed page grid") |
+| What                               | Figma node                                                                       |
+| :--------------------------------- | :------------------------------------------------------------------------------- |
+| Home, desktop (1440)               | 340:6542                                                                         |
+| Home, mobile (390)                 | 349:12505                                                                        |
+| The shell patterns (Section)       | 496:2401                                                                         |
+| SiteHeader (`width` × `open`)      | 496:2494                                                                         |
+| SiteFooter (`width`)               | 496:2581                                                                         |
+| Section (`background` × `width`)   | 497:2624                                                                         |
+| SectionHeader (`width` × `action`) | 497:2573                                                                         |
+| The page grid                      | the annotation on 340:6542 ("Full-bleed page grid")                              |
+| Site icons and share image         | 510:2602 (Favicon 510:2603, Share image 510:2611), from the title slide 318:2927 |
 
 Figma's `width=wide|narrow` variants document how a pattern lays out at each container size. They're never props: the layout responds to its container (D4).
 
@@ -102,6 +103,11 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 - **D14 · "See all" links sit in the section's header at every width.** There's one DOM order, and focus order matches visual order (A11Y-06; Daniel, 2026-12-07). On narrow containers the link stacks under the description at its natural width.
 - **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, the quote, and the name the copyright and the home link's label use. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data. Interface strings that belong to the pattern, not the page, stay in the pattern: the landmark labels ("Primary", "Footer"), "Menu", "Skip to content", the ", home" suffix and the copyright's "©" format.
 - **D16 · Section owns its header.** Section renders its SectionHeader from its own props. So the `h2`'s id and the section's `aria-labelledby` come from one `id` prop and can't drift, and Section tells SectionHeader how to render on its fill. Section passes `isInverse` when its `background` is `brand`: SectionHeader's prop describes its own appearance, not its surroundings (PROP-03, whose approved example is `inverse`). Figma's SectionHeader stays a separate pattern, which Section composes.
+
+- **D17 · Icons and share image.** Each comes from a frame in Figma's "Site icons & share image" section and is exported, never hand-drawn. They're Next file conventions, so Next writes their tags:
+  - **Favicon:** the Logo mark (`lockup=mark`, `text/strong`) on `surface/brand`, edge to edge, in a 512 frame. It ships as `app/icon.svg`, `app/favicon.ico` (16 and 32 px), `app/apple-icon.png` (180 px) and the manifest's `public/icon-192.png` and `icon-512.png` (`app/manifest.ts`). An exported asset can't read a CSS custom property, so these files carry the tokens' resolved values. When a token changes, they're re-exported from the frame.
+  - **Share image:** `app/opengraph-image.jpg`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's the title slide, scaled down and cropped from the top so the corner mark stays whole. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image.
+  - `metadata.description` and the manifest read `site.description` (D15).
 
 ## Patterns
 
