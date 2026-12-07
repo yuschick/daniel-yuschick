@@ -1,0 +1,28 @@
+@layer dy.react {
+  /*
+   * Hidden with the clip technique, and absolutely positioned so it's out of
+   * the body's flex flow. Focused, it shows fixed at the viewport's start
+   * corner, above the sticky header (home-shell D8, D11).
+   */
+
+  .skip-link {
+    block-size: var(--dy-border-width-default);
+    clip-path: inset(50%);
+    inline-size: var(--dy-border-width-default);
+    overflow: clip;
+    position: absolute;
+    white-space: nowrap;
+
+    &:focus-within {
+      block-size: auto;
+      clip-path: none;
+      inline-size: auto;
+      inset-block-start: var(--dy-space-xs);
+      inset-inline-start: var(--dy-space-xs);
+      overflow: visible;
+      position: fixed;
+      /* No layer token yet: the header is 1, the skip link 2 (D11). */
+      z-index: 2;
+    }
+  }
+}
