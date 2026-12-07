@@ -1,0 +1,59 @@
+/*
+ * Layout compositions for the portfolio's patterns. Layout is CSS, not
+ * components: these are global classes, imported once by the root layout. A
+ * pattern adds one beside its own module class, as in
+ * className={`stack ${styles.hero}`}, and configures it by setting the custom
+ * properties below in that module.
+ *
+ * They're global, not a CSS module, because Lightning CSS rejects `composes`
+ * inside `@layer`, and every style here must be in a layer (CSS-02).
+ *
+ * Minimums and thresholds are raw rem by design. They come from the content,
+ * so layouts wrap and shift when the content needs them to, never at a
+ * viewport breakpoint. Gaps use space tokens only.
+ *
+ * They sit in `dy.base`, below `dy.react`, so a pattern's own declarations
+ * always win without a specificity fight. Visual order is DOM order: none of
+ * these reverse or reorder their children (A11Y-06).
+ */
+@layer dy.base {
+  /* Vertical flow */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-space, var(--dy-space-m));
+  }
+
+  /* A content-sized row that wraps */
+  .cluster {
+    align-items: var(--cluster-align, center);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cluster-space, var(--dy-space-m));
+    justify-content: var(--cluster-justify, flex-start);
+  }
+
+  /* Same-width items that fit as many columns as their minimum allows */
+  .grid {
+    /* Never wider than the container, so one column can't overflow it */
+    --grid-column-min: min(100%, var(--grid-min, 16rem));
+
+    display: grid;
+    gap: var(--grid-space, var(--dy-space-l));
+    grid-template-columns: repeat(
+      auto-fit,
+      [grid-column] minmax(var(--grid-column-min), 1fr)
+    );
+  }
+
+  /* A row that becomes a column once the container is under the threshold */
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--switcher-space, var(--dy-space-l));
+
+    & > * {
+      flex: 1 1 calc((var(--switcher-threshold, 40rem) - 100%) * 999);
+    }
+  }
+}

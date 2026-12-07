@@ -1,0 +1,7 @@
+@layer dy.react {
+  .page {
+    --stack-space: var(--dy-space-l);
+
+    padding: var(--dy-space-2xl);
+  }
+}

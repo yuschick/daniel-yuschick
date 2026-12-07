@@ -1,3 +1,7 @@
+import '@dy/css/global.css';
+import '../styles/base.css';
+import '../styles/compositions.css';
+
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

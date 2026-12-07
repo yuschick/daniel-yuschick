@@ -57,6 +57,9 @@ importers:
 
   apps/portfolio:
     dependencies:
+      '@dy/css':
+        specifier: workspace:*
+        version: link:../../packages/css
       '@dy/react':
         specifier: workspace:*
         version: link:../../packages/react

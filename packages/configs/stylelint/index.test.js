@@ -98,6 +98,20 @@ describe('hardcoded values in shorthands', () => {
   }
 });
 
+describe('color-scheme', () => {
+  it('accepts its keywords, which are not colors', async () => {
+    assert.deepEqual(await lint('color-scheme: dark;'), []);
+  });
+
+  it('still rejects a raw color on a color property', async () => {
+    assert.ok(
+      (await lint('background-color: black;')).includes(
+        'declaration-property-value-allowed-list',
+      ),
+    );
+  });
+});
+
 describe('system colors (CSS-08)', () => {
   for (const keyword of [
     'ButtonFace',

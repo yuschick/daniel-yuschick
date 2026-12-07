@@ -88,7 +88,8 @@ const config = {
         'none',
         ...GLOBAL_KEYWORDS,
       ],
-      '/color/': tokenValues({
+      // Every color property, but not color-scheme: it takes keywords, not colors
+      '/color(?!-scheme)/': tokenValues({
         token: 'color',
         // `dy/system-colors-in-forced-colors` keeps system colors in forced colors
         keywords: ['currentColor', 'transparent', ...SYSTEM_COLORS],
