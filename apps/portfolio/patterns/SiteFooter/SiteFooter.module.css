@@ -1,0 +1,45 @@
+@layer dy.react {
+  .footer {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  .content {
+    container-type: inline-size;
+  }
+
+  .row {
+    --cluster-justify: space-between;
+    --cluster-space: var(--dy-space-m);
+  }
+
+  .brand {
+    --cluster-space: var(--dy-space-l);
+  }
+
+  .links {
+    --cluster-space: var(--dy-space-l);
+  }
+
+  /*
+   * Below the width the wide row needs on one line, it would wrap, so the
+   * footer centres, as Figma's narrow footer does (D4).
+   */
+  @container (width < 74.5rem) {
+    .row {
+      --cluster-justify: center;
+
+      text-align: center;
+    }
+
+    .brand {
+      --cluster-justify: center;
+    }
+
+    .links {
+      --cluster-justify: center;
+      --cluster-space: var(--dy-space-xs) var(--dy-space-s);
+    }
+  }
+}

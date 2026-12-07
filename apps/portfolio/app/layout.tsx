@@ -5,8 +5,20 @@ import '../styles/compositions.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { site } from '../content/site';
+import { SiteFooter, SiteHeader, SkipLink } from '../patterns';
+
+/*
+ * The icons and share image are file conventions in this folder (favicon.ico,
+ * icon.svg, apple-icon.png, opengraph-image.png), exported from Figma's "Site
+ * icons & share image" section (home-shell D17). Next adds their tags.
+ */
 export const metadata: Metadata = {
-  title: 'Daniel Yuschick',
+  description: site.description,
+  metadataBase: new URL(site.url),
+  openGraph: { siteName: site.name, type: 'website' },
+  title: { default: site.name, template: `%s · ${site.name}` },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({
@@ -14,7 +26,14 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        <SiteHeader />
+        <main className="page-grid" id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

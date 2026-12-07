@@ -27,6 +27,7 @@ These are **app patterns** in `apps/portfolio`, not `@dy/react` components. They
 | Section (`background` × `width`)   | 497:2624                                            |
 | SectionHeader (`width` × `action`) | 497:2573                                            |
 | The page grid                      | the annotation on 340:6542 ("Full-bleed page grid") |
+| Site icons and share image         | 510:2602 (Favicon 510:2603, Share image 510:2611)   |
 
 Figma's `width=wide|narrow` variants document how a pattern lays out at each container size. They're never props: the layout responds to its container (D4).
 
@@ -38,8 +39,9 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 
 - **D1 · Rules for every pattern.** Each pattern is a Server Component unless it needs the client (D9). It uses only `--dy-*` tokens, `@dy/react` components, `@dy/icons/react` glyphs, `@dy/fonts` and `@dy/css`, under the same `brain/standards/` rules as the library (`CSS-*`, `TS-*`, `RX-*`, `A11Y-*`, `PROP-*`, `GEN-*`, `FS-*`).
   - Text is a `Typography` or `Heading`, and links are an `Anchor` or `Navigation.Item`. The one exception is the header's Logo home link, which no Anchor variant fits (see SiteHeader).
+  - A pattern's **Props** list below is its whole API. A pattern takes no native attributes and no `ref`, so TS-01's native extension and RX-01's and RX-10's `ref`/`htmlAttributes`/`mergeProps` shape don't apply. This spec is the more specific rule. A pattern renders once, in this app, so a prop or `ref` is added to its list here only when a page needs it.
   - Library components take no `className` or `style` (their types drop both). So a pattern never styles a library component itself. Size, position, alignment and visibility go on a wrapper element the pattern owns, or come from the parent's layout, such as a `stack`'s default `align-items: stretch`, which gives an Anchor the full inline size (the 2026-12-01 action pass).
-- **D2 · Files.** A pattern is a folder in `apps/portfolio/patterns/<PatternName>/` holding `<PatternName>.tsx` and its own `<PatternName>.module.css` (CSS-05), exported from `apps/portfolio/patterns/index.ts`. Its styles are in `@layer dy.react` (CSS-02).
+- **D2 · Files.** A pattern is a folder in `apps/portfolio/patterns/<PatternName>/` holding `<PatternName>.tsx` and its own `<PatternName>.module.css` (CSS-05), exported from `apps/portfolio/patterns/index.ts`. Its styles are in `@layer dy.react` (CSS-02). Every hook and utility has a sibling test (FS-05). A pattern's logic, such as `isAppRoute` and `isOtherSite`, is a sibling utility file with its own test. A pattern has no `<PatternName>.test.tsx`, because FS-05 puts component tests in stories and the app has no Storybook. Tests are run by the app's Vitest setup (`apps/portfolio/vitest.config.mjs`, mirroring `@dy/react`'s), which `pnpm turbo run test` includes (Daniel, at the build).
 - **D3 · Layout is CSS.** The global compositions are joined with the pattern's module class through `cx`, as in `cx('cluster', styles.actions)`, and configured by their custom properties in the pattern's module:
   - `stack`: `--stack-space`.
   - `cluster`: `--cluster-space` (a `gap` value, so it can hold two tokens, row then column, such as `var(--dy-space-xs) var(--dy-space-s)`), `--cluster-justify` and `--cluster-align`.
@@ -94,13 +96,18 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 - **D10 · Links.** `apps/portfolio/patterns/Link/Link.tsx` adapts Next's `Link` to `Anchor`'s and `Navigation.Item`'s `as` prop (`AnchorAsProps`). It renders Next's `Link`, for prefetching, only for an app route: an `href` that starts with `/` but not `//`, and whose path has no file extension. Everything else is a plain `<a>`: other sites (`https:`, `//host`), `mailto:`, in-page fragments (`#main`) and files such as `/rss.xml`. So every link passes `as={Link}`, and the adapter decides. A link to another site gets a trailing `ArrowUpRightIcon`. Its text names the destination ("LinkedIn", "GitHub"), so the icon is decorative (A11Y-08). A `mailto:` link gets no icon, because it opens the mail client, not another site. Links open in the same tab.
 - **D11 · Sticky header and focus.** The header is `position: sticky` at the block start, with `z-index: 1`. Its row has a fixed block size, `min-block-size: var(--dy-size-component-m)` (Figma's 44px), with `--dy-space-m` block padding.
   - So that a focused or linked-to element is never hidden under it (A11Y-07, 2.4.11), `styles/base.css` sets `html { scroll-padding-block-start: var(--site-header-space-scroll-offset); }`.
-  - `--site-header-space-scroll-offset` is `calc(var(--dy-size-component-m) + 2 * var(--dy-space-m))`, declared on `:root` in `base.css`. It's global because a custom property can't reach `html` from a module.
+  - `--site-header-space-scroll-offset` is `calc(var(--dy-size-component-m) + 2 * var(--dy-space-m) + var(--dy-space-2xs))`, declared on `:root` in `base.css`. The `2xs` covers the header's 1px border and a Navigation.Item a pixel taller than the row (measured at 78px), with a little room. It's global because a custom property can't reach `html` from a module.
   - There's no z-index token, so the shell's two layers are raw integers: the header `1`, the revealed skip link `2`.
 - **D12 · Motion.** The shell has no motion of its own. Anything animated (the Navigation.Item underline, the Popover) is the library component's, and already respects `prefers-reduced-motion`.
 - **D13 · One block rhythm for sections.** Every Section has the same block padding, title space included (Daniel, 2026-12-07). Figma's per-title wrapper padding is folded into Section, and Good company gets the same space as the others.
 - **D14 · "See all" links sit in the section's header at every width.** There's one DOM order, and focus order matches visual order (A11Y-06; Daniel, 2026-12-07). On narrow containers the link stacks under the description at its natural width.
-- **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, and the quote. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data.
+- **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, the quote, and the name the copyright and the home link's label use. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data. Interface strings that belong to the pattern, not the page, stay in the pattern: the landmark labels ("Primary", "Footer"), "Menu", "Skip to content", the ", home" suffix and the copyright's "©" format.
 - **D16 · Section owns its header.** Section renders its SectionHeader from its own props. So the `h2`'s id and the section's `aria-labelledby` come from one `id` prop and can't drift, and Section tells SectionHeader how to render on its fill. Section passes `isInverse` when its `background` is `brand`: SectionHeader's prop describes its own appearance, not its surroundings (PROP-03, whose approved example is `inverse`). Figma's SectionHeader stays a separate pattern, which Section composes.
+
+- **D17 · Icons and share image.** Each comes from a frame in Figma's "Site icons & share image" section and is exported, never hand-drawn. They're Next file conventions, so Next writes their tags:
+  - **Favicon:** the Logo mark (`lockup=mark`, `text/strong`) on `surface/brand` in a 512 frame, scaled up so the frame crops its tall strokes, which keeps it bold at 16 px. It ships as `app/icon.svg`, `app/favicon.ico` (16 and 32 px), `app/apple-icon.png` (180 px) and the manifest's `public/icon-192.png` and `icon-512.png` (`app/manifest.ts`). An exported asset can't read a CSS custom property, so these files carry the tokens' resolved values. When a token changes, they're re-exported from the frame.
+  - **Share image:** `app/opengraph-image.png`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's a PNG because it's flat colour and type, which a PNG keeps sharp at a smaller size than a JPEG. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image. `metadataBase` is `site.url` (`https://danielyuschick.com`), so the image's URL is absolute.
+  - `metadata.description` and the manifest read `site.description` (D15).
 
 ## Patterns
 
@@ -109,7 +116,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 
 - **DOM:** `<body>` → the skip link (D8) → `SiteHeader` → `<main id="main" tabIndex={-1} className="page-grid">` → the page content → `SiteFooter`.
-- **Body:** in `styles/base.css`: `display: flex`, `flex-direction: column` and `min-block-size: 100dvb`. `main` takes `flex: 1` so the footer sits at the bottom of a short page (D6).
+- **Body:** in `styles/base.css`: `display: flex`, `flex-direction: column` and `min-block-size: 100dvb`. `main` takes `flex: 1` so the footer sits at the bottom of a short page (D6), and `align-content: start` so its rows hug their content instead of stretching to fill that space.
 - **Skip link:** a `SkipLink` pattern. A wrapper `<div>` holds an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`) to `#main` with the text "Skip to content".
   - The wrapper is visually hidden with the clip technique and `position: absolute`, so it's out of the flex flow.
   - On `:focus-within` it's shown `position: fixed` at the block start and inline start of the viewport, inset by `--dy-space-xs`, with `z-index: 2` (D11).
@@ -132,13 +139,12 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
   - A reserved spot for a future theme toggle beside the CTA. Nothing renders there yet.
 - **Menu (narrow):** the `SiteMenu` island (D9):
   - A `Popover` with `placement="bottom-end"`.
-  - Its `Popover.Trigger` renders an `IconButton` with `aria-label="Menu"`. The icon is `MenuIcon`, or `XIcon` while the trigger's state is `isOpen`.
+  - Its `Popover.Trigger` renders an `IconButton` with `aria-label="Menu"`, `variant="ghost"` and `intent="subtle"`, as Figma's SiteHeader draws it and Popover's own menu-trigger story uses (IconButton's defaults would make it a filled brand button). The icon is `MenuIcon`, or `XIcon` while the trigger's state is `isOpen`.
   - Its `Popover.Content` holds a `stack` with `--stack-space: var(--dy-space-l)`: a second `SiteNavigation` (Navigation stacks itself inside a popover), then the CTA at `size="m"`. The stack stretches the CTA to the full inline size.
+  - The menu closes itself when it stops being displayed. Above the collapse it's `display: none`, but a native popover stays open there and would reappear still open when the header narrows again (Daniel, at the build). SiteMenu holds a `usePopover` store and closes it once its own wrapper measures 0 × 0, through a `ResizeObserver`. Unmounting needs nothing, since removing an open popover from the document closes it.
   - Popover fills the panel across the viewport less the page gutter below 48rem (`popover/D4`). Its surface, border, radius and shadow are Popover's own.
 - **Collapse:** an `@container` query on the inner wrapper switches between the wide and narrow content. The wide actions and the full lockup are `display: none` below the threshold. The menu and the mark lockup are `display: none` above it. The hidden copy is left out of the accessibility tree, so a screen reader only ever finds one primary nav.
-  - The threshold matches Popover's 48rem panel fill (`popover/D4` calls it "the header's collapse width"). It's written as the container width at a 48rem viewport, `calc(48rem - 2 * <the gutter at 48rem>)`, resolved to a raw `rem`.
-  - With classic (non-overlay) scrollbars, a viewport query counts the scrollbar and a container query doesn't. So for a scrollbar's width just above 48rem, the menu shows but its panel is anchored at `bottom-end` instead of filling. It still works, and the spec accepts it.
-  - The build must check that the wide row fits on one line at that threshold. Navigation's compact gaps apply below 58rem. **If it doesn't fit, stop and ask.** Moving the threshold would need a change to Popover's D4.
+  - The threshold is `46rem` of container, a viewport of about 50rem. The wide row needs a 45.17rem container (measured in the build), which is wider than the container at Popover's 48rem panel fill (`popover/D4`, about 43.9rem). So between a 48rem and a 50rem viewport, the menu shows but its panel opens anchored at `bottom-end` instead of filling. It works, and Daniel accepted it at the build (2026-12-07) rather than change Popover's D4. Classic scrollbars widen that band by their width.
 - **Routes (`site.navigation`):** Work `/work`, Speaking `/speaking`, Writing `/writing` and About `/about`, from Figma's Navigation annotation. On Home none is current. Those pages don't exist yet, so these links 404 until they're built.
 - **CTA (`site.cta`):** "Let's talk" → `mailto:daniel.yuschick@gmail.com` until a Contact page exists, then `/contact`, from Figma's annotation on the CTA. The href lives in `site.ts` (D15), so the switch is a one-line content change.
 
@@ -147,11 +153,11 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
 The contentinfo: the brand mark, a quote, the footer links and the copyright.
 
 - **Element:** `<footer className="page-grid">`, with block padding `--dy-space-layout-section-block` and a block-start border `var(--dy-border-width-default) solid var(--dy-color-border-subtle)`.
-- **Content:** one inner wrapper in the content column, `container-type: inline-size`. It's a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap, an `@container` query at that raw `rem` width centres it (`--cluster-justify: center` and `text-align: center`), as Figma's narrow footer does. It holds:
+- **Content:** two wrappers in the content column, because an element can't answer its own container query: the outer one is `container-type: inline-size`, and the inner one is a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap (a measured `74.5rem`), an `@container` query centres everything, as Figma's narrow footer does: the row and the brand and links clusters take `--cluster-justify: center`, and the text `text-align: center`. The inner wrapper holds:
   1. **The brand:** a `cluster` with gap `--dy-space-l`.
      - A `<span aria-hidden="true">` wrapping `Logo` (`lockup="mark"`, `size="m"`). It's decorative, since the copyright carries the name.
      - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
-  2. **The links:** `<nav aria-label="Footer">` holding a `<ul>` that's a `cluster`.
+  2. **The links:** `<nav aria-label="Footer">` holding a `<ul role="list">` that's a `cluster`. The reset removes the markers only from a list with `role="list"`, which keeps the list semantics Safari drops from a list without markers, so the pattern doesn't set `list-style` itself.
      - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centred.
      - Each `<li>` holds an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`, `as={Link}`). From `site.footer.links`:
        - "Media kit" `/media-kit`
@@ -209,7 +215,7 @@ Nothing here is invented. Where Figma has no token, the code leaves the effect o
 
 ## Done when
 
-- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. It works at 390 and 1440, with the header collapsing at its threshold.
+- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. The placeholders (`content/home.ts`) carry Figma's titles, descriptions and actions, so every SectionHeader state shows. "All work" goes to `/work`; "See how I work" has no annotated href and goes to `/about` until the section-content spec settles it; the asks use the same contact href as the CTA. It works at 390 and 1440, with the header collapsing at its threshold.
 - Keyboard:
   - Tab reaches the skip link first, and Enter moves focus into `main`.
   - The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behaviour).

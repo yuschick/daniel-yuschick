@@ -8,11 +8,36 @@
  */
 @layer dy.base {
   :root {
+    /*
+     * The sticky header's block size, its row plus its block padding (D11),
+     * and a 2xs breathing space. The space also covers the header's 1px
+     * border and a Navigation.Item a pixel taller than the row's minimum.
+     */
+    --site-header-space-scroll-offset: calc(
+      var(--dy-size-component-m) + 2 * var(--dy-space-m) + var(--dy-space-2xs)
+    );
+
     color-scheme: dark;
+    /* A focused or linked-to element never hides under the header (2.4.11) */
+    scroll-padding-block-start: var(--site-header-space-scroll-offset);
   }
+
+  /*
+   * A flex column, not a grid, so the sticky header's containing block is the
+   * whole page. The header, main and footer are each a page grid (D6).
+   */
 
   body {
     background-color: var(--dy-color-surface-page);
     color: var(--dy-color-text-default);
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvb;
+  }
+
+  main {
+    /* Rows hug their content, even when a short page leaves space over */
+    align-content: start;
+    flex: 1;
   }
 }

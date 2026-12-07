@@ -1,0 +1,68 @@
+@layer dy.react {
+  /*
+   * The banner's surface spans the full width because it's sticky; its
+   * content sits in the page grid's content column (D5, D6, D11). Opaque, and
+   * with no backdrop-filter, until Figma has tokens for both (Token gaps).
+   */
+
+  .header {
+    background-color: var(--dy-color-surface-page);
+    /* Keeps the header's edge over scrolling content in forced colors (CSS-08). */
+    border-block-end: var(--dy-border-width-default) solid transparent;
+    inset-block-start: 0;
+    padding-block: var(--dy-space-m);
+    position: sticky;
+    /* No layer token exists, so the header's layer is a raw 1 (D11). */
+    z-index: 1;
+  }
+
+  /* The row: the home link at the start, the actions or the menu at the end. */
+  .content {
+    --cluster-justify: space-between;
+
+    container-type: inline-size;
+    min-block-size: var(--dy-size-component-m);
+  }
+
+  /* Next's Link, not an Anchor, so its focus ring is its own (D1, A11Y-07). */
+  .home {
+    border-radius: var(--dy-border-radius-rounded-focus);
+    color: inherit;
+    display: inline-flex;
+    /* One lockup shows at a time, so nothing wraps. */
+    flex-wrap: wrap;
+    outline-offset: var(--dy-space-2xs);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+
+  .actions {
+    --cluster-space: var(--dy-space-xl);
+  }
+
+  /*
+   * The collapse (SiteHeader, Collapse): the wide row needs a 45.17rem
+   * container (measured), so it collapses below 46rem, a viewport of about
+   * 50rem. Between Popover's 48rem panel fill (popover/D4) and that, the
+   * menu's panel opens anchored at the trigger instead of filling (Daniel,
+   * 2026-12-07). Raw, because @container can't read custom properties.
+   * display: none also leaves the hidden copy out of the accessibility tree.
+   */
+
+  .actions,
+  .full-lockup {
+    @container (width < 46rem) {
+      display: none;
+    }
+  }
+
+  .mark-lockup,
+  .menu {
+    @container (width >= 46rem) {
+      display: none;
+    }
+  }
+}

@@ -6,7 +6,12 @@
         "name": "next"
       }
     ],
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "paths": {
+      "@portfolio-content/*": ["./content/*"],
+      "@portfolio-patterns/*": ["./patterns/*"],
+      "@portfolio-utils/*": ["./utils/*"]
+    }
   },
   "include": [
     "**/*.ts",
