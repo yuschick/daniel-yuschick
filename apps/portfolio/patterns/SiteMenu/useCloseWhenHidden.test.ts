@@ -20,7 +20,9 @@ class ResizeObserverStub {
   }
 
   /** Reports the observed element at a border-box size. */
-  resize(inlineSize: number, blockSize: number) {
+  resize({ blockSize, inlineSize }: { blockSize: number; inlineSize: number }) {
+    // The hook reads only borderBoxSize, and jsdom can't build a real entry,
+    // so a partial one stands in for the full ResizeObserverEntry (TS-09).
     const entry = {
       borderBoxSize: [{ blockSize, inlineSize }],
     } as unknown as ResizeObserverEntry;
@@ -58,7 +60,7 @@ describe('useCloseWhenHidden', () => {
     const [observer] = ResizeObserverStub.instances;
     expect(observer?.observe).toHaveBeenCalledWith(element);
 
-    observer?.resize(0, 0);
+    observer?.resize({ blockSize: 0, inlineSize: 0 });
     expect(store.close).toHaveBeenCalledTimes(1);
   });
 
@@ -69,8 +71,8 @@ describe('useCloseWhenHidden', () => {
       useCloseWhenHidden({ element: document.createElement('div'), store });
     });
 
-    ResizeObserverStub.instances[0]?.resize(44, 44);
-    ResizeObserverStub.instances[0]?.resize(0, 44);
+    ResizeObserverStub.instances[0]?.resize({ blockSize: 44, inlineSize: 44 });
+    ResizeObserverStub.instances[0]?.resize({ blockSize: 44, inlineSize: 0 });
     expect(store.close).not.toHaveBeenCalled();
   });
 
