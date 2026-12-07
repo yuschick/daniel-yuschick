@@ -26,6 +26,12 @@ export { IconButton } from './IconButton';
 export type { IconButtonProps } from './IconButton';
 export { Logo } from './Logo';
 export type { Lockup, LogoProps } from './Logo';
+export { Navigation } from './Navigation';
+export type {
+  NavigationItemAsProps,
+  NavigationItemProps,
+  NavigationProps,
+} from './Navigation';
 export { Popover, usePopover } from './Popover';
 export type {
   PopoverContentProps,
