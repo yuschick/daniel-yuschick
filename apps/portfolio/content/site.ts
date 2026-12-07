@@ -21,6 +21,8 @@ export interface SiteContent {
   };
   name: string;
   navigation: SiteLink[];
+  /** The production origin, which share images and other absolute URLs resolve against. */
+  url: string;
 }
 
 /**
@@ -51,4 +53,5 @@ export const site = {
     { label: 'Writing', href: '/writing' },
     { label: 'About', href: '/about' },
   ],
+  url: 'https://danielyuschick.com',
 } satisfies SiteContent;

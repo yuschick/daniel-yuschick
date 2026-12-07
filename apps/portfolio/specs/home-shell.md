@@ -17,17 +17,17 @@ These are **app patterns** in `apps/portfolio`, not `@dy/react` components. They
 
 ## Sources
 
-| What                               | Figma node                                                                       |
-| :--------------------------------- | :------------------------------------------------------------------------------- |
-| Home, desktop (1440)               | 340:6542                                                                         |
-| Home, mobile (390)                 | 349:12505                                                                        |
-| The shell patterns (Section)       | 496:2401                                                                         |
-| SiteHeader (`width` × `open`)      | 496:2494                                                                         |
-| SiteFooter (`width`)               | 496:2581                                                                         |
-| Section (`background` × `width`)   | 497:2624                                                                         |
-| SectionHeader (`width` × `action`) | 497:2573                                                                         |
-| The page grid                      | the annotation on 340:6542 ("Full-bleed page grid")                              |
-| Site icons and share image         | 510:2602 (Favicon 510:2603, Share image 510:2611), from the title slide 318:2927 |
+| What                               | Figma node                                          |
+| :--------------------------------- | :-------------------------------------------------- |
+| Home, desktop (1440)               | 340:6542                                            |
+| Home, mobile (390)                 | 349:12505                                           |
+| The shell patterns (Section)       | 496:2401                                            |
+| SiteHeader (`width` × `open`)      | 496:2494                                            |
+| SiteFooter (`width`)               | 496:2581                                            |
+| Section (`background` × `width`)   | 497:2624                                            |
+| SectionHeader (`width` × `action`) | 497:2573                                            |
+| The page grid                      | the annotation on 340:6542 ("Full-bleed page grid") |
+| Site icons and share image         | 510:2602 (Favicon 510:2603, Share image 510:2611)   |
 
 Figma's `width=wide|narrow` variants document how a pattern lays out at each container size. They're never props: the layout responds to its container (D4).
 
@@ -106,7 +106,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 
 - **D17 · Icons and share image.** Each comes from a frame in Figma's "Site icons & share image" section and is exported, never hand-drawn. They're Next file conventions, so Next writes their tags:
   - **Favicon:** the Logo mark (`lockup=mark`, `text/strong`) on `surface/brand`, edge to edge, in a 512 frame. It ships as `app/icon.svg`, `app/favicon.ico` (16 and 32 px), `app/apple-icon.png` (180 px) and the manifest's `public/icon-192.png` and `icon-512.png` (`app/manifest.ts`). An exported asset can't read a CSS custom property, so these files carry the tokens' resolved values. When a token changes, they're re-exported from the frame.
-  - **Share image:** `app/opengraph-image.jpg`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's the title slide, scaled down and cropped from the top so the corner mark stays whole. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image.
+  - **Share image:** `app/opengraph-image.png`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's a PNG because it's flat colour and type, which a PNG keeps sharp at a smaller size than a JPEG. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image. `metadataBase` is `site.url` (`https://danielyuschick.com`), so the image's URL is absolute.
   - `metadata.description` and the manifest read `site.description` (D15).
 
 ## Patterns
