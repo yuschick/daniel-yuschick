@@ -30,105 +30,168 @@ These are **app patterns** in `apps/portfolio`, not `@dy/react` components. They
 
 Figma's `width=wide|narrow` variants document how a pattern lays out at each container size. They're never props: the layout responds to its container (D4).
 
+## What the build starts from
+
+The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles, `styles/base.css` (the app's `dy.base` element defaults), `styles/compositions.css` (`stack`, `cluster`, `grid`, `switcher`) and `utils/cx.ts`. The shell build branches from it, and adds `@dy/icons` as a workspace dependency of `apps/portfolio`, alongside `@dy/react` and `@dy/css`.
+
 ## Decisions
 
-- **D1 · Rules for every pattern.** Each pattern is a Server Component unless it needs the client (D9). It uses only `--dy-*` tokens, `@dy/react` components, `@dy/icons/react` glyphs, `@dy/fonts` and `@dy/css`, under the same `brain/standards/` rules as the library (`CSS-*`, `TS-*`, `RX-*`, `A11Y-*`, `GEN-*`, `FS-*`). Text is a `Typography` or `Heading`, links an `Anchor` or `Navigation.Item`, and no pattern restyles a library component's internals. The one exception is the header's Logo home link, which no Anchor variant fits (see SiteHeader).
+- **D1 · Rules for every pattern.** Each pattern is a Server Component unless it needs the client (D9). It uses only `--dy-*` tokens, `@dy/react` components, `@dy/icons/react` glyphs, `@dy/fonts` and `@dy/css`, under the same `brain/standards/` rules as the library (`CSS-*`, `TS-*`, `RX-*`, `A11Y-*`, `PROP-*`, `GEN-*`, `FS-*`).
+  - Text is a `Typography` or `Heading`, and links are an `Anchor` or `Navigation.Item`. The one exception is the header's Logo home link, which no Anchor variant fits (see SiteHeader).
+  - Library components take no `className` or `style` (their types drop both). So a pattern never styles a library component itself. Size, position, alignment and visibility go on a wrapper element the pattern owns, or come from the parent's layout, such as a `stack`'s default `align-items: stretch`, which gives an Anchor the full inline size (the 2026-12-01 action pass).
 - **D2 · Files.** A pattern is a folder in `apps/portfolio/patterns/<PatternName>/` holding `<PatternName>.tsx` and its own `<PatternName>.module.css` (CSS-05), exported from `apps/portfolio/patterns/index.ts`. Its styles are in `@layer dy.react` (CSS-02).
-- **D3 · Layout is CSS.** The global compositions in `apps/portfolio/styles/compositions.css` (`stack`, `cluster`, `grid`, `switcher`) are joined with the pattern's module class through the app's `cx`, as in `cx('cluster', styles.actions)`. They're configured through their custom properties (`--stack-space`, `--cluster-space`, `--cluster-justify`, `--grid-min`, `--switcher-threshold`) in the pattern's module. Visual order is always DOM order: no `order`, no reversed directions (A11Y-06).
-- **D4 · Respond to the container, not the viewport.** A layout change (the header's collapse, a row becoming a column) happens when the content no longer fits. It uses an intrinsic composition, such as `switcher` or `cluster`, or an `@container` query at a raw `rem` threshold measured from the content. Viewport `@media` breakpoints are never used for layout. Spacing that varies with width comes from the fluid layout tokens (`--dy-space-layout-page-inline`, `--dy-space-layout-section-block`), not from queries.
-- **D5 · The page grid owns the gutter.** This is Daniel's annotation on 340:6542. The page is a three-column grid:
+- **D3 · Layout is CSS.** The global compositions are joined with the pattern's module class through `cx`, as in `cx('cluster', styles.actions)`, and configured by their custom properties in the pattern's module:
+  - `stack`: `--stack-space`.
+  - `cluster`: `--cluster-space` (a `gap` value, so it can hold two tokens, row then column, such as `var(--dy-space-xs) var(--dy-space-s)`), `--cluster-justify` and `--cluster-align`.
+  - `grid`: `--grid-space` and `--grid-min`.
+  - `switcher`: `--switcher-space` and `--switcher-threshold`.
+
+  Visual order is always DOM order: no `order` and no reversed directions (A11Y-06).
+
+- **D4 · Respond to the container, not the viewport.** A layout change happens when the content no longer fits. It uses an intrinsic composition, such as `switcher` or `cluster`, or an `@container` query at a raw `rem` threshold measured from the content. The shell adds no viewport `@media` queries for layout. Spacing that varies with width comes from the fluid layout tokens (`--dy-space-layout-page-inline`, `--dy-space-layout-section-block`). The library's own viewport queries (Popover's 48rem panel fill, Navigation's 58rem compact gaps) are the library's, and the header aligns with them (see SiteHeader).
+- **D5 · The page grid owns the gutter.** This follows Daniel's annotation on 340:6542. A new global composition, `page-grid`, goes in `styles/compositions.css`:
 
   ```css
-  grid-template-columns:
-    [full-start] minmax(var(--dy-space-layout-page-inline), 1fr)
-    [content-start] min(
-      var(--dy-size-page-inline-max),
-      100% - 2 * var(--dy-space-layout-page-inline)
-    )
-    [content-end] minmax(var(--dy-space-layout-page-inline), 1fr)
-    [full-end];
+  .page-grid {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--dy-space-layout-page-inline), 1fr)
+      [content-start] min(
+        var(--dy-size-page-inline-max),
+        100% - 2 * var(--dy-space-layout-page-inline)
+      )
+      [content-end] minmax(var(--dy-space-layout-page-inline), 1fr)
+      [full-end];
+
+    & > * {
+      grid-column: content;
+    }
+
+    & > .full-bleed {
+      display: grid;
+      grid-column: full;
+      grid-template-columns: subgrid;
+
+      & > * {
+        grid-column: content;
+      }
+    }
+  }
   ```
 
-  Children sit in `content` by default. A full-bleed child spans `full` and uses `grid-template-columns: subgrid` to lay its own children back into `content`. No pattern has inline padding for the gutter (Josh W. Comeau, [Full-Bleed Layout Using CSS Grid](https://www.joshwcomeau.com/css/full-bleed/)). The grid lines are named because `defensive-css/require-named-grid-lines` requires it. The side columns' `minmax()` minimum keeps the gutter when the content column is at its cap.
+  Children sit in `content` by default. A `full-bleed` child spans `full` and lays its own children back into `content` through `subgrid`, which keeps the named lines. No pattern has inline padding for the gutter (Josh W. Comeau, [Full-Bleed Layout Using CSS Grid](https://www.joshwcomeau.com/css/full-bleed/)). The lines are named because `defensive-css/require-named-grid-lines` requires it. The side columns' `minmax()` minimum keeps the gutter when the content column is at its cap.
 
-- **D6 · Full-bleed patterns.** `SiteHeader`, `Section` and `SiteFooter` each span `full` and subgrid their content into `content`.
-  - Section does so because its brand background and its divider reach the viewport edges (the "Full-bleed" annotations).
-  - SiteHeader does so because it's sticky: its surface must cover the whole width that content scrolls under, or the content would show beside it on screens wider than the content cap. Its content still sits in the content column, as the annotation requires.
-  - SiteFooter does so for consistency with the others. It has no background of its own.
-- **D7 · Landmarks.** One `<header>` (banner), one `<main id="main">`, one `<footer>` (contentinfo), the primary `<nav aria-label="Primary">` and a footer `<nav aria-label="Footer">`. Every content section is a `<section aria-labelledby>` pointing at its SectionHeader's `h2`. The page has exactly one `h1`, which belongs to the page's content (the Hero on Home), not to the shell.
+- **D6 · Where the grid applies.** `body` is a flex column, not a grid: a sticky header needs a page-tall containing block, and a grid row would be exactly the header's own height. `SiteHeader`, `main` and `SiteFooter` are each a `page-grid`.
+  - Inside `main`, each `Section` is a `full-bleed` child. Its brand background and its divider reach the viewport edges (the "Full-bleed" annotations), and its content sits in `content`.
+  - The header's surface spans the full width, because it's sticky. Content scrolls under it, and would show beside it on screens wider than the content cap. Its content still sits in the content column, as the annotation requires.
+- **D7 · Landmarks.** One `<header>` (banner), one `<main id="main">`, one `<footer>` (contentinfo), the primary `<nav aria-label="Primary">` and a footer `<nav aria-label="Footer">`. Every content section is a `<section aria-labelledby>` pointing at its own `h2`. The page has exactly one `h1`, which belongs to the page's content (the Hero on Home), not to the shell.
 - **D8 · A skip link.** WCAG 2.2 AA includes 2.4.1 (Bypass Blocks), and the sticky header repeats on every page. So the first focusable element is a "Skip to content" link to `#main`, visually hidden until focused (A11Y-07). The `main` element takes `tabIndex={-1}` so the link moves focus, not just the scroll position.
 - **D9 · Client islands.** Only two pieces of the shell run on the client, and both are server-rendered too, so their HTML is complete before hydration:
   - `SiteNavigation`, a wrapper that passes `usePathname()` to `Navigation`'s `currentPath`, so `aria-current` comes from the URL and is in the server HTML.
   - The narrow header's menu, which is `@dy/react`'s `Popover` (already `"use client"`). It opens through the native `popover` attribute, so it works before hydration.
-- **D10 · Links.** `apps/portfolio/patterns/Link/Link.tsx` adapts Next's `Link` to `Anchor`'s and `Navigation.Item`'s `as` prop (`AnchorAsProps`). Every internal link passes `as={Link}`, for prefetching. External links stay a plain `<a>` (`as` omitted). An external link gets a trailing `ArrowUpRightIcon`, with the off-site meaning in its text (A11Y-08: no meaning by icon alone).
-- **D11 · Sticky header and focus.** The header is `position: sticky` at the top. `html` gets `scroll-padding-block-start` equal to the header's block size, so a focused or linked-to element is never hidden under it (A11Y-07, 2.4.11). The header's block size is fixed by its content (one row at both widths), so the value is a custom property set beside the header styles, not a measurement in JavaScript.
+- **D10 · Links.** `apps/portfolio/patterns/Link/Link.tsx` adapts Next's `Link` to `Anchor`'s and `Navigation.Item`'s `as` prop (`AnchorAsProps`). It renders Next's `Link` for a root-relative `href`, for prefetching, and a plain `<a>` for anything else (`https:`, `mailto:`). So every link passes `as={Link}`, and the adapter decides. A link to another site gets a trailing `ArrowUpRightIcon`. Its text names the destination ("LinkedIn", "GitHub"), so the icon is decorative (A11Y-08). A `mailto:` link gets no icon, because it opens the mail client, not another site. Links open in the same tab.
+- **D11 · Sticky header and focus.** The header is `position: sticky` at the block start, with `z-index: 1`. Its row has a fixed block size, `min-block-size: var(--dy-size-component-m)` (Figma's 44px), with `--dy-space-m` block padding.
+  - So that a focused or linked-to element is never hidden under it (A11Y-07, 2.4.11), `styles/base.css` sets `html { scroll-padding-block-start: var(--site-header-space-scroll-offset); }`.
+  - `--site-header-space-scroll-offset` is `calc(var(--dy-size-component-m) + 2 * var(--dy-space-m))`, declared on `:root` in `base.css`. It's global because a custom property can't reach `html` from a module.
+  - There's no z-index token, so the shell's two layers are raw integers: the header `1`, the revealed skip link `2`.
 - **D12 · Motion.** The shell has no motion of its own. Anything animated (the Navigation.Item underline, the Popover) is the library component's, and already respects `prefers-reduced-motion`.
 - **D13 · One block rhythm for sections.** Every Section has the same block padding, title space included (Daniel, 2026-12-07). Figma's per-title wrapper padding is folded into Section, and Good company gets the same space as the others.
-- **D14 · "See all" links sit in the SectionHeader at every width.** There's one DOM order, and focus order matches visual order (A11Y-06; Daniel, 2026-12-07). On narrow containers the link stacks under the description at its natural width.
-- **D15 · Content comes from one source.** The shell's text and links (nav routes, the CTA, the footer links, the quote) live in `apps/portfolio/content/site.ts`, a typed object the patterns read. They don't hardcode it in JSX, so the page and its later `/index.md` twin render the same data.
+- **D14 · "See all" links sit in the section's header at every width.** There's one DOM order, and focus order matches visual order (A11Y-06; Daniel, 2026-12-07). On narrow containers the link stacks under the description at its natural width.
+- **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, and the quote. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data.
+- **D16 · Section owns its header.** Section renders its SectionHeader from its own props. So the `h2`'s id and the section's `aria-labelledby` come from one `id` prop and can't drift, and Section passes its `background` straight to SectionHeader, which picks its intents from it. Figma's SectionHeader stays a separate pattern, which Section composes.
 
 ## Patterns
 
 ### Page
 
-The root layout's frame, in `app/layout.tsx`, not a pattern folder. It's the element that carries the page grid (D5).
+The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 
-- **DOM:** `<body>` → the skip link (D8) → `SiteHeader` → `<main id="main" tabIndex={-1}>` → the page content → `SiteFooter`.
-- **Grid:** `body` is the page grid (D5) in `styles/base.css`'s `dy.base` layer, with one `auto 1fr auto` row track for the header, main and footer, and a block size of at least `100dvb`, so the footer sits at the bottom of a short page. `main` spans `full` and subgrids its columns, so each Section inside it can be full-bleed.
-- **Skip link:** a `SkipLink` pattern: an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`) to `#main` with the text "Skip to content". It's visually hidden with the clip technique until `:focus-visible`, then shown fixed at the inline start of the viewport, above the header (`z-index` above the header's).
+- **DOM:** `<body>` → the skip link (D8) → `SiteHeader` → `<main id="main" tabIndex={-1} className="page-grid">` → the page content → `SiteFooter`.
+- **Body:** in `styles/base.css`: `display: flex`, `flex-direction: column` and `min-block-size: 100dvb`. `main` takes `flex: 1` so the footer sits at the bottom of a short page (D6).
+- **Skip link:** a `SkipLink` pattern. A wrapper `<div>` holds an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`) to `#main` with the text "Skip to content".
+  - The wrapper is visually hidden with the clip technique and `position: absolute`, so it's out of the flex flow.
+  - On `:focus-within` it's shown `position: fixed` at the block start and inline start of the viewport, inset by `--dy-space-xs`, with `z-index: 2` (D11).
 - **Metadata:** `lang="en"` and the title template (`%s · Daniel Yuschick`, with "Daniel Yuschick" as the default) live in the root layout's `metadata`.
 
 ### SiteHeader
 
-The banner: Logo, primary navigation and the "Let's talk" call to action. It's sticky and translucent, and it collapses into a menu when its content doesn't fit.
+The banner: Logo, primary navigation and the "Let's talk" call to action. It's sticky, and it collapses into a menu when its content doesn't fit.
 
-- **Element:** `<header>`, full-bleed (D6), sticky at the top (D11).
-- **Surface:** `background-color: var(--dy-color-surface-page)` with a `backdrop-filter` blur. The block padding is `--dy-space-m`, with no inline padding (D5). Figma has no tokens yet for the translucency or the blur amount (see Token gaps). Until they exist, the surface is opaque and the blur is omitted, so no raw value enters the CSS.
-- **Anatomy (wide):** a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`, holding:
-  1. The home link: a Next `<Link href="/">` wrapping `Logo` (`lockup="full"`, `size="s"`), not an `Anchor` (D1). The Logo has no text, so the link takes `aria-label="Daniel Yuschick, home"`. Its focus indicator is its own: `outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus)` on `:focus-visible`, with `border-radius: var(--dy-border-radius-rounded-focus)` (A11Y-07).
-  2. The actions, a `cluster` with gap `--dy-space-xl`:
-     - `SiteNavigation` (D9): `Navigation aria-label="Primary"` with one `Navigation.Item as={Link}` per route in `site.navigation`.
-     - The CTA: an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`), outside the `<nav>`, to `site.cta.href`.
-     - A reserved spot for a future theme toggle beside the CTA. Nothing renders there yet.
-- **Anatomy (narrow):** the home link with `Logo` (`lockup="mark"`, `size="s"`), and a `Popover` whose `Popover.Trigger` renders an `IconButton` (`MenuIcon`, `aria-label="Menu"`; it swaps to `XIcon` while open through the trigger's state). `Popover.Content` spans the header's content box and holds a second `SiteNavigation` (stacked), then the CTA (`size="m"`, full inline size), `--dy-space-l` apart. The panel's surface, border, radius and shadow are Popover's own.
-- **Collapse:** the header's inner wrapper is `container-type: inline-size`. Below the threshold, the wide actions are `display: none` and the menu shows; above it, the reverse. The threshold is a raw `rem` measured from the wide content (Logo, four nav items, the CTA and the gaps), about `52rem`. Pick the exact value from the rendered content, so that the wide row never wraps. Both `display: none` branches leave the hidden copy out of the accessibility tree, so there's only ever one primary nav to a screen reader.
-- **Routes (`site.navigation`):** Work `/work`, Speaking `/speaking`, Writing `/writing`, About `/about`. On Home none is current. Those pages don't exist yet, so these links 404 until they're built.
-- **CTA (`site.cta`):** "Let's talk" → `mailto:daniel.yuschick@gmail.com` until a Contact page exists, then `/contact`, per Figma's annotation on the CTA. Because the href lives in `site.ts` (D15), the switch is a one-line content change.
+- **Element:** `<header className="page-grid">`, sticky (D11), with `background-color: var(--dy-color-surface-page)`, `--dy-space-m` block padding and no inline padding (D5).
+  - A transparent `border-block-end` at `--dy-border-width-default` keeps its edge visible over scrolling content in forced colours (CSS-08).
+  - Figma has no tokens yet for the translucency or the blur amount (see Token gaps). Until they exist the surface is opaque and there's no `backdrop-filter`, so no raw value enters the CSS.
+- **Content:** one inner wrapper in the content column, `container-type: inline-size`, holding the home link, then the wide actions, then the menu.
+- **Home link:** a Next `<Link href="/">` wrapping `Logo`, not an `Anchor` (D1). It uses `lockup="full"` (`size="s"`) on wide and `lockup="mark"` (`size="s"`) on narrow, with only one shown (see Collapse).
+  - It takes `aria-label="Daniel Yuschick, home"`. That's needed because the mark lockup has no visible text. For the full lockup, the label starts with the visible "Daniel Yuschick", so it meets 2.5.3 (Label in Name).
+  - Its focus indicator is its own: `outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus)` on `:focus-visible`, with `border-radius: var(--dy-border-radius-rounded-focus)` (A11Y-07).
+- **Wide actions:** a `cluster` with gap `--dy-space-xl`:
+  - `SiteNavigation` (D9): `Navigation aria-label="Primary"` with one `Navigation.Item as={Link}` per route in `site.navigation`.
+  - The CTA: an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`), outside the `<nav>`, to `site.cta.href`.
+  - A reserved spot for a future theme toggle beside the CTA. Nothing renders there yet.
+- **Menu (narrow):**
+  - A `Popover` with `placement="bottom-end"`.
+  - Its `Popover.Trigger` renders an `IconButton` with `aria-label="Menu"`. The icon is `MenuIcon`, or `XIcon` while the trigger's state is `isOpen`.
+  - Its `Popover.Content` holds a `stack` with `--stack-space: var(--dy-space-l)`: a second `SiteNavigation` (Navigation stacks itself inside a popover), then the CTA at `size="m"`. The stack stretches the CTA to the full inline size.
+  - Popover fills the panel across the viewport less the page gutter below 48rem (`popover/D4`). Its surface, border, radius and shadow are Popover's own.
+- **Collapse:** an `@container` query on the inner wrapper switches between the wide and narrow content. The wide actions and the full lockup are `display: none` below the threshold. The menu and the mark lockup are `display: none` above it. The hidden copy is left out of the accessibility tree, so a screen reader only ever finds one primary nav.
+  - The threshold matches Popover's 48rem panel fill (`popover/D4` calls it "the header's collapse width"). It's written as the container width at a 48rem viewport, `calc(48rem - 2 * <the gutter at 48rem>)`, resolved to a raw `rem`.
+  - The build must check that the wide row fits on one line at that threshold. Navigation's compact gaps apply below 58rem. **If it doesn't fit, stop and ask.** Moving the threshold would need a change to Popover's D4.
+- **Routes (`site.navigation`):** Work `/work`, Speaking `/speaking`, Writing `/writing` and About `/about`, from Figma's Navigation annotation. On Home none is current. Those pages don't exist yet, so these links 404 until they're built.
+- **CTA (`site.cta`):** "Let's talk" → `mailto:daniel.yuschick@gmail.com` until a Contact page exists, then `/contact`, from Figma's annotation on the CTA. The href lives in `site.ts` (D15), so the switch is a one-line content change.
 
 ### SiteFooter
 
 The contentinfo: the brand mark, a quote, the footer links and the copyright.
 
-- **Element:** `<footer>`, full-bleed (D6), with block padding `--dy-space-layout-section-block` and a block-start border `--dy-border-width-default solid --dy-color-border-subtle`.
-- **Anatomy:** a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. On a narrow container it wraps, and the items centre (`--cluster-justify: center`, `text-align: center`, through an `@container` query at the width where the wide row would wrap):
-  1. The brand: a `cluster` with gap `--dy-space-l` holding `Logo` (`lockup="mark"`, `size="m"`, decorative with `aria-hidden`, since the quote and copyright carry the name), and the quote as `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`, a `<p>` whose text keeps its quotation marks (Typography has no `q` element). The quote wraps; it never overflows (Figma's narrow frame overflows by 12px, which the code fixes).
-  2. `<nav aria-label="Footer">` with a `<ul>` as a `cluster` (gap `--dy-space-l`; `--dy-space-s` inline and `--dy-space-xs` block on narrow). Each item is an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`): Media kit `/media-kit`, Contact `/contact`, Accessibility `/accessibility`, RSS `/rss.xml`, LinkedIn `https://www.linkedin.com/in/danielyuschick` and GitHub `https://github.com/yuschick`. The last two are external (D10).
-  3. The copyright: `Typography` (`size="s"`, `intent="subtle"`) "© {year} Daniel Yuschick", where the year comes from the build date.
+- **Element:** `<footer className="page-grid">`, with block padding `--dy-space-layout-section-block` and a block-start border `var(--dy-border-width-default) solid var(--dy-color-border-subtle)`.
+- **Content:** one inner wrapper in the content column, `container-type: inline-size`. It's a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap, an `@container` query at that raw `rem` width centres it (`--cluster-justify: center` and `text-align: center`), as Figma's narrow footer does. It holds:
+  1. **The brand:** a `cluster` with gap `--dy-space-l`.
+     - A `<span aria-hidden="true">` wrapping `Logo` (`lockup="mark"`, `size="m"`). It's decorative, since the copyright carries the name.
+     - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
+  2. **The links:** `<nav aria-label="Footer">` holding a `<ul>` that's a `cluster`.
+     - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centred.
+     - Each `<li>` holds an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`, `as={Link}`). From `site.footer.links`:
+       - "Media kit" `/media-kit`
+       - "Contact" `/contact`
+       - "Accessibility" `/accessibility`
+       - "RSS" `/rss.xml`
+       - "LinkedIn" `https://www.linkedin.com/in/danielyuschick`
+       - "GitHub" `https://github.com/yuschick`
+     - The last two go to other sites (D10).
+  3. **The copyright:** `Typography` (`size="s"`, `intent="subtle"`), "© {year} Daniel Yuschick", where the year comes from the build date.
 
 ### Section
 
-The band a content section sits in.
+The band a content section sits in. It renders its own SectionHeader (D16).
 
-- **Element:** `<section aria-labelledby={headingId}>`, full-bleed (D6), with its children in `content`.
-- **Props:** `background?: 'default' | 'brand'` (default `default`), `divider?: boolean` (default `false`), `headingId: string` (the SectionHeader's `h2` id, which Section uses for `aria-labelledby`), `children`, and `className` for the page's own layout. This follows Figma's variant and boolean names (PROP-01).
-- **Spacing:** block padding is one rule for every Section (D13): `padding-block: calc(var(--dy-space-layout-section-block) + var(--dy-space-2xl)) var(--dy-space-layout-section-block)`. That's 96px / 48px at 1440 and 80px / 32px at 390, as Figma's Section 497:2624 stacks the two tokens. The block-start space is the band's plus its title space, so SectionHeader has no padding of its own. The children are a `stack` with `--stack-space: var(--dy-space-2xl)`.
-- **Brand:** `background="brand"` sets `background-color: var(--dy-color-surface-brand)` across the full bleed, and adds the decorative initials mark (`Logo lockup="mark"` behind the content, `aria-hidden`, clipped with `overflow: clip` on the section) per Figma's "Breakout background" stand-in. Never an absolutely positioned background layer outside the section. Text on brand uses the intents Figma binds there (e.g. `strong` for the description).
-- **Divider:** `divider` adds a full-bleed block-start border (`--dy-border-width-default solid --dy-color-border-subtle`).
+- **Element:** `<section aria-labelledby={id} className="full-bleed">` inside `main` (D6).
+- **Props:**
+  - `id: string`: the `h2`'s id.
+  - `title: string`, `description?: string` and `action?: SectionAction`, passed to SectionHeader.
+  - `background?: 'default' | 'brand'`, default `default`.
+  - `hasDivider?: boolean`, default `false` (PROP-05).
+  - `children`.
+- **Spacing:** one block padding for every Section (D13). The section's custom property `--section-space-padding-block-start` is `calc(var(--dy-space-layout-section-block) + var(--dy-space-2xl))`, and the section sets `padding-block: var(--section-space-padding-block-start) var(--dy-space-layout-section-block)`. That's 96px / 48px at 1440 and 80px / 32px at 390, as Figma's Section 497:2624 stacks the two tokens.
+- **Content:** one inner wrapper in the content column, a `stack` with `--stack-space: var(--dy-space-2xl)`, holding the SectionHeader and then `children`.
+- **Brand:** `background="brand"` sets `background-color: var(--dy-color-surface-brand)` across the full bleed. Figma's decorative initials mark (the "Breakout background" layer) is larger than Logo's largest size (`l`), so it isn't in this spec. It belongs to the section-content spec, together with the Hero's, which uses the same mark.
+- **Divider:** `hasDivider` adds a full-bleed block-start border (`var(--dy-border-width-default) solid var(--dy-color-border-subtle)`).
 
 ### SectionHeader
 
-A section's title block: the `h2`, an accent rule, a description and an optional action.
+A section's title block: the `h2`, an accent rule, a description and an optional action. Only Section renders it (D16).
 
-- **Props:** `id: string` (on the `h2`), `title: string`, `description?: string`, and one optional `action`: `{ kind: 'link' | 'ask'; label: string; href: string }`. On a `brand` Section it reads the background from its parent through a `data-background` attribute, never through a prop (D1).
-- **Anatomy:** a `switcher` (row, then column when the container is too narrow for the title and the action side by side), gap `--dy-space-l`, holding:
-  1. The title block, a `stack` with `--stack-space: var(--dy-space-s)`:
+- **Props:**
+  - `id: string`, `title: string`, `description?: string` and `background: 'default' | 'brand'`, all from Section.
+  - `action?: SectionAction`, where `SectionAction` is `{ kind: 'link' | 'ask'; label: string; href: string }`.
+- **Anatomy:** a `switcher` with gap `--dy-space-l`. It's a row, then a column when the container is too narrow for the title and the action side by side. It holds:
+  1. **The title block:** a `stack` with `--stack-space: var(--dy-space-s)`:
      - `Heading as="h2" size="m" intent="strong"` with the `id`.
-     - The accent rule: a decorative element (`aria-hidden`, or a CSS pseudo-element) with `inline-size: 4rem`, `block-size: var(--dy-border-width-strong)` and `background-color: var(--dy-color-border-primary)`.
-     - The description: `Typography size="l" intent="subtle"` (`strong` on brand).
-  2. The action, aligned to the block end on wide:
-     - `link`: an `Anchor` (`variant="ghost"`, `intent="strong"`, `size="m"`, `iconTrailing={ArrowRightIcon}`) at its natural width (D14).
-     - `ask`: an `Anchor` (`variant="filled"`, `intent="brand"`, `size="m"`; `intent="strong"` on brand). It's full width on narrow, as the action pass decided.
-- The sizes of the two asks differ in Figma ("Invite me to speak" is `l`, "Commission an article" `m`). The spec uses `m` for both, for consistency; Daniel can change it in review.
+     - **The accent rule:** an `aria-hidden` `<span>` with `inline-size: 4rem` and `border-block-start: var(--dy-border-width-strong) solid var(--dy-color-border-primary)`. It's a border, not a background, so it stays visible in forced colours.
+     - **The description:** `Typography size="l"`, with `intent="subtle"`, or `"strong"` on brand.
+  2. **The action:** a wrapper `<div>`, aligned to the block end of the row on wide:
+     - **`link`:** an `Anchor` (`variant="ghost"`, `intent="strong"`, `size="m"`, `iconTrailing={ArrowRightIcon}`, `as={Link}`) at its natural width (D14).
+     - **`ask`:** an `Anchor` (`variant="filled"`, `size="m"`, `as={Link}`), with `intent="brand"`, or `"strong"` on brand. The wrapper is a `stack` when the switcher is a column, so the ask fills the inline size, as the action pass decided.
+- The two asks have different sizes in Figma: "Invite me to speak" is `l` and "Commission an article" is `m`. The spec uses `m` for both, for consistency; Daniel can change it in review.
 
 ## Token gaps
 
@@ -137,12 +200,16 @@ Nothing here is invented. Where Figma has no token, the code leaves the effect o
 1. **Header translucency.** There's no translucent page surface, so the header is opaque `--dy-color-surface-page` (as Figma's final header is).
 2. **Backdrop blur amount.** There's no blur token, so there's no `backdrop-filter` until one exists.
 3. **Accent rule length.** `4rem` is a raw length on `inline-size`, which the shared Stylelint config allows. It's a content-driven size, like D4's thresholds.
-4. **Section block-start padding.** No one token equals it, so it's `calc()` of two (see Section). A dedicated layout token would replace the `calc()`.
+4. **Section block-start padding.** No one token equals it, so it's a `calc()` of two (see Section). A dedicated layout token would replace the `calc()`.
+5. **z-index.** There's no layer token, so the header and the skip link use raw `1` and `2` (D11).
 
 ## Done when
 
-- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections and SectionHeaders for Home's seven sections, and the footer. It works at 390 and 1440, with the header collapsing at its threshold.
-- Keyboard: Tab reaches the skip link first, and Enter moves focus into `main`. The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behaviour). Nothing focused is hidden under the sticky header.
+- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. It works at 390 and 1440, with the header collapsing at its threshold.
+- Keyboard:
+  - Tab reaches the skip link first, and Enter moves focus into `main`.
+  - The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behaviour).
+  - Nothing focused is hidden under the sticky header.
 - axe reports no violations, the landmarks are as in D7, and the heading outline has no skipped levels.
-- In forced colours the header, footer, dividers and accent rule stay visible.
+- In forced colours the header's edge, the footer border, the dividers and the accent rule stay visible.
 - The full gates pass (`pnpm turbo run lint check-types build test`, `pnpm format:check`), and a `pattern-reviewer` pass finds no violations of this spec or the standards.
