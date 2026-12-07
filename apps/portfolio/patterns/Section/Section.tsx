@@ -1,15 +1,40 @@
-import type { HomeSection } from '@portfolio-content/home';
-import type { ReactNode } from 'react';
+import { SectionHeader } from '@portfolio-patterns/SectionHeader';
+import { cx } from '@portfolio-utils/cx';
 
+import styles from './Section.module.css';
+import type { SectionProps } from './Section.types';
 
-export type SectionProps = HomeSection & { children?: ReactNode };
-
-// STUB: replaced by the shell build (home-shell, Section and SectionHeader).
-export const Section = function Section({ children, id, title }: SectionProps) {
+/**
+ * The band a content section sits in: a full-bleed `<section>` labelled by
+ * its own `h2`, with one block rhythm for every section (home-shell D13). It
+ * renders its SectionHeader from its own props, so the heading's id and the
+ * section's `aria-labelledby` can't drift, and an inverse header on a brand
+ * fill (D16).
+ */
+export const Section = function Section({
+  action,
+  background = 'default',
+  children,
+  description,
+  hasDivider = false,
+  id,
+  title,
+}: SectionProps) {
   return (
-    <section aria-labelledby={id} className="full-bleed">
-      <div>
-        <h2 id={id}>{title}</h2>
+    <section
+      aria-labelledby={id}
+      className={cx('full-bleed', styles.section)}
+      data-background={background}
+      data-has-divider={hasDivider}
+    >
+      <div className={cx('stack', styles.content)}>
+        <SectionHeader
+          action={action}
+          description={description}
+          id={id}
+          isInverse={background === 'brand'}
+          title={title}
+        />
         {children}
       </div>
     </section>

@@ -1,0 +1,50 @@
+@layer dy.react {
+  /* The container the row responds to (home-shell D4) */
+  .section-header {
+    container-type: inline-size;
+  }
+
+  /*
+   * A flex row, not a switcher, so the action keeps its own width. The title
+   * block's zero basis keeps a long description from pushing the action onto
+   * a line of its own.
+   */
+
+  .row {
+    align-items: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-l);
+    justify-content: space-between;
+
+    /* About where the title and description stop fitting beside an action */
+    @container (width < 40rem) {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+
+  .title {
+    --stack-space: var(--dy-space-s);
+
+    flex: 1 1 0;
+  }
+
+  /* A border, not a background, so it stays visible in forced colours */
+  .accent {
+    border-block-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-primary);
+    inline-size: 4rem;
+  }
+
+  /*
+   * In the column, the ask's wrapper stretches and its stack stretches the
+   * ask; the link keeps its natural width (D14).
+   */
+
+  .action[data-kind='link'] {
+    @container (width < 40rem) {
+      align-self: start;
+    }
+  }
+}

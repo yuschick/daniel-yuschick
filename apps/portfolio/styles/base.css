@@ -32,6 +32,8 @@
   }
 
   main {
+    /* Rows hug their content, even when a short page leaves space over */
+    align-content: start;
     flex: 1;
   }
 }

@@ -1,0 +1,32 @@
+@layer dy.react {
+  .section {
+    /*
+     * One block rhythm for every section, title space included (home-shell
+     * D13). No one token equals the block start, so it's a calc() of two.
+     */
+    --section-border-block-start: none;
+    --section-color-surface: transparent;
+    --section-space-padding-block-start: calc(
+      var(--dy-space-layout-section-block) + var(--dy-space-2xl)
+    );
+
+    background-color: var(--section-color-surface);
+    border-block-start: var(--section-border-block-start);
+    padding-block: var(--section-space-padding-block-start)
+      var(--dy-space-layout-section-block);
+
+    /* The fill and the divider reach the viewport edges (D6) */
+    &[data-background='brand'] {
+      --section-color-surface: var(--dy-color-surface-brand);
+    }
+
+    &[data-has-divider='true'] {
+      --section-border-block-start: var(--dy-border-width-default) solid
+        var(--dy-color-border-subtle);
+    }
+  }
+
+  .content {
+    --stack-space: var(--dy-space-2xl);
+  }
+}

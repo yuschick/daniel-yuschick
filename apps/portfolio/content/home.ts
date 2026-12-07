@@ -1,3 +1,5 @@
+import type { SectionAction } from '@portfolio-patterns/SectionHeader';
+
 import { CONTACT_HREF } from './site';
 
 /**
@@ -6,11 +8,7 @@ import { CONTACT_HREF } from './site';
  */
 
 export interface HomeSection {
-  action?: {
-    href: string;
-    kind: 'ask' | 'link';
-    label: string;
-  };
+  action?: SectionAction;
   background?: 'brand' | 'default';
   description?: string;
   hasDivider?: boolean;
