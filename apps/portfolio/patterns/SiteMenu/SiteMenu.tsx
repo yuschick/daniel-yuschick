@@ -4,12 +4,14 @@ import { site } from '@portfolio-content/site';
 import { Link } from '@portfolio-patterns/Link';
 import { SiteNavigation } from '@portfolio-patterns/SiteNavigation';
 import { cx } from '@portfolio-utils/cx';
+import { useState } from 'react';
 
 import { MenuIcon, XIcon } from '@dy/icons/react';
 import type { PopoverTriggerRenderProps, PopoverTriggerState } from '@dy/react';
-import { Anchor, IconButton, Popover } from '@dy/react';
+import { Anchor, IconButton, Popover, usePopover } from '@dy/react';
 
 import styles from './SiteMenu.module.css';
+import { useCloseWhenHidden } from './useCloseWhenHidden';
 
 /**
  * The menu button: a subtle ghost IconButton, as Figma's SiteHeader draws it,
@@ -34,27 +36,36 @@ const renderMenuTrigger = (
  * call to action. It's one client island because `Popover.Trigger`'s `render`
  * is a function, which a Server Component can't pass (home-shell D9). The
  * panel opens through the native `popover` attribute, so it works before
- * hydration.
+ * hydration. It closes itself when the header widens past the collapse, so it
+ * never reappears already open (useCloseWhenHidden).
  */
 export const SiteMenu = function SiteMenu() {
+  const store = usePopover();
+  // A state setter as the ref callback, so the observer starts once it mounts
+  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
+
+  useCloseWhenHidden(rootElement, store);
+
   return (
-    <Popover placement="bottom-end">
-      <Popover.Trigger render={renderMenuTrigger} />
-      <Popover.Content>
-        {/* The stack's default stretch gives the CTA the full inline size (D1). */}
-        <div className={cx('stack', styles.menu)}>
-          <SiteNavigation />
-          <Anchor
-            as={Link}
-            href={site.cta.href}
-            intent="brand"
-            size="m"
-            variant="filled"
-          >
-            {site.cta.label}
-          </Anchor>
-        </div>
-      </Popover.Content>
-    </Popover>
+    <div ref={setRootElement}>
+      <Popover placement="bottom-end" store={store}>
+        <Popover.Trigger render={renderMenuTrigger} />
+        <Popover.Content>
+          {/* The stack's default stretch gives the CTA the full inline size (D1). */}
+          <div className={cx('stack', styles.menu)}>
+            <SiteNavigation />
+            <Anchor
+              as={Link}
+              href={site.cta.href}
+              intent="brand"
+              size="m"
+              variant="filled"
+            >
+              {site.cta.label}
+            </Anchor>
+          </div>
+        </Popover.Content>
+      </Popover>
+    </div>
   );
 };
