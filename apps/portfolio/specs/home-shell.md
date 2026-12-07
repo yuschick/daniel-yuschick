@@ -188,13 +188,13 @@ A section's title block: the `h2`, an accent rule, a description and an optional
   - `isInverse?: boolean`, default `false`: the inverse appearance for a brand fill (PROP-03, PROP-05).
   - `action?: SectionAction`, where `SectionAction` is `{ kind: 'link' | 'ask'; label: string; href: string }`.
 - **Anatomy:** a root wrapper with `container-type: inline-size`, holding a flex row (`display: flex`, `flex-wrap: wrap`, gap `--dy-space-l`, `justify-content: space-between`, `align-items: end`), not a `switcher`, because the action must keep its own width. Below a raw `40rem` container width (`@container (width < 40rem)`), it becomes a column (`flex-direction: column`, `align-items: stretch`). The threshold is about where Figma's wide title and description stop fitting beside an action, and the build confirms it against the longest description. It holds:
-  1. **The title block:** a `stack` with `--stack-space: var(--dy-space-s)`:
+  1. **The title block:** a `stack` with `--stack-space: var(--dy-space-s)` and `flex: 1 1 0`, so a long description never pushes the action onto a line of its own above `40rem`:
      - `Heading as="h2" size="m" intent="strong"` with the `id`.
      - **The accent rule:** an `aria-hidden` `<span>` with `inline-size: 4rem` and `border-block-start: var(--dy-border-width-strong) solid var(--dy-color-border-primary)`. It's a border, not a background, so it stays visible in forced colours.
      - **The description:** `Typography size="l"`, with `intent="subtle"`, or `"strong"` when `isInverse`.
-  2. **The action:** a wrapper `<div data-kind="link|ask">`, at the inline and block end of the row on wide:
+  2. **The action:** a wrapper `<div data-kind="link|ask">` that's a `stack`, at the inline and block end of the row on wide:
      - **`link`:** an `Anchor` (`variant="ghost"`, `intent="strong"`, `size="m"`, `iconTrailing={ArrowRightIcon}`, `as={Link}`) at its natural width (D14).
-     - **`ask`:** an `Anchor` (`variant="filled"`, `size="m"`, `as={Link}`), with `intent="brand"`, or `"strong"` when `isInverse`. In the column (below `40rem`), the column's `align-items: stretch` makes the ask's wrapper, and with it the ask, fill the inline size, as the action pass decided. The link's wrapper takes `align-self: start` there, so the link keeps its natural width (D14).
+     - **`ask`:** an `Anchor` (`variant="filled"`, `size="m"`, `as={Link}`), with `intent="brand"`, or `"strong"` when `isInverse`. In the column (below `40rem`), the column's `align-items: stretch` stretches the ask's wrapper, and the wrapper's own `stack` stretches the ask, an `inline-flex` Anchor, to the full inline size, as the action pass decided. The link's wrapper takes `align-self: start` there, so the link keeps its natural width (D14).
 - The two asks have different sizes in Figma: "Invite me to speak" is `l` and "Commission an article" is `m`. The spec uses `m` for both, for consistency; Daniel can change it in review.
 
 ## Token gaps
