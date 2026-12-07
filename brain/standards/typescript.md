@@ -138,7 +138,8 @@ export interface CardProps {
 
 - Every custom React hook **MUST** define and export its return type using the interface naming pattern `Use[HookName]Return`.
 - The hook **MUST** declare `Use[HookName]Return` explicitly as its return-type signature on the function declaration — inferred return types are **STRICTLY FORBIDDEN**.
-- Generic or ambiguous return-type names (`Result`, `AccordionState`, `HookReturn`, `Output`) are **STRICTLY FORBIDDEN**.
+- Generic or ambiguous return-type names (`Result`, `AccordionState`, `HookReturn`, `Output`) are **STRICTLY FORBIDDEN**. This includes context hooks: `usePopoverContext` returns `UsePopoverContextReturn`, never `PopoverContextValue`.
+- A hook that returns nothing declares `void`, and one that returns a single built-in or library type declares it directly (`useResolvedId(): string`, `useMergeRefs(): null | React.RefCallback<Instance>`). Any object a hook returns, named or inline, is `Use[HookName]Return`.
 - The return interface **MUST** be exported from the module's public entry point (`index.ts` or `[HookName].types.ts`) alongside the hook.
 
 ```ts

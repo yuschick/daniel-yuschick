@@ -1,3 +1,4 @@
+import { hookReturnName } from './rules/hook-return-name.js';
 import { oneComponentPerFile } from './rules/one-component-per-file.js';
 import { refNaming } from './rules/ref-naming.js';
 import { restSpreadName } from './rules/rest-spread-name.js';
@@ -9,6 +10,7 @@ import { restSpreadName } from './rules/rest-spread-name.js';
 export const dyPlugin = {
   meta: { name: 'eslint-plugin-dy' },
   rules: {
+    'hook-return-name': hookReturnName,
     'one-component-per-file': oneComponentPerFile,
     'ref-naming': refNaming,
     'rest-spread-name': restSpreadName,

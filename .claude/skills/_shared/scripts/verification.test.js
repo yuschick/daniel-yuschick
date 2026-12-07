@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { checkSpecApproval } from './approval.js';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
 import { parseSpec } from './spec.js';
@@ -31,7 +33,13 @@ import {
   recordReview,
 } from './check-review.js';
 import { listGates, runGates } from './run-gates.js';
-import { findReviewLimit, hasPassingReview } from './verification.js';
+import {
+  findReviewLimit,
+  hasPassingReview,
+  readReviewState,
+  resetReviewRounds,
+  writeReviewState,
+} from './verification.js';
 
 const SPEC = `---
 component: Chip
@@ -772,6 +780,26 @@ describe('review limits', () => {
     assert.equal(hasPassingReview(state, 'abc'), true);
     assert.equal(hasPassingReview(state, 'moved'), false);
     assert.equal(hasPassingReview(empty, 'abc'), false);
+  });
+
+  it('resets used rounds into history, and leaves unused ones alone', () => {
+    const cache = mkdtempSync(join(tmpdir(), 'rounds-'));
+    try {
+      assert.equal(resetReviewRounds(cache), false);
+      let state = empty;
+      for (const file of ['report-1.md', 'report-2.md', 'report-3.md']) {
+        state = recordReview({ ...failed(file), state });
+      }
+      writeReviewState(cache, state);
+      assert.equal(resetReviewRounds(cache), true);
+      const reset = readReviewState(cache);
+      assert.equal(findReviewLimit(reset), null);
+      assert.equal(reset.history.length, 3);
+      assert.equal(reset.resets, 1);
+      assert.equal(resetReviewRounds(cache), false);
+    } finally {
+      rmSync(cache, { recursive: true, force: true });
+    }
   });
 });
 

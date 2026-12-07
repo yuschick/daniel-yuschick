@@ -123,6 +123,26 @@ export function writeReviewState(cache, state) {
 }
 
 /**
+ * Starts the review rounds over, keeping the ones used in `history`. Only the
+ * approver gives more rounds: by running /implement again, or by approving
+ * `check-review.js --reset` at the hook's prompt.
+ *
+ * @param {string} cache
+ * @returns {boolean} Whether there were rounds to reset.
+ */
+export function resetReviewRounds(cache) {
+  const state = readReviewState(cache);
+  if (state.rounds.length === 0 && state.invalid.length === 0) return false;
+  writeReviewState(cache, {
+    rounds: [],
+    invalid: [],
+    history: [...state.history, ...state.rounds],
+    resets: state.resets + 1,
+  });
+  return true;
+}
+
+/**
  * @param {ReturnType<typeof readReviewState>} state
  * @returns {string | null} Why another reviewer may not start, if it may not.
  */

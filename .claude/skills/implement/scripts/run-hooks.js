@@ -27,8 +27,16 @@ const { stdout: branch } = spawnSync('git', ['branch', '--show-current'], {
   encoding: 'utf8',
 });
 
+// The approver can start /implement from any branch, so its prompt always goes through.
+const isImplementPrompt =
+  process.argv[2] === 'prompt' && stdin.includes('/implement');
+
 // Unreadable input goes to the hooks, which fail closed on it.
-if (cwd === undefined || /^implement\//.test(branch.trim())) {
+if (
+  isImplementPrompt ||
+  cwd === undefined ||
+  /^implement\//.test(branch.trim())
+) {
   const { status, stdout, stderr } = spawnSync(
     process.execPath,
     [IMPLEMENT_HOOKS, ...process.argv.slice(2)],

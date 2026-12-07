@@ -33,6 +33,8 @@ export function createReactConfig({ tsconfigRootDir }) {
         '@eslint-react/no-children-for-each': 'off',
         // RX-01: components are named functions, so their display name is derived
         '@eslint-react/no-missing-component-display-name': 'error',
+        // TS-05: a hook declares its return type, named Use[HookName]Return
+        'dy/hook-return-name': 'error',
         'dy/one-component-per-file': 'error',
         'dy/ref-naming': 'error',
         'dy/rest-spread-name': 'error',
@@ -55,7 +57,8 @@ export function createReactConfig({ tsconfigRootDir }) {
         'dy/one-component-per-file': 'off',
         // Storybook requires a default export for the story metadata object
         'import-x/no-default-export': 'off',
-        'no-restricted-syntax': 'off',
+        // Only the displayName rule is lifted: RX-05, TS-07 and TS-09 hold here too
+        'no-restricted-syntax': ['error', ...restrictedSyntax],
         'react-hooks/rules-of-hooks': 'warn',
       },
     },

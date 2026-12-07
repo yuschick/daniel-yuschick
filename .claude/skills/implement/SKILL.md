@@ -97,7 +97,7 @@ There are **3 review rounds at most, and never a fourth**: the script counts the
 | `REPEAT` printed for a row        | Stop and show the approver. The same row failing after a fix won't be solved by another round.            |
 | `STOP` printed                    | Stop and show the approver every open flag, with your recommendation. **There is no PR.**                 |
 
-Fix what a flag names, and don't regenerate the component: a rewrite throws away verified work. Whenever you stop, record why with `implement-hooks.js pause`. If the approver gives the build more rounds, run `check-review.js --component <component> --reset`; the hook prompts them for it, and you never run it on your own judgment.
+Fix what a flag names, and don't regenerate the component: a rewrite throws away verified work. Whenever you stop, record why with `implement-hooks.js pause`. Each `/implement` the approver runs gives the build a fresh 3 rounds: a hook on their prompt resets them, keeping the used ones in `rounds.json`'s history, so a stopped build resumes with `/implement <component>`. To give rounds mid-run, only when they ask, run `check-review.js --component <component> --reset` on its own, with no pipe or redirect, so the hook can prompt them. Never run it on your own judgment.
 
 ## 8. Hand off
 
