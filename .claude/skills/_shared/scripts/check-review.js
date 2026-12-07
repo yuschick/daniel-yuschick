@@ -11,6 +11,7 @@ import {
   MAX_INVALID_REPORTS,
   MAX_REVIEW_ROUNDS,
   readReviewState,
+  resetReviewRounds,
   REVIEW_HOOK_ERROR,
   treeHash,
   writeReviewState,
@@ -305,14 +306,7 @@ export function main({ skill = 'implement' } = {}) {
 
   // The hooks ask the approver before this runs: more rounds are only theirs to give.
   if (values.reset) {
-    const { cache } = componentPaths(values.component, skill);
-    const state = readReviewState(cache);
-    writeReviewState(cache, {
-      rounds: [],
-      invalid: [],
-      history: [...state.history, ...state.rounds],
-      resets: state.resets + 1,
-    });
+    resetReviewRounds(componentPaths(values.component, skill).cache);
     console.log('Review rounds reset.');
     return;
   }

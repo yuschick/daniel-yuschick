@@ -54,6 +54,7 @@ import {
   readApprovals,
   readReviewState,
   readRun,
+  resetReviewRounds,
   REVIEW_HOOK_ERROR,
   treeHash,
 } from '../../_shared/scripts/verification.js';
@@ -563,6 +564,11 @@ export function decideTool({
         mode,
       );
     }
+    if (commands.some((tokens) => tokens.includes(RESET_FLAG))) {
+      return deny(
+        `Run \`node ${SCRIPTS_DIRECTORY}/check-review.js --component ${component} --reset\` on its own, with no pipe, redirect or other command, so the hook can ask ${project.approver}. Running /implement again also resets the rounds.`,
+      );
+    }
     if (isPullRequest) {
       if (!input.command.includes('--draft')) {
         return deny('A build only opens draft pull requests.');
@@ -861,6 +867,46 @@ function handlePause(argv) {
   console.log(`Paused: ${values.reason}`);
 }
 
+// The approver's own `/implement <component>`, as typed or as Claude Code expands it.
+const IMPLEMENT_PROMPTS = [
+  /^\s*\/implement\s+([a-z][a-z0-9-]*)(?=\s|$)/,
+  /<command-name>\/implement<\/command-name>\s*<command-args>\s*([a-z][a-z0-9-]*)/,
+];
+
+/**
+ * The component a prompt runs /implement for, if it does.
+ *
+ * @param {unknown} prompt
+ * @returns {string | null}
+ */
+export function parseImplementPrompt(prompt) {
+  if (typeof prompt !== 'string') return null;
+  for (const pattern of IMPLEMENT_PROMPTS) {
+    const component = prompt.match(pattern)?.[1];
+    if (component) return component;
+  }
+  return null;
+}
+
+/**
+ * Each /implement the approver runs is their approval of a fresh set of review
+ * rounds, so it resets them. Only a person's prompt reaches this hook, so the
+ * author can't give itself more rounds.
+ *
+ * @param {{ prompt?: unknown }} input
+ */
+function handlePrompt(input) {
+  const component = parseImplementPrompt(input.prompt);
+  if (!component) return;
+  const { output: root } = git(['rev-parse', '--show-toplevel']);
+  process.chdir(root);
+  if (resetReviewRounds(componentPaths(component).cache)) {
+    console.log(
+      `A new /implement run: ${component}'s review rounds were reset.`,
+    );
+  }
+}
+
 function main() {
   const [event, ...rest] = process.argv.slice(2);
   if (event === 'pause') {
@@ -870,6 +916,10 @@ function main() {
 
   const input = JSON.parse(readFileSync(0, 'utf8'));
   process.chdir(input.cwd);
+  if (event === 'prompt') {
+    handlePrompt(input);
+    return;
+  }
   const { output: branch } = git(['branch', '--show-current']);
   const component = branch.match(IMPLEMENT_BRANCH)?.[1];
   if (!component) return;

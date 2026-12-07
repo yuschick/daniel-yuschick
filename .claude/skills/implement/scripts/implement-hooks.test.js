@@ -20,6 +20,7 @@ import {
   decideTool,
   isExpectedCommand,
   parseCommand,
+  parseImplementPrompt,
 } from './implement-hooks.js';
 import {
   readReport,
@@ -434,6 +435,32 @@ describe('hook decisions', () => {
       decide('Bash', { command: `git status && ${command}` }).decision,
       'allow',
     );
+    const piped = decide('Bash', { command: `${command} 2>&1 | tail -5` });
+    assert.equal(piped.decision, 'deny');
+    assert.match(piped.reason, /on its own/);
+  });
+
+  it('reads the component from the approver’s /implement prompt', () => {
+    assert.equal(parseImplementPrompt('/implement navigation'), 'navigation');
+    assert.equal(
+      parseImplementPrompt('/implement icon-button --step'),
+      'icon-button',
+    );
+    assert.equal(
+      parseImplementPrompt(
+        '<command-message>implement</command-message>\n<command-name>/implement</command-name>\n<command-args>navigation</command-args>',
+      ),
+      'navigation',
+    );
+    for (const prompt of [
+      'Please run /implement navigation',
+      '/implementation notes',
+      '/implement',
+      '/pr',
+      undefined,
+    ]) {
+      assert.equal(parseImplementPrompt(prompt), null);
+    }
   });
 
   it('runs an unexpected command that stays inside the build without a prompt', () => {
