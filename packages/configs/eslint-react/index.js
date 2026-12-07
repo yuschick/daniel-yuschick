@@ -38,6 +38,14 @@ export function createReactConfig({ tsconfigRootDir }) {
         'dy/one-component-per-file': 'error',
         'dy/ref-naming': 'error',
         'dy/rest-spread-name': 'error',
+        // @dy/css's reset removes markers only from lists with role="list",
+        // and the explicit role keeps the list semantics Safari drops from
+        // lists without markers (A11Y-13). So that role isn't redundant.
+        'jsx-a11y-x/no-redundant-roles': [
+          'error',
+          // nav: ['navigation'] is the plugin's own default, kept
+          { menu: ['list'], nav: ['navigation'], ol: ['list'], ul: ['list'] },
+        ],
         'no-restricted-syntax': [
           'error',
           ...restrictedSyntax,
