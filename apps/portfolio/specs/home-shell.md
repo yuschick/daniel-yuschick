@@ -93,7 +93,7 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
 - **Anatomy (narrow):** the home link with `Logo` (`lockup="mark"`, `size="s"`), and a `Popover` whose `Popover.Trigger` renders an `IconButton` (`MenuIcon`, `aria-label="Menu"`; it swaps to `XIcon` while open through the trigger's state). `Popover.Content` spans the header's content box and holds a second `SiteNavigation` (stacked), then the CTA (`size="m"`, full inline size), `--dy-space-l` apart. The panel's surface, border, radius and shadow are Popover's own.
 - **Collapse:** the header's inner wrapper is `container-type: inline-size`. Below the threshold, the wide actions are `display: none` and the menu shows; above it, the reverse. The threshold is a raw `rem` measured from the wide content (Logo, four nav items, the CTA and the gaps), about `52rem`. Pick the exact value from the rendered content, so that the wide row never wraps. Both `display: none` branches leave the hidden copy out of the accessibility tree, so there's only ever one primary nav to a screen reader.
 - **Routes (`site.navigation`):** Work `/work`, Speaking `/speaking`, Writing `/writing`, About `/about`. On Home none is current. Those pages don't exist yet, so these links 404 until they're built.
-- **CTA (`site.cta`):** "Let's talk" → `/contact`, as Figma's annotations on every other "contact" ask have it.
+- **CTA (`site.cta`):** "Let's talk" → `mailto:daniel.yuschick@gmail.com` until a Contact page exists, then `/contact`, per Figma's annotation on the CTA. Because the href lives in `site.ts` (D15), the switch is a one-line content change.
 
 ### SiteFooter
 
@@ -111,7 +111,7 @@ The band a content section sits in.
 
 - **Element:** `<section aria-labelledby={headingId}>`, full-bleed (D6), with its children in `content`.
 - **Props:** `background?: 'default' | 'brand'` (default `default`), `divider?: boolean` (default `false`), `headingId: string` (the SectionHeader's `h2` id, which Section uses for `aria-labelledby`), `children`, and `className` for the page's own layout. This follows Figma's variant and boolean names (PROP-01).
-- **Spacing:** block padding is one value for every Section (D13). Take the exact token from Figma's Section 497:2624 once it's updated (see Token gaps). The children are a `stack` with `--stack-space: var(--dy-space-2xl)`.
+- **Spacing:** block padding is one rule for every Section (D13): `padding-block: calc(var(--dy-space-layout-section-block) + var(--dy-space-2xl)) var(--dy-space-layout-section-block)`. That's 96px / 48px at 1440 and 80px / 32px at 390, as Figma's Section 497:2624 stacks the two tokens. The block-start space is the band's plus its title space, so SectionHeader has no padding of its own. The children are a `stack` with `--stack-space: var(--dy-space-2xl)`.
 - **Brand:** `background="brand"` sets `background-color: var(--dy-color-surface-brand)` across the full bleed, and adds the decorative initials mark (`Logo lockup="mark"` behind the content, `aria-hidden`, clipped with `overflow: clip` on the section) per Figma's "Breakout background" stand-in. Never an absolutely positioned background layer outside the section. Text on brand uses the intents Figma binds there (e.g. `strong` for the description).
 - **Divider:** `divider` adds a full-bleed block-start border (`--dy-border-width-default solid --dy-color-border-subtle`).
 
@@ -137,7 +137,7 @@ Nothing here is invented. Where Figma has no token, the code leaves the effect o
 1. **Header translucency.** There's no translucent page surface, so the header is opaque `--dy-color-surface-page` (as Figma's final header is).
 2. **Backdrop blur amount.** There's no blur token, so there's no `backdrop-filter` until one exists.
 3. **Accent rule length.** `4rem` is a raw length on `inline-size`, which the shared Stylelint config allows. It's a content-driven size, like D4's thresholds.
-4. **Section block padding.** It's pending the Figma update that folds the title space into Section (D13).
+4. **Section block-start padding.** No one token equals it, so it's `calc()` of two (see Section). A dedicated layout token would replace the `calc()`.
 
 ## Done when
 
