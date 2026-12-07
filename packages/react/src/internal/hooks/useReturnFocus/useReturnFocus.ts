@@ -12,7 +12,7 @@
 
 import { useEffect, useRef } from 'react';
 
-export function useReturnFocus(enabled: boolean) {
+export function useReturnFocus(enabled: boolean): void {
   const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {

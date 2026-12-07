@@ -36,7 +36,7 @@ export function useEventListener<
   eventName,
   handler,
   options,
-}: UseEventListenerProps<T, K>) {
+}: UseEventListenerProps<T, K>): void {
   const stableHandler = useEventCallback(handler);
   const optionsRef = useRef(options);
 

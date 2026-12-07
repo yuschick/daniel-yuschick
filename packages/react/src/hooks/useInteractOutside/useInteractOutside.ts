@@ -28,7 +28,7 @@ export function useInteractOutside({
   onInteractOutside,
   options = {},
   ref,
-}: UseInteractOutsideProps) {
+}: UseInteractOutsideProps): void {
   const { enabled = true } = options;
   const excludeRefs = useMemo(
     () => options.excludeRefs ?? [],

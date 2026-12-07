@@ -33,6 +33,8 @@ export function createReactConfig({ tsconfigRootDir }) {
         '@eslint-react/no-children-for-each': 'off',
         // RX-01: components are named functions, so their display name is derived
         '@eslint-react/no-missing-component-display-name': 'error',
+        // TS-05: a hook declares its return type, named Use[HookName]Return
+        'dy/hook-return-name': 'error',
         'dy/one-component-per-file': 'error',
         'dy/ref-naming': 'error',
         'dy/rest-spread-name': 'error',
