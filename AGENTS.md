@@ -39,7 +39,7 @@ Run all of them after every change and report failures plainly, naming what ran.
 | `brain/`               | Context: Daniel's identity and voice, catalogs, coding standards                                                                       |
 | `content/`             | Writing and speaking work, with its own `AGENTS.md`                                                                                    |
 | `.claude/skills/`      | Versioned skills: `/sync-tokens`, `/sync-icons`, `/spec`, `/implement`, `/review`, `/pr`, `/retro`, `/tidy`; conventions in its README |
-| `.claude/agents/`      | Versioned subagents: `spec-reviewer`, `component-reviewer`                                                                             |
+| `.claude/agents/`      | Versioned subagents: `spec-reviewer`, `component-reviewer`, `pattern-reviewer` (app patterns)                                          |
 
 ## Standards
 
