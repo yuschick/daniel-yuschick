@@ -63,7 +63,7 @@ export interface GetNavigationPropsReturn {
 }
 
 /** What Navigation shares with its items: the current path (D2, D22). */
-export interface NavigationContextValue {
+export interface UseNavigationContextReturn {
   currentPath: string;
 }
 

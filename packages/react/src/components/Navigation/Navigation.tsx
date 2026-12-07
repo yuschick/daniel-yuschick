@@ -4,15 +4,14 @@ import { createContext, use, useMemo } from 'react';
 
 import { getNavigationProps } from './getNavigationProps';
 import type {
-  NavigationContextValue,
+  UseNavigationContextReturn,
   NavigationProps,
 } from './Navigation.types';
 import { NavigationItem } from './NavigationItem';
 
 /** What Navigation shares with its items: the current path (D2, D22). */
-export const NavigationContext = createContext<NavigationContextValue | null>(
-  null,
-);
+export const NavigationContext =
+  createContext<UseNavigationContextReturn | null>(null);
 
 /**
  * Navigation's Context, for a part. Without Navigation an item has no current
@@ -21,7 +20,7 @@ export const NavigationContext = createContext<NavigationContextValue | null>(
  * @param part - The part's name, for the error.
  * @returns Navigation's Context value.
  */
-export function useNavigationContext(part: string): NavigationContextValue {
+export function useNavigationContext(part: string): UseNavigationContextReturn {
   const context = use(NavigationContext);
   if (!context) {
     throw new Error(`${part} must be rendered inside a Navigation.`);
