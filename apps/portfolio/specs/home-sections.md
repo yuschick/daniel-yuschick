@@ -1,0 +1,252 @@
+---
+page: Home
+part: sections
+figmaNodes:
+  desktop: 340:6542
+  mobile: 349:12505
+  patterns: 516:9936
+---
+
+# Home: the section content
+
+## Purpose
+
+What fills Home's `main`: the Hero, and the content of the seven Sections the shell spec defines. It's the second of two Home specs, and it builds on [`home-shell.md`](home-shell.md), whose decisions D1 to D17 apply here unchanged unless this spec says otherwise.
+
+It also settles the page's **Markdown twin**. Every page URL has a machine-readable version at the same path plus `.md` (`/about` → `/about.md`), and the home page's is `/index.md`. The twin carries the same content as the HTML page, rendered from the same data, and `/llms.txt` lists every twin.
+
+These are app patterns in `apps/portfolio`, not `@dy/react` components (home-shell, Purpose).
+
+## Sources
+
+| What                                       | Figma node                  |
+| :----------------------------------------- | :-------------------------- |
+| Home, desktop (1440)                       | 340:6542                    |
+| Home, mobile (390)                         | 349:12505                   |
+| The section patterns (Section)             | 516:9936                    |
+| Hero (`width`)                             | 517:15561                   |
+| AvailabilityStatus                         | 517:15460                   |
+| BrandMark                                  | 517:15489                   |
+| LogoWall                                   | 517:15351                   |
+| ServiceItem                                | 516:10563                   |
+| CaseStudyCard                              | 516:10875                   |
+| EventTicket (`width`)                      | 517:13375                   |
+| RecentEvents and EventRow                  | 517:14381 and 517:13696     |
+| PluginCard                                 | 516:11178                   |
+| ArticleCard                                | 516:11446                   |
+| ContactRoute                               | 517:12806                   |
+| The logo files (white and black, per logo) | "Logos" 344:7595            |
+| Daniel's comments on motion and logos      | the annotations on 340:6542 |
+
+As in the shell, Figma's `width=wide|narrow` variants document a layout at each container size and are never props (home-shell D4).
+
+## Decisions
+
+- **D1 · One content source, two renderings.** Everything this spec renders comes from typed content modules in `apps/portfolio/content/`: `site.ts` (the shell's, home-shell D15), `events.ts` (D12) and `home.ts`, which grows from the shell's section headers into the whole page. The page's patterns and its Markdown twin (D9) both read these objects, and neither holds copy of its own, so they can't drift. Interface strings that belong to a pattern stay in the pattern, as in home-shell D15: "Slides", "Video", "Get tickets" and similar are content, not interface, so they live in `home.ts` too.
+- **D2 · Content is typed per pattern.** Each pattern's props are its content type, exported from its `*.types.ts` and used by `home.ts` (`HeroContent`, `HeroAction`, `BrandLogo`, `Service`, `CaseStudy`, `Talk`, `Appearance` (D12), `Plugin`, `Article` and `ContactRouteContent`, each named in its pattern below). `home.ts` exports `hero` and `sections`, a record whose keys are the shell's section ids, quoted (`sections['good-company']`, `sections.services`, `sections['selected-work']`, `sections.speaking`, `sections['open-source']`, `sections['latest-writing']`, `sections['lets-work-together']`). Each entry keeps the shell's `HomeSection` header fields and adds one typed field for that section's content, so the shell's `homeSections` array is replaced. Dates are ISO 8601 strings (`2026-10-14`), and a sibling utility formats them for display (D7), so the HTML, the `dateTime` attribute and the Markdown all derive from one value.
+- **D3 · Rows of like items are lists.** A row of cards, services, events or routes is a `<ul role="list">` with one `<li>` per item, like the footer's links. Card adds no semantics and leaves grouping to its parent (`card/D2`), and a list tells a screen reader how many items there are. So Figma's `Card: as="article"` annotations, which predate Card's D2, don't apply: a card's semantics are its list item and the Heading in `Card.Title`. These lists are rendered by one shared pattern, `ItemList` (below), so the `<ul>` and its `<li>` rules live in a pattern's module, not in `app/` (home-shell D2). LogoWall and RecentEvents render their own lists, which aren't grids. In an `ItemList`, each `<li>` is `display: grid`, so its Card stretches to the row's height (Card sets no block size and relies on its parent's stretch, card spec) and Card's own grid keeps its actions at the block end.
+- **D4 · Headings.** The page has one `h1`, the Hero's name (home-shell D7). Each Section's title is its `h2`. Everything titled inside a Section is an `h3`: a service, a case study, the next talk, the "Recently" panel, a plugin, an article and a contact route. Figma annotates "Recently" as `h2`, but it sits inside the Speaking section, so it's an `h3` (A11Y-13). Nothing below `h3` is a heading: an event row's name is text.
+- **D5 · Link text and destinations.** Every link follows home-shell D10, with `as={Link}`, and other sites get the trailing `ArrowUpRightIcon`. Repeated link texts ("Slides", "Video", "Read the case study", "View on GitHub") take their purpose from their list item, which holds the item's name (2.4.4, Link Purpose (In Context)), so they carry no `aria-label`. **Icons:** a link's trailing icon comes from `linkIcon({ href, icon })` in `patterns/Link/linkIcon.ts` (with a sibling test). It returns `ArrowUpRightIcon` for another site (`isOtherSite`), nothing for a `mailto:` or a fragment (an href starting with `#`, which includes `PLACEHOLDER_HREF`, D12), and otherwise the `icon` the pattern passes. Its test pins all four cases. `isOtherSite` and its test move from `patterns/SiteFooter/` to `patterns/Link/`, beside `isAppRoute`, and SiteFooter imports it from there. So the pattern states the app-route icon Figma draws, and the href settles the rest (home-shell D10). Every link in this spec that Figma draws with an arrow passes `icon: ArrowRightIcon`: the Hero's actions, "Read the case study", "Read article", the routes' actions, the ticket's actions, "View on GitHub", "Read on {publication}" and "All talks and events". For a link to another site, such as "View on GitHub" or the ticket's actions once their real hrefs exist, the href turns that into `ArrowUpRightIcon`. "Slides", "Video" and the logo wall have none. Hrefs come from Figma's annotations where they exist. Where they don't, they're listed in Content to confirm, and `home.ts` holds them in one place.
+- **D6 · Images.** Photos use `next/image` with static imports from `apps/portfolio/assets/`, which gives their intrinsic size, AVIF and WebP, and a blur placeholder, `placeholder="blur"` (the Home build plan). Each image states `sizes` from its layout: the headshot `(width < 48rem) 100vw, 20rem`, the stage photo and the plugin covers `(width < 48rem) 100vw, 50vw`. Inside `Card.Media` and the stage photo's wrapper the image is `fill` with `object-fit: cover` (`Card.Media`'s `objectFit="cover"`), and the headshot is intrinsic. The Hero's headshot is the page's largest image above the fold, so it takes `loading="eager"` and `fetchPriority="high"` (Next 16's guidance over `preload`). Every other image lazy-loads. Each photo's `alt` is its Figma annotation, held in `home.ts` with the image (A11Y-08). The assets are exported from Figma, never redrawn.
+- **D7 · Dates.** `formatDate({ iso, style })` in `apps/portfolio/utils/formatDate.ts`, with a sibling test, builds each string from the date's UTC parts (`getUTCDate`, `getUTCMonth`, `getUTCFullYear`) and a fixed list of English month abbreviations (`Jan` … `Dec`, so September is `Sep`), with no `Intl`, so the server, every client and the test agree. The sibling test pins every style's output:
+  - `numeric`: `DD.MM.YYYY`, day and month zero-padded, `14.10.2026` and `05.01.2026` (articles).
+  - `medium`: `D Mon YYYY`, unpadded, `26 Nov 2026` and `5 Jan 2026` (event rows).
+  - `day` and `monthYear`: `D`, unpadded, and `Mon YYYY`, `29` and `Jan 2027` (the ticket's date stub).
+
+  Each date renders as `Typography as="time"` with `dateTime` set to the ISO value. The one exception is EventTicket's date stub, which splits one date into two styled parts: there a pattern-owned `<time dateTime>` element holds two `Typography as="span"`, so the date is one element and is read once (home-shell D1's text rule still holds: every glyph is Typography).
+
+- **D8 · Motion.** Two decorative animations come from Daniel's comments on 340:6542: the status dot's ring and the BrandMark's breathing. Each runs only under `@media (prefers-reduced-motion: no-preference)` (CSS-03) and is **finite: it ends within 5 seconds**, so it needs no pause control (A11Y-10, 2.2.2). Each plays a fixed number of cycles on load, with no delay, and ends in its resting state, which is the same as the reduced-motion rendering. The exact values are in AvailabilityStatus and BrandMark, and the durations are `calc()`s of `--dy-motion-duration-slow` (Token gaps 1).
+- **D9 · The Markdown twin.** Every page has a Markdown version at its path plus `.md`, rendered from D1's content:
+  - **Route:** one Route Handler, `app/md/[...slug]/route.ts`, serves every twin. A rewrite in `next.config.js` maps `/:path(.+)\\.md` to `/md/:path`, so `/index.md` reaches slug `index` and a later `/about.md` reaches `about`. A registry key is the HTML path without its leading slash (`index` for `/`), and its catch-all segments are the key split on `/`, so `/work/posti.md` is key `work/posti` and segments `['work', 'posti']`. `/md/index` is also reachable directly; it's the same public content, so nothing blocks it, and the response's `Link: <{html URL}>; rel="canonical"` header points to the page. The handler returns `text/markdown; charset=utf-8`. It's static: `generateStaticParams` lists the registry's slugs and `dynamicParams = false`, so any other `.md` path, which reaches the handler only through the rewrite, gets a 404 at request time from the prerendered set.
+  - **Registry:** `apps/portfolio/markdown/pages.ts` maps each slug to its HTML path, title and a render function. Adding a page adds one entry. Home is `index` → `/`.
+  - **Aliases:** `tsconfig.json` gains `@portfolio-markdown/*` (`./markdown/*`) and `@portfolio-assets/*` (`./assets/*`), beside the shell's three, so the route handlers, the renderers and the content import across folders the same way (FS-06). Vitest already resolves the tsconfig paths.
+  - **Tests and images:** `home.ts` imports images, which Next turns into `StaticImageData` (`{ src, width, height, blurDataURL }`). Vite turns them into a URL string. So `vitest.config.mjs` adds a small plugin that resolves image imports to a `StaticImageData`-shaped object with a fixed size, and the renderer tests read `src` as in production. Its `include` and `coverage.include` globs gain `markdown`, next to `content`, `patterns` and `utils`, so the new tests run and report coverage.
+  - **Renderers:** `apps/portfolio/markdown/` holds a small set of helpers, each taking one options object (TS-03) and returning a string: `heading({ level, text })`, `paragraph({ text })`, `link({ href, label })`, `list({ items })` (items are already-rendered strings), `image({ alt, src })`, and `escapeMarkdown(text)`, the one single-argument helper and one renderer per page (`home.ts` → `renderHome()`). There's no Markdown library: the output is a handful of block types (D1 forbids hand-written copy, not a hand-written serialiser). Every helper and renderer has a sibling test (FS-05). The home renderer's test checks that every section title, item heading, href, logo name and image alt in `content/home.ts` appears in the output, so a field added to the page but not the twin fails a test.
+  - **Shape:** the twin mirrors the page's heading outline (D4): `#` for the Hero's name, `##` per Section, `###` per titled item. Links are absolute (resolved against `site.url`), except `mailto:`, so the file stands on its own. A `PLACEHOLDER_HREF` link (D12) renders as its plain text, with no link, so an agent never follows a filler, and the renderer test skips placeholders when it checks hrefs. Images are `![alt](absolute URL)`. Good company's logos are content (each is a named image), so they render as a list of their names under its `##`, the same strings as their accessible names. Decoration (BrandMark, the brand panel, the status dot, accent rules) has no Markdown. Every other field has one form, so the renderer test can find it: the Hero's eyebrow, availability and lede are paragraphs under `#`, and its actions a list of links. Each service, case study, plugin, article and route is a `###` with its fields as paragraphs (the role, outcomes, downloads and an article's `publication · numeric date`) and its actions as a list of links. The ticket is a `###` (the talk) with `event · location · format` and the `medium` date as paragraphs, then its links. "Recently" is a `###` whose rows are a list: `event (medium date · location): title`, then the row's links. The stage photo and headshot are images where they sit. The shell's navigation and footer aren't repeated in each twin: `/llms.txt` carries the site map.
+  - **Discovery:** each page's `metadata.alternates.types` sets `'text/markdown': '/<slug>.md'`, which renders `<link rel="alternate" type="text/markdown">` in the head.
+  - **`/llms.txt`:** a Route Handler, `app/llms.txt/route.ts` (`text/plain; charset=utf-8`, static), following the llms.txt convention: `# Daniel Yuschick`, the `site.description` as a blockquote, then a `## Pages` list with one link per registry entry to its twin, each with its title. It reads `site.ts` and the registry, so it grows with the site.
+  - **Not now:** serving Markdown from the canonical URL by `Accept: text/markdown` (Next's content-negotiation recipe). The `.md` URL is the contract. The handler can take that rewrite later without changes.
+- **D10 · Server only.** Every pattern in this spec is a Server Component. None of them needs state, effects or browser APIs: the animations are CSS, and the links are the shell's `Link` adapter.
+- **D11 · Section renders the brand mark.** A Section with `background="brand"` renders a `BrandMark` behind its content, in the decoration wrapper BrandMark's Placement describes, so Speaking and Let's work together get it without a new prop. This amends the shell's Section, which deferred the mark to this spec. The Hero renders its own. In Figma, only the Hero uses the BrandMark component: the shell's Section component still draws its own "Initials (decorative)" layer, because swapping it would reset every instance's sizing. The code has one BrandMark for all three.
+- **D12 · Events have one source.** `apps/portfolio/content/events.ts` holds every speaking appearance, and every page that shows an event (Home now, the Speaking page later) derives from it:
+  - `talks`: a record keyed by talk id, each a `Talk` (`title`, `summary`). A talk given at several events is written once.
+  - `appearances`: an `Appearance[]`, each `{ id, talkId, date, format, event: { name, location, href }, ticketsHref?, slidesHref?, videoHref?, image?: { src, alt } }`, where `date` is an ISO date (D2) and `format` is `'Talk' | 'Workshop' | 'MC'` (the catalog's roles), shown as written. The links and photo belong to one appearance, and the talk's details come from `talks` through `talkId`.
+  - `now` is a `Date`, and each appearance's ISO date is compared by UTC calendar day. `getUpcoming({ now })` returns `Appearance | undefined`: the earliest appearance on or after today, so a talk is upcoming through its own day. `getRecent({ now, count })` returns up to `count` appearances before today, newest first. When there's no upcoming appearance, the Speaking section leaves out the EventTicket, and the twin leaves out its entry. `events.ts` has a sibling test. Home calls them with the build date, so a rebuild moves the ticket and the rows on: the site is static, as `home-shell` D17's copyright year is.
+  - Home holds no event content: `sections.speaking` takes the upcoming appearance, the three recent ones and the stage photo (`image` of the Converge 2026 appearance) from `events.ts`.
+  - **Filler links:** until the real ones exist, every missing event href is `PLACEHOLDER_HREF` (`'#'`), one exported constant, so a search finds every filler before launch (Daniel, 2026-12-07). The Link adapter treats `#` as a fragment, so it's a plain `<a>` with no icon.
+
+## Patterns
+
+Each pattern follows home-shell D1 to D3: a folder in `apps/portfolio/patterns/`, a module CSS file in `@layer dy.react`, layout through the global compositions joined with `cx`, and its Props list as its whole API. The thresholds and minimum widths below are Figma's starting points. The build measures each against the longest content and records the final raw `rem` here (home-shell D4).
+
+### ItemList
+
+The list every row of like items uses (D3).
+
+- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem` from Figma, confirmed at build), and `space?: 'l' | '2xl'`, default `l`, the gap token. `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
+- **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` from `space` (`--dy-space-l` or `--dy-space-2xl`). The reset removes markers from `role="list"`, as in the footer.
+- **Items:** its module styles `.list > li` as `display: grid`, so a Card fills the row's height (D3).
+
+### Hero
+
+The page's introduction and its `h1`. It isn't a Section: it has no `h2`, no header and no `aria-labelledby` band.
+
+- **Element:** a `<div className="full-bleed">` in `main`, before the first Section. Its block padding is `--dy-space-layout-section-block` at both ends.
+- **Props:** `hero: HeroContent` (`eyebrow`, `name`, `availability`, `lede`, `actions`, `headshot`).
+- **Decoration:** the "Breakout background" sits behind the content: a `BrandMark`, and the brand panel, a diagonal `--dy-color-surface-brand` shape inside the decoration wrapper (BrandMark's Placement). It spans the band's full block size, with `position: absolute` and `inset: 0` inside the full-bleed decoration wrapper, so it reaches the viewport's inline end, and `clip-path: polygon()` with Figma's diagonal in percentages of that area (from about 45% at the block end to 72% at the block start, measured at build). It shows only in the row layout. In the column layout it's `display: none`, as in Figma's narrow Hero, where the panel sits entirely outside the frame. The copy, including the `intent="brand"` eyebrow, always sits on `--dy-color-surface-page`, so Typography's rule that `brand` isn't for brand surfaces holds, and its contrast is the token build's page pair. The panel never changes the content's layout. In forced colours it's dropped (`forced-color-adjust` default), which is fine for decoration.
+- **Layout:** the Hero's root has `container-type: inline-size`. Its content is a flex row of the copy and the headshot, with gap `--dy-space-l`, which becomes a column below a `48rem` container (`@container`, measured from Figma's wide frame). The same query hides the brand panel, so the layout and the panel switch together, which a `switcher` couldn't express (home-shell D4 allows the query). In the column the headshot follows the copy, as in Figma's mobile frame.
+- **Copy:** a `stack` with `--stack-space: var(--dy-space-l)`:
+  1. **Eyebrow:** `Typography size="s" weight="strong" casing="uppercase" intent="brand"`. The source text is sentence case, "Design systems lead / architect / engineer", and CSS uppercases it (A11Y-15).
+  2. **Name:** `Heading as="h1" size="xl" intent="strong"`, "Daniel Yuschick" (Figma's Heading `size=xl` in both variants).
+  3. **Rule:** the same `aria-hidden` accent rule as SectionHeader's.
+  4. **Availability:** an `AvailabilityStatus`.
+  5. **Lede:** `Typography size="l"`, "I turn design intent into accessible, AI-ready design systems that teams actually want to use."
+  6. **Actions:** a `cluster` with `--cluster-space: var(--dy-space-m)`, holding `hero.actions`, a `[HeroAction, HeroAction]` tuple where `HeroAction` is the shell's `SiteLink`. The Hero, not the content, sets each one's appearance by position:
+     - "Let's talk": `Anchor variant="filled" intent="brand" size="m"` to `CONTACT_HREF`, the header CTA's destination, so one label has one destination (C1). Its icon is `linkIcon({ href, icon: ArrowRightIcon })` (D5): none while `CONTACT_HREF` is a `mailto:`, and the arrow once it's `/contact`.
+     - "Book me to speak": `Anchor variant="outlined" intent="strong" size="m"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}`, to `/speaking#invite` (C1). It 404s until the Speaking page exists, like the nav routes.
+- **Headshot:** `next/image` from `assets/headshot.*`, `alt="Daniel Yuschick headshot, smiling at the camera with a rhubarb wallpaper in the background."`, eager and high priority (D6), with `--dy-border-radius-rounded-container`. It keeps its intrinsic aspect ratio (`inline-size: 100%`, `block-size: auto`) inside a wrapper whose `max-inline-size` is measured from Figma's wide frame (about `20rem`).
+
+### AvailabilityStatus
+
+A status dot and one line of text.
+
+- **Props:** `label: string`.
+- **Anatomy:** a `cluster` (`--cluster-space: var(--dy-space-xs)`, `--cluster-align: center`) holding an `aria-hidden` `<span>` dot and `Typography size="s" weight="strong" casing="uppercase"`. The dot is decorative: the text says the status (A11Y-08), so the colour carries no meaning on its own.
+- **Dot:** `inline-size` and `block-size` `var(--dy-space-xs)`, `border-radius: var(--dy-border-radius-circle)`, `background-color: var(--dy-color-surface-positive-strong)`. In forced colours it's `CanvasText` with `forced-color-adjust: none`, so it doesn't vanish (CSS-08).
+- **Ring (D8):** a `::after` the dot's size, with `outline: var(--dy-border-width-default) solid` in the dot's colour and no offset, animated from `opacity: 1; scale: 1` to `opacity: 0; scale: 2.25`. That's Daniel's comment (an outline growing from the dot's edge to 5px outside it) without raw `px` offsets, which the shared Stylelint config disallows on `outline-*` (CSS-07). On the `0.5rem` dot (`--dy-space-xs`), `2.25` puts the ring 5px out, written as one shorthand (CSS-14): `animation: availability-ring calc(var(--dy-motion-duration-slow) * 3) var(--dy-motion-easing-exit) 3 forwards`, 1.65s a cycle and 4.95s in all, ending at `opacity: 0`. The base `::after` is `opacity: 0`, and only the `no-preference` block adds the animation, so with reduced motion there's no ring.
+- **Text:** "Open to design systems roles · Helsinki / remote", from `home.ts`.
+
+### BrandMark
+
+The oversized initials behind the Hero and the brand Sections. Decoration only.
+
+- **Props:** none.
+- **Asset:** the initials, exported from Figma's "Logo Initials" (340:6552) as `apps/portfolio/assets/brand-mark.svg`. Like the site icons (home-shell D17), an exported asset can't read a token, so it's re-exported when the mark changes.
+- **Rendering:** an `aria-hidden` `<span>` whose `mask-image` is the asset and whose `background-color` is `var(--dy-color-surface-inverse)` (the Figma layer's variable) at `opacity: 0.03` (Token gaps 5). At 3% it's a tint of whatever fill it sits on, page or brand, and as decoration it has no contrast requirement. Its parent places it (Placement, below), and within that area it sits in the inline-start half, vertically centred, with `block-size: 120%` of the band and `aspect-ratio` from the asset, as Figma's bleeding mark. In forced colours it's `display: none`: decoration only (CSS-08).
+- **Placement:** the parent (a brand Section or the Hero) is the full-bleed grid and has `position: relative` and `overflow: clip` (the site-wide preference). Its decoration is one `aria-hidden` wrapper, the first child, with `position: absolute`, `inset: 0`, `grid-column: full` and `grid-row: 1 / -1`. That overrides the `.full-bleed > *` content-column rule, because the patterns' `dy.react` layer comes after the compositions' `dy.base`, and an absolute grid child's containing block is the area it names. Being absolute, it adds no grid row. Content follows it in DOM order and is painted above it (`isolation: isolate` on the parent, the decoration at `z-index: -1`, so no layer number competes with the header's).
+- **Breathing (D8):** one cycle under `no-preference` only, as one shorthand (CSS-14): `animation: brand-mark-breathe calc(var(--dy-motion-duration-slow) * 8) var(--dy-motion-easing-ease-in-out) 1`, 4.4s. The keyframes go from `scale: 1` to `scale: 1.04` at 50% and back to `scale: 1`, so it ends at rest. Opacity stays at its 3%.
+
+### LogoWall
+
+Good company's content: the companies, events and publications Daniel has worked with, spoken at or written for.
+
+- **Props:** `logos: BrandLogo[]`, where `BrandLogo` is `{ name: string; src: StaticImageData; }`.
+- **Anatomy:** a `<ul role="list">` that's a `cluster` (`--cluster-space: var(--dy-space-xl)`, `--cluster-justify: center`). Each `<li>` holds one logo.
+- **Logo:** a `<span role="img">` whose `aria-label` is the organisation's `name` alone ("Posti", "OP Pohjola"). The section's heading and description already say what the logos are, so "logo" and the lockup add nothing a listener needs (W3C's images tutorial, logos; Daniel, 2026-12-07, replacing the earlier "[Company Name] [wordmark / mark] logo." annotation). Its `mask-image` is the logo's single-colour file, and its `background-color` is `var(--dy-color-text-strong)`. So one asset serves dark, light and forced colours: in forced colours it's `CanvasText` with `forced-color-adjust: none` (CSS-08, Daniel's comment). Its size is a shared block size and the file's aspect ratio, set through a custom property from `src`'s dimensions.
+- **Assets:** the white versions from the "Logos" frame, in `apps/portfolio/assets/logos/`. Only their alpha is used.
+- **Logos (`home.ts`):** axe-con, codebar, Converge, CSS-Tricks, Hive Helsinki, Into Design Systems, LogRocket, NDC Conferences, OP Pohjola, Posti, Smashing Magazine, TEDI, zeroheight.
+
+### ServiceItem
+
+One way to work together.
+
+- **Props:** `title: string`, `description: string`.
+- **Anatomy:** the list item's content: a flex row with gap `--dy-space-l` holding the accent bar and a `stack` (`--stack-space: var(--dy-space-s)`):
+  - **Accent bar:** an `aria-hidden` `<span>` with `border-inline-start: var(--dy-border-width-strong) solid var(--dy-color-border-primary)`, a border so it stays visible in forced colours (as SectionHeader's rule). It stretches to the item's height (`align-self: stretch`).
+  - `Heading as="h3" size="xs" intent="strong"` and `Typography size="m"`.
+- **List (Services):** `ItemList minItemSize="narrow" space="2xl"`.
+- **Items (`home.ts`):** Design System Leadership; Design System Architecture & Engineering; Speaking, Workshops & Coaching, with Figma's descriptions.
+
+### CaseStudyCard
+
+A system Daniel led.
+
+- **Props:** `caseStudy: CaseStudy` (`organisation`, `role`, `summary`, `outcomes`, `href`).
+- **Anatomy:** a `Card` with no media:
+  - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-2xs)`) of `Heading as="h3" size="s" intent="strong"` (the organisation) and `Typography size="s" weight="strong" intent="brand"` (the role).
+  - `Card.Content`: a `stack` of `Typography size="m"` (the summary) and `Typography size="s" intent="highlight"` (the outcomes).
+  - `Card.Actions`: "Read the case study", `Anchor variant="inline" intent="brand"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}` (D5), to the case study's href.
+- **List (Selected work):** `ItemList minItemSize="wide"`.
+- **Items:** Posti (Design System Lead) → `/work/posti`; OP Pohjola (Lead Design System Engineer) → `/work/op-pohjola`. Like the nav routes, they 404 until those pages exist.
+
+### EventTicket
+
+The next talk, as a ticket.
+
+- **Props:** `appearance: Appearance` and `talk: Talk` (D12), from `getUpcoming`. "Get tickets" goes to `ticketsHref` and "Event site" to `event.href`, both `PLACEHOLDER_HREF` for now.
+- **Anatomy:** a wrapper with `--dy-color-surface-raised`, `--dy-border-radius-rounded-container` and a `--dy-border-width-default` border (`--dy-color-border-subtle`, visible in forced colours), holding a row of three cells, each padded `--dy-space-l` and divided by `--dy-border-width-default` `--dy-color-border-subtle` borders (inline borders in the row, block borders in the column), which becomes a column below about `44rem` (`@container`, on an outer wrapper with `container-type: inline-size`, since an element can't answer its own query, as in SiteFooter):
+  1. **Date stub:** one `<time dateTime>` the pattern owns (home-shell D1's wrapper), a `stack` holding two `Typography as="span"`: the day (`formatDate` `day`, the "29", `size="xl"`, Token gaps 2) and the month and year (`formatDate` `monthYear`, `size="m" weight="strong" casing="uppercase" intent="brand"`). One element, so the date is read once.
+  2. **Event:** a `stack` of `Typography size="s" weight="strong" casing="uppercase" intent="subtle"` ("NDC London · London, UK · Talk"), `Heading as="h3" size="s" intent="strong"` (the talk's title) and `Typography size="m"` (the summary).
+  3. **Actions:** a `stack` of "Get tickets" (`Anchor variant="outlined" intent="brand" size="m"`) and "Event site" (`Anchor variant="inline" intent="subtle"`). Both will be other sites; while they're `PLACEHOLDER_HREF` they have no icon (D5).
+- The ticket isn't in a list: there's one.
+
+### RecentEvents and EventRow
+
+The Speaking section's "Recently" panel, beside a stage photo.
+
+- **Layout (Speaking):** a `stack` holding the EventTicket, then a `switcher` of the stage photo and RecentEvents (`--switcher-threshold` about `48rem`).
+- **Stage photo:** `next/image` from the Converge 2026 appearance's `image` in `events.ts` (D12), its file in `assets/events/`, with the annotated alt ("Daniel Yuschick speaking on stage at Zeroheight's Converge conference in October 2026. …"), lazy, `object-fit: cover` filling a wrapper with `--dy-border-radius-rounded-container` and `overflow: clip`. Beside RecentEvents the wrapper stretches to the panel's height (the switcher's stretch) with `min-block-size: 16rem`; stacked, it takes the photo's intrinsic aspect ratio.
+- **RecentEvents props:** `appearances: { appearance: Appearance; talk: Talk }[]` (D12, from `getRecent({ now, count: 3 })`), `action: SectionAction` ("All talks and events" → `/speaking`).
+- **RecentEvents anatomy:** a surface (`--dy-color-surface-raised`, the container radius, padding `--dy-space-xl`) that's a `stack` (`--stack-space: var(--dy-space-l)`) holding a header row (a `cluster` with `--cluster-justify: space-between`): `Heading as="h3" size="m" intent="strong"` ("Recently", D4) and the action as SectionHeader's `link` Anchor; then a `<ul role="list">` with one `EventRow` per item, separated by `--dy-color-border-subtle` block borders.
+- **EventRow props:** `appearance: Appearance` and `talk: Talk` (D12).
+- **EventRow anatomy:** its `<li>` (RecentEvents' list item, which EventRow renders as its root) has `container-type: inline-size`, and holds a flex row with gap `--dy-space-l` and `align-items: start`, padded `--dy-space-m` on the block axis, that becomes a column (gap `--dy-space-s`) below about `32rem`, of: a `stack` with `Typography size="l" weight="strong" intent="strong"` (the event) and `Typography size="s" intent="subtle"` (`formatDate` `medium` · location); `Typography size="l"` (the talk's title); and a `cluster` (`--cluster-space: var(--dy-space-m)`) of the links, "Slides" and "Video" (`Anchor variant="inline" intent="brand"`), each rendered only when its href exists. For now every row has both, as `PLACEHOLDER_HREF` (D12).
+
+### PluginCard
+
+An open-source Stylelint plugin.
+
+- **Props:** `plugin: Plugin` (`name`, `downloads`, `description`, `href`, `cover`).
+- **Anatomy:** a `Card` with `Card.Media` (`objectFit="cover"`) holding the cover via `next/image`, then `Card.Title` (`Heading as="h3" size="s" intent="strong"`), `Card.Content` (`Typography size="s" weight="strong" intent="highlight"` for the downloads, then `Typography size="m"`), and `Card.Actions` ("View on GitHub", inline brand Anchor, another site).
+- **Cover alt:** each cover is the plugin's name set as a logo ("Logical CSS / Stylelint Plugin"), which the heading repeats, so it's `alt=""` (decorative, A11Y-08), and there's no alt field.
+- **List (Open source):** `ItemList minItemSize="wide"`.
+- **Items:** Stylelint Logical CSS Plugin (169k+ weekly npm downloads) → `https://github.com/yuschick/stylelint-plugin-logical-css`; Stylelint Defensive CSS Plugin (17k+) → `https://github.com/yuschick/stylelint-plugin-defensive-css`.
+
+### ArticleCard
+
+One article.
+
+- **Props:** `article: Article` (`publication`, `date`, `title`, `summary`, `href`, `publicationHref`).
+- **Anatomy:** a `Card` with no media:
+  - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-xs)`) holding a `cluster` (`--cluster-justify: space-between`) of `Typography size="s" weight="strong" casing="uppercase" intent="brand"` (the publication) and the date (`formatDate` `numeric`, `Typography as="time" size="s" intent="subtle"`), then `Heading as="h3" size="s" intent="strong"`.
+  - `Card.Content`: `Typography size="m"`.
+  - `Card.Actions`: a `stack` of "Read article" and "Read on {publication}" (inline Anchors).
+- **List (Latest writing):** `ItemList minItemSize="medium"`.
+- **Items:** from `brain/writing/articles.md`: zeroheight (2026-10-14), Smashing Magazine (2024-05-24) and LogRocket (2023-05-31), with Figma's titles and summaries.
+
+### ContactRoute
+
+One way to get in touch.
+
+- **Props:** `route: ContactRouteContent` (`icon: IconComponent`, `title`, `description`, `actions: SiteLink[]`, one or two).
+- **Anatomy:** a `Card` with no media: `Card.Title` holds a `stack` (`--stack-space: var(--dy-space-s)`) of an `Icon` (`size="m"`, decorative, A11Y-08) and `Heading as="h3" size="s" intent="strong"`; `Card.Content` holds `Typography size="m"`; `Card.Actions` holds a `cluster` of the actions. The first is `Anchor variant="filled" intent="brand" size="s"`, and a second is `variant="outlined" intent="strong" size="s"`, as in Figma. Its height follows D3's rule for Card lists.
+- **List (Let's work together):** `ItemList minItemSize="medium"`.
+- **Items:**
+  - Design systems work (`LaptopIcon`): "Email me" → `CONTACT_HREF`; "Book an intro call" → `https://cal.com/daniel-yuschick-frzuw9/30min`.
+  - Speaking (`MicIcon`): "Invite me to speak" → `CONTACT_HREF`.
+  - Writing (`PencilIcon`): "Pitch an article" → `CONTACT_HREF`.
+
+### The page
+
+`app/page.tsx` renders the Hero, then each Section with its content as `children`, in `home.ts` order. It's explicit per section: one `<Section {...header}>` element per entry of `sections`, each wrapping its own content pattern, which replaces the shell's map over `homeSections`, so each section's content is typed. `export const metadata` sets the twin's alternate (D9).
+
+## Content to confirm
+
+`home.ts` holds every value below in one place. The build uses the stand-in shown, and Daniel can correct any of them in the spec PR's review.
+
+| #   | What                                                                                                                                                                                                                                                                                                                                                                          | Stand-in                                                                                                 |
+| :-- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| C1  | The Hero's CTA hrefs differ between the frames. Desktop: "Let's talk" → Cal.com and "Book me to speak" → `/contact`. Mobile: "Let's talk" → `/contact` and "Book me to speak" → `/speaking#invite`. The header's "Let's talk" goes to email (home-shell), so on desktop the same text has two destinations.                                                                   | Mobile's, which match the header: "Let's talk" → `CONTACT_HREF`, "Book me to speak" → `/speaking#invite` |
+| C2  | The SectionHeader action "See how I work" has no annotated href.                                                                                                                                                                                                                                                                                                              | `/about`, as in the shell                                                                                |
+| C4  | `events.ts` starts from Figma's rows: "Recently" lists Kesko Design System Monthly (26 Nov 2026) and TEDI Community Day (12 Nov 2026), which `brain/speaking/talks.md` doesn't have, and the Turku ❤️ Frontend talk is titled "Raiders of the Lost Colors: An Accessibility Adventure", where the catalog has "Accessibility Adventures: Lost Secrets of Forced Colors Mode". | Figma's rows as drawn; every event link is `PLACEHOLDER_HREF` (D12)                                      |
+| C6  | Whether "Read article" goes to an on-site copy (`/writing/<slug>`) or is the same link as "Read on {publication}".                                                                                                                                                                                                                                                            | `/writing/<slug>`, matching the nav's Writing route                                                      |
+| C7  | "42 talks at 24 events in 11 countries since 2023" and the npm download counts are static copy.                                                                                                                                                                                                                                                                               | As in Figma; updated by hand                                                                             |
+
+## Token gaps
+
+Nothing here is invented. Where Figma has no token, the code uses the nearest token or leaves the effect out.
+
+1. **Animation length (D8).** There's no duration for a slow ambient cycle. The ring is 3 × 3 × `--dy-motion-duration-slow` (4.95s) and the breathing 8 × (4.4s), both under A11Y-10's 5s. If the token changes, the build re-checks the totals. A dedicated token would replace the `calc()`s.
+2. **Display figure.** The ticket's day ("29") is Figma's `display/l` styled text, not a Heading. Typography's sizes stop at `xl`, so it uses `Typography size="xl"` until Typography or a token gains a display size; it's a figure, not a heading (D4).
+3. **Accent rule and bar lengths.** Raw `rem` lengths, as in home-shell's token gap 3.
+4. **Logo block size.** A shared raw `rem` block size for the wall's logos, measured from Figma; content-driven, like home-shell D4's thresholds.
+5. **BrandMark opacity.** Figma draws the mark at 3% opacity, and there's no opacity token. The mark's colour is `--dy-color-surface-inverse`, as in Figma, with `opacity: 0.03` as the one raw value, until a token exists.
+
+## Done when
+
+- `pnpm dev` shows Home on `localhost:3000` with the Hero and all seven Sections' content, at 390 and 1440, matching Figma's frames within the content's natural reflow.
+- `curl localhost:3000/index.md` returns `text/markdown` with the same headings, text and links as the page, and `/nope.md` is a 404. `/llms.txt` lists `/index.md`. The page's head has the `text/markdown` alternate.
+- Keyboard: every link is reachable in visual order, and focus is never hidden under the sticky header.
+- axe reports no violations. The outline is one `h1`, seven `h2`s and `h3`s only beneath them (D4). Every list announces its count.
+- In forced colours the logos, the dot, the accent rules and bars, and the ticket's borders stay visible, and the BrandMark and brand panel drop out.
+- With `prefers-reduced-motion: reduce` nothing moves, and with `no-preference` both animations stop within 5s.
+- The gates pass (`pnpm turbo run lint check-types build test`, `pnpm format:check`), with Vitest coverage for `formatDate`, the Markdown helpers, the home renderer and the registry, and a `pattern-reviewer` pass finds no violations of this spec or the standards.
