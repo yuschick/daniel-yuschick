@@ -60,6 +60,9 @@ importers:
       '@dy/css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@dy/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@dy/react':
         specifier: workspace:*
         version: link:../../packages/react

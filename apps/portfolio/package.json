@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@dy/css": "workspace:*",
+    "@dy/icons": "workspace:*",
     "@dy/react": "workspace:*",
     "next": "16.4.5",
     "react": "19.2.8",

@@ -1,0 +1,50 @@
+/**
+ * The site-wide content the shell renders: navigation, the call to action
+ * and the footer. Patterns read it rather than hardcoding text, so the page
+ * and its Markdown twin render the same data (home-shell D15).
+ */
+
+export interface SiteLink {
+  /** An app route (`/work`), another site (`https://…`) or a `mailto:`. */
+  href: string;
+  /** The link's visible text, which is also its accessible name. */
+  label: string;
+}
+
+export interface SiteContent {
+  cta: SiteLink;
+  footer: {
+    links: SiteLink[];
+    quote: string;
+  };
+  name: string;
+  navigation: SiteLink[];
+}
+
+/**
+ * Where every "contact" ask goes. Until a Contact page exists it's email,
+ * per the CTA's Figma annotation; then `/contact`, a one-line change.
+ */
+export const CONTACT_HREF = 'mailto:daniel.yuschick@gmail.com';
+
+export const site = {
+  cta: { label: "Let's talk", href: CONTACT_HREF },
+  footer: {
+    links: [
+      { label: 'Media kit', href: '/media-kit' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'Accessibility', href: '/accessibility' },
+      { label: 'RSS', href: '/rss.xml' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielyuschick' },
+      { label: 'GitHub', href: 'https://github.com/yuschick' },
+    ],
+    quote: '“I live my life one hot chocolate at a time.”',
+  },
+  name: 'Daniel Yuschick',
+  navigation: [
+    { label: 'Work', href: '/work' },
+    { label: 'Speaking', href: '/speaking' },
+    { label: 'Writing', href: '/writing' },
+    { label: 'About', href: '/about' },
+  ],
+} satisfies SiteContent;

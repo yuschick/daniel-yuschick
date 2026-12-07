@@ -56,4 +56,39 @@
       flex: 1 1 calc((var(--switcher-threshold, 40rem) - 100%) * 999);
     }
   }
+
+  /*
+   * The page grid (home-shell D5): the gutter belongs to the page, never to
+   * its children. Children sit in the content column; a `full-bleed` child
+   * spans the full width and lays its own children back into the content
+   * column through subgrid. Josh W. Comeau, "Full-Bleed Layout Using CSS
+   * Grid".
+   */
+
+  .page-grid {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--dy-space-layout-page-inline), 1fr)
+      [content-start] min(
+        var(--dy-size-page-inline-max),
+        100% - 2 * var(--dy-space-layout-page-inline)
+      )
+      [content-end] minmax(var(--dy-space-layout-page-inline), 1fr)
+      [full-end];
+
+    & > * {
+      grid-column: content;
+    }
+
+    & > .full-bleed {
+      display: grid;
+      grid-column: full;
+      /* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognise; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */
+      grid-template-columns: subgrid;
+
+      & > * {
+        grid-column: content;
+      }
+    }
+  }
 }
