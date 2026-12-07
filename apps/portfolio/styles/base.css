@@ -1,0 +1,18 @@
+/*
+ * The portfolio's element defaults, in the dy.base layer the reset reserves
+ * for each app. Patterns and components in dy.react always win over these.
+ *
+ * The page sits on the page surface with the text color that pairs with it.
+ * The theme is dark-only for now, so color-scheme tells the browser that its
+ * own defaults (scrollbars, unstyled controls) must be dark-mode ones too.
+ */
+@layer dy.base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--dy-color-surface-page);
+    color: var(--dy-color-text-default);
+  }
+}
