@@ -49,6 +49,7 @@ const ringLayer = {
   state: 'focus',
 };
 const layers: ConformanceLayers = { root: rootLayer, 'root/ring': ringLayer };
+const SIZE_OPTIONS = ['s', 'm'] as const;
 
 describe('deriveConformanceCases', () => {
   it('expands facts into variants, filling unset axes with defaults', () => {
@@ -170,17 +171,23 @@ describe('deriveConformanceCases', () => {
 });
 
 describe('getConformanceAxis', () => {
-  const options = ['s', 'm'] as const;
-
   it('should return the axis value as one of its options', () => {
     expect(
-      getConformanceAxis({ axes: { size: 'm' }, name: 'size', options }),
+      getConformanceAxis({
+        axes: { size: 'm' },
+        name: 'size',
+        options: SIZE_OPTIONS,
+      }),
     ).toBe('m');
   });
 
   it('should throw on a value Figma holds but the prop does not', () => {
     expect(() =>
-      getConformanceAxis({ axes: { size: 'xl' }, name: 'size', options }),
+      getConformanceAxis({
+        axes: { size: 'xl' },
+        name: 'size',
+        options: SIZE_OPTIONS,
+      }),
     ).toThrow(/size holds xl/);
   });
 });

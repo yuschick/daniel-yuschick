@@ -55,7 +55,8 @@ export function createReactConfig({ tsconfigRootDir }) {
         'dy/one-component-per-file': 'off',
         // Storybook requires a default export for the story metadata object
         'import-x/no-default-export': 'off',
-        'no-restricted-syntax': 'off',
+        // Only the displayName rule is lifted: RX-05, TS-07 and TS-09 hold here too
+        'no-restricted-syntax': ['error', ...restrictedSyntax],
         'react-hooks/rules-of-hooks': 'warn',
       },
     },
