@@ -44,7 +44,7 @@ export const SiteMenu = function SiteMenu() {
   // A state setter as the ref callback, so the observer starts once it mounts
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
 
-  useCloseWhenHidden(rootElement, store);
+  useCloseWhenHidden({ element: rootElement, store });
 
   return (
     <div ref={setRootElement}>

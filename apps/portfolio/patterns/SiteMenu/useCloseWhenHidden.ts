@@ -1,6 +1,15 @@
+'use client';
+
 import { useEffect } from 'react';
 
 import type { UsePopoverReturn } from '@dy/react';
+
+export interface UseCloseWhenHiddenOptions {
+  /** The menu's wrapper, or `null` before it mounts. */
+  element: HTMLElement | null;
+  /** The menu's Popover store. */
+  store: UsePopoverReturn;
+}
 
 /**
  * Closes the menu once its wrapper stops being displayed. Above the header's
@@ -10,13 +19,12 @@ import type { UsePopoverReturn } from '@dy/react';
  * change whichever ancestor hid it. Unmounting needs nothing: removing an
  * open popover from the document closes it.
  *
- * @param element - The menu's wrapper, or `null` before it mounts.
- * @param store - The menu's Popover store.
+ * @param options - The wrapper to watch and the store to close.
  */
-export function useCloseWhenHidden(
-  element: HTMLElement | null,
-  store: UsePopoverReturn,
-): void {
+export function useCloseWhenHidden({
+  element,
+  store,
+}: UseCloseWhenHiddenOptions): void {
   const { close, isOpen } = store;
 
   useEffect(() => {
