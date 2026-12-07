@@ -99,7 +99,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 - **D12 · Motion.** The shell has no motion of its own. Anything animated (the Navigation.Item underline, the Popover) is the library component's, and already respects `prefers-reduced-motion`.
 - **D13 · One block rhythm for sections.** Every Section has the same block padding, title space included (Daniel, 2026-12-07). Figma's per-title wrapper padding is folded into Section, and Good company gets the same space as the others.
 - **D14 · "See all" links sit in the section's header at every width.** There's one DOM order, and focus order matches visual order (A11Y-06; Daniel, 2026-12-07). On narrow containers the link stacks under the description at its natural width.
-- **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, and the quote. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data.
+- **D15 · Content comes from one source.** The shell's text and links live in `apps/portfolio/content/site.ts`, a typed object the patterns read: the nav routes, the CTA, the footer links and their labels, the quote, and the name the copyright and the home link's label use. The patterns don't hardcode them in JSX, so the page and its later `/index.md` twin render the same data. Interface strings that belong to the pattern, not the page, stay in the pattern: the landmark labels ("Primary", "Footer"), "Menu", "Skip to content", the ", home" suffix and the copyright's "©" format.
 - **D16 · Section owns its header.** Section renders its SectionHeader from its own props. So the `h2`'s id and the section's `aria-labelledby` come from one `id` prop and can't drift, and Section tells SectionHeader how to render on its fill. Section passes `isInverse` when its `background` is `brand`: SectionHeader's prop describes its own appearance, not its surroundings (PROP-03, whose approved example is `inverse`). Figma's SectionHeader stays a separate pattern, which Section composes.
 
 ## Patterns
@@ -109,7 +109,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 
 - **DOM:** `<body>` → the skip link (D8) → `SiteHeader` → `<main id="main" tabIndex={-1} className="page-grid">` → the page content → `SiteFooter`.
-- **Body:** in `styles/base.css`: `display: flex`, `flex-direction: column` and `min-block-size: 100dvb`. `main` takes `flex: 1` so the footer sits at the bottom of a short page (D6).
+- **Body:** in `styles/base.css`: `display: flex`, `flex-direction: column` and `min-block-size: 100dvb`. `main` takes `flex: 1` so the footer sits at the bottom of a short page (D6), and `align-content: start` so its rows hug their content instead of stretching to fill that space.
 - **Skip link:** a `SkipLink` pattern. A wrapper `<div>` holds an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`) to `#main` with the text "Skip to content".
   - The wrapper is visually hidden with the clip technique and `position: absolute`, so it's out of the flex flow.
   - On `:focus-within` it's shown `position: fixed` at the block start and inline start of the viewport, inset by `--dy-space-xs`, with `z-index: 2` (D11).
@@ -132,7 +132,7 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
   - A reserved spot for a future theme toggle beside the CTA. Nothing renders there yet.
 - **Menu (narrow):** the `SiteMenu` island (D9):
   - A `Popover` with `placement="bottom-end"`.
-  - Its `Popover.Trigger` renders an `IconButton` with `aria-label="Menu"`. The icon is `MenuIcon`, or `XIcon` while the trigger's state is `isOpen`.
+  - Its `Popover.Trigger` renders an `IconButton` with `aria-label="Menu"`, `variant="ghost"` and `intent="subtle"`, as Figma's SiteHeader draws it and Popover's own menu-trigger story uses (IconButton's defaults would make it a filled brand button). The icon is `MenuIcon`, or `XIcon` while the trigger's state is `isOpen`.
   - Its `Popover.Content` holds a `stack` with `--stack-space: var(--dy-space-l)`: a second `SiteNavigation` (Navigation stacks itself inside a popover), then the CTA at `size="m"`. The stack stretches the CTA to the full inline size.
   - Popover fills the panel across the viewport less the page gutter below 48rem (`popover/D4`). Its surface, border, radius and shadow are Popover's own.
 - **Collapse:** an `@container` query on the inner wrapper switches between the wide and narrow content. The wide actions and the full lockup are `display: none` below the threshold. The menu and the mark lockup are `display: none` above it. The hidden copy is left out of the accessibility tree, so a screen reader only ever finds one primary nav.
@@ -145,11 +145,11 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
 The contentinfo: the brand mark, a quote, the footer links and the copyright.
 
 - **Element:** `<footer className="page-grid">`, with block padding `--dy-space-layout-section-block` and a block-start border `var(--dy-border-width-default) solid var(--dy-color-border-subtle)`.
-- **Content:** one inner wrapper in the content column, `container-type: inline-size`. It's a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap, an `@container` query at that raw `rem` width centres it (`--cluster-justify: center` and `text-align: center`), as Figma's narrow footer does. It holds:
+- **Content:** two wrappers in the content column, because an element can't answer its own container query: the outer one is `container-type: inline-size`, and the inner one is a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap (a measured `74.5rem`), an `@container` query centres everything, as Figma's narrow footer does: the row and the brand and links clusters take `--cluster-justify: center`, and the text `text-align: center`. The inner wrapper holds:
   1. **The brand:** a `cluster` with gap `--dy-space-l`.
      - A `<span aria-hidden="true">` wrapping `Logo` (`lockup="mark"`, `size="m"`). It's decorative, since the copyright carries the name.
      - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
-  2. **The links:** `<nav aria-label="Footer">` holding a `<ul>` that's a `cluster`.
+  2. **The links:** `<nav aria-label="Footer">` holding a `<ul role="list">` that's a `cluster`. The reset removes the markers only from a list with `role="list"`, which keeps the list semantics Safari drops from a list without markers, so the pattern doesn't set `list-style` itself.
      - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centred.
      - Each `<li>` holds an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`, `as={Link}`). From `site.footer.links`:
        - "Media kit" `/media-kit`
@@ -207,7 +207,7 @@ Nothing here is invented. Where Figma has no token, the code leaves the effect o
 
 ## Done when
 
-- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. It works at 390 and 1440, with the header collapsing at its threshold.
+- `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. The placeholders (`content/home.ts`) carry Figma's titles, descriptions and actions, so every SectionHeader state shows. "All work" goes to `/work`; "See how I work" has no annotated href and goes to `/about` until the section-content spec settles it; the asks use the same contact href as the CTA. It works at 390 and 1440, with the header collapsing at its threshold.
 - Keyboard:
   - Tab reaches the skip link first, and Enter moves focus into `main`.
   - The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behaviour).

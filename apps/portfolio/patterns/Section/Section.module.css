@@ -16,7 +16,7 @@
       var(--dy-space-layout-section-block);
 
     /* The fill and the divider reach the viewport edges (D6) */
-    &[data-background='brand'] {
+    &.background-brand {
       --section-color-surface: var(--dy-color-surface-brand);
     }
 

@@ -1,1 +1,1 @@
-export { isAppRoute, Link } from './Link';
+export { Link } from './Link';

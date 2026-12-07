@@ -43,7 +43,7 @@ export const SiteFooter = function SiteFooter() {
             </Typography>
           </div>
           <nav aria-label="Footer">
-            <ul className={cx('cluster', styles.links)}>
+            <ul className={cx('cluster', styles.links)} role="list">
               {site.footer.links.map((link) => (
                 <li key={link.href}>
                   <Anchor

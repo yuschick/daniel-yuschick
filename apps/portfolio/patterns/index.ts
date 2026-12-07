@@ -1,6 +1,10 @@
 export { Link } from './Link';
 export { Section } from './Section';
 export type { SectionProps } from './Section';
+export { SectionHeader } from './SectionHeader';
+export type { SectionAction, SectionHeaderProps } from './SectionHeader';
 export { SiteFooter } from './SiteFooter';
 export { SiteHeader } from './SiteHeader';
+export { SiteMenu } from './SiteMenu';
+export { SiteNavigation } from './SiteNavigation';
 export { SkipLink } from './SkipLink';

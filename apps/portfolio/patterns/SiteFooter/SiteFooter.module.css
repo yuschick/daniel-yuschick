@@ -20,8 +20,6 @@
 
   .links {
     --cluster-space: var(--dy-space-l);
-
-    list-style: '';
   }
 
   /*

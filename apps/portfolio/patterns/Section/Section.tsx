@@ -23,8 +23,11 @@ export const Section = function Section({
   return (
     <section
       aria-labelledby={id}
-      className={cx('full-bleed', styles.section)}
-      data-background={background}
+      className={cx(
+        'full-bleed',
+        styles.section,
+        styles[`background-${background}`],
+      )}
       data-has-divider={hasDivider}
     >
       <div className={cx('stack', styles.content)}>
