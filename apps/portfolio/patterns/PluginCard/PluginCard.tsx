@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { ArrowRightIcon } from '@dy/icons/react';
 import { Anchor, Card, Heading, Typography } from '@dy/react';
 
-import styles from './PluginCard.module.css';
 import type { PluginCardProps } from './PluginCard.types';
 
 /**
@@ -19,17 +18,13 @@ export const PluginCard = function PluginCard({
   return (
     <Card>
       <Card.Media objectFit="cover">
-        {/* `fill` needs a positioned parent, which Card.Media isn't (D6) */}
-        <div className={styles.cover}>
-          <Image
-            alt=""
-            className={styles.image}
-            fill
-            placeholder="blur"
-            sizes="(width < 48rem) 100vw, 50vw"
-            src={cover}
-          />
-        </div>
+        {/* A direct child, so Card.Media sizes and fits it in flow (D6) */}
+        <Image
+          alt=""
+          placeholder="blur"
+          sizes="(width < 48rem) 100vw, 50vw"
+          src={cover}
+        />
       </Card.Media>
       <Card.Title>
         <Heading as="h3" intent="strong" size="s">

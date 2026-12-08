@@ -20,23 +20,16 @@ export const SpeakingContent = function SpeakingContent({
   stagePhoto,
   upcoming,
 }: SpeakingContentProps) {
-  // The photo's own ratio, for its frame once it's stacked: it follows the file, so a new photo needs no CSS change.
-  const photoStyle: React.CSSProperties &
-    Record<'--speaking-content-photo-aspect-ratio-intrinsic', string> = {
-    '--speaking-content-photo-aspect-ratio-intrinsic': `${String(stagePhoto.src.width)} / ${String(stagePhoto.src.height)}`,
-  };
-
   return (
     <div className={cx('stack', styles['speaking-content'])}>
       {upcoming && (
         <EventTicket appearance={upcoming.appearance} talk={upcoming.talk} />
       )}
       <div className={cx('switcher', styles.media)}>
-        <div className={styles.photo} style={photoStyle}>
+        <div className={styles.photo}>
           <Image
             alt={stagePhoto.alt}
             className={styles.image}
-            fill
             loading="lazy"
             placeholder="blur"
             sizes={STAGE_PHOTO_SIZES}
