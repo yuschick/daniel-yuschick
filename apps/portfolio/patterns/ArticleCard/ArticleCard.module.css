@@ -6,4 +6,9 @@
   .meta {
     --cluster-justify: space-between;
   }
+
+  /* Figma's 12px between "Read article" and "Read on {publication}" */
+  .links {
+    --stack-space: var(--dy-space-s);
+  }
 }

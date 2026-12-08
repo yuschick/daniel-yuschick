@@ -42,7 +42,7 @@ export const ArticleCard = function ArticleCard({
         <Typography size="m">{summary}</Typography>
       </Card.Content>
       <Card.Actions>
-        <div className="stack">
+        <div className={cx('stack', styles.links)}>
           <Anchor
             as={Link}
             href={href}
