@@ -6,12 +6,17 @@
  */
 export function parseSpec(markdown) {
   const frontMatter = markdown.match(/^---\n([\s\S]*?)\n---/);
-  const meta = Object.fromEntries(
-    (frontMatter ? frontMatter[1].split('\n') : []).map((line) => {
-      const [key, ...value] = line.split(':');
-      return [key.trim(), value.join(':').trim()];
-    }),
-  );
+  // One level of nesting, as a page spec's `figmaNodes:` holds `desktop:` and
+  // `mobile:`, read as `figmaNodes.desktop`. The parent keeps its empty value.
+  const meta = {};
+  let parent = null;
+  for (const line of frontMatter ? frontMatter[1].split('\n') : []) {
+    const [key, ...value] = line.split(':');
+    const isNested = /^\s+\S/.test(line) && parent !== null;
+    const name = isNested ? `${parent}.${key.trim()}` : key.trim();
+    meta[name] = value.join(':').trim();
+    if (!isNested) parent = meta[name] === '' ? name : null;
+  }
 
   const sections = new Map();
   let current = null;

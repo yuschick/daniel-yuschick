@@ -38,30 +38,67 @@ const SHARED_RULES = [project.paths.standards, project.paths.typeRegistry].map(
 export const toComponentFolderKey = (name) =>
   name.toLowerCase().replaceAll('-', '');
 
+const APP = lower(project.pages.app);
+const PAGE_SPECS = lower(project.pages.specs);
+const PAGE_OPEN = project.pages.open.map(
+  (folder) => `${APP}/${lower(folder)}/`,
+);
+const PAGE_SETTINGS = project.pages.settings.map(
+  (file) => `${APP}/${lower(file)}`,
+);
+
+/**
+ * What a build makes: a component in the library, or a page of the app. A
+ * page has its own spec in `<pages.specs>`, so a name with one is a page.
+ *
+ * @param {string} name A spec name, such as `button` or `home-sections`
+ * @returns {'component' | 'page'}
+ */
+export const buildKind = (name) =>
+  existsSync(resolve(project.pages.specs, `${name}.md`)) ? 'page' : 'component';
+
 /**
  * The one table of what a build may touch, used by the hooks before a write and
  * by the scope gate after it. Anything unlisted is denied. Lowercased because
  * macOS treats `Specs/` and `specs/` as the same folder. The build's PR body is
  * open too: it's prose for /pr, which verifies the build itself.
  *
+ * A page build may change the app's code folders. Its own spec and the other
+ * page specs it builds on take amendments the approver approves at the prompt,
+ * as do the app's settings, because they can loosen a check. The app's
+ * dependencies and every package stay closed: a library change has its own flow.
+ *
  * @param {string} file Path relative to the repo root
- * @param {string} component Lowercase component name, as in the spec's file name
+ * @param {string} component Lowercase spec name, as in the spec's file name
+ * @param {'component' | 'page'} [kind] What the build makes, found from the spec when left out
  * @returns {'allow' | 'ask' | 'deny'} `ask` means only a person can approve it.
  */
-export function classifyPath(file, component) {
+export function classifyPath(file, component, kind = buildKind(component)) {
   const path = file.toLowerCase();
-  const folder = `${COMPONENTS}/${toComponentFolderKey(component)}`;
-  if (
-    path === folder ||
-    path.startsWith(`${folder}/`) ||
-    BARRELS.includes(path) ||
-    path === `node_modules/.cache/skills/implement/${component}/body.md`
-  ) {
+  if (path === `node_modules/.cache/skills/implement/${component}/body.md`) {
     return 'allow';
   }
-  // The build's own spec Markdown is an amendment the approver approves at the
-  // prompt, as a shared rule is. Its facts come from Figma, so they never change here.
-  if (path === `${SPECS}/${component}/${component}.md`) return 'ask';
+  if (kind === 'page') {
+    if (PAGE_OPEN.some((prefix) => path.startsWith(prefix))) return 'allow';
+    if (
+      PAGE_SETTINGS.includes(path) ||
+      (path.startsWith(`${PAGE_SPECS}/`) && path.endsWith('.md'))
+    ) {
+      return 'ask';
+    }
+  } else {
+    const folder = `${COMPONENTS}/${toComponentFolderKey(component)}`;
+    if (
+      path === folder ||
+      path.startsWith(`${folder}/`) ||
+      BARRELS.includes(path)
+    ) {
+      return 'allow';
+    }
+    // The build's own spec Markdown is an amendment the approver approves at the
+    // prompt, as a shared rule is. Its facts come from Figma, so they never change here.
+    if (path === `${SPECS}/${component}/${component}.md`) return 'ask';
+  }
   return SHARED_RULES.some((prefix) => path.startsWith(prefix))
     ? 'ask'
     : 'deny';
@@ -204,13 +241,29 @@ export function git(args) {
   return { ok: result.status === 0, output: result.stdout.trim() };
 }
 
-/** @param {string} component Lowercase component name, as in the spec's file name. */
+/**
+ * Where a build's spec, facts and cache live. A page has no facts: its spec
+ * names the Figma frames it matches, and the review compares screenshots.
+ *
+ * @param {string} component Lowercase spec name, as in the spec's file name.
+ * @returns {{ kind: 'component' | 'page', spec: string, facts: string | null, cache: string }}
+ */
 export function componentPaths(component, skill = 'implement') {
+  const cache = `node_modules/.cache/${skill}/${component}`;
+  if (buildKind(component) === 'page') {
+    return {
+      kind: 'page',
+      spec: `${project.pages.specs}/${component}.md`,
+      facts: null,
+      cache,
+    };
+  }
   const { specs } = project.paths;
   return {
+    kind: 'component',
     spec: `${specs}/${component}/${component}.md`,
     facts: `${specs}/${component}/${component}.facts.json`,
-    cache: `node_modules/.cache/${skill}/${component}`,
+    cache,
   };
 }
 

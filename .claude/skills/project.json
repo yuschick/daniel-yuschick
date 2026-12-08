@@ -28,12 +28,37 @@
     "iconsPackage": "packages/icons",
     "prTemplate": ".github/pull_request_template.md",
     "reviewed": [
+      "apps/portfolio",
       "brain/standards",
       "packages/configs",
       "packages/react/specs",
       "packages/react/src",
       "packages/storybook/.storybook",
       "packages/tokens/src"
+    ]
+  },
+  "pages": {
+    "app": "apps/portfolio",
+    "package": "portfolio",
+    "specs": "apps/portfolio/specs",
+    "open": [
+      "app",
+      "assets",
+      "content",
+      "markdown",
+      "patterns",
+      "public",
+      "styles",
+      "utils"
+    ],
+    "settings": [
+      "eslint.config.js",
+      "next.config.js",
+      "stylelint.config.js",
+      "tsconfig.json",
+      "turbo.json",
+      "vitest.config.mjs",
+      "vitest.setup.mjs"
     ]
   },
   "tokens": {
@@ -52,6 +77,7 @@
   },
   "reviewers": {
     "spec": "spec-reviewer",
-    "component": "component-reviewer"
+    "component": "component-reviewer",
+    "pattern": "pattern-reviewer"
   }
 }
