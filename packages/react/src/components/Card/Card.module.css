@@ -4,7 +4,6 @@
     --card-space-padding-root: var(--dy-space-xl);
     --card-space-padding-inline-part: 0;
     --card-space-padding-block-end-actions: 0;
-    --card-grid-template-areas: 'title' 'content' 'actions';
     --card-grid-template-rows: auto 1fr auto;
 
     background-color: var(--dy-color-surface-sunken);
@@ -13,7 +12,12 @@
     display: grid;
     gap: var(--dy-space-m);
     grid-template: var(--card-grid-template-rows) / minmax(0, 1fr);
-    grid-template-areas: var(--card-grid-template-areas);
+    /*
+     * Written out, not through a custom property: CSS Modules scope the
+     * area names, and only a literal value is scoped with the parts'
+     * grid-area names (CSS-07's grid-area exception, D15).
+     */
+    grid-template-areas: 'title' 'content' 'actions';
     overflow-wrap: break-word;
     padding: var(--card-space-padding-root);
 
@@ -21,8 +25,9 @@
       --card-space-padding-root: var(--dy-space-xs);
       --card-space-padding-inline-part: var(--dy-space-l);
       --card-space-padding-block-end-actions: var(--dy-space-l);
-      --card-grid-template-areas: 'media' 'title' 'content' 'actions';
       --card-grid-template-rows: auto auto 1fr auto;
+
+      grid-template-areas: 'media' 'title' 'content' 'actions';
     }
   }
 
