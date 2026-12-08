@@ -69,4 +69,11 @@
 
     flex: none;
   }
+
+  /* Centred under the full-width "Get tickets" once the cells stack */
+  .event-site {
+    @container (width < 44rem) {
+      text-align: center;
+    }
+  }
 }

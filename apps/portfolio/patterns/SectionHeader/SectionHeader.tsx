@@ -38,7 +38,8 @@ export const SectionHeader = function SectionHeader({
           )}
         </div>
         {action && (
-          <div className={cx('stack', styles.action)} data-kind={action.kind}>
+          // In the column, the row stretches this wrapper and its stack stretches the action (D14)
+          <div className="stack">
             {action.kind === 'link' ? (
               <Anchor
                 as={Link}

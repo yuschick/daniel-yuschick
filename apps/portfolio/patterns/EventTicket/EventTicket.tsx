@@ -78,7 +78,7 @@ export const EventTicket = function EventTicket({
           )}
           {event.href && (
             // The stack stretches this wrapper, so the inline link keeps its text's width
-            <div>
+            <div className={styles['event-site']}>
               <Anchor
                 as={Link}
                 href={event.href}
