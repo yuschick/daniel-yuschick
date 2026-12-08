@@ -88,8 +88,9 @@ const config = {
         'none',
         ...GLOBAL_KEYWORDS,
       ],
-      // Every color property, but not color-scheme: it takes keywords, not colors
-      '/color(?!-scheme)/': tokenValues({
+      // Every color property, but not color-scheme, forced-color-adjust or
+      // print-color-adjust: they take keywords, not colors
+      '/color(?!-scheme|-adjust)/': tokenValues({
         token: 'color',
         // `dy/system-colors-in-forced-colors` keeps system colors in forced colors
         keywords: ['currentColor', 'transparent', ...SYSTEM_COLORS],
