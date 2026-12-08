@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -49,7 +50,7 @@ export const ArticleCard = function ArticleCard({
             intent="brand"
             variant="inline"
           >
-            Read article
+            {labels.readArticle}
           </Anchor>
           <Anchor
             as={Link}
@@ -61,7 +62,7 @@ export const ArticleCard = function ArticleCard({
             intent="brand"
             variant="inline"
           >
-            {`Read on ${publication}`}
+            {`${labels.readOn} ${publication}`}
           </Anchor>
         </div>
       </Card.Actions>

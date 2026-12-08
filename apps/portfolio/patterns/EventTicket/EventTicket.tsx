@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -67,7 +68,7 @@ export const EventTicket = function EventTicket({
               size="m"
               variant="outlined"
             >
-              Get tickets
+              {labels.getTickets}
             </Anchor>
           )}
           {event.href && (
@@ -81,7 +82,7 @@ export const EventTicket = function EventTicket({
               intent="subtle"
               variant="inline"
             >
-              Event site
+              {labels.eventSite}
             </Anchor>
           )}
         </div>

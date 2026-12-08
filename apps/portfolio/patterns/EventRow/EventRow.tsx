@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { Link } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -46,7 +47,7 @@ export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
                 intent="brand"
                 variant="inline"
               >
-                Slides
+                {labels.slides}
               </Anchor>
             )}
             {videoHref && (
@@ -56,7 +57,7 @@ export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
                 intent="brand"
                 variant="inline"
               >
-                Video
+                {labels.video}
               </Anchor>
             )}
           </div>

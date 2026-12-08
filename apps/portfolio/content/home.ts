@@ -66,6 +66,23 @@ export interface HomeSections {
   };
 }
 
+/**
+ * The fixed link texts and panel title the patterns render. They're content,
+ * not interface, so the page and the twin read them from here (D1).
+ */
+export const labels = {
+  eventSite: 'Event site',
+  getTickets: 'Get tickets',
+  readArticle: 'Read article',
+  /** Followed by the publication's name: "Read on zeroheight". */
+  readOn: 'Read on',
+  readCaseStudy: 'Read the case study',
+  recently: 'Recently',
+  slides: 'Slides',
+  video: 'Video',
+  viewOnGitHub: 'View on GitHub',
+} satisfies Record<string, string>;
+
 /** The build date: a rebuild moves the ticket and the rows on (D12). */
 const BUILD_DATE = new Date();
 

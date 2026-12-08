@@ -1,5 +1,10 @@
 import type { AppearanceWithTalk } from '@portfolio-content/events';
-import { hero, type HomeSection, sections } from '@portfolio-content/home';
+import {
+  hero,
+  type HomeSection,
+  labels,
+  sections,
+} from '@portfolio-content/home';
 import { formatDate } from '@portfolio-utils/formatDate';
 
 import { heading } from './heading';
@@ -7,22 +12,6 @@ import { image } from './image';
 import { link } from './link';
 import { list } from './list';
 import { paragraph } from './paragraph';
-
-/**
- * The patterns' fixed link texts. D1 puts them in `content/home.ts`, which
- * doesn't hold them yet, so the twin keeps them here in one place.
- * TODO: read them from `content/home.ts` once it holds them (home-sections D1).
- */
-const LABELS = {
-  eventSite: 'Event site',
-  getTickets: 'Get tickets',
-  readArticle: 'Read article',
-  readCaseStudy: 'Read the case study',
-  recently: 'Recently',
-  slides: 'Slides',
-  video: 'Video',
-  viewOnGitHub: 'View on GitHub',
-} satisfies Record<string, string>;
 
 /** One link that may not exist yet, such as an appearance's slides. */
 interface OptionalLink {
@@ -78,8 +67,8 @@ function ticketBlocks({ upcoming }: TicketBlocksOptions): string[] {
     ...(talk.summary === undefined ? [] : [paragraph({ text: talk.summary })]),
     linkList({
       links: [
-        { href: appearance.ticketsHref, label: LABELS.getTickets },
-        { href: appearance.event.href, label: LABELS.eventSite },
+        { href: appearance.ticketsHref, label: labels.getTickets },
+        { href: appearance.event.href, label: labels.eventSite },
       ],
     }),
   ];
@@ -95,8 +84,8 @@ function recentRow({ recent }: RecentRowOptions): string {
   const date = formatDate({ iso: appearance.date, style: 'medium' });
   const links = linkList({
     links: [
-      { href: appearance.slidesHref, label: LABELS.slides },
-      { href: appearance.videoHref, label: LABELS.video },
+      { href: appearance.slidesHref, label: labels.slides },
+      { href: appearance.videoHref, label: labels.video },
     ],
   });
   const text = paragraph({
@@ -156,7 +145,7 @@ export function renderHome(): string {
         paragraph({ text: caseStudy.summary }),
         paragraph({ text: caseStudy.outcomes }),
         linkList({
-          links: [{ href: caseStudy.href, label: LABELS.readCaseStudy }],
+          links: [{ href: caseStudy.href, label: labels.readCaseStudy }],
         }),
       ]),
       section: selectedWork,
@@ -171,7 +160,7 @@ export function renderHome(): string {
           alt: speaking.stagePhoto.alt,
           src: speaking.stagePhoto.src.src,
         }),
-        heading({ level: 3, text: LABELS.recently }),
+        heading({ level: 3, text: labels.recently }),
         link(speaking.recentAction),
         list({
           items: speaking.recent.map((recent) => recentRow({ recent })),
@@ -186,7 +175,7 @@ export function renderHome(): string {
         paragraph({ text: plugin.downloads }),
         paragraph({ text: plugin.description }),
         linkList({
-          links: [{ href: plugin.href, label: LABELS.viewOnGitHub }],
+          links: [{ href: plugin.href, label: labels.viewOnGitHub }],
         }),
       ]),
       section: openSource,
@@ -201,10 +190,10 @@ export function renderHome(): string {
         paragraph({ text: article.summary }),
         linkList({
           links: [
-            { href: article.href, label: LABELS.readArticle },
+            { href: article.href, label: labels.readArticle },
             {
               href: article.publicationHref,
-              label: `Read on ${article.publication}`,
+              label: `${labels.readOn} ${article.publication}`,
             },
           ],
         }),

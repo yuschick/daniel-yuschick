@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
@@ -43,7 +44,7 @@ export const CaseStudyCard = function CaseStudyCard({
           intent="brand"
           variant="inline"
         >
-          Read the case study
+          {labels.readCaseStudy}
         </Anchor>
       </Card.Actions>
     </Card>

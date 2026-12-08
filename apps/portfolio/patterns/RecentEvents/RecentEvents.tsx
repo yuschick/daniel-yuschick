@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { EventRow } from '@portfolio-patterns/EventRow';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
@@ -21,7 +22,7 @@ export const RecentEvents = function RecentEvents({
     <div className={cx('stack', styles['recent-events'])}>
       <div className={cx('cluster', styles.header)}>
         <Heading as="h3" intent="strong" size="m">
-          Recently
+          {labels.recently}
         </Heading>
         <Anchor
           as={Link}

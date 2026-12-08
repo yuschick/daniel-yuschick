@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import Image from 'next/image';
 
@@ -51,7 +52,7 @@ export const PluginCard = function PluginCard({
           intent="brand"
           variant="inline"
         >
-          View on GitHub
+          {labels.viewOnGitHub}
         </Anchor>
       </Card.Actions>
     </Card>
