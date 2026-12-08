@@ -1,0 +1,25 @@
+{
+  "name": "@dy/evals",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "dy-score": "./src/cli.js"
+  },
+  "exports": {
+    "./log": "./src/record.js",
+    "./score": "./src/score.js"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "test": "dy-node-test"
+  },
+  "dependencies": {
+    "eslint": "10.12.0",
+    "stylelint": "17.16.0"
+  },
+  "devDependencies": {
+    "@dy/configs": "workspace:*",
+    "@dy/test-runner": "workspace:*"
+  }
+}

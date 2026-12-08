@@ -35,7 +35,8 @@
       "packages/react/src",
       "packages/storybook/.storybook",
       "packages/tokens/src"
-    ]
+    ],
+    "evalsLog": "packages/evals/log"
   },
   "pages": {
     "app": "apps/portfolio",
@@ -73,7 +74,8 @@
     "verify": [
       "pnpm turbo run lint check-types build test",
       "pnpm format:check"
-    ]
+    ],
+    "score": "node packages/evals/src/cli.js"
   },
   "reviewers": {
     "spec": "spec-reviewer",

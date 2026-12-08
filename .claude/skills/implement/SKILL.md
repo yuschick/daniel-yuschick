@@ -72,7 +72,7 @@ Write the real component until its tests pass, following the spec row by row. If
 
 ## 5. Gates
 
-Run `node .claude/skills/implement/scripts/run-gates.js --component <component>`. It runs the skills' own tests (with the seeded defects that prove the checks can fail), rechecks the approval, runs the component checks, `pnpm turbo run lint check-types build test` and `pnpm format:check`, and pins the results to a hash of the code. The component checks compare code and spec both ways (exact props, values and tokens) and reject inline styles, raw colors, suppressions without a rule, reason and tracking issue, and any tracked change outside the build's scope.
+Run `node .claude/skills/implement/scripts/run-gates.js --component <component>`. It runs the skills' own tests (with the seeded defects that prove the checks can fail), rechecks the approval, runs the component checks, `pnpm turbo run lint check-types build test` and `pnpm format:check`, and pins the results to a hash of the code. It also scores the component folder with `<commands.score>` into the build's cache (printed as `SCORE:`), so the conformance log can tell the first draft from the finished build. The score never fails a gate. The component checks compare code and spec both ways (exact props, values and tokens) and reject inline styles, raw colors, suppressions without a rule, reason and tracking issue, and any tracked change outside the build's scope.
 
 Fix every failure and rerun. **Never invent a tracking issue to pass a check:** if a suppression seems unavoidable, stop and ask the approver. These attempts don't use a review round, but after **3 failed attempts at the same problem**, stop and show the approver.
 

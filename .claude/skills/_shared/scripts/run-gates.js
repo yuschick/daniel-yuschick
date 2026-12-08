@@ -1,8 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { recordGateRun, scoreDirectory } from './build-evals.js';
+import { project } from './project.js';
+import { parseSpec } from './spec.js';
 import {
   buildKind,
   componentPaths,
@@ -105,12 +108,42 @@ export function main({
     JSON.stringify({ treeHash: hash, passed, gates }, null, 2),
   );
 
+  // For the conformance log: the first run is the first draft. It reads the
+  // code and writes only to the cache, so the hash above still holds.
+  // A page has no component folder, so its record scores the app.
+  const directory =
+    buildKind(values.component) === 'page'
+      ? project.pages.app
+      : `${project.paths.components}/${
+          parseSpec(
+            readFileSync(
+              resolve(componentPaths(values.component, skill).spec),
+              'utf8',
+            ),
+          ).meta.component
+        }`;
+  const score = scoreDirectory({ directory });
+  recordGateRun({
+    cache,
+    gateRun: {
+      at: new Date().toISOString(),
+      passed,
+      failedGates: gates
+        .filter((gate) => !gate.passed)
+        .map((gate) => gate.name),
+      score,
+    },
+  });
+
   for (const gate of gates) {
     console.log(`${gate.passed ? 'PASS' : 'FAIL'}: ${gate.name}`);
     if (!gate.passed) console.log(gate.tail);
   }
   if (before !== hash)
     console.log('FAIL: reviewed files changed while the gates ran.');
+  console.log(
+    `SCORE: ${score ? `${score.passed} of ${score.applicable} rules met` : 'not measured'}`,
+  );
   console.log(`GATES: ${passed ? 'PASS' : 'FAIL'} ${hash}`);
   if (!passed) process.exitCode = 1;
 }
