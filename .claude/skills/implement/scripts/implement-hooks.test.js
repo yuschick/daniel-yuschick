@@ -405,6 +405,23 @@ describe('hook decisions', () => {
     assert.equal(decide('Task', {}).decision, 'deny');
   });
 
+  // Home's section spec is a page spec on disk, so it stands for any page.
+  it('lets a page build start only the pattern reviewer', () => {
+    const page = { component: 'home-sections' };
+    assert.equal(
+      decide('Agent', { subagent_type: 'pattern-reviewer' }, page).decision,
+      'allow',
+    );
+    assert.equal(
+      decide('Agent', { subagent_type: 'component-reviewer' }, page).decision,
+      'deny',
+    );
+    assert.equal(
+      decide('Agent', { subagent_type: 'pattern-reviewer' }).decision,
+      'deny',
+    );
+  });
+
   it('refuses a reviewer the review gate rejects, and never resumes one', () => {
     const refused = decide(
       'Agent',

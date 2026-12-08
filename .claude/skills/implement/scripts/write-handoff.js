@@ -1,5 +1,5 @@
 import { main } from '../../_shared/scripts/handoff.js';
-import { APPROVAL_REF } from '../../_shared/scripts/project.js';
+import { APPROVAL_REF, project } from '../../_shared/scripts/project.js';
 import { componentPaths, git } from '../../_shared/scripts/verification.js';
 
 /**
@@ -12,8 +12,14 @@ import { componentPaths, git } from '../../_shared/scripts/verification.js';
  */
 function addSpecAmendments(body, branch) {
   const component = branch.replace(/^implement\//, '');
-  const { spec } = componentPaths(component);
-  const { output } = git(['diff', `${APPROVAL_REF}...HEAD`, '--', spec]);
+  const { spec, kind } = componentPaths(component);
+  // A page build may amend the other page specs it builds on, too.
+  const { output } = git([
+    'diff',
+    `${APPROVAL_REF}...HEAD`,
+    '--',
+    kind === 'page' ? project.pages.specs : spec,
+  ]);
   if (!output) return body;
   return {
     ...body,

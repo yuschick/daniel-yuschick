@@ -19,3 +19,6 @@ What `/implement` can't prove, or proves only in part.
 - The reviewer's report depends on a `SubagentStop` hook in `.claude/settings.json`, because the same hook in this skill's frontmatter never fired for the reviewer. It only runs once the workspace is trusted, and it reads the handback from the reviewer's own transcript. If it doesn't run, the build stops rather than falling back to the author.
 - The script checks that evidence exists, not that it supports the verdict. An `absent:` claim is only as good as the term the reviewer chose.
 - A passing review is supporting evidence, not a guarantee. It doesn't replace the human review.
+- A page's visual rows rest on the reviewer reading screenshots: they catch a visible difference, not a pixel one, and the frames are saved when the build reads them, so a Figma change after that goes unseen until the next build.
+- `save-frame.js` checks that the URL returns a PNG, not that it's the node the spec names: `get_screenshot` is called on the spec's `figmaNodes`, and the reviewer compares what it sees.
+- A page's check holds scope, real tokens, raw colors and suppressions. It can't check a page's API or token set as the component checks do, because a page spec has neither table, so the review holds the rest.

@@ -31,6 +31,11 @@ const FIELDS = {
   'paths.prTemplate': isString,
   'paths.reviewed': isStrings,
   'paths.evalsLog': isString,
+  'pages.app': isString,
+  'pages.package': isString,
+  'pages.specs': isString,
+  'pages.open': isStrings,
+  'pages.settings': isStrings,
   'tokens.prefix': isString,
   'rules.domains': isStrings,
   'commands.buildIcons': isString,
@@ -39,6 +44,7 @@ const FIELDS = {
   'commands.score': isString,
   'reviewers.spec': isString,
   'reviewers.component': isString,
+  'reviewers.pattern': isString,
 };
 
 /**

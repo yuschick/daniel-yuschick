@@ -8,6 +8,7 @@ import {
   readApproval,
 } from '../../_shared/scripts/approval.js';
 import { readSpecErrors } from '../../_shared/scripts/check-spec.js';
+import { checkPageSpec } from '../../_shared/scripts/page-spec.js';
 import { APPROVAL_REF } from '../../_shared/scripts/project.js';
 import { componentPaths, git } from '../../_shared/scripts/verification.js';
 
@@ -78,12 +79,15 @@ async function main() {
         trackedChanges: git(['status', '--porcelain', '--untracked-files=no'])
           .output,
       });
+  // A page spec is written by hand, not by /spec, so its own shape is checked.
   errors.push(
-    ...(await readSpecErrors({
-      spec: paths.spec,
-      facts: paths.facts,
-      isReady: true,
-    })),
+    ...(paths.facts === null
+      ? checkPageSpec(read.spec.local)
+      : await readSpecErrors({
+          spec: paths.spec,
+          facts: paths.facts,
+          isReady: true,
+        })),
   );
 
   for (const error of errors) console.error(`ERROR: ${error}`);

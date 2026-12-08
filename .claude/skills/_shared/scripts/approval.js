@@ -36,14 +36,15 @@ export function isSpecChangeAccepted({ file, approved, approvals }) {
  *
  * A part with its own Figma component has its own facts, held to the same rule.
  *
- * @param {{ spec: { local: string, approved: string | null, isAmendmentApproved?: boolean }, facts: { local: string, approved: string | null }, partFacts?: { name: string, local: string | null, approved: string | null }[] }} options
+ * @param {{ spec: { local: string, approved: string | null, isAmendmentApproved?: boolean }, facts: { local: string, approved: string | null } | null, partFacts?: { name: string, local: string | null, approved: string | null }[] }} options
  * @returns {string[]}
  */
 export function checkSpecApproval({ spec, facts, partFacts = [] }) {
   const errors = [];
+  // A page spec has no facts: it names the frames its review compares with.
   const files = [
     ['spec', spec],
-    ['facts', facts],
+    ...(facts === null ? [] : [['facts', facts]]),
     ...partFacts.map((part) => [`${part.name} facts`, part]),
   ];
   for (const [label, file] of files) {
@@ -65,7 +66,12 @@ export function checkSpecApproval({ spec, facts, partFacts = [] }) {
   }
   const { sections } = parseSpec(spec.local);
   const openQuestions = sections.get('Open questions')?.text.join('\n').trim();
-  if (openQuestions !== 'None.') {
+  // A component spec always has the section. A page spec may leave it out,
+  // since its "Content to confirm" stand-ins are approved with the spec.
+  const isAnswered =
+    openQuestions === 'None.' ||
+    (facts === null && openQuestions === undefined);
+  if (!isAnswered) {
     errors.push('The spec has open questions.');
   }
   return errors;
@@ -75,8 +81,8 @@ export function checkSpecApproval({ spec, facts, partFacts = [] }) {
  * Fetches the default branch and reads the spec and facts both as they are on
  * disk and as they were approved.
  *
- * @param {{ spec: string, facts: string, cache: string }} paths
- * @returns {Promise<{ error: string } | { spec: { local: string, approved: string | null, isAmendmentApproved: boolean }, facts: { local: string, approved: string | null }, partFacts: { name: string, local: string | null, approved: string | null }[] }>}
+ * @param {{ spec: string, facts: string | null, cache: string }} paths
+ * @returns {Promise<{ error: string } | { spec: { local: string, approved: string | null, isAmendmentApproved: boolean }, facts: { local: string, approved: string | null } | null, partFacts: { name: string, local: string | null, approved: string | null }[] }>}
  */
 export async function readApproval(paths) {
   if (!git(['fetch', 'origin', project.defaultBranch, '--quiet']).ok) {
@@ -98,10 +104,13 @@ export async function readApproval(paths) {
         approvals: readApprovals(paths.cache),
       }),
     },
-    facts: {
-      local: await readLocal(paths.facts),
-      approved: readApproved(paths.facts),
-    },
+    facts:
+      paths.facts === null
+        ? null
+        : {
+            local: await readLocal(paths.facts),
+            approved: readApproved(paths.facts),
+          },
     partFacts: await Promise.all(
       specParts(parseSpec(await readLocal(paths.spec)).meta).map(
         async ({ name }) => {

@@ -30,6 +30,7 @@ import {
 import { toContractKey } from '../../_shared/scripts/approval.js';
 import {
   checkInlineStyles,
+  checkRawColors,
   checkSuppressions,
   checkTokensExist,
   expectedTokens,
@@ -41,6 +42,7 @@ import {
 } from '../../_shared/scripts/check-review.js';
 import { lintStyleSheet } from './lint-styles.js';
 import {
+  buildKind,
   classifyPath,
   componentPaths,
   findReviewLimit,
@@ -69,7 +71,29 @@ const IMPLEMENT_BRANCH = /^implement\/(.+)$/;
 const FILE_TOOLS = new Set(['Edit', 'NotebookEdit', 'Write']);
 const SUBAGENT_TOOLS = new Set(['Agent', 'Task']);
 const RESET_FLAG = '--reset';
-const REVIEWER = project.reviewers.component;
+/**
+ * The one subagent a build may start: a component's or a page's cold reviewer.
+ *
+ * @param {string} name The spec's name
+ */
+export const reviewerFor = (name) =>
+  buildKind(name) === 'page'
+    ? project.reviewers.pattern
+    : project.reviewers.component;
+
+/**
+ * Whether a file is spec Markdown this build may amend at the prompt: the
+ * component's own spec, or any page spec for a page, which builds on others.
+ *
+ * @param {string} file Path relative to the repo root
+ * @param {string} name The spec's name
+ */
+export function isAmendableSpec(file, name) {
+  const paths = componentPaths(name);
+  return paths.kind === 'page'
+    ? file.startsWith(`${project.pages.specs}/`) && file.endsWith('.md')
+    : file === paths.spec;
+}
 const SCRIPTS_DIRECTORY = '.claude/skills/implement/scripts';
 const MANIFEST = project.paths.tokensManifest;
 const SYSTEM_TOKEN = TOKEN_REFERENCE;
@@ -327,7 +351,9 @@ export function isExpectedCommand(tokens, component) {
       return (
         (second === project.packages.tokens && third === 'build') ||
         (second === project.packages.storybook && third === 'test') ||
-        (second === project.packages.components && COMPONENT_SCRIPTS.has(third))
+        (second === project.packages.components &&
+          COMPONENT_SCRIPTS.has(third)) ||
+        (second === project.pages.package && COMPONENT_SCRIPTS.has(third))
       );
     }
     if (first === 'exec' && second === 'prettier') {
@@ -341,7 +367,7 @@ export function isExpectedCommand(tokens, component) {
           files.every(
             (arg) =>
               classifyPath(arg, component) === 'allow' ||
-              arg === componentPaths(component).spec,
+              isAmendableSpec(arg, component),
           ))
       );
     }
@@ -501,9 +527,10 @@ export function decideTool({
   }
 
   if (SUBAGENT_TOOLS.has(tool)) {
-    if (input.subagent_type !== REVIEWER) {
+    const reviewer = reviewerFor(component);
+    if (input.subagent_type !== reviewer) {
       return deny(
-        `A build may only start ${REVIEWER}. Other subagents can write without these hooks.`,
+        `A build may only start ${reviewer}. Other subagents can write without these hooks.`,
       );
     }
     const problem = findReviewerProblem(input);
@@ -523,12 +550,21 @@ export function decideTool({
       );
     }
     if (access !== 'ask') return allow();
-    const isSpec = repoPath.endsWith(`${component}/${component}.md`);
+    const isSpec = isAmendableSpec(repoPath, component);
     // Formatting and wording that leave the contract as approved need no one.
-    if (isSpec && isEditorialSpecEdit(input)) return allow();
-    return isSpec
+    if (isSpec && isEditorialSpecEdit({ ...input, file: repoPath })) {
+      return allow();
+    }
+    if (isSpec) {
+      return ask(
+        `${repoPath} is an approved spec, and this edit changes what it commits the build to. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
+        mode,
+      );
+    }
+    return buildKind(component) === 'page' &&
+      !repoPath.startsWith(`${project.paths.standards}/`)
       ? ask(
-          `${repoPath} is the approved spec, and this edit changes what it commits the build to. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
+          `${repoPath} is one of the app's settings, which can change how it's checked. Approve this edit?`,
           mode,
         )
       : ask(`${repoPath} is a shared rule. Approve this edit?`, mode);
@@ -652,7 +688,7 @@ export function applyEdit(input, current) {
  * default branch, or as the approver last approved it at the prompt.
  */
 function isEditorialSpecEdit({ input, component, cache }) {
-  const { spec } = componentPaths(component);
+  const spec = input.file ?? componentPaths(component).spec;
   if (!existsSync(resolve(spec))) return false;
   const after = applyEdit(input, readFileSync(resolve(spec), 'utf8'));
   if (after === null) return false;
@@ -726,7 +762,11 @@ function recordApproval(file, cache) {
   const approvals = readApprovals(cache);
   approvals[file] = hashFile(file);
   // A spec's contract too, so a later editorial edit to it stays approved.
-  if (file.startsWith(`${project.paths.specs}/`) && file.endsWith('.md')) {
+  if (
+    (file.startsWith(`${project.paths.specs}/`) ||
+      file.startsWith(`${project.pages.specs}/`)) &&
+    file.endsWith('.md')
+  ) {
     approvals[toContractKey(file)] = specContractHash(
       readFileSync(resolve(file), 'utf8'),
     );
@@ -763,6 +803,24 @@ export function checkEditedFile({ file, source, expected, manifestTokens }) {
   ];
 }
 
+/**
+ * A page's fast loop. A page has no token table, so any real token goes, and it
+ * may set custom properties inline from its content, but never a raw color.
+ *
+ * @param {{ file: string, source: string, manifestTokens: Record<string, unknown> }} options
+ * @returns {string[]}
+ */
+export function checkEditedPageFile({ file, source, manifestTokens }) {
+  const sources = { [file]: source };
+  return [
+    ...checkTokensExist({ sources, manifestTokens }),
+    ...checkSuppressions({ sources }),
+    ...(!isExampleFile(file) && /\.(?:[cm]?js|tsx?)$/.test(file)
+      ? checkRawColors({ sources })
+      : []),
+  ];
+}
+
 function handlePost({ input, component, mode }) {
   const path = input.tool_input?.file_path ?? input.tool_input?.notebook_path;
   if (!path) return;
@@ -775,8 +833,11 @@ function handlePost({ input, component, mode }) {
     recordApproval(file, cache);
     return;
   }
+  const isPage = buildKind(component) === 'page';
   if (
-    !file.startsWith(`${project.paths.components}/`) ||
+    !file.startsWith(
+      `${isPage ? project.pages.app : project.paths.components}/`,
+    ) ||
     access !== 'allow' ||
     !existsSync(resolve(file))
   ) {
@@ -784,13 +845,34 @@ function handlePost({ input, component, mode }) {
   }
 
   const source = readFileSync(resolve(file), 'utf8');
+  const manifestTokens = JSON.parse(
+    readFileSync(resolve(MANIFEST), 'utf8'),
+  ).tokens;
+  if (isPage) {
+    const problems = [
+      ...checkEditedPageFile({ file, source, manifestTokens }),
+      ...(file.endsWith('.css')
+        ? lintStyleSheet({
+            file,
+            source,
+            root: process.cwd(),
+            packageRoot: project.pages.app,
+          })
+        : []),
+    ];
+    if (problems.length > 0) {
+      console.log(
+        JSON.stringify({ decision: 'block', reason: problems.join('\n') }),
+      );
+    }
+    return;
+  }
   const problems = [
     ...checkEditedFile({
       file,
       source,
       expected: expectedTokens(parseSpec(readFileSync(resolve(spec), 'utf8'))),
-      manifestTokens: JSON.parse(readFileSync(resolve(MANIFEST), 'utf8'))
-        .tokens,
+      manifestTokens,
     }),
     ...(file.endsWith('.css')
       ? lintStyleSheet({ file, source, root: process.cwd() })
@@ -804,6 +886,10 @@ function handlePost({ input, component, mode }) {
 }
 
 function hasComponentFolder(component) {
+  // A page's code spreads over the app, so its build starts at preflight.
+  if (buildKind(component) === 'page') {
+    return readRun(componentPaths(component).cache) !== null;
+  }
   const directory = resolve(project.paths.components);
   return (
     existsSync(directory) &&

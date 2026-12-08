@@ -6,7 +6,12 @@ import { parseArgs } from 'node:util';
 import { recordGateRun, scoreDirectory } from './build-evals.js';
 import { project } from './project.js';
 import { parseSpec } from './spec.js';
-import { componentPaths, readRun, treeHash } from './verification.js';
+import {
+  buildKind,
+  componentPaths,
+  readRun,
+  treeHash,
+} from './verification.js';
 
 const OUTPUT_TAIL_LINES = 40;
 const IMPLEMENT_SCRIPTS = '.claude/skills/implement/scripts';
@@ -39,7 +44,7 @@ export function runGates(gates, run) {
 /**
  * The checker runs first: a gate that can't catch its seeded defects proves nothing.
  *
- * @param {{ component: string, base: string, scripts?: string }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only` and `check-component.js`.
+ * @param {{ component: string, base: string, scripts?: string }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only`, `check-component.js` and, for a page, `check-page.js`.
  * @returns {{ name: string, command: string }[]}
  */
 export function listGates({ component, base, scripts = IMPLEMENT_SCRIPTS }) {
@@ -52,10 +57,16 @@ export function listGates({ component, base, scripts = IMPLEMENT_SCRIPTS }) {
       name: 'approval',
       command: `node ${scripts}/preflight.js --component ${component} --approval-only`,
     },
-    {
-      name: 'component',
-      command: `node ${scripts}/check-component.js --component ${component} --base ${base}`,
-    },
+    // A page has no component folder or API, so its own check holds it.
+    buildKind(component) === 'page'
+      ? {
+          name: 'page',
+          command: `node ${scripts}/check-page.js --page ${component} --base ${base}`,
+        }
+      : {
+          name: 'component',
+          command: `node ${scripts}/check-component.js --component ${component} --base ${base}`,
+        },
     {
       name: 'turbo',
       // `--continue`, so one failed task can't hide the others.
@@ -99,12 +110,19 @@ export function main({
 
   // For the conformance log: the first run is the first draft. It reads the
   // code and writes only to the cache, so the hash above still holds.
-  const { component } = parseSpec(
-    readFileSync(resolve(componentPaths(values.component, skill).spec), 'utf8'),
-  ).meta;
-  const score = scoreDirectory({
-    directory: `${project.paths.components}/${component}`,
-  });
+  // A page has no component folder, so its record scores the app.
+  const directory =
+    buildKind(values.component) === 'page'
+      ? project.pages.app
+      : `${project.paths.components}/${
+          parseSpec(
+            readFileSync(
+              resolve(componentPaths(values.component, skill).spec),
+              'utf8',
+            ),
+          ).meta.component
+        }`;
+  const score = scoreDirectory({ directory });
   recordGateRun({
     cache,
     gateRun: {

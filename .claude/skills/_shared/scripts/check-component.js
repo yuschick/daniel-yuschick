@@ -103,18 +103,34 @@ export function checkTokensExist({ sources, manifestTokens }) {
  * @returns {string[]}
  */
 export function checkInlineStyles({ sources }) {
+  return Object.entries(sources).flatMap(([file, source]) => [
+    ...source
+      .split('\n')
+      .flatMap((line, index) =>
+        INLINE_STYLE.test(line)
+          ? [`${file}:${index + 1} sets an inline style. Styles belong in CSS.`]
+          : [],
+      ),
+    ...checkRawColors({ sources: { [file]: source } }),
+  ]);
+}
+
+/**
+ * CSS-01 in scripts, where Stylelint can't see a color. A page may set custom
+ * properties inline from its content, so pages run only this half.
+ *
+ * @param {{ sources: Record<string, string> }} options
+ * @returns {string[]}
+ */
+export function checkRawColors({ sources }) {
   return Object.entries(sources).flatMap(([file, source]) =>
-    source.split('\n').flatMap((line, index) => {
-      const location = `${file}:${index + 1}`;
-      return [
-        ...(INLINE_STYLE.test(line)
-          ? [`${location} sets an inline style. Styles belong in CSS.`]
-          : []),
-        ...(RAW_COLOR.test(line)
-          ? [`CSS-01: ${location} hardcodes a color. Use a token.`]
-          : []),
-      ];
-    }),
+    source
+      .split('\n')
+      .flatMap((line, index) =>
+        RAW_COLOR.test(line)
+          ? [`CSS-01: ${file}:${index + 1} hardcodes a color. Use a token.`]
+          : [],
+      ),
   );
 }
 
@@ -375,7 +391,7 @@ export function checkKeyboardStories({ specText, storySource }) {
 }
 
 /**
- * @param {{ changedFiles: string[], component: string, spec: string, facts: string, isApproved: (file: string) => boolean }} options
+ * @param {{ changedFiles: string[], component: string, spec: string, facts: string | null, isApproved: (file: string) => boolean, kind?: 'component' | 'page' }} options `facts` is null for a page, which has none.
  * @returns {string[]}
  */
 export function checkScope({
@@ -384,16 +400,18 @@ export function checkScope({
   spec,
   facts,
   isApproved,
+  kind = 'component',
 }) {
   const errors = [];
   for (const file of changedFiles) {
     // A conformance record is /pr's, committed by its script, not the build's
     if (file.startsWith(`${project.paths.evalsLog}/`)) continue;
-    const access = classifyPath(file, component);
+    const access = classifyPath(file, component, kind);
     // A part's facts sit beside the root's, so every facts file in the folder is Figma's.
     if (
-      file === facts ||
-      (file.endsWith('.facts.json') && dirname(file) === dirname(facts))
+      facts !== null &&
+      (file === facts ||
+        (file.endsWith('.facts.json') && dirname(file) === dirname(facts)))
     ) {
       errors.push(
         `${file} holds the Figma facts: change them in Figma and rerun /spec, never here.`,
@@ -408,7 +426,7 @@ export function checkScope({
       errors.push(`${file} is outside the build's scope.`);
     } else if (access === 'ask' && !isApproved(file)) {
       errors.push(
-        `${file} is a shared rule, changed without human approval. Only ${project.approver} can approve it, when prompted.`,
+        `${file} is ${kind === 'page' ? 'a shared rule, a page spec or an app setting' : 'a shared rule'}, changed without human approval. Only ${project.approver} can approve it, when prompted.`,
       );
     }
   }
@@ -416,13 +434,13 @@ export function checkScope({
 }
 
 /** The spec as it was approved, at the build's base, or null when it isn't there. */
-function readApprovedSpec(spec, base) {
+export function readApprovedSpec(spec, base) {
   const { ok, output } = git(['show', `${base}:${spec}`]);
   return ok ? output : null;
 }
 
 /** Only untracked files at the root are exempt: they're personal notes, never part of a build. */
-function changedSince(base) {
+export function changedSince(base) {
   const committed = git(['diff', '--name-only', `${base}...HEAD`]).output;
   const working = git(['diff', '--name-only', 'HEAD']).output;
   const untracked = git(['ls-files', '--others', '--exclude-standard'])
