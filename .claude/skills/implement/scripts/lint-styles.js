@@ -11,28 +11,32 @@ import { project } from '../../_shared/scripts/project.js';
  ** on its own, so it's linted straight after each edit instead.
  */
 
-const PACKAGE = project.paths.componentsPackage;
-const BINARY = `${PACKAGE}/node_modules/.bin/stylelint`;
-
 /**
  * Lints one style sheet with the package's own Stylelint and config, the same
  * ones the gates use. The source goes in on stdin, so nothing is written.
  *
- * @param {{ file: string, source: string, root: string }} options
+ * @param {{ file: string, source: string, root: string, packageRoot?: string }} options
  * @param {string} options.file - The style sheet, relative to the repo root.
  * @param {string} options.source - Its contents, as just edited.
  * @param {string} options.root - The repo root.
+ * @param {string} [options.packageRoot] - The package whose Stylelint and config apply, relative to the root: the components package unless a page build names the app.
  * @returns {string[]} One line per problem. It fails closed: when Stylelint can't run, that's the problem.
  */
-export function lintStyleSheet({ file, source, root }) {
-  const binary = resolve(root, BINARY);
+export function lintStyleSheet({
+  file,
+  source,
+  root,
+  packageRoot: packageDirectory = project.paths.componentsPackage,
+}) {
+  const binaryPath = `${packageDirectory}/node_modules/.bin/stylelint`;
+  const binary = resolve(root, binaryPath);
   if (!existsSync(binary)) {
     return [
-      `Stylelint couldn't run on ${file}: ${BINARY} is missing. Run pnpm install.`,
+      `Stylelint couldn't run on ${file}: ${binaryPath} is missing. Run pnpm install.`,
     ];
   }
 
-  const packageRoot = resolve(root, PACKAGE);
+  const packageRoot = resolve(root, packageDirectory);
   const result = spawnSync(
     binary,
     [

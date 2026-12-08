@@ -13,7 +13,7 @@
     ],
     "SubagentStop": [
       {
-        "matcher": "component-reviewer",
+        "matcher": "component-reviewer|pattern-reviewer",
         "hooks": [
           {
             "type": "command",

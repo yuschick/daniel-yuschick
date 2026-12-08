@@ -1,11 +1,27 @@
-import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, CITED_RULE, project } from './project.js';
+import { changedSince } from './check-component.js';
+import { buildPageLedger, PAGE_WIDTHS } from './page-spec.js';
 import { buildBundle } from './review-bundle.js';
 import { parseSpec, partFactsPath, specParts } from './spec.js';
-import { componentPaths, git, readRun, treeHash } from './verification.js';
+import {
+  classifyPath,
+  componentPaths,
+  git,
+  MAX_REVIEW_ROUNDS,
+  readReviewState,
+  readRun,
+  treeHash,
+} from './verification.js';
 
 const SENTENCE_END = /(?<=\.)\s+(?=[A-Z`])/;
 const CHECKLIST_ITEM = /^- \[ \] (.+)$/gm;
@@ -127,19 +143,36 @@ export function buildStandardsLedger(standards) {
  * The only prompt a reviewer may start with, which the hook enforces. If the
  * author wrote it, the author could brief the reviewer, and it wouldn't be cold.
  *
- * @param {{ spec: string, bundle: string, facts: string, screenshots: string[] }} paths
+ * @param {{ spec: string, bundle: string, facts?: string, screenshots: string[], round?: number }} paths
  * @returns {string}
  */
-export function buildReviewerPrompt({ spec, bundle, facts, screenshots }) {
+export function buildReviewerPrompt({
+  spec,
+  bundle,
+  facts,
+  screenshots,
+  round,
+}) {
   return [
     `Spec: ${spec}`,
     `Bundle: ${bundle}`,
-    `Facts: ${facts}`,
+    ...(facts ? [`Facts: ${facts}`] : []),
     ...(screenshots.length > 0
       ? [`Screenshots: ${screenshots.join(', ')}`]
       : []),
+    ...(round ? [`Round: ${round} of ${MAX_REVIEW_ROUNDS}`] : []),
   ].join('\n');
 }
+
+/**
+ * The round the next review will be: one past the rounds that failed. A page
+ * review needs it, because a visual mismatch is a question for the approver
+ * until the last round, where it fails.
+ *
+ * @param {ReturnType<typeof readReviewState>} state
+ */
+export const nextRound = ({ rounds }) =>
+  rounds.filter(({ verdict }) => verdict === 'FAIL').length + 1;
 
 function collectFiles(directory) {
   return readdirSync(resolve(directory))
@@ -248,6 +281,155 @@ export function writeComponentReview({
   return { promptPath, rows: ledger.length, characters: bundle.length };
 }
 
+const ledgerTable = (ledger) =>
+  '| ID | Section | Requirement |\n| :-- | :-- | :-- |\n' +
+  ledger
+    .map(
+      ({ id, section, requirement }) =>
+        `| ${id} | ${section} | ${requirement.replaceAll('\n', ' ').replaceAll('|', '\\|')} |`,
+    )
+    .join('\n');
+
+const gateList = (gates) =>
+  gates.gates
+    .map(
+      (gate) =>
+        `- ${gate.name}: ${gate.passed ? 'passed' : 'failed'} (\`${gate.command}\`)`,
+    )
+    .join('\n');
+
+/**
+ * The page's screenshots and the Figma frames' tiles, by width. The page must
+ * have been captured from this exact code, and every frame saved.
+ *
+ * @param {string} directory The build's `visual` folder
+ * @param {string} hash
+ * @returns {{ width: number, frame: string, node: string, page: string[], figma: string[] }[]}
+ */
+export function readVisual(directory, hash) {
+  const read = (file) => {
+    const path = resolve(directory, file);
+    return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+  };
+  const page = read('page.json');
+  const figma = read('figma.json') ?? {};
+  if (page?.treeHash !== hash) {
+    throw new Error(
+      'Run capture-page.js on this exact code first: the review compares what it captured.',
+    );
+  }
+  return PAGE_WIDTHS.map(({ width, frame }) => {
+    if (!figma[width]) {
+      throw new Error(
+        `Save the ${frame} frame first: get_screenshot, then save-frame.js --frame ${frame}.`,
+      );
+    }
+    return {
+      width,
+      frame,
+      node: figma[width].node,
+      page: page.tiles[width],
+      figma: figma[width].tiles,
+    };
+  });
+}
+
+/**
+ * Writes everything a cold page review starts from: the bundle, the ledger and
+ * the only prompt the reviewer may receive, which names every tile. The gates
+ * must have passed, and the page been captured, on this exact code.
+ *
+ * @param {{ page: string, skill?: string, standards?: string }} options
+ * @returns {{ promptPath: string, rows: number, characters: number }}
+ */
+export function writePageReview({
+  page,
+  skill = 'implement',
+  standards: standardsDirectory = project.paths.standards,
+}) {
+  const paths = componentPaths(page, skill);
+  const markdown = readFileSync(resolve(paths.spec), 'utf8');
+  const standards = readStandards(standardsDirectory);
+  const ledger = [
+    ...buildPageLedger(parseSpec(markdown)),
+    ...buildStandardsLedger(standards),
+  ];
+  const gates = JSON.parse(
+    readFileSync(resolve(paths.cache, 'gates.json'), 'utf8'),
+  );
+  const hash = treeHash();
+  if (!gates.passed || gates.treeHash !== hash) {
+    throw new Error(
+      'Run the gates on this exact code first: they must pass before a review.',
+    );
+  }
+  const visual = readVisual(`${paths.cache}/visual`, hash);
+  const base = readRun(paths.cache)?.base ?? APPROVAL_REF;
+  const changed = changedSince(base).filter((file) =>
+    existsSync(resolve(file)),
+  );
+  const code = changed.filter(
+    (file) =>
+      classifyPath(file, page, 'page') === 'allow' &&
+      !file.startsWith('node_modules/'),
+  );
+  const outside = git([
+    'diff',
+    base,
+    '--',
+    project.pages.specs,
+    ...project.pages.settings.map((file) => `${project.pages.app}/${file}`),
+    project.paths.standards,
+  ]).output;
+  const round = nextRound(readReviewState(paths.cache));
+
+  const bundle = [
+    '# Page review bundle',
+    `Tree hash: ${hash}`,
+    `Round: ${round} of ${MAX_REVIEW_ROUNDS}`,
+    '## Code under review',
+    'Every file this build changed in the app. Open the rest of the app only when a row needs it.',
+    code.map((file) => `- ${file}`).join('\n') || 'None.',
+    '## Changes to specs, app settings and standards',
+    outside ? `\`\`\`diff\n${outside}\n\`\`\`` : 'None.',
+    '## Gate results',
+    gateList(gates),
+    '## Screenshots',
+    'The built page from `next start` with reduced motion, and the Figma frame, each cut into tiles of the same CSS size, top first. Compare them in order; reflow shifts tiles against each other.',
+    visual
+      .map(
+        ({ width, frame, node, page: pageTiles, figma }) =>
+          `### ${width} (${frame} frame, ${node})\n\n- Page: ${pageTiles.join(', ')}\n- Figma: ${figma.join(', ')}`,
+      )
+      .join('\n\n'),
+    '## Ledger',
+    ledgerTable(ledger),
+    buildBundle({ markdown, payload: {}, standards, isBuildReview: true }),
+  ].join('\n\n');
+
+  mkdirSync(resolve(paths.cache), { recursive: true });
+  const bundlePath = `${paths.cache}/review-bundle.md`;
+  const promptPath = `${paths.cache}/reviewer-prompt.txt`;
+  writeFileSync(resolve(bundlePath), bundle);
+  writeFileSync(
+    resolve(paths.cache, 'ledger.json'),
+    JSON.stringify(ledger, null, 2),
+  );
+  writeFileSync(
+    resolve(promptPath),
+    buildReviewerPrompt({
+      spec: paths.spec,
+      bundle: bundlePath,
+      screenshots: visual.flatMap(({ page: pageTiles, figma }) => [
+        ...pageTiles,
+        ...figma,
+      ]),
+      round,
+    }),
+  );
+  return { promptPath, rows: ledger.length, characters: bundle.length };
+}
+
 export function main({ skill = 'implement' } = {}) {
   const { values } = parseArgs({
     options: {
@@ -259,11 +441,19 @@ export function main({ skill = 'implement' } = {}) {
   if (!values.component)
     throw new Error('Usage: implement-ledger.js --component <name>');
 
-  const { promptPath, rows, characters } = writeComponentReview({
-    component: values.component,
-    skill,
-    standards: values.standards,
-    screenshots: values.screenshot,
-  });
+  // A page's screenshots come from its capture, never from the author.
+  const { promptPath, rows, characters } =
+    componentPaths(values.component, skill).kind === 'page'
+      ? writePageReview({
+          page: values.component,
+          skill,
+          standards: values.standards,
+        })
+      : writeComponentReview({
+          component: values.component,
+          skill,
+          standards: values.standards,
+          screenshots: values.screenshot,
+        });
   console.log(`${promptPath}\n${rows} ledger rows, ${characters} characters.`);
 }

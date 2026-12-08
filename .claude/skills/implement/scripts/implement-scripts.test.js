@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
+import { project } from '../../_shared/scripts/project.js';
 import { parseSpec } from '../../_shared/scripts/spec.js';
 import { checkApproval, checkPreflight } from './preflight.js';
 
@@ -141,7 +142,11 @@ describe('the skill', () => {
       hook.command.includes('/implement/scripts/'),
     );
     assert.equal(builds.length, 1);
-    assert.equal(builds[0].matcher, 'component-reviewer');
+    // Both reviewers a build can start, a component's and a page's.
+    assert.deepEqual(builds[0].matcher.split('|').sort(), [
+      project.reviewers.component,
+      project.reviewers.pattern,
+    ]);
     assert.match(builds[0].hooks[0].command, /run-hooks\.js" review$/);
   });
 });

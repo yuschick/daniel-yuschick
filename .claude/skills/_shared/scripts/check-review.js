@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -24,6 +24,9 @@ const CITATION = /([\w./-]+\.\w+):(\d+)/g;
 const ABSENT = /^absent:\s*`?(.+?)`?\s+in\s+(.+)$/;
 const NOT_APPLICABLE = /^n\/a:\s*\S/;
 const STANDARDS_ROW = /^STD\d+$/;
+// A page review's visual rows compare screenshots, so a tile is their evidence.
+const VISUAL_ROW = /^V\d+$/;
+const TILE = /\b(?:page|figma)-\d+-\d+\.png\b/g;
 
 /** @param {string} report */
 export function parseReport(report) {
@@ -51,11 +54,31 @@ const flaggedIds = ({ rows }) =>
  * A reviewer's evidence is checked against the code, so a citation has to point
  * at a real line and a claim that something is missing has to be true.
  *
- * @param {{ id: string, row: { verdict: string, evidence: string }, readSource: (file: string) => string | null }} options
+ * A visual row cites the tiles it compared, which must exist, and may cite
+ * the code behind a mismatch too.
+ *
+ * @param {{ id: string, row: { verdict: string, evidence: string }, readSource: (file: string) => string | null, hasTile?: (file: string) => boolean }} options
  * @returns {string[]}
  */
-export function checkEvidence({ id, row, readSource }) {
+export function checkEvidence({ id, row, readSource, hasTile = () => false }) {
   const { verdict, evidence } = row;
+  if (VISUAL_ROW.test(id)) {
+    const tiles = evidence.match(TILE) ?? [];
+    if (tiles.length === 0) {
+      return [
+        `${id} needs evidence: the tiles it compared, such as page-1440-2.png and figma-1440-2.png.`,
+      ];
+    }
+    const missing = tiles
+      .filter((tile) => !hasTile(tile))
+      .map((tile) => `${id} cites ${tile}, which wasn't captured.`);
+    if (missing.length > 0) return missing;
+    return checkCitations({
+      id,
+      citations: [...evidence.replaceAll(TILE, '').matchAll(CITATION)],
+      readSource,
+    });
+  }
   if (verdict === 'N/A') {
     if (!STANDARDS_ROW.test(id)) {
       return [`${id} is a spec requirement, so it can't be N/A.`];
@@ -84,6 +107,16 @@ export function checkEvidence({ id, row, readSource }) {
       `${id} needs evidence: a file:line, or "absent: <term> in <file>".`,
     ];
   }
+  return checkCitations({ id, citations, readSource });
+}
+
+/**
+ * Each `file:line` must name a real line.
+ *
+ * @param {{ id: string, citations: RegExpMatchArray[], readSource: (file: string) => string | null }} options
+ * @returns {string[]}
+ */
+function checkCitations({ id, citations, readSource }) {
   return citations.flatMap(([citation, file, line]) => {
     const source = readSource(file);
     if (source === null) return [`${id} cites ${file}, which doesn't exist.`];
@@ -96,10 +129,10 @@ export function checkEvidence({ id, row, readSource }) {
 /**
  * Invalid reports don't count as a round, because they prove nothing either way.
  *
- * @param {{ report: ReturnType<typeof parseReport>, ledgerIds: string[], hash: string, readSource: (file: string) => string | null }} options
+ * @param {{ report: ReturnType<typeof parseReport>, ledgerIds: string[], hash: string, readSource: (file: string) => string | null, hasTile?: (file: string) => boolean }} options
  * @returns {string[]}
  */
-export function checkReport({ report, ledgerIds, hash, readSource }) {
+export function checkReport({ report, ledgerIds, hash, readSource, hasTile }) {
   const errors = [];
   if (report.reviewed !== hash) {
     errors.push(
@@ -111,7 +144,7 @@ export function checkReport({ report, ledgerIds, hash, readSource }) {
   }
   for (const [id, row] of report.rows) {
     if (!ledgerIds.includes(id)) errors.push(`${id} isn't in the ledger.`);
-    errors.push(...checkEvidence({ id, row, readSource }));
+    errors.push(...checkEvidence({ id, row, readSource, hasTile }));
   }
   const isFlagged = flaggedIds(report).length > 0 || report.findings.length > 0;
   if (report.verdict === null) errors.push('The report has no VERDICT line.');
@@ -164,7 +197,7 @@ export function findRepeats({ flagged, rounds, file }) {
  * @returns {{ result: 'MISSING' | 'INVALID' | 'PASS' | 'FAIL', errors: string[], lines: string[] }}
  */
 export function processLatestReport(component, skill = 'implement') {
-  const { cache, spec } = componentPaths(component, skill);
+  const { cache, spec, kind } = componentPaths(component, skill);
   const state = readReviewState(cache);
   const file = latestReport(cache);
   if (file === null) {
@@ -181,14 +214,22 @@ export function processLatestReport(component, skill = 'implement') {
     };
   }
 
-  const name = parseSpec(readFileSync(resolve(spec), 'utf8')).meta.component;
+  // A reviewer may cite a file relative to the component's folder, or a
+  // page's to the app.
+  const root =
+    kind === 'page'
+      ? resolve(project.pages.app)
+      : resolve(
+          project.paths.components,
+          parseSpec(readFileSync(resolve(spec), 'utf8')).meta.component,
+        );
   const readSource = (path) => {
-    const found = [
-      resolve(path),
-      resolve(project.paths.components, name, path),
-    ].find((candidate) => existsSync(candidate));
+    const found = [resolve(path), resolve(root, path)].find(
+      (candidate) => existsSync(candidate) && statSync(candidate).isFile(),
+    );
     return found ? readFileSync(found, 'utf8') : null;
   };
+  const hasTile = (tile) => existsSync(resolve(cache, 'visual', tile));
   const ledger = JSON.parse(
     readFileSync(resolve(cache, 'ledger.json'), 'utf8'),
   );
@@ -199,6 +240,7 @@ export function processLatestReport(component, skill = 'implement') {
     ledgerIds: ledger.map(({ id }) => id),
     hash,
     readSource,
+    hasTile,
   });
 
   if (errors.length > 0) {
