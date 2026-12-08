@@ -1,7 +1,14 @@
 @layer dy.react {
+  /*
+   * A row that never wraps, unlike a cluster: on a narrow screen the text
+   * wraps beside the dot, and the dot stays centred on it (Figma 349:12505)
+   */
+
   .availability-status {
-    --cluster-align: center;
-    --cluster-space: var(--dy-space-xs);
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--dy-space-xs);
   }
 
   .dot {
