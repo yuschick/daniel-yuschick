@@ -1,0 +1,95 @@
+@layer dy.react {
+  /*
+   * The full-bleed band and the container its row and its brand panel answer
+   * to. It places its decoration and paints it below the content without a
+   * competing z-index (home-sections, BrandMark's Placement).
+   */
+
+  .hero {
+    container-type: inline-size;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: var(--dy-space-layout-section-block);
+    position: relative;
+  }
+
+  /*
+   * Spans the whole band. `grid-row` stays `auto`, which for an absolute
+   * grid child is the padding edge, so it covers the block padding too.
+   */
+
+  .decoration {
+    grid-column: full;
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+  }
+
+  /* Figma's diagonal, measured in percentages of the 1440 × 680 band */
+  .panel {
+    background-color: var(--dy-color-surface-brand);
+    clip-path: polygon(65.5% 0, 100% 0, 100% 100%, 50.2% 100%);
+    inset: 0;
+    position: absolute;
+
+    @container (width < 48rem) {
+      display: none;
+    }
+  }
+
+  /*
+   * The copy and the headshot keep Figma's widths (41.25rem and 23.125rem) and
+   * share the rest, so the copy always sits on the page surface, clear of the
+   * panel. Below 48rem, measured from the wide frame, they stack.
+   */
+
+  .content {
+    align-items: center;
+    display: flex;
+    gap: var(--dy-space-l);
+    justify-content: space-between;
+
+    @container (width < 48rem) {
+      flex-direction: column;
+    }
+  }
+
+  .copy {
+    --stack-space: var(--dy-space-l);
+
+    align-self: stretch;
+    flex: 0 1 41.25rem;
+
+    @container (width < 48rem) {
+      flex: none;
+    }
+  }
+
+  /* A border, not a background, so it stays visible in forced colours */
+  .accent {
+    border-block-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-primary);
+    inline-size: 4rem;
+  }
+
+  .actions {
+    --cluster-space: var(--dy-space-m);
+  }
+
+  .headshot {
+    flex: 0 1 23.125rem;
+    inline-size: 100%;
+    max-inline-size: 23.125rem;
+
+    @container (width < 48rem) {
+      flex: none;
+    }
+  }
+
+  .image {
+    block-size: auto;
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: block;
+    inline-size: 100%;
+  }
+}
