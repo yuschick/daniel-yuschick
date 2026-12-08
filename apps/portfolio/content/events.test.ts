@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { appearances, getRecent, getUpcoming, talks, withTalk } from './events';
+import {
+  appearances,
+  getRecent,
+  getUpcoming,
+  PLACEHOLDER_HREF,
+  talks,
+  withTalk,
+} from './events';
 
 describe('getUpcoming', () => {
   it('returns the earliest appearance after today', () => {
@@ -61,6 +68,14 @@ describe('the events', () => {
         appearance,
         talk: talks[appearance.talkId],
       });
+    }
+  });
+
+  it('leaves out a link that does not exist instead of a placeholder', () => {
+    for (const { event, slidesHref, ticketsHref, videoHref } of appearances) {
+      expect([event.href, slidesHref, ticketsHref, videoHref]).not.toContain(
+        PLACEHOLDER_HREF,
+      );
     }
   });
 

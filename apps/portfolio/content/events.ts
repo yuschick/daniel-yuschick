@@ -9,7 +9,8 @@ import type { StaticImageData } from 'next/image';
 /**
  * The stand-in for a link that doesn't exist yet. It's one constant, so a
  * search finds every filler before launch. The Link adapter treats `#` as a
- * fragment: a plain `<a>` with no icon.
+ * fragment: a plain `<a>` with no icon. Appearances never use it: a link
+ * that doesn't exist is left out, so the page renders nothing for it (D12).
  */
 export const PLACEHOLDER_HREF = '#';
 
@@ -25,11 +26,13 @@ export type AppearanceFormat = 'MC' | 'Talk' | 'Workshop';
 export interface Appearance {
   /** An ISO 8601 date (D2). */
   date: string;
-  event: { href: string; location: string; name: string };
+  /** `href` is the event's site, left out until it exists. */
+  event: { href?: string; location: string; name: string };
   format: AppearanceFormat;
   id: string;
   /** A photo from this appearance, with its alt text (A11Y-08). */
   image?: { alt: string; src: StaticImageData };
+  /** Each link is left out until it exists, and the page renders none for it. */
   slidesHref?: string;
   talkId: TalkId;
   ticketsHref?: string;
@@ -84,58 +87,46 @@ export const appearances: Appearance[] = [
   {
     date: '2027-01-29',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'London, UK',
       name: 'NDC London',
     },
     format: 'Talk',
     id: 'ndc-london-2027',
     talkId: 'the-shopping-dead',
-    ticketsHref: PLACEHOLDER_HREF,
   },
   {
     date: '2026-11-26',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Kesko Design System Monthly',
     },
     format: 'Talk',
     id: 'kesko-design-system-monthly-2026-11',
-    slidesHref: PLACEHOLDER_HREF,
     talkId: 'codebase-to-community',
-    videoHref: PLACEHOLDER_HREF,
   },
   {
     date: '2026-11-25',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
     format: 'Talk',
     id: 'turku-frontend-2026-11',
-    slidesHref: PLACEHOLDER_HREF,
     talkId: 'raiders-of-the-lost-colors',
-    videoHref: PLACEHOLDER_HREF,
   },
   {
     date: '2026-11-12',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Tallinn, EE',
       name: 'TEDI Community Day',
     },
     format: 'Talk',
     id: 'tedi-community-day-2026',
-    slidesHref: PLACEHOLDER_HREF,
     talkId: 'codebase-to-community',
-    videoHref: PLACEHOLDER_HREF,
   },
   {
     date: '2026-10-22',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Newcastle, UK',
       name: 'Converge',
     },
@@ -145,14 +136,12 @@ export const appearances: Appearance[] = [
       alt: "Daniel Yuschick speaking on stage at Zeroheight's Converge conference in October 2026. He's on stage beneath a large screen that shows a slide that reads \"It's easier to build it ourselves.\"",
       src: convergeStage,
     },
-    slidesHref: PLACEHOLDER_HREF,
     talkId: 'codebase-to-community',
     videoHref: 'https://youtu.be/yzUrVxONOGs',
   },
   {
     date: '2026-10-07',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Amsterdam, NL',
       name: 'Frontmania',
     },
@@ -163,7 +152,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-10-07',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Amsterdam, NL',
       name: 'Frontmania',
     },
@@ -173,7 +161,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2026-09-17',
-    event: { href: PLACEHOLDER_HREF, location: 'Oslo, NO', name: 'NDC Oslo' },
+    event: { location: 'Oslo, NO', name: 'NDC Oslo' },
     format: 'Talk',
     id: 'ndc-oslo-2026',
     talkId: 'the-shopping-dead',
@@ -182,7 +170,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-06-08',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -194,7 +181,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-06-03',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Copenhagen, DK',
       name: 'NDC Copenhagen',
     },
@@ -205,7 +191,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2026-02-25',
-    event: { href: PLACEHOLDER_HREF, location: 'Virtual', name: 'axe-con' },
+    event: { location: 'Virtual', name: 'axe-con' },
     format: 'Talk',
     id: 'axe-con-2026',
     talkId: 'raiders-of-the-lost-colors',
@@ -213,7 +199,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-23',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -224,7 +209,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-11',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -235,7 +219,6 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-05',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -246,7 +229,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-12-17',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -258,7 +240,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-10-11',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Chișinău, MD',
       name: 'Moldova DevCon',
     },
@@ -270,7 +251,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-09-12',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Copenhagen, DK',
       name: 'NDC Copenhagen',
     },
@@ -282,7 +262,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-08-27',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -292,7 +271,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2025-06-03',
-    event: { href: PLACEHOLDER_HREF, location: 'Berlin, DE', name: 'Webinale' },
+    event: { location: 'Berlin, DE', name: 'Webinale' },
     format: 'Talk',
     id: 'webinale-2025',
     talkId: 'approach-with-care',
@@ -300,7 +279,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-05-29',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Virtual',
       name: 'Into Design Systems',
     },
@@ -311,7 +289,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-05-28',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -322,7 +299,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-05-27',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -332,7 +308,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2025-05-21',
-    event: { href: PLACEHOLDER_HREF, location: 'Oslo, NO', name: 'NDC Oslo' },
+    event: { location: 'Oslo, NO', name: 'NDC Oslo' },
     format: 'Talk',
     id: 'ndc-oslo-2025',
     talkId: 'building-better-components',
@@ -341,7 +317,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-03-11',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -351,7 +326,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2025-02-27',
-    event: { href: PLACEHOLDER_HREF, location: 'Virtual', name: 'axe-con' },
+    event: { location: 'Virtual', name: 'axe-con' },
     format: 'Talk',
     id: 'axe-con-2025',
     talkId: 'the-shopping-dead',
@@ -359,7 +334,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-02-24',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -370,7 +344,6 @@ export const appearances: Appearance[] = [
   {
     date: '2025-02-06',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -381,7 +354,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-12-18',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -392,7 +364,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-12-05',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Posti TechCon',
     },
@@ -403,7 +374,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-11-15',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Vilnius, LT',
       name: 'Build Stuff',
     },
@@ -415,7 +385,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-11-02',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Chișinău, MD',
       name: 'Moldova DevCon',
     },
@@ -427,7 +396,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-10-24',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Stockholm, SE',
       name: 'STHLM Xperience',
     },
@@ -437,7 +405,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2024-10-03',
-    event: { href: PLACEHOLDER_HREF, location: 'Remote', name: 'RenderCon' },
+    event: { location: 'Remote', name: 'RenderCon' },
     format: 'Talk',
     id: 'rendercon-2024',
     talkId: 'building-better-components',
@@ -445,7 +413,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-10-02',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Netlight',
     },
@@ -456,7 +423,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-07-11',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Tallinn, EE',
       name: 'TallinnJS',
     },
@@ -467,7 +433,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-05-29',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -477,7 +442,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2024-05-07',
-    event: { href: PLACEHOLDER_HREF, location: 'Mainz, DE', name: 'enterJS' },
+    event: { location: 'Mainz, DE', name: 'enterJS' },
     format: 'Talk',
     id: 'enterjs-2024',
     talkId: 'keys-to-an-accessibility-mindset',
@@ -485,7 +450,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-04-04',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -496,7 +460,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-03-22',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Pontiac, MI, US',
       name: 'Michigan Technology Conference',
     },
@@ -507,7 +470,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-03-21',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Pontiac, MI, US',
       name: 'Michigan Technology Conference',
     },
@@ -518,7 +480,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-02-29',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -529,7 +490,6 @@ export const appearances: Appearance[] = [
   {
     date: '2024-02-28',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -540,7 +500,6 @@ export const appearances: Appearance[] = [
   {
     date: '2023-09-29',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Remote',
       name: 'RenderCon Nairobi',
     },
@@ -551,7 +510,6 @@ export const appearances: Appearance[] = [
   {
     date: '2023-09-13',
     event: {
-      href: PLACEHOLDER_HREF,
       location: 'Berlin, DE',
       name: 'StackConf Berlin',
     },
