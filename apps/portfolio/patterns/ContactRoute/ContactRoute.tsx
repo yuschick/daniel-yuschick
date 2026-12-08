@@ -31,35 +31,37 @@ export const ContactRoute = function ContactRoute({
         <Typography size="m">{description}</Typography>
       </Card.Content>
       <Card.Actions>
-        <div className="cluster">
-          <Anchor
-            as={Link}
-            href={primary.href}
-            iconTrailing={linkIcon({
-              href: primary.href,
-              icon: ArrowRightIcon,
-            })}
-            intent="brand"
-            size="s"
-            variant="filled"
-          >
-            {primary.label}
-          </Anchor>
-          {secondary && (
+        <div className={styles.actions}>
+          <div className={cx('cluster', styles['action-list'])}>
             <Anchor
               as={Link}
-              href={secondary.href}
+              href={primary.href}
               iconTrailing={linkIcon({
-                href: secondary.href,
+                href: primary.href,
                 icon: ArrowRightIcon,
               })}
-              intent="strong"
+              intent="brand"
               size="s"
-              variant="outlined"
+              variant="filled"
             >
-              {secondary.label}
+              {primary.label}
             </Anchor>
-          )}
+            {secondary && (
+              <Anchor
+                as={Link}
+                href={secondary.href}
+                iconTrailing={linkIcon({
+                  href: secondary.href,
+                  icon: ArrowRightIcon,
+                })}
+                intent="strong"
+                size="s"
+                variant="outlined"
+              >
+                {secondary.label}
+              </Anchor>
+            )}
+          </div>
         </div>
       </Card.Actions>
     </Card>

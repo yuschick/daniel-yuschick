@@ -2,4 +2,22 @@
   .title {
     --stack-space: var(--dy-space-s);
   }
+
+  /* The container the actions answer to: a list can't query itself */
+  .actions {
+    container-type: inline-size;
+  }
+
+  /*
+   * Below about 20rem, where Figma's 276px card stacks them, each action
+   * spans the card's full width.
+   */
+
+  .action-list {
+    @container (width < 20rem) {
+      --cluster-align: stretch;
+
+      flex-direction: column;
+    }
+  }
 }

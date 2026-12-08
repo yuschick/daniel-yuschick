@@ -10,7 +10,7 @@
   .accent {
     align-self: stretch;
     border-inline-start: var(--dy-border-width-strong) solid
-      var(--dy-color-border-primary);
+      var(--dy-color-border-attention);
   }
 
   .copy {

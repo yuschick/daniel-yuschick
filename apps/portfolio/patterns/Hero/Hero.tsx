@@ -23,14 +23,15 @@ export const Hero = function Hero({ hero }: HeroProps) {
 
   return (
     <div className={cx('full-bleed', styles.hero)}>
-      {/* The mark comes first, so the brand panel covers its fourth slash */}
+      {/* The mark comes first, so the brand panel, later in the DOM, covers its fourth slash */}
       <div aria-hidden="true" className={styles.mark}>
         <BrandMark />
       </div>
-      <div aria-hidden="true" className={styles.decoration}>
-        <span className={styles.panel} />
-      </div>
       <div className={styles.frame}>
+        {/* Inside the frame, so the panel's container query reaches it; its containing block is still the band */}
+        <div aria-hidden="true" className={styles.decoration}>
+          <span className={styles.panel} />
+        </div>
         <div className={styles.content}>
           <div className={cx('stack', styles.copy)}>
             <Typography
