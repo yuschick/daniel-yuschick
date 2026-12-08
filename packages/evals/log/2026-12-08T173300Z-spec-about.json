@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-08T17:33:00.885Z",
+  "source": {
+    "kind": "manual",
+    "branch": "spec/about",
+    "commit": "54981cb1b200e79046c5a45b85a9009cf41313f4",
+    "isDirty": false
+  },
+  "ruleset": {
+    "hash": "767816594e4bf396",
+    "tools": {
+      "eslint": "10.12.0",
+      "stylelint": "17.16.0"
+    }
+  },
+  "targets": [
+    {
+      "medium": "design",
+      "file": {
+        "key": "HiDiGLs2OsVWyqnCo7aEjF",
+        "name": "Yuschick"
+      },
+      "roots": [
+        {
+          "id": "358:16865",
+          "name": "About"
+        },
+        {
+          "id": "526:24643",
+          "name": "About — Mobile"
+        }
+      ],
+      "capturedAt": "2026-12-08T17:32:48.487Z",
+      "nodes": 13,
+      "conformance": {
+        "rate": 0.6666666666666666,
+        "passed": 2,
+        "applicable": 3,
+        "violations": 1,
+        "checks": [
+          {
+            "id": "design:color",
+            "title": "Color variables or styles",
+            "applies": true,
+            "total": 3,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:spacing",
+            "title": "Spacing variables",
+            "applies": true,
+            "total": 23,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:radius",
+            "title": "Radius variables",
+            "applies": false,
+            "total": 0,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:type",
+            "title": "Text styles",
+            "applies": false,
+            "total": 0,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:effects",
+            "title": "Effect styles",
+            "applies": true,
+            "total": 1,
+            "violations": 1,
+            "rules": {
+              "effect": 1
+            },
+            "files": {
+              "526:24644": 1
+            }
+          }
+        ]
+      },
+      "escapeHatches": {
+        "total": 5,
+        "annotated": 0,
+        "byKind": {
+          "detached": 0,
+          "override": 5
+        },
+        "byComponent": {
+          "Logo Initials": 1,
+          "Stack": 4
+        },
+        "items": [
+          {
+            "id": "358:17324",
+            "kind": "override",
+            "component": "Logo Initials",
+            "fields": [
+              "fills",
+              "layoutGrids",
+              "opacity"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "358:16867",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems",
+              "primaryAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "358:16869",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "boundVariables",
+              "counterAxisAlignItems",
+              "itemSpacing",
+              "primaryAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "358:16875",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "boundVariables",
+              "counterAxisAlignItems",
+              "itemSpacing",
+              "primaryAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "526:24658",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "boundVariables",
+              "counterAxisAlignItems",
+              "itemSpacing"
+            ],
+            "isAnnotated": false
+          }
+        ]
+      },
+      "adoption": {
+        "rate": 1,
+        "system": 85,
+        "raw": 0,
+        "byComponent": {
+          "Logo Initials": 2,
+          "Stack": 4,
+          "Logo": 2,
+          "Popover": 1,
+          "Typography": 2,
+          "Anchor": 6
+        },
+        "rawByElement": {}
+      },
+      "name": "About"
+    }
+  ],
+  "build": null,
+  "eval": null
+}
