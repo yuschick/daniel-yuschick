@@ -1,0 +1,15 @@
+export interface CaseStudy {
+  /** The case study's page. */
+  href: string;
+  /** The organisation, which is the card's heading. */
+  organisation: string;
+  /** The measurable results, as one line. */
+  outcomes: string;
+  /** Daniel's role there. */
+  role: string;
+  summary: string;
+}
+
+export interface CaseStudyCardProps {
+  caseStudy: CaseStudy;
+}
