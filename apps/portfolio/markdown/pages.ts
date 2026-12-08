@@ -1,0 +1,55 @@
+import { renderHome } from './home';
+
+export interface MarkdownPage {
+  /** The HTML page's path, which the twin's canonical link points to. */
+  path: string;
+  /** Renders the twin from the page's content (home-sections D1). */
+  render: () => string;
+  /** The page's title, for `/llms.txt`. */
+  title: string;
+}
+
+/**
+ * Every page's Markdown twin, keyed by slug: the HTML path without its
+ * leading slash, `index` for `/` (home-sections D9). Adding a page adds one
+ * entry here.
+ */
+export const markdownPages = {
+  index: { path: '/', render: renderHome, title: 'Home' },
+} satisfies Record<string, MarkdownPage>;
+
+export interface MarkdownPageEntry extends MarkdownPage {
+  /** The twin's path: `/{slug}.md`. */
+  markdownPath: string;
+  /** The route's catch-all segments: the slug split on `/`. */
+  segments: string[];
+  slug: string;
+}
+
+/** The registry as a list, in its order. */
+export const markdownPageEntries: MarkdownPageEntry[] = Object.entries(
+  markdownPages,
+).map(([slug, page]) => ({
+  ...page,
+  markdownPath: `/${slug}.md`,
+  segments: slug.split('/'),
+  slug,
+}));
+
+export interface GetMarkdownPageOptions {
+  /** The route's catch-all segments, such as `['work', 'posti']`. */
+  segments: string[];
+}
+
+/**
+ * Finds the page whose slug is the segments joined by `/`.
+ *
+ * @returns The page, or `undefined` when there's none.
+ */
+export function getMarkdownPage({
+  segments,
+}: GetMarkdownPageOptions): MarkdownPageEntry | undefined {
+  const slug = segments.join('/');
+
+  return markdownPageEntries.find((entry) => entry.slug === slug);
+}
