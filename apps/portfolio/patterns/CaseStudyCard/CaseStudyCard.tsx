@@ -1,5 +1,5 @@
 import { labels } from '@portfolio-content/home';
-import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
 import { ArrowRightIcon } from '@dy/icons/react';
@@ -11,7 +11,7 @@ import type { CaseStudyCardProps } from './CaseStudyCard.types';
 /**
  * A system Daniel led: the organisation and his role, a summary, the outcomes
  * and a link to the case study (home-sections, CaseStudyCard). The link's
- * purpose comes from its list item, which holds the organisation (D5).
+ * text repeats on the page, so its accessible name adds the organisation (D5).
  */
 export const CaseStudyCard = function CaseStudyCard({
   caseStudy: { href, organisation, outcomes, role, summary },
@@ -39,6 +39,10 @@ export const CaseStudyCard = function CaseStudyCard({
       <Card.Actions>
         <Anchor
           as={Link}
+          aria-label={linkName({
+            context: organisation,
+            label: labels.readCaseStudy,
+          })}
           href={href}
           iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
           intent="brand"

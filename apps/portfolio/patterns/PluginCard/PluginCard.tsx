@@ -1,5 +1,5 @@
 import { labels } from '@portfolio-content/home';
-import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import Image from 'next/image';
 
 import { ArrowRightIcon } from '@dy/icons/react';
@@ -47,6 +47,7 @@ export const PluginCard = function PluginCard({
       <Card.Actions>
         <Anchor
           as={Link}
+          aria-label={linkName({ context: name, label: labels.viewOnGitHub })}
           href={href}
           iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
           intent="brand"

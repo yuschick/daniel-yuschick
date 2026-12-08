@@ -1,5 +1,5 @@
 import { labels } from '@portfolio-content/home';
-import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
@@ -45,6 +45,7 @@ export const ArticleCard = function ArticleCard({
         <div className={cx('stack', styles.links)}>
           <Anchor
             as={Link}
+            aria-label={linkName({ context: title, label: labels.readArticle })}
             href={href}
             iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
             intent="brand"

@@ -1,5 +1,5 @@
 import { labels } from '@portfolio-content/home';
-import { Link } from '@portfolio-patterns/Link';
+import { Link, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
@@ -20,6 +20,8 @@ import type { EventRowProps } from './EventRow.types';
 export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
   const { date, event, slidesHref, videoHref } = appearance;
   const hasLinks = Boolean(slidesHref) || Boolean(videoHref);
+  // The same talk is given at several events, so the event makes the name unique
+  const context = `${talk.title}, ${event.name}`;
 
   return (
     <li className={styles['event-row']}>
@@ -43,6 +45,7 @@ export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
             {slidesHref && (
               <Anchor
                 as={Link}
+                aria-label={linkName({ context, label: labels.slides })}
                 href={slidesHref}
                 intent="brand"
                 variant="inline"
@@ -53,6 +56,7 @@ export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
             {videoHref && (
               <Anchor
                 as={Link}
+                aria-label={linkName({ context, label: labels.video })}
                 href={videoHref}
                 intent="brand"
                 variant="inline"
