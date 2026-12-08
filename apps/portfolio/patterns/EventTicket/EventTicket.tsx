@@ -22,6 +22,7 @@ export const EventTicket = function EventTicket({
   talk,
 }: EventTicketProps) {
   const { date, event, format, ticketsHref } = appearance;
+  const hasLinks = Boolean(ticketsHref) || Boolean(event.href);
 
   return (
     <div className={styles['event-ticket']}>
@@ -60,40 +61,42 @@ export const EventTicket = function EventTicket({
           </Heading>
           {talk.summary && <Typography size="m">{talk.summary}</Typography>}
         </div>
-        <div className={cx('stack', styles.cell, styles.actions)}>
-          {ticketsHref && (
-            <Anchor
-              as={Link}
-              href={ticketsHref}
-              iconTrailing={linkIcon({
-                href: ticketsHref,
-                icon: ArrowRightIcon,
-              })}
-              intent="brand"
-              size="m"
-              variant="outlined"
-            >
-              {labels.getTickets}
-            </Anchor>
-          )}
-          {event.href && (
-            // The stack stretches this wrapper, so the inline link keeps its text's width
-            <div className={styles['event-site']}>
+        {hasLinks && (
+          <div className={cx('stack', styles.cell, styles.actions)}>
+            {ticketsHref && (
               <Anchor
                 as={Link}
-                href={event.href}
+                href={ticketsHref}
                 iconTrailing={linkIcon({
-                  href: event.href,
+                  href: ticketsHref,
                   icon: ArrowRightIcon,
                 })}
-                intent="subtle"
-                variant="inline"
+                intent="brand"
+                size="m"
+                variant="outlined"
               >
-                {labels.eventSite}
+                {labels.getTickets}
               </Anchor>
-            </div>
-          )}
-        </div>
+            )}
+            {event.href && (
+              // The stack stretches this wrapper, so the inline link keeps its text's width
+              <div className={styles['event-site']}>
+                <Anchor
+                  as={Link}
+                  href={event.href}
+                  iconTrailing={linkIcon({
+                    href: event.href,
+                    icon: ArrowRightIcon,
+                  })}
+                  intent="subtle"
+                  variant="inline"
+                >
+                  {labels.eventSite}
+                </Anchor>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

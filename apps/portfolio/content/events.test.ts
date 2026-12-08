@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { appearances, getRecent, getUpcoming, talks, withTalk } from './events';
+import {
+  appearances,
+  getRecent,
+  getUpcoming,
+  PLACEHOLDER_HREF,
+  talks,
+  withTalk,
+} from './events';
 
 describe('getUpcoming', () => {
   it('returns the earliest appearance after today', () => {
@@ -43,7 +50,7 @@ describe('getRecent', () => {
 
   it('returns fewer than count when the history is shorter', () => {
     expect(
-      getRecent({ count: 10, now: new Date('2026-11-13T00:00:00Z') }),
+      getRecent({ count: 10, now: new Date('2023-09-30T00:00:00Z') }),
     ).toHaveLength(2);
   });
 });
@@ -62,6 +69,22 @@ describe('the events', () => {
         talk: talks[appearance.talkId],
       });
     }
+  });
+
+  it('leaves out a link that does not exist instead of a placeholder', () => {
+    for (const { event, slidesHref, ticketsHref, videoHref } of appearances) {
+      expect([event.href, slidesHref, ticketsHref, videoHref]).not.toContain(
+        PLACEHOLDER_HREF,
+      );
+    }
+  });
+
+  it('lists the appearances newest first', () => {
+    const dates = appearances.map((appearance) => appearance.date);
+
+    expect(dates).toEqual(
+      [...dates].sort((first, second) => second.localeCompare(first)),
+    );
   });
 
   it('gives every appearance a unique id', () => {
