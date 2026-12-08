@@ -7,8 +7,15 @@
     --cluster-justify: space-between;
   }
 
-  /* Figma's 12px between "Read article" and "Read on {publication}" */
+  /*
+   * Figma's 12px between "Read article" and "Read on {publication}". The
+   * links are inline, so each keeps its text's width rather than the stack's
+   * default stretch.
+   */
+
   .links {
     --stack-space: var(--dy-space-s);
+
+    align-items: start;
   }
 }

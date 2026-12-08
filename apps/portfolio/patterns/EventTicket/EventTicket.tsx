@@ -77,18 +77,21 @@ export const EventTicket = function EventTicket({
             </Anchor>
           )}
           {event.href && (
-            <Anchor
-              as={Link}
-              href={event.href}
-              iconTrailing={linkIcon({
-                href: event.href,
-                icon: ArrowRightIcon,
-              })}
-              intent="subtle"
-              variant="inline"
-            >
-              {labels.eventSite}
-            </Anchor>
+            // The stack stretches this wrapper, so the inline link keeps its text's width
+            <div>
+              <Anchor
+                as={Link}
+                href={event.href}
+                iconTrailing={linkIcon({
+                  href: event.href,
+                  icon: ArrowRightIcon,
+                })}
+                intent="subtle"
+                variant="inline"
+              >
+                {labels.eventSite}
+              </Anchor>
+            </div>
           )}
         </div>
       </div>
