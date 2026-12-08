@@ -12,3 +12,6 @@ packages/icons/src/react/icons
 **/dist
 **/storybook-static
 **/out
+
+# Conformance records, written by @dy/evals
+packages/evals/log
