@@ -23,7 +23,7 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 ## The rules behind every step
 
 - **Verify, then push, in that order, on the same commit.** A hook allows only the two commands the prepare script printed, for the exact commit it verified.
-- **Never edit the work here.** If verification fails, report it; fixing belongs to the skill that made the branch.
+- **Never edit the work here.** If verification fails, report it; fixing belongs to the skill that made the branch. The one change `/pr` makes is its script's: a commit holding the branch's conformance record, under `<paths.evalsLog>`, made before verifying, so what's verified is what's pushed.
 - **Approving and merging are human decisions.** `settings.json` denies them to every agent.
 
 ## Input
@@ -36,7 +36,7 @@ None. Run it on the branch to open, from the repo root, with nothing uncommitted
 node .claude/skills/pr/scripts/prepare-pr.js --footer "<the PR attribution line your harness specifies>"
 ```
 
-It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was written for this branch at this commit. Then it verifies the branch by the handing-off skill's own standard, not by anything the handoff says:
+It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was written for this branch's work: its newest commit below any conformance record an earlier run committed. Then it logs the branch's conformance (below), and verifies the branch by the handing-off skill's own standard, not by anything the handoff says:
 
 | Skill          | `/pr` checks                                                           |
 | :------------- | :--------------------------------------------------------------------- |
@@ -47,6 +47,14 @@ It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was wr
 | `/retro`       | `<commands.verify>`                                                    |
 | `/tidy`        | Only spec Markdown changed, each changed spec is ready, and formatting |
 | No handoff     | `<commands.verify>`, on a title and body drafted from the commits      |
+
+It prints one log line before the checks:
+
+- **`LOGGED: <file>`**: it scored every workspace with `<commands.score>` and committed the record, replacing any record an earlier run added to this branch, so a merged PR adds exactly one. On an `implement/*` branch the record also holds the build: every gate run with the component's score (the first run is the first draft) and every review round with the rows it flagged.
+- **`LOGGED: kept the record in <commit>`**: the branch hasn't moved since a record was committed.
+- **`WARN:`**: scoring failed, so the PR has no record. Measuring never blocks a PR: carry on, and mention the warning when you report the URL.
+
+Then:
 
 - **`READY`**: go to step 2.
 - **`ERROR`**: report each error and stop. A moved branch means the skill's last step must run again.
@@ -62,4 +70,5 @@ Report the PR URL and stop. Next: a human review and merge.
 
 - On an `implement/*` branch in a session where `/implement` ran, its hooks also judge these commands. They expect `prepare-pr.js`, so it runs without a prompt.
 - The guard judges shell commands that push or open a PR. It can't see a push made outside this session.
+- A record commit touches only `<paths.evalsLog>`, so the gates, the scope check and `/tidy`'s spec-only check leave it out. Squash-merging keeps one record per PR.
 - The rendered body is the handoff's prose. `/pr` proves the branch is ready, not that its description is accurate; the human review does that.

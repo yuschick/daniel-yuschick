@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { summarizeBuild } from '../../_shared/scripts/build-evals.js';
 import { readSpecErrors } from '../../_shared/scripts/check-spec.js';
 import {
   checkHandoffShape,
@@ -11,6 +12,7 @@ import { project } from '../../_shared/scripts/project.js';
 import { readSpecEditErrors } from '../../_shared/scripts/spec-edits.js';
 import {
   componentPaths,
+  git,
   hasPassingReview,
   readReviewState,
   treeHash,
@@ -246,4 +248,141 @@ export function decideGuard({ command, ready, branch, head }) {
         reason:
           'Run exactly the commands prepare-pr.js printed, one at a time.',
       };
+}
+
+/**
+ * A commit that only adds or removes conformance records: the one change /pr
+ * makes to a branch. A merge never counts, so one can't hide other work.
+ *
+ * @param {{ files: string[], parents: number }} commit
+ * @returns {boolean}
+ */
+export function isLogOnlyCommit({ files, parents }) {
+  return (
+    parents === 1 &&
+    files.length > 0 &&
+    files.every((file) => file.startsWith(`${project.paths.evalsLog}/`))
+  );
+}
+
+/**
+ * The newest commit that's the branch's own work, and the log-only commits
+ * /pr added above it, newest first. The handoff and the record describe the
+ * work; the log commits only describe it.
+ *
+ * @param {{ runGit?: typeof git }} [options]
+ * @returns {{ work: string, logCommits: string[] }}
+ */
+export function findWorkCommit({ runGit = git } = {}) {
+  const logCommits = [];
+  let commit = runGit(['rev-parse', 'HEAD']).output;
+  for (;;) {
+    const files = runGit([
+      'diff-tree',
+      '--no-commit-id',
+      '--name-only',
+      '-r',
+      '--root',
+      commit,
+    ]).output;
+    const parents =
+      runGit(['rev-list', '--parents', '-n', '1', commit]).output.split(' ')
+        .length - 1;
+    if (
+      !isLogOnlyCommit({ files: files.split('\n').filter(Boolean), parents })
+    ) {
+      return { work: commit, logCommits };
+    }
+    logCommits.push(commit);
+    commit = runGit(['rev-parse', `${commit}^`]).output;
+  }
+}
+
+/**
+ * @param {string} file
+ * @returns {string | null} The record's source kind, or null if unreadable
+ */
+function readRecordKind(file) {
+  try {
+    return JSON.parse(readFileSync(resolve(file), 'utf8')).source.kind;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Scores the branch and commits its record, replacing any record an earlier
+ * /pr added to this branch, so a merged PR adds exactly one. Records made by
+ * hand or by an eval run stay. Measuring never
+ * blocks a PR: if scoring fails, nothing is committed and a warning says why.
+ *
+ * @param {{ branch: string, base: string, skill: string | null, run?: typeof runShell, runGit?: typeof git, readKind?: typeof readRecordKind }} options
+ * @returns {{ file: string | null, removed: string[], warning: string | null }}
+ */
+export function logConformance({
+  branch,
+  base,
+  skill,
+  run = runShell,
+  runGit = git,
+  readKind = readRecordKind,
+}) {
+  let buildFlag = '';
+  if (skill === 'implement') {
+    const component = branch.slice(branch.indexOf('/') + 1);
+    const buildPath = `${handoffDirectory(branch)}/build.json`;
+    mkdirSync(resolve(handoffDirectory(branch)), { recursive: true });
+    writeFileSync(
+      resolve(buildPath),
+      JSON.stringify(
+        summarizeBuild({
+          skill,
+          component,
+          cache: componentPaths(component).cache,
+        }),
+        null,
+        2,
+      ),
+    );
+    buildFlag = ` --build-file ${buildPath}`;
+  }
+
+  const { status, output } = run(
+    `${project.commands.score} --log --source pr --branch ${shellQuote(branch)}${buildFlag}`,
+  );
+  const file = /^LOGGED: (\S+)$/m.exec(output)?.[1] ?? null;
+  if (status !== 0 || file === null) {
+    return {
+      file: null,
+      removed: [],
+      warning: `Scoring failed, so this PR adds no conformance record:\n${output.trim().split('\n').slice(-10).join('\n')}`,
+    };
+  }
+
+  const removed = runGit([
+    'diff',
+    '--name-only',
+    '--diff-filter=A',
+    `origin/${base}...HEAD`,
+    '--',
+    project.paths.evalsLog,
+  ])
+    .output.split('\n')
+    .filter(
+      (earlier) => earlier && earlier !== file && readKind(earlier) === 'pr',
+    );
+  if (removed.length > 0) runGit(['rm', '--quiet', '--', ...removed]);
+  runGit(['add', '--', file]);
+  const committed = runGit([
+    'commit',
+    '--quiet',
+    '-m',
+    `chore(evals): log conformance for ${branch}`,
+    '--',
+    file,
+    ...removed,
+  ]);
+  return committed.ok
+    ? { file, removed, warning: null }
+    : { file: null, removed: [], warning: `Couldn't commit ${file}.` };
 }

@@ -19,6 +19,9 @@ import {
   buildCommands,
   checkHandoff,
   decideGuard,
+  findWorkCommit,
+  isLogOnlyCommit,
+  logConformance,
   readyPath,
   renderBody,
   shellQuote,
@@ -357,5 +360,126 @@ describe('the guard, as Claude Code runs it', () => {
       JSON.parse(stdout).hookSpecificOutput.permissionDecision,
       'deny',
     );
+  });
+});
+
+const LOG = project.paths.evalsLog;
+
+/**
+ * A fake git over a list of commits, newest first, each with its files.
+ *
+ * @param {{ sha: string, files: string[], parents?: number }[]} commits
+ */
+function fakeGit(commits) {
+  const calls = [];
+  const runGit = (args) => {
+    calls.push(args);
+    const [command] = args;
+    const sha = args.at(-1);
+    const index = commits.findIndex((commit) => commit.sha === sha);
+    if (command === 'rev-parse' && sha === 'HEAD') {
+      return { ok: true, output: commits[0].sha };
+    }
+    if (command === 'rev-parse') {
+      return {
+        ok: true,
+        output:
+          commits[commits.findIndex((commit) => `${commit.sha}^` === sha) + 1]
+            .sha,
+      };
+    }
+    if (command === 'diff-tree') {
+      return { ok: true, output: commits[index].files.join('\n') };
+    }
+    if (command === 'rev-list') {
+      const parents = commits[index].parents ?? 1;
+      return { ok: true, output: [sha, ...Array(parents).fill('p')].join(' ') };
+    }
+    return { ok: true, output: '' };
+  };
+  return { runGit, calls };
+}
+
+describe('the conformance record', () => {
+  it('is a commit that touches only the log, and never a merge', () => {
+    assert.ok(isLogOnlyCommit({ files: [`${LOG}/a.json`], parents: 1 }));
+    assert.ok(
+      !isLogOnlyCommit({ files: [`${LOG}/a.json`, 'README.md'], parents: 1 }),
+    );
+    assert.ok(!isLogOnlyCommit({ files: [`${LOG}/a.json`], parents: 2 }));
+    assert.ok(!isLogOnlyCommit({ files: [], parents: 1 }));
+  });
+
+  it('finds the work below the records /pr committed', () => {
+    const { runGit } = fakeGit([
+      { sha: 'c3', files: [`${LOG}/b.json`] },
+      { sha: 'c2', files: [`${LOG}/a.json`] },
+      { sha: 'c1', files: ['apps/portfolio/page.tsx'] },
+    ]);
+    assert.deepEqual(findWorkCommit({ runGit }), {
+      work: 'c1',
+      logCommits: ['c3', 'c2'],
+    });
+    assert.deepEqual(
+      findWorkCommit({
+        runGit: fakeGit([{ sha: 'c1', files: ['a.ts'] }]).runGit,
+      }),
+      { work: 'c1', logCommits: [] },
+    );
+  });
+
+  it('commits one record, replacing only the branch’s earlier /pr records', () => {
+    const { calls } = fakeGit([]);
+    let scored = '';
+    const runGit = (args) => {
+      calls.push(args);
+      return args[0] === 'diff'
+        ? {
+            ok: true,
+            output: `${LOG}/old.json\n${LOG}/baseline.json\n${LOG}/new.json`,
+          }
+        : { ok: true, output: '' };
+    };
+    const logged = logConformance({
+      branch: 'feat/thing',
+      base: 'main',
+      skill: null,
+      run: (command) => {
+        scored = command;
+        return { status: 0, output: `report\nLOGGED: ${LOG}/new.json\n` };
+      },
+      runGit,
+      readKind: (file) => (file.endsWith('baseline.json') ? 'manual' : 'pr'),
+    });
+
+    assert.match(scored, / --log --source pr --branch 'feat\/thing'$/);
+    assert.deepEqual(logged, {
+      file: `${LOG}/new.json`,
+      removed: [`${LOG}/old.json`],
+      warning: null,
+    });
+    assert.deepEqual(
+      calls.map((args) => args[0]),
+      ['diff', 'rm', 'add', 'commit'],
+    );
+    assert.deepEqual(calls.at(-1)?.slice(-3), [
+      '--',
+      `${LOG}/new.json`,
+      `${LOG}/old.json`,
+    ]);
+  });
+
+  it('warns and commits nothing when scoring fails', () => {
+    const { runGit, calls } = fakeGit([]);
+    const logged = logConformance({
+      branch: 'feat/thing',
+      base: 'main',
+      skill: null,
+      run: () => ({ status: 1, output: 'dy-score: boom' }),
+      runGit,
+    });
+    assert.equal(logged.file, null);
+    assert.match(logged.warning ?? '', /boom/);
+    assert.deepEqual(calls, []);
   });
 });
