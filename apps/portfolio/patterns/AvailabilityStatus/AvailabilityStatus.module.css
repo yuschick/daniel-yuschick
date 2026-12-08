@@ -1,0 +1,60 @@
+@layer dy.react {
+  .availability-status {
+    --cluster-align: center;
+    --cluster-space: var(--dy-space-xs);
+  }
+
+  .dot {
+    --availability-status-color-dot: var(--dy-color-surface-positive-strong);
+
+    background-color: var(--availability-status-color-dot);
+    block-size: var(--dy-space-xs);
+    border-radius: var(--dy-border-radius-circle);
+    flex-shrink: 0;
+    inline-size: var(--dy-space-xs);
+    position: relative;
+
+    /*
+     * The ring: an outline growing from the dot's edge. Scaling the 0.5rem
+     * dot by 2.25 puts it 5px out without a raw offset (CSS-07). With reduced
+     * motion it never shows.
+     */
+
+    &::after {
+      border-radius: var(--dy-border-radius-circle);
+      content: '';
+      inset: 0;
+      opacity: 0;
+      outline: var(--dy-border-width-default) solid
+        var(--availability-status-color-dot);
+      position: absolute;
+    }
+
+    /* Three rings on load, ending hidden; 3 × 3 × 550ms is 4.95s, under 5s (A11Y-10) */
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        animation: availability-ring calc(var(--dy-motion-duration-slow) * 3)
+          var(--dy-motion-easing-exit) 3 forwards;
+      }
+    }
+
+    /* Kept visible, so it doesn't vanish (CSS-08) */
+    @media (forced-colors: active) {
+      --availability-status-color-dot: CanvasText;
+
+      forced-color-adjust: none;
+    }
+  }
+
+  @keyframes availability-ring {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+
+    to {
+      opacity: 0;
+      scale: 2.25;
+    }
+  }
+}

@@ -1,11 +1,10 @@
 import { site } from '@portfolio-content/site';
-import { Link } from '@portfolio-patterns/Link';
+import { isOtherSite, Link } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
 import { ArrowUpRightIcon } from '@dy/icons/react';
 import { Anchor, Logo, Typography } from '@dy/react';
 
-import { isOtherSite } from './isOtherSite';
 import styles from './SiteFooter.module.css';
 
 /** The year the site was built, read once when the module loads. */

@@ -1,0 +1,21 @@
+@layer dy.react {
+  /* The bar stays beside the copy at every width */
+  .service {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--dy-space-l);
+  }
+
+  /* A border, not a background, so it stays visible in forced colours */
+  .accent {
+    align-self: stretch;
+    border-inline-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-attention);
+  }
+
+  .copy {
+    --stack-space: var(--dy-space-s);
+
+    flex: 1 1 0;
+  }
+}

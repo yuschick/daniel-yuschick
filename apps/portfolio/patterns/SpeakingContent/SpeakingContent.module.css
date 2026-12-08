@@ -1,0 +1,56 @@
+@layer dy.react {
+  /*
+   * The container the photo responds to. It's as wide as the switcher, so
+   * its query and the switcher's threshold agree on when the two stack.
+   */
+
+  .speaking-content {
+    --stack-space: var(--dy-space-2xl);
+
+    container-type: inline-size;
+  }
+
+  /* The photo beside "Recently" until their container is under 48rem (D4) */
+  .media {
+    --switcher-threshold: 48rem;
+  }
+
+  /*
+   * The photo's frame. Beside "Recently" the switcher stretches it to the
+   * panel's height, with a floor; stacked, the photo sets it at its own ratio.
+   */
+
+  .photo {
+    --speaking-content-photo-size-block-min: 16rem;
+
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: grid;
+    min-block-size: var(--speaking-content-photo-size-block-min);
+    overflow: clip;
+
+    @container (width < 48rem) {
+      --speaking-content-photo-size-block-min: auto;
+    }
+  }
+
+  /*
+   * In flow, covering its frame. Beside "Recently" a zero block size keeps
+   * the photo's own height out of the row's, and the minimum fills the
+   * stretched frame; stacked, it takes its natural height.
+   */
+
+  .image {
+    --speaking-content-image-size-block: 0;
+    --speaking-content-image-size-block-min: 100%;
+
+    block-size: var(--speaking-content-image-size-block);
+    inline-size: 100%;
+    min-block-size: var(--speaking-content-image-size-block-min);
+    object-fit: cover;
+
+    @container (width < 48rem) {
+      --speaking-content-image-size-block: auto;
+      --speaking-content-image-size-block-min: 0;
+    }
+  }
+}

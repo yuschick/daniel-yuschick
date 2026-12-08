@@ -36,17 +36,4 @@
       var(--dy-color-border-primary);
     inline-size: 4rem;
   }
-
-  /*
-   * In the column, the ask's wrapper stretches and its stack stretches the
-   * ask; the link keeps its natural width (D14).
-   */
-
-  .action {
-    &[data-kind='link'] {
-      @container (width < 40rem) {
-        align-self: start;
-      }
-    }
-  }
 }

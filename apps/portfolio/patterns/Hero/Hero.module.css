@@ -1,0 +1,130 @@
+@layer dy.react {
+  /*
+   * The full-bleed band. It's the containing block of its decoration and
+   * paints it below the content without a competing z-index (home-sections,
+   * BrandMark's Placement). It can't be the size container itself: size
+   * containment would stop it being a subgrid, and its content would lose
+   * the page grid's columns.
+   */
+
+  .hero {
+    isolation: isolate;
+    overflow: clip;
+    padding-block: var(--dy-space-layout-section-block);
+    position: relative;
+  }
+
+  /*
+   * The decoration's two wrappers both cover the band, block padding
+   * included. The mark's is an absolute grid child of the band in the
+   * content column, so the mark starts at the column's inline start. The
+   * panel's sits in the frame, so the frame's container query can hide it;
+   * a size container isn't a containing block, so it still covers the band.
+   * The panel's comes later in the DOM, so it paints above the mark.
+   */
+
+  .decoration,
+  .mark {
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+  }
+
+  /* The mark's left edge on the content column's, with no bleed past it */
+  .mark {
+    --brand-mark-inset-inline-start: 0;
+    --brand-mark-translate: 0 -50%;
+
+    grid-column: content;
+    grid-row: auto;
+  }
+
+  /*
+   * The panel's edge is parallel to the mark's slashes at any band height,
+   * so it's skewed by their angle (atan(362.6 / 1102.9), about 18.2deg)
+   * rather than clipped by percentages of both axes. The skew pivots at
+   * mid-height, where the edge sits at Figma's 57.87% of the band. It
+   * overshoots the inline end, which the band clips.
+   */
+
+  .panel {
+    background-color: var(--dy-color-surface-brand);
+    /* Block start, inline end, block end, inline start */
+    inset: 0 -50% 0 57.87%;
+    position: absolute;
+    transform: skewX(-18.2deg);
+
+    @container (width < 48rem) {
+      display: none;
+    }
+  }
+
+  /* The container the row and the brand panel answer to, in the content column */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The copy and the headshot keep Figma's widths (41.25rem and 23.125rem) and
+   * share the rest, so the copy always sits on the page surface, clear of the
+   * panel. Below 48rem, measured from the wide frame, they stack.
+   */
+
+  .content {
+    align-items: center;
+    display: flex;
+    gap: var(--dy-space-l);
+    justify-content: space-between;
+
+    @container (width < 48rem) {
+      flex-direction: column;
+    }
+  }
+
+  .copy {
+    --stack-space: var(--dy-space-l);
+
+    flex: 0 1 41.25rem;
+
+    /* In the column, the copy spans the full width rather than its content's */
+    @container (width < 48rem) {
+      align-self: stretch;
+      flex: none;
+    }
+  }
+
+  /* A border, not a background, so it stays visible in forced colours */
+  .accent {
+    border-block-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-primary);
+    inline-size: 4rem;
+  }
+
+  .actions {
+    --cluster-space: var(--dy-space-m);
+
+    /* In the column, each action spans the full width, as in Figma's 390 frame */
+    @container (width < 48rem) {
+      --cluster-align: stretch;
+
+      flex-direction: column;
+    }
+  }
+
+  .headshot {
+    flex: 0 1 23.125rem;
+    inline-size: 100%;
+    max-inline-size: 23.125rem;
+
+    @container (width < 48rem) {
+      flex: none;
+    }
+  }
+
+  .image {
+    block-size: auto;
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: block;
+    inline-size: 100%;
+  }
+}

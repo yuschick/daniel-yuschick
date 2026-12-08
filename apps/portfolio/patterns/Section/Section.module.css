@@ -1,29 +1,49 @@
 @layer dy.react {
   .section {
     /*
-     * One block rhythm for every section, title space included (home-shell
-     * D13). No one token equals the block start, so it's a calc() of two.
+     * One block rhythm for every section, title space included, the same at
+     * both ends (home-shell D13). No one token equals it, so it's a calc() of
+     * two.
      */
     --section-border-block-start: none;
     --section-color-surface: transparent;
-    --section-space-padding-block-start: calc(
+    --section-space-padding-block: calc(
       var(--dy-space-layout-section-block) + var(--dy-space-2xl)
     );
 
     background-color: var(--section-color-surface);
     border-block-start: var(--section-border-block-start);
-    padding-block: var(--section-space-padding-block-start)
-      var(--dy-space-layout-section-block);
+    padding-block: var(--section-space-padding-block);
 
     /* The fill and the divider reach the viewport edges (D6) */
     &.background-brand {
       --section-color-surface: var(--dy-color-surface-brand);
+
+      /*
+       * It places the BrandMark's decoration and paints it below the content
+       * without a competing z-index (home-sections D11, BrandMark's Placement).
+       */
+      isolation: isolate;
+      overflow: clip;
+      position: relative;
     }
 
     &[data-has-divider='true'] {
       --section-border-block-start: var(--dy-border-width-default) solid
         var(--dy-color-border-subtle);
     }
+  }
+
+  /*
+   * Spans the whole band. `grid-row` stays `auto`, which for an absolute
+   * grid child is the padding edge, so it covers the block padding too.
+   */
+
+  .decoration {
+    grid-column: full;
+    inset: 0;
+    position: absolute;
+    z-index: -1;
   }
 
   .content {

@@ -17,6 +17,54 @@
  * these reverse or reorder their children (A11Y-06).
  */
 @layer dy.base {
+  /*
+   * The compositions' settings don't inherit. A pattern sets them on its own
+   * composition, and a stack or cluster nested inside it falls back to the
+   * default rather than taking its ancestor's value: Section's 2xl stack
+   * would otherwise space every card's content at 2xl. Syntax '*' with no
+   * initial value leaves an unset property invalid, so `var()`'s fallback
+   * applies.
+   */
+  @property --cluster-align {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --cluster-justify {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --cluster-space {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --grid-min {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --grid-space {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --stack-space {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --switcher-space {
+    inherits: false;
+    syntax: '*';
+  }
+
+  @property --switcher-threshold {
+    inherits: false;
+    syntax: '*';
+  }
+
   /* Vertical flow */
   .stack {
     display: flex;

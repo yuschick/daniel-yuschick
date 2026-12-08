@@ -1,0 +1,33 @@
+@layer dy.react {
+  /*
+   * The minimums are raw rem by design: the smallest width one item's content
+   * reads at, measured against Figma's frames (home-shell D4).
+   */
+
+  .list {
+    &.min-item-size-narrow {
+      --grid-min: 16rem;
+    }
+
+    &.min-item-size-medium {
+      --grid-min: 18rem;
+    }
+
+    &.min-item-size-wide {
+      --grid-min: 24rem;
+    }
+
+    &.space-l {
+      --grid-space: var(--dy-space-l);
+    }
+
+    &.space-2xl {
+      --grid-space: var(--dy-space-2xl);
+    }
+
+    /* A grid item, so its Card fills the row's height (D3) */
+    & > li {
+      display: grid;
+    }
+  }
+}

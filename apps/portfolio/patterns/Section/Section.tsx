@@ -1,3 +1,4 @@
+import { BrandMark } from '@portfolio-patterns/BrandMark';
 import { SectionHeader } from '@portfolio-patterns/SectionHeader';
 import { cx } from '@portfolio-utils/cx';
 
@@ -9,7 +10,8 @@ import type { SectionProps } from './Section.types';
  * its own `h2`, with one block rhythm for every section (home-shell D13). It
  * renders its SectionHeader from its own props, so the heading's id and the
  * section's `aria-labelledby` can't drift, and an inverse header on a brand
- * fill (D16).
+ * fill (D16). On a brand fill it renders the BrandMark behind its content
+ * (home-sections D11).
  */
 export const Section = function Section({
   action,
@@ -30,6 +32,11 @@ export const Section = function Section({
       )}
       data-has-divider={hasDivider}
     >
+      {background === 'brand' && (
+        <div aria-hidden="true" className={styles.decoration}>
+          <BrandMark />
+        </div>
+      )}
       <div className={cx('stack', styles.content)}>
         <SectionHeader
           action={action}

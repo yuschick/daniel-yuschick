@@ -1,0 +1,19 @@
+@layer dy.react {
+  .recent-events {
+    --stack-space: var(--dy-space-l);
+
+    background-color: var(--dy-color-surface-sunken);
+    border-radius: var(--dy-border-radius-rounded-container);
+    padding: var(--dy-space-xl);
+  }
+
+  .header {
+    --cluster-justify: space-between;
+  }
+
+  /* A rule between rows, never above the first or below the last */
+  .list > li + li {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+  }
+}
