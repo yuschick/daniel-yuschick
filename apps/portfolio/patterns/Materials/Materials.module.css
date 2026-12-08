@@ -4,8 +4,10 @@
     --stack-space: var(--dy-space-xs);
   }
 
-  /* Figma's "Links (ul)" gap */
+  /* Figma's "Links (ul)": its gap and its block padding */
   .items {
     --stack-space: var(--dy-space-m);
+
+    padding-block: var(--dy-space-m);
   }
 }

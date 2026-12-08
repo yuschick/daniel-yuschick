@@ -119,7 +119,7 @@ The materials for hiring managers, event organisers and editors, beside or below
 - **Element:** `<section aria-labelledby={materials.id}>` (D7), a `stack` with `--stack-space: var(--dy-space-xs)` (Figma's gap), holding:
   1. `Heading as="h2" size="xs" intent="strong" id={materials.id}`.
   2. `Typography size="m" intent="subtle"`, the description (Figma's body/m, `text/subtle`).
-  3. A `<ul role="list">` that's a `stack` with `--stack-space: var(--dy-space-m)` (Figma's "Links (ul)" gap). Each `<li>` holds a `Typography as="span" size="m"` (Figma's body/m, home-shell D1), which holds an `Anchor variant="inline" intent="strong"`, whose inline form takes the Typography's type with `iconLeading={item.icon}` and `as={Link}`, plus `download` when `isDownload`. The icon is decorative: the text names the item (A11Y-08).
+  3. A `<ul role="list">` that's a `stack` with `--stack-space: var(--dy-space-m)` and `padding-block: var(--dy-space-m)` (Figma's "Links (ul)" gap and block padding). Each `<li>` holds a `Typography as="span" size="m"` (Figma's body/m, home-shell D1), which holds an `Anchor variant="inline" intent="strong"`, whose inline form takes the Typography's type with `iconLeading={item.icon}` and `as={Link}`, plus `download` when `isDownload`. The icon is decorative: the text names the item (A11Y-08).
 - **Items (`about.materials`):** `id: 'materials'`, title "Materials", description "For hiring managers, event organizers and editors.", and:
   - "CV (PDF, 64 KB)" → `/daniel-yuschick--design-systems--cv.pdf`, `DownloadIcon`, `isDownload: true` (D13).
   - "Deck (PDF, 5.3 MB)" → `/daniel-yuschick--design-systems--deck.pdf`, `DownloadIcon`, `isDownload: true` (D13).
