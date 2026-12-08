@@ -1,6 +1,67 @@
+import { Link } from '@portfolio-patterns/Link';
+import { cx } from '@portfolio-utils/cx';
+import { formatDate } from '@portfolio-utils/formatDate';
+
+import { Anchor, Typography } from '@dy/react';
+
+import styles from './EventRow.module.css';
 import type { EventRowProps } from './EventRow.types';
 
-// STUB: replaced by the build (home-sections, EventRow).
-export const EventRow = function EventRow({ appearance }: EventRowProps) {
-  return <li>{appearance.event.name}</li>;
+/**
+ * One past appearance in "Recently": the event, its date and place, the
+ * talk's title, and its slides and video. It renders its own `<li>`, so
+ * RecentEvents' list announces the count (home-sections D3). The event's name
+ * is text, not a heading (D4).
+ *
+ * The row becomes a column once its container is too narrow for the event,
+ * the title and the links side by side (D4).
+ */
+export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
+  const { date, event, slidesHref, videoHref } = appearance;
+  const hasLinks = Boolean(slidesHref) || Boolean(videoHref);
+
+  return (
+    <li className={styles['event-row']}>
+      <div className={styles.row}>
+        <div className={cx('stack', styles.event)}>
+          <Typography intent="strong" size="l" weight="strong">
+            {event.name}
+          </Typography>
+          <Typography intent="subtle" size="s">
+            <Typography as="time" dateTime={date} intent="subtle" size="s">
+              {formatDate({ iso: date, style: 'medium' })}
+            </Typography>{' '}
+            · {event.location}
+          </Typography>
+        </div>
+        <div className={styles.title}>
+          <Typography size="l">{talk.title}</Typography>
+        </div>
+        {hasLinks && (
+          <div className={cx('cluster', styles.links)}>
+            {slidesHref && (
+              <Anchor
+                as={Link}
+                href={slidesHref}
+                intent="brand"
+                variant="inline"
+              >
+                Slides
+              </Anchor>
+            )}
+            {videoHref && (
+              <Anchor
+                as={Link}
+                href={videoHref}
+                intent="brand"
+                variant="inline"
+              >
+                Video
+              </Anchor>
+            )}
+          </div>
+        )}
+      </div>
+    </li>
+  );
 };

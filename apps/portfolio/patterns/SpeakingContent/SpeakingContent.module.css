@@ -1,0 +1,44 @@
+@layer dy.react {
+  /*
+   * The container the photo responds to. It's as wide as the switcher, so
+   * its query and the switcher's threshold agree on when the two stack.
+   */
+
+  .speaking-content {
+    --stack-space: var(--dy-space-2xl);
+
+    container-type: inline-size;
+  }
+
+  /* The photo beside "Recently" until their container is under 48rem (D4) */
+  .media {
+    --switcher-threshold: 48rem;
+  }
+
+  /*
+   * The frame the filled photo covers. Beside "Recently" it stretches to the
+   * panel's height; stacked, it takes the photo's own ratio.
+   */
+
+  .photo {
+    --speaking-content-photo-aspect-ratio: auto;
+    --speaking-content-photo-size-block-min: 16rem;
+
+    aspect-ratio: var(--speaking-content-photo-aspect-ratio);
+    border-radius: var(--dy-border-radius-rounded-container);
+    min-block-size: var(--speaking-content-photo-size-block-min);
+    overflow: clip;
+    position: relative;
+
+    @container (width < 48rem) {
+      --speaking-content-photo-aspect-ratio: var(
+        --speaking-content-photo-aspect-ratio-intrinsic
+      );
+      --speaking-content-photo-size-block-min: auto;
+    }
+  }
+
+  .image {
+    object-fit: cover;
+  }
+}

@@ -1,6 +1,91 @@
+import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { cx } from '@portfolio-utils/cx';
+import { formatDate } from '@portfolio-utils/formatDate';
+
+import { ArrowRightIcon } from '@dy/icons/react';
+import { Anchor, Heading, Typography } from '@dy/react';
+
+import styles from './EventTicket.module.css';
 import type { EventTicketProps } from './EventTicket.types';
 
-// STUB: replaced by the build (home-sections, EventTicket).
-export const EventTicket = function EventTicket({ talk }: EventTicketProps) {
-  return <h3>{talk.title}</h3>;
+/**
+ * The next talk, as a ticket: a date stub, the event and talk, and its
+ * links. Its three cells sit in a row, and stack once the ticket's container
+ * is too narrow for them (home-shell D4).
+ *
+ * The stub is one `<time>` holding the day and the month, so the date is
+ * read once (home-sections D7).
+ */
+export const EventTicket = function EventTicket({
+  appearance,
+  talk,
+}: EventTicketProps) {
+  const { date, event, format, ticketsHref } = appearance;
+
+  return (
+    <div className={styles['event-ticket']}>
+      <div className={styles.ticket}>
+        <time className={cx('stack', styles.cell, styles.date)} dateTime={date}>
+          {/* A figure, not a heading: Typography's largest size until a display size exists (Token gaps 2) */}
+          <Typography as="span" size="xl">
+            {formatDate({ iso: date, style: 'day' })}
+          </Typography>
+          <Typography
+            as="span"
+            casing="uppercase"
+            intent="brand"
+            size="m"
+            weight="strong"
+          >
+            {formatDate({ iso: date, style: 'monthYear' })}
+          </Typography>
+        </time>
+        <div className={cx('stack', styles.cell, styles.event)}>
+          <Typography
+            casing="uppercase"
+            intent="subtle"
+            size="s"
+            weight="strong"
+          >
+            {event.name} · {event.location} · {format}
+          </Typography>
+          <Heading as="h3" intent="strong" size="s">
+            {talk.title}
+          </Heading>
+          {talk.summary && <Typography size="m">{talk.summary}</Typography>}
+        </div>
+        <div className={cx('stack', styles.cell, styles.actions)}>
+          {ticketsHref && (
+            <Anchor
+              as={Link}
+              href={ticketsHref}
+              iconTrailing={linkIcon({
+                href: ticketsHref,
+                icon: ArrowRightIcon,
+              })}
+              intent="brand"
+              size="m"
+              variant="outlined"
+            >
+              Get tickets
+            </Anchor>
+          )}
+          {event.href && (
+            <Anchor
+              as={Link}
+              href={event.href}
+              iconTrailing={linkIcon({
+                href: event.href,
+                icon: ArrowRightIcon,
+              })}
+              intent="subtle"
+              variant="inline"
+            >
+              Event site
+            </Anchor>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 };

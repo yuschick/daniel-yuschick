@@ -1,0 +1,58 @@
+@layer dy.react {
+  /* The container the ticket responds to: an element can't answer its own query */
+  .event-ticket {
+    container-type: inline-size;
+  }
+
+  /* Real borders, so the ticket and its cells stay visible in forced colours */
+  .ticket {
+    --event-ticket-border-divider: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    --event-ticket-border-cell-block-start: none;
+    --event-ticket-border-cell-inline-start: var(--event-ticket-border-divider);
+    --event-ticket-flex-direction: row;
+
+    background-color: var(--dy-color-surface-raised);
+    border: var(--event-ticket-border-divider);
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: flex;
+    flex-flow: var(--event-ticket-flex-direction) wrap;
+
+    /* About where the event cell gets too narrow beside the stub and actions */
+    @container (width < 44rem) {
+      --event-ticket-border-cell-block-start: var(
+        --event-ticket-border-divider
+      );
+      --event-ticket-border-cell-inline-start: none;
+      --event-ticket-flex-direction: column;
+    }
+  }
+
+  .cell {
+    padding: var(--dy-space-l);
+
+    & + & {
+      border-block-start: var(--event-ticket-border-cell-block-start);
+      border-inline-start: var(--event-ticket-border-cell-inline-start);
+    }
+  }
+
+  .date {
+    --stack-space: var(--dy-space-2xs);
+
+    flex: none;
+  }
+
+  /* The event takes the row's spare width; the stub and the actions keep theirs */
+  .event {
+    --stack-space: var(--dy-space-xs);
+
+    flex: 1 1 0;
+  }
+
+  .actions {
+    --stack-space: var(--dy-space-s);
+
+    flex: none;
+  }
+}

@@ -1,0 +1,40 @@
+@layer dy.react {
+  /* The container the row responds to (home-shell D4) */
+  .event-row {
+    container-type: inline-size;
+    padding-block: var(--dy-space-m);
+  }
+
+  .row {
+    --event-row-flex-cell: 1 1 0;
+    --event-row-flex-direction: row;
+    --event-row-space: var(--dy-space-l);
+
+    align-items: start;
+    display: flex;
+    flex-flow: var(--event-row-flex-direction) wrap;
+    gap: var(--event-row-space);
+
+    /* About where the title and the links stop fitting beside the event */
+    @container (width < 32rem) {
+      --event-row-flex-cell: 0 0 auto;
+      --event-row-flex-direction: column;
+      --event-row-space: var(--dy-space-s);
+    }
+  }
+
+  /* The event and the title share the row's width, so every row's columns line up */
+  .event {
+    --stack-space: var(--dy-space-2xs);
+
+    flex: var(--event-row-flex-cell);
+  }
+
+  .title {
+    flex: var(--event-row-flex-cell);
+  }
+
+  .links {
+    --cluster-space: var(--dy-space-m);
+  }
+}
