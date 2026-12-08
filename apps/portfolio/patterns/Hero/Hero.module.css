@@ -63,10 +63,11 @@
   .copy {
     --stack-space: var(--dy-space-l);
 
-    align-self: stretch;
     flex: 0 1 41.25rem;
 
+    /* In the column, the copy spans the full width rather than its content's */
     @container (width < 48rem) {
+      align-self: stretch;
       flex: none;
     }
   }
