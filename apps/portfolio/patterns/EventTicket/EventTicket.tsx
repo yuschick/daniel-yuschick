@@ -27,10 +27,15 @@ export const EventTicket = function EventTicket({
     <div className={styles['event-ticket']}>
       <div className={styles.ticket}>
         <time className={cx('stack', styles.cell, styles.date)} dateTime={date}>
-          {/* A figure, not a heading: Typography's largest size until a display size exists (Token gaps 2) */}
-          <Typography as="span" size="xl">
+          {/*
+           * Figma's display/l, which no component offers outside a heading:
+           * a pattern-owned span, the one exception to home-shell D1 until
+           * Typography gains display sizes (Token gaps 2). A figure, not a
+           * heading (D4).
+           */}
+          <span className={styles.day}>
             {formatDate({ iso: date, style: 'day' })}
-          </Typography>
+          </span>
           <Typography
             as="span"
             casing="uppercase"

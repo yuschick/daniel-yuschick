@@ -37,6 +37,20 @@
     }
   }
 
+  /*
+   * Figma's display/l text style, with Heading's tokens for it: the heading
+   * family, bold, the display-l size, no extra line height and tight letter
+   * spacing (Token gaps 2). TODO: use Typography's display size once
+   * `/spec typography` adds one, and remove this rule.
+   */
+
+  .day {
+    color: var(--dy-color-text-strong);
+    font: var(--dy-font-weight-bold) var(--dy-font-size-display-l) /
+      var(--dy-font-line-height-none) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em);
+  }
+
   .date {
     --stack-space: var(--dy-space-2xs);
 
