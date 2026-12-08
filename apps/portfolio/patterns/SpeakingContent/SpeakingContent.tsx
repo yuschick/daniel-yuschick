@@ -6,8 +6,13 @@ import Image from 'next/image';
 import styles from './SpeakingContent.module.css';
 import type { SpeakingContentProps } from './SpeakingContent.types';
 
-/** The stage photo's rendered width at each layout (home-sections D6). */
-const STAGE_PHOTO_SIZES = '(width < 48rem) 100vw, 50vw';
+/**
+ * The stage photo's rendered width at each layout, measured (home-sections
+ * D6): the full width until it sits beside "Recently" at about 47rem, then
+ * under 45vw, up to 596px once the content column stops growing.
+ */
+const STAGE_PHOTO_SIZES =
+  '(width < 47rem) 100vw, (width < 87.5rem) 45vw, 37.5rem';
 
 /**
  * The Speaking section's content: the next talk's ticket, when one is booked

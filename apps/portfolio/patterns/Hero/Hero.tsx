@@ -84,7 +84,7 @@ export const Hero = function Hero({ hero }: HeroProps) {
               fetchPriority="high"
               loading="eager"
               placeholder="blur"
-              sizes="(width < 48rem) 100vw, 23.125rem"
+              sizes="(width < 26rem) 100vw, 23.125rem"
               src={hero.headshot.src}
             />
           </div>

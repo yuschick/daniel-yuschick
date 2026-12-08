@@ -18,11 +18,15 @@ export const PluginCard = function PluginCard({
   return (
     <Card>
       <Card.Media objectFit="cover">
-        {/* A direct child, so Card.Media sizes and fits it in flow (D6) */}
+        {/*
+         * A direct child, so Card.Media sizes and fits it in flow. Its sizes
+         * are measured: the full width until the cards pair up at about 54rem,
+         * then under 45vw, up to 610px (D6).
+         */}
         <Image
           alt=""
           placeholder="blur"
-          sizes="(width < 48rem) 100vw, 50vw"
+          sizes="(width < 54rem) 100vw, (width < 87.5rem) 45vw, 38.25rem"
           src={cover}
         />
       </Card.Media>
