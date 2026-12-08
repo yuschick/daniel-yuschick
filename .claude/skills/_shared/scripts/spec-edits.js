@@ -28,10 +28,14 @@ export function changedFiles(base = APPROVAL_REF) {
 }
 
 /**
- * @param {string[]} files Paths the branch changes.
+ * @param {string[]} allFiles Paths the branch changes.
  * @returns {{ specs: string[], errors: string[] }} The changed specs' component names, and any file a spec edit may not touch.
  */
-export function classifySpecEdits(files) {
+export function classifySpecEdits(allFiles) {
+  // A conformance record is /pr's, committed by its script, not the edit's
+  const files = allFiles.filter(
+    (file) => !file.startsWith(`${project.paths.evalsLog}/`),
+  );
   const specs = [];
   const errors = [];
   for (const file of files) {

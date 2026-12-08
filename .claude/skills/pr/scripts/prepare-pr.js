@@ -12,6 +12,8 @@ import {
   buildCommands,
   checkHandoff,
   findGh,
+  findWorkCommit,
+  logConformance,
   readyPath,
   renderBody,
   verifyBranch,
@@ -20,6 +22,8 @@ import {
 /*
  ** Verifies the current branch, renders its PR body and prints the only two
  ** commands the guard will let through. Nothing leaves the machine here.
+ ** Its one change to the branch is a commit holding the branch's conformance
+ ** record, made before verifying, so the commit verified is the one pushed.
  */
 
 const { values } = parseArgs({
@@ -38,7 +42,8 @@ function fail(errors) {
 }
 
 const branch = git(['branch', '--show-current']).output;
-const head = git(['rev-parse', 'HEAD']).output;
+// The branch's own work, below any record an earlier run committed
+const { work, logCommits } = findWorkCommit();
 const directory = handoffDirectory(branch);
 const handoffPath = resolve(directory, 'handoff.json');
 const uncommitted = git([
@@ -67,7 +72,10 @@ if (!branch || branch === project.defaultBranch) {
   let errors = [];
   if (existsSync(handoffPath)) {
     const handoff = JSON.parse(readFileSync(handoffPath, 'utf8'));
-    errors = checkHandoff(handoff, { branch, head });
+    errors = checkHandoff(handoff, {
+      branch,
+      head: logCommits.includes(handoff.head) ? handoff.head : work,
+    });
     pr = handoff;
   } else {
     const bodyPath = resolve(directory, 'body.md');
@@ -90,6 +98,13 @@ if (!branch || branch === project.defaultBranch) {
   }
 
   if (errors.length === 0) {
+    if (logCommits.length > 0) {
+      console.log(`LOGGED: kept the record in ${logCommits[0].slice(0, 7)}`);
+    } else {
+      const logged = logConformance({ branch, base: pr.base, skill: pr.skill });
+      if (logged.warning) console.log(`WARN: ${logged.warning}`);
+      else console.log(`LOGGED: ${logged.file}`);
+    }
     const checks = await verifyBranch({ skill: pr.skill, branch });
     for (const check of checks) {
       console.log(
@@ -125,7 +140,7 @@ if (!branch || branch === project.defaultBranch) {
       JSON.stringify(
         {
           branch,
-          head,
+          head: git(['rev-parse', 'HEAD']).output,
           base: pr.base,
           draft: pr.draft,
           title: pr.title,

@@ -387,6 +387,8 @@ export function checkScope({
 }) {
   const errors = [];
   for (const file of changedFiles) {
+    // A conformance record is /pr's, committed by its script, not the build's
+    if (file.startsWith(`${project.paths.evalsLog}/`)) continue;
     const access = classifyPath(file, component);
     // A part's facts sit beside the root's, so every facts file in the folder is Figma's.
     if (

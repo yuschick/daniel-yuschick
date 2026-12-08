@@ -19,6 +19,7 @@ Ambiguity is a question, not a guess, unless the repo already settles it. Settle
 - `pnpm turbo run lint check-types build test`
 - `pnpm test` (the design system test report: every package's suites and coverage; `--force` reruns all)
 - `pnpm format:check` (Prettier owns formatting; don't hand-format around it)
+- `pnpm score` (conformance: rules met, escape hatches and adoption, per workspace; `--log` adds a record; see [`packages/evals`](packages/evals/README.md))
 
 Run all of them after every change and report failures plainly, naming what ran. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
 
@@ -34,6 +35,7 @@ Run all of them after every change and report failures plainly, naming what ran.
 | `packages/icons`       | `@dy/icons`: Lucide icons synced from Figma, built to SVG files and React components                                                   |
 | `packages/fonts`       | `@dy/fonts`: self-hosted typefaces as `@font-face` CSS and WOFF2                                                                       |
 | `packages/css`         | `@dy/css`: global CSS, starting with the reset                                                                                         |
+| `packages/evals`       | `@dy/evals`: the conformance scorer for code and Figma, and the log of records the docs dashboard charts                               |
 | `packages/test-runner` | `@dy/test-runner`: the test report behind `pnpm test`, and the reporters each suite writes its results with                            |
 | `packages/configs`     | `@dy/configs`: ESLint, Stylelint and TypeScript configs                                                                                |
 | `brain/`               | Context: Daniel's identity and voice, catalogs, coding standards                                                                       |

@@ -34,7 +34,8 @@
       "packages/react/src",
       "packages/storybook/.storybook",
       "packages/tokens/src"
-    ]
+    ],
+    "evalsLog": "packages/evals/log"
   },
   "tokens": {
     "prefix": "--dy-"
@@ -48,7 +49,8 @@
     "verify": [
       "pnpm turbo run lint check-types build test",
       "pnpm format:check"
-    ]
+    ],
+    "score": "node packages/evals/src/cli.js"
   },
   "reviewers": {
     "spec": "spec-reviewer",

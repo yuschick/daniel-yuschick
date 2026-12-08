@@ -196,6 +196,22 @@ importers:
         specifier: 17.16.0
         version: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
 
+  packages/evals:
+    dependencies:
+      eslint:
+        specifier: 10.12.0
+        version: 10.12.0(supports-color@10.2.2)
+      stylelint:
+        specifier: 17.16.0
+        version: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
+    devDependencies:
+      '@dy/configs':
+        specifier: workspace:*
+        version: link:../configs
+      '@dy/test-runner':
+        specifier: workspace:*
+        version: link:../test-runner
+
   packages/fonts:
     devDependencies:
       '@dy/configs':

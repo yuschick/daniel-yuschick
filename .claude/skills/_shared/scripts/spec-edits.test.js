@@ -26,6 +26,19 @@ describe('spec edits', () => {
     assert.equal(errors.length, 3);
   });
 
+  it('leaves /pr’s conformance records out', () => {
+    const { specs: changed, errors } = classifySpecEdits([
+      `${specs}/chip/chip.md`,
+      `${project.paths.evalsLog}/2026-12-08T101500Z-tidy.json`,
+    ]);
+    assert.deepEqual(changed, ['chip']);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(
+      classifySpecEdits([`${project.paths.evalsLog}/a.json`]).errors,
+      ['The branch changes nothing.'],
+    );
+  });
+
   it('refuses a branch that changes nothing', () => {
     assert.deepEqual(classifySpecEdits([]).errors, [
       'The branch changes nothing.',

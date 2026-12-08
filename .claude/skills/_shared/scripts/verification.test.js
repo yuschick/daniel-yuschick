@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
+import { project } from './project.js';
 import { parseSpec } from './spec.js';
 import {
   buildLedger,
@@ -356,6 +357,21 @@ describe('component checks', () => {
     assert.equal(refused.length, 2);
     assert.match(refused[0], /without human approval/);
     assert.deepEqual(checkScope({ ...options, isApproved: () => true }), []);
+  });
+
+  it('leaves /pr’s conformance records out of the build’s scope', () => {
+    assert.deepEqual(
+      checkScope({
+        changedFiles: [
+          `${project.paths.evalsLog}/2026-12-08T101500Z-implement-chip.json`,
+        ],
+        component: 'chip',
+        spec: 'packages/react/specs/chip/chip.md',
+        facts: 'packages/react/specs/chip/chip.facts.json',
+        isApproved: () => false,
+      }),
+      [],
+    );
   });
 
   it('rejects spec edits and files outside the component', () => {

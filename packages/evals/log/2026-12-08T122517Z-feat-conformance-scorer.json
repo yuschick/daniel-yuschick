@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-08T12:25:17.617Z",
+  "source": {
+    "kind": "manual",
+    "branch": "feat/conformance-scorer",
+    "commit": "98c3bd74a6387a7bb3c8cfa9e02ee72f9a06753a",
+    "isDirty": false
+  },
+  "ruleset": {
+    "hash": "767816594e4bf396",
+    "tools": {
+      "eslint": "10.12.0",
+      "stylelint": "17.16.0"
+    }
+  },
+  "targets": [
+    {
+      "medium": "design",
+      "file": {
+        "key": "HiDiGLs2OsVWyqnCo7aEjF",
+        "name": "Yuschick"
+      },
+      "roots": [
+        {
+          "id": "340:6542",
+          "name": "Home"
+        },
+        {
+          "id": "349:12505",
+          "name": "Home — Mobile"
+        }
+      ],
+      "capturedAt": "2026-12-08T12:24:16.705Z",
+      "nodes": 90,
+      "conformance": {
+        "rate": 0.6666666666666666,
+        "passed": 2,
+        "applicable": 3,
+        "violations": 2,
+        "checks": [
+          {
+            "id": "design:color",
+            "title": "Color variables or styles",
+            "applies": true,
+            "total": 32,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:spacing",
+            "title": "Spacing variables",
+            "applies": true,
+            "total": 87,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:radius",
+            "title": "Radius variables",
+            "applies": false,
+            "total": 0,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:type",
+            "title": "Text styles",
+            "applies": false,
+            "total": 0,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "design:effects",
+            "title": "Effect styles",
+            "applies": true,
+            "total": 2,
+            "violations": 2,
+            "rules": {
+              "effect": 2
+            },
+            "files": {
+              "499:2674": 1,
+              "500:2585": 1
+            }
+          }
+        ]
+      },
+      "escapeHatches": {
+        "total": 16,
+        "annotated": 3,
+        "byKind": {
+          "detached": 0,
+          "override": 16
+        },
+        "byComponent": {
+          "Hero": 1,
+          "Stack": 13,
+          "Section": 2
+        },
+        "items": [
+          {
+            "id": "517:16680",
+            "kind": "override",
+            "component": "Hero",
+            "fields": [
+              "primaryAxisAlignItems"
+            ],
+            "isAnnotated": true
+          },
+          {
+            "id": "I517:16680;517:15522",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "primaryAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "499:2708",
+            "kind": "override",
+            "component": "Section",
+            "fields": [
+              "boundVariables",
+              "itemSpacing"
+            ],
+            "isAnnotated": true
+          },
+          {
+            "id": "I499:2759;497:2575;499:2770",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I499:2832;497:2575;499:2843",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I499:2919;497:2595;499:2935",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I499:3088;497:2575;499:3099",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I499:3155;497:2575;499:3166",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I499:3290;497:2595;499:3306",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "500:2598",
+            "kind": "override",
+            "component": "Section",
+            "fields": [
+              "boundVariables",
+              "itemSpacing"
+            ],
+            "isAnnotated": true
+          },
+          {
+            "id": "I500:2621;497:2585;500:2632",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I500:2678;497:2585;500:2689",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I500:2756;497:2610;500:2772",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I500:2925;497:2585;500:2936",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I500:2992;497:2585;500:3003",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          },
+          {
+            "id": "I500:3127;497:2610;500:3143",
+            "kind": "override",
+            "component": "Stack",
+            "fields": [
+              "counterAxisAlignItems"
+            ],
+            "isAnnotated": false
+          }
+        ]
+      },
+      "adoption": {
+        "rate": 0.9353099730458221,
+        "system": 347,
+        "raw": 24,
+        "byComponent": {
+          "Logo": 4,
+          "Navigation": 1,
+          "Anchor": 13,
+          "Logo Initials": 2,
+          "Stack": 16,
+          "Heading": 2,
+          "Typography": 6,
+          "Popover": 1
+        },
+        "rawByElement": {
+          "VECTOR": 18,
+          "RECTANGLE": 6
+        }
+      },
+      "name": "Home"
+    }
+  ],
+  "build": null,
+  "eval": null
+}

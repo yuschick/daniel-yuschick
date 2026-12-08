@@ -8,7 +8,8 @@
     "format": "prettier --write .",
     "check-types": "turbo run check-types",
     "format:check": "prettier --check .",
-    "test": "node packages/test-runner/src/cli.js"
+    "test": "node packages/test-runner/src/cli.js",
+    "score": "node packages/evals/src/cli.js"
   },
   "devDependencies": {
     "prettier": "3.9.6",
