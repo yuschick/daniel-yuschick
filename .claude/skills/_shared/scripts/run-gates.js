@@ -3,7 +3,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { componentPaths, readRun, treeHash } from './verification.js';
+import {
+  buildKind,
+  componentPaths,
+  readRun,
+  treeHash,
+} from './verification.js';
 
 const OUTPUT_TAIL_LINES = 40;
 const IMPLEMENT_SCRIPTS = '.claude/skills/implement/scripts';
@@ -36,7 +41,7 @@ export function runGates(gates, run) {
 /**
  * The checker runs first: a gate that can't catch its seeded defects proves nothing.
  *
- * @param {{ component: string, base: string, scripts?: string }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only` and `check-component.js`.
+ * @param {{ component: string, base: string, scripts?: string }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only`, `check-component.js` and, for a page, `check-page.js`.
  * @returns {{ name: string, command: string }[]}
  */
 export function listGates({ component, base, scripts = IMPLEMENT_SCRIPTS }) {
@@ -49,10 +54,16 @@ export function listGates({ component, base, scripts = IMPLEMENT_SCRIPTS }) {
       name: 'approval',
       command: `node ${scripts}/preflight.js --component ${component} --approval-only`,
     },
-    {
-      name: 'component',
-      command: `node ${scripts}/check-component.js --component ${component} --base ${base}`,
-    },
+    // A page has no component folder or API, so its own check holds it.
+    buildKind(component) === 'page'
+      ? {
+          name: 'page',
+          command: `node ${scripts}/check-page.js --page ${component} --base ${base}`,
+        }
+      : {
+          name: 'component',
+          command: `node ${scripts}/check-component.js --component ${component} --base ${base}`,
+        },
     {
       name: 'turbo',
       // `--continue`, so one failed task can't hide the others.
