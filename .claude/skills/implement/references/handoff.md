@@ -12,4 +12,4 @@ Write it to `node_modules/.cache/skills/implement/<component>/body.md`, the one 
 - **Findings by round**: what each reviewer flagged and how it was resolved, including anything the approver dismissed.
 - **Shared rules changed**: each one with the Decision or conversation behind it, or `None.`
 - **Controls**: label each as `blocking`, `detecting`, `advisory` or `unverified`, naming any limits. The local gates are `detecting`. CI is `blocking` for what it repeats (lint, types, build, tests, format, the spec check and the skill tests), because `<defaultBranch>` requires it; the component checks and the review run only locally.
-- **Manual check (A11Y-14)**, as an unchecked box: screen reader output for each state. An agent can't confirm it.
+- **Manual check (A11Y-14)**, as an unchecked box: screen reader output for each state, or for a page, its landmarks, headings, lists and links. An agent can't confirm it.
