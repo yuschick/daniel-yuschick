@@ -68,6 +68,7 @@
     --stack-space: var(--dy-space-s);
 
     flex: none;
+    justify-content: center;
   }
 
   /* Centred under the full-width "Get tickets" once the cells stack */
