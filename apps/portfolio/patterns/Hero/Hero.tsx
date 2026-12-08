@@ -23,11 +23,13 @@ export const Hero = function Hero({ hero }: HeroProps) {
 
   return (
     <div className={cx('full-bleed', styles.hero)}>
+      <div aria-hidden="true" className={styles.decoration}>
+        <span className={styles.panel} />
+      </div>
+      <div aria-hidden="true" className={styles.mark}>
+        <BrandMark />
+      </div>
       <div className={styles.frame}>
-        <div aria-hidden="true" className={styles.decoration}>
-          <BrandMark />
-          <span className={styles.panel} />
-        </div>
         <div className={styles.content}>
           <div className={cx('stack', styles.copy)}>
             <Typography

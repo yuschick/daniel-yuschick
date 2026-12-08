@@ -15,32 +15,56 @@
   }
 
   /*
-   * The container the row and the brand panel answer to, in the content
-   * column. A size container isn't a containing block for absolute
-   * descendants, so the decoration inside it still covers the whole band.
+   * The decoration is two absolute grid children, whose containing block is
+   * the area they name (home-sections, BrandMark's Placement): the brand
+   * panel spans the full band, and the mark starts at the content column's
+   * inline start, vertically centred. `grid-row: auto` is the padding edge,
+   * so both cover the band's block padding too.
    */
 
-  .frame {
-    container-type: inline-size;
-  }
-
-  /* Spans the whole band, block padding included: its containing block is .hero */
-  .decoration {
+  .decoration,
+  .mark {
+    grid-row: auto;
     inset: 0;
     position: absolute;
     z-index: -1;
   }
 
-  /* Figma's diagonal, measured in percentages of the 1440 × 680 band */
+  .decoration {
+    grid-column: full;
+  }
+
+  /* The mark's left edge on the content column's, with no bleed past it */
+  .mark {
+    --brand-mark-inset-inline-start: 0;
+    --brand-mark-translate: 0 -50%;
+
+    grid-column: content;
+  }
+
+  /*
+   * The panel's edge is parallel to the mark's slashes at any band height,
+   * so it's skewed by their angle (atan(362.6 / 1102.9), about 18.2deg)
+   * rather than clipped by percentages of both axes. The skew pivots at
+   * mid-height, where the edge sits at Figma's 57.87% of the band. It
+   * overshoots the inline end, which the band clips.
+   */
+
   .panel {
     background-color: var(--dy-color-surface-brand);
-    clip-path: polygon(65.5% 0, 100% 0, 100% 100%, 50.2% 100%);
-    inset: 0;
+    /* Block start, inline end, block end, inline start */
+    inset: 0 -50% 0 57.87%;
     position: absolute;
+    transform: skewX(-18.2deg);
 
     @container (width < 48rem) {
       display: none;
     }
+  }
+
+  /* The container the row and the brand panel answer to, in the content column */
+  .frame {
+    container-type: inline-size;
   }
 
   /*
