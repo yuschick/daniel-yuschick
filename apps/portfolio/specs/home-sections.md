@@ -200,7 +200,7 @@ One article.
 - **Anatomy:** a `Card` with no media:
   - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-xs)`) holding a `cluster` (`--cluster-justify: space-between`) of `Typography size="s" weight="strong" casing="uppercase" intent="brand"` (the publication) and the date (`formatDate` `numeric`, `Typography as="time" size="s" intent="subtle"`), then `Heading as="h3" size="s" intent="strong"`.
   - `Card.Content`: `Typography size="m"`.
-  - `Card.Actions`: a `stack` (`--stack-space: var(--dy-space-s)`, Figma's 12px) of "Read article" and "Read on {publication}" (inline Anchors).
+  - `Card.Actions`: a `stack` (`--stack-space: var(--dy-space-s)`, Figma's 12px) of "Read article" (`Anchor variant="inline" intent="brand"`, this site's copy) and "Read on {publication}" (`Anchor variant="inline" intent="subtle"`, as in Figma, so the publication's link reads as secondary; Daniel, 2026-12-08).
 - **List (Latest writing):** `ItemList minItemSize="medium"`.
 - **Items:** from `brain/writing/articles.md`: zeroheight (2026-10-14), Smashing Magazine (2024-05-24) and LogRocket (2023-05-31), with Figma's titles and summaries.
 

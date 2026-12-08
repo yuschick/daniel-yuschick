@@ -60,7 +60,8 @@ export const ArticleCard = function ArticleCard({
               href: publicationHref,
               icon: ArrowRightIcon,
             })}
-            intent="brand"
+            // Subtle, so the publication's copy reads as secondary to this site's
+            intent="subtle"
             variant="inline"
           >
             {`${labels.readOn} ${publication}`}
