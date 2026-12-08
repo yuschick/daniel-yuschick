@@ -112,6 +112,13 @@ describe('color-scheme', () => {
   });
 });
 
+describe('forced-color-adjust and print-color-adjust', () => {
+  it('accepts their keywords, which are not colors', async () => {
+    assert.deepEqual(await lint('forced-color-adjust: none;'), []);
+    assert.deepEqual(await lint('print-color-adjust: exact;'), []);
+  });
+});
+
 describe('system colors (CSS-08)', () => {
   for (const keyword of [
     'ButtonFace',
