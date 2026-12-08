@@ -18,6 +18,8 @@
     block-size: clamp(1.5rem, 1.2446rem + 1.0476vi, 2.1875rem);
     display: block;
     mask: var(--logo-wall-image) center / contain no-repeat;
+    /* The fill is a background, which print drops by default */
+    print-color-adjust: exact;
 
     /* Kept visible as the text colour (CSS-08) */
     @media (forced-colors: active) {
