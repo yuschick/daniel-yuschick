@@ -1,12 +1,13 @@
 @layer dy.react {
   /*
-   * The full-bleed band and the container its row and its brand panel answer
-   * to. It places its decoration and paints it below the content without a
-   * competing z-index (home-sections, BrandMark's Placement).
+   * The full-bleed band. It's the containing block of its decoration and
+   * paints it below the content without a competing z-index (home-sections,
+   * BrandMark's Placement). It can't be the size container itself: size
+   * containment would stop it being a subgrid, and its content would lose
+   * the page grid's columns.
    */
 
   .hero {
-    container-type: inline-size;
     isolation: isolate;
     overflow: clip;
     padding-block: var(--dy-space-layout-section-block);
@@ -14,12 +15,17 @@
   }
 
   /*
-   * Spans the whole band. `grid-row` stays `auto`, which for an absolute
-   * grid child is the padding edge, so it covers the block padding too.
+   * The container the row and the brand panel answer to, in the content
+   * column. A size container isn't a containing block for absolute
+   * descendants, so the decoration inside it still covers the whole band.
    */
 
+  .frame {
+    container-type: inline-size;
+  }
+
+  /* Spans the whole band, block padding included: its containing block is .hero */
   .decoration {
-    grid-column: full;
     inset: 0;
     position: absolute;
     z-index: -1;

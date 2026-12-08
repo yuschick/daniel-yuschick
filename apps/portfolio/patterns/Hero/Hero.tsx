@@ -23,65 +23,67 @@ export const Hero = function Hero({ hero }: HeroProps) {
 
   return (
     <div className={cx('full-bleed', styles.hero)}>
-      <div aria-hidden="true" className={styles.decoration}>
-        <BrandMark />
-        <span className={styles.panel} />
-      </div>
-      <div className={styles.content}>
-        <div className={cx('stack', styles.copy)}>
-          <Typography
-            casing="uppercase"
-            intent="brand"
-            size="s"
-            weight="strong"
-          >
-            {hero.eyebrow}
-          </Typography>
-          <Heading as="h1" intent="strong" size="xl">
-            {hero.name}
-          </Heading>
-          <span aria-hidden="true" className={styles.accent} />
-          <AvailabilityStatus label={hero.availability} />
-          <Typography size="l">{hero.lede}</Typography>
-          <div className={cx('cluster', styles.actions)}>
-            <Anchor
-              as={Link}
-              href={talkAction.href}
-              iconTrailing={linkIcon({
-                href: talkAction.href,
-                icon: ArrowRightIcon,
-              })}
-              intent="brand"
-              size="m"
-              variant="filled"
-            >
-              {talkAction.label}
-            </Anchor>
-            <Anchor
-              as={Link}
-              href={speakAction.href}
-              iconTrailing={linkIcon({
-                href: speakAction.href,
-                icon: ArrowRightIcon,
-              })}
-              intent="strong"
-              size="m"
-              variant="outlined"
-            >
-              {speakAction.label}
-            </Anchor>
-          </div>
+      <div className={styles.frame}>
+        <div aria-hidden="true" className={styles.decoration}>
+          <BrandMark />
+          <span className={styles.panel} />
         </div>
-        <div className={styles.headshot}>
-          <Image
-            alt={hero.headshot.alt}
-            className={styles.image}
-            fetchPriority="high"
-            loading="eager"
-            placeholder="blur"
-            sizes="(width < 48rem) 100vw, 23.125rem"
-            src={hero.headshot.src}
-          />
+        <div className={styles.content}>
+          <div className={cx('stack', styles.copy)}>
+            <Typography
+              casing="uppercase"
+              intent="brand"
+              size="s"
+              weight="strong"
+            >
+              {hero.eyebrow}
+            </Typography>
+            <Heading as="h1" intent="strong" size="xl">
+              {hero.name}
+            </Heading>
+            <span aria-hidden="true" className={styles.accent} />
+            <AvailabilityStatus label={hero.availability} />
+            <Typography size="l">{hero.lede}</Typography>
+            <div className={cx('cluster', styles.actions)}>
+              <Anchor
+                as={Link}
+                href={talkAction.href}
+                iconTrailing={linkIcon({
+                  href: talkAction.href,
+                  icon: ArrowRightIcon,
+                })}
+                intent="brand"
+                size="m"
+                variant="filled"
+              >
+                {talkAction.label}
+              </Anchor>
+              <Anchor
+                as={Link}
+                href={speakAction.href}
+                iconTrailing={linkIcon({
+                  href: speakAction.href,
+                  icon: ArrowRightIcon,
+                })}
+                intent="strong"
+                size="m"
+                variant="outlined"
+              >
+                {speakAction.label}
+              </Anchor>
+            </div>
+          </div>
+          <div className={styles.headshot}>
+            <Image
+              alt={hero.headshot.alt}
+              className={styles.image}
+              fetchPriority="high"
+              loading="eager"
+              placeholder="blur"
+              sizes="(width < 48rem) 100vw, 23.125rem"
+              src={hero.headshot.src}
+            />
+          </div>
         </div>
       </div>
     </div>
