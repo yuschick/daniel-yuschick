@@ -1,0 +1,11 @@
+@layer dy.react {
+  /* Figma's Materials gap */
+  .materials {
+    --stack-space: var(--dy-space-xs);
+  }
+
+  /* Figma's "Links (ul)" gap */
+  .items {
+    --stack-space: var(--dy-space-m);
+  }
+}
