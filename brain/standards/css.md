@@ -217,6 +217,7 @@ export function Button({
 - Variant and state selectors (`.variant-primary`, `&[aria-disabled="true"]`) **MUST ONLY** redefine the values of these internal custom properties. They **MUST NOT** repeat raw CSS declarations (like `background-color:` or `padding:`) across multiple selectors.
 - Component tokens **MUST** reference system design tokens (`var(--dy-color-...)` or `var(--dy-space-...)`) rather than hardcoded primitive values.
 - A value that never changes across states, variants or sizes **MAY** use its system token directly, with no component token in between (`border-radius: var(--dy-border-radius-rounded)`).
+- **Exception: grid area names.** A `grid-template-areas` value that changes across variants **MUST** be written as a literal value in each variant's rule, not through a custom property. CSS Modules scope area names, but a name inside a custom property isn't scoped, so it wouldn't match the scoped names in `grid-area` and every item would fall into one cell. Write the literal once per layout, with a comment pointing to this exception. Any other grid property, such as `grid-template-rows`, still follows the rule.
 
 ```css
 /* ✅ Correct: Single CSS declaration driven by local variable overrides */
