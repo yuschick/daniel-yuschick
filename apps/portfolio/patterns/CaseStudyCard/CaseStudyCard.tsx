@@ -1,8 +1,51 @@
+import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { cx } from '@portfolio-utils/cx';
+
+import { ArrowRightIcon } from '@dy/icons/react';
+import { Anchor, Card, Heading, Typography } from '@dy/react';
+
+import styles from './CaseStudyCard.module.css';
 import type { CaseStudyCardProps } from './CaseStudyCard.types';
 
-// STUB: replaced by the build (home-sections, CaseStudyCard).
+/**
+ * A system Daniel led: the organisation and his role, a summary, the outcomes
+ * and a link to the case study (home-sections, CaseStudyCard). The link's
+ * purpose comes from its list item, which holds the organisation (D5).
+ */
 export const CaseStudyCard = function CaseStudyCard({
-  caseStudy,
+  caseStudy: { href, organisation, outcomes, role, summary },
 }: CaseStudyCardProps) {
-  return <h3>{caseStudy.organisation}</h3>;
+  return (
+    <Card>
+      <Card.Title>
+        <div className={cx('stack', styles.title)}>
+          <Heading as="h3" intent="strong" size="s">
+            {organisation}
+          </Heading>
+          <Typography intent="brand" size="s" weight="strong">
+            {role}
+          </Typography>
+        </div>
+      </Card.Title>
+      <Card.Content>
+        <div className="stack">
+          <Typography size="m">{summary}</Typography>
+          <Typography intent="highlight" size="s">
+            {outcomes}
+          </Typography>
+        </div>
+      </Card.Content>
+      <Card.Actions>
+        <Anchor
+          as={Link}
+          href={href}
+          iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
+          intent="brand"
+          variant="inline"
+        >
+          Read the case study
+        </Anchor>
+      </Card.Actions>
+    </Card>
+  );
 };

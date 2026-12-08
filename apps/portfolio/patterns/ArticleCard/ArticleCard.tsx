@@ -1,6 +1,70 @@
+import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { cx } from '@portfolio-utils/cx';
+import { formatDate } from '@portfolio-utils/formatDate';
+
+import { ArrowRightIcon } from '@dy/icons/react';
+import { Anchor, Card, Heading, Typography } from '@dy/react';
+
+import styles from './ArticleCard.module.css';
 import type { ArticleCardProps } from './ArticleCard.types';
 
-// STUB: replaced by the build (home-sections, ArticleCard).
-export const ArticleCard = function ArticleCard({ article }: ArticleCardProps) {
-  return <h3>{article.title}</h3>;
+/**
+ * One article: its publication and date, title and summary, and links to the
+ * on-site copy and the publication's (home-sections, ArticleCard).
+ */
+export const ArticleCard = function ArticleCard({
+  article: { date, href, publication, publicationHref, summary, title },
+}: ArticleCardProps) {
+  return (
+    <Card>
+      <Card.Title>
+        <div className={cx('stack', styles.title)}>
+          <div className={cx('cluster', styles.meta)}>
+            <Typography
+              casing="uppercase"
+              intent="brand"
+              size="s"
+              weight="strong"
+            >
+              {publication}
+            </Typography>
+            <Typography as="time" dateTime={date} intent="subtle" size="s">
+              {formatDate({ iso: date, style: 'numeric' })}
+            </Typography>
+          </div>
+          <Heading as="h3" intent="strong" size="s">
+            {title}
+          </Heading>
+        </div>
+      </Card.Title>
+      <Card.Content>
+        <Typography size="m">{summary}</Typography>
+      </Card.Content>
+      <Card.Actions>
+        <div className="stack">
+          <Anchor
+            as={Link}
+            href={href}
+            iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
+            intent="brand"
+            variant="inline"
+          >
+            Read article
+          </Anchor>
+          <Anchor
+            as={Link}
+            href={publicationHref}
+            iconTrailing={linkIcon({
+              href: publicationHref,
+              icon: ArrowRightIcon,
+            })}
+            intent="brand"
+            variant="inline"
+          >
+            {`Read on ${publication}`}
+          </Anchor>
+        </div>
+      </Card.Actions>
+    </Card>
+  );
 };

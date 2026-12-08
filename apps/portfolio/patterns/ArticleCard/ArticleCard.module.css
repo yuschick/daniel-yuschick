@@ -1,0 +1,9 @@
+@layer dy.react {
+  .title {
+    --stack-space: var(--dy-space-xs);
+  }
+
+  .meta {
+    --cluster-justify: space-between;
+  }
+}
