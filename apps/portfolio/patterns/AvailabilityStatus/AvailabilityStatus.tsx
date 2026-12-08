@@ -1,5 +1,3 @@
-import { cx } from '@portfolio-utils/cx';
-
 import { Typography } from '@dy/react';
 
 import styles from './AvailabilityStatus.module.css';
@@ -13,7 +11,7 @@ export const AvailabilityStatus = function AvailabilityStatus({
   label,
 }: AvailabilityStatusProps) {
   return (
-    <div className={cx('cluster', styles['availability-status'])}>
+    <div className={styles['availability-status']}>
       <span aria-hidden="true" className={styles.dot} />
       <Typography casing="uppercase" size="s" weight="strong">
         {label}

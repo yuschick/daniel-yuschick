@@ -55,6 +55,11 @@
     --stack-space: var(--dy-space-2xs);
 
     flex: none;
+
+    /* Centred in the full-width stub once the cells stack (Figma 349:12505) */
+    @container (width < 44rem) {
+      align-items: center;
+    }
   }
 
   /* The event takes the row's spare width; the stub and the actions keep theirs */
