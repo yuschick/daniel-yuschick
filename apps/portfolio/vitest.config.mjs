@@ -17,7 +17,7 @@ function staticImageData() {
     enforce: 'pre',
     name: 'portfolio-static-image-data',
     load(id) {
-      if (!/\.(?:avif|jpe?g|png|webp)$/.test(id)) {
+      if (!/\.(?:avif|jpe?g|png|svg|webp)$/.test(id)) {
         return null;
       }
 
