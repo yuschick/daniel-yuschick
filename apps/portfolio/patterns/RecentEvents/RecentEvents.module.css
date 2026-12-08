@@ -2,7 +2,7 @@
   .recent-events {
     --stack-space: var(--dy-space-l);
 
-    background-color: var(--dy-color-surface-raised);
+    background-color: var(--dy-color-surface-sunken);
     border-radius: var(--dy-border-radius-rounded-container);
     padding: var(--dy-space-xl);
   }

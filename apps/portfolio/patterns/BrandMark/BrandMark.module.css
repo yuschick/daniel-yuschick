@@ -1,21 +1,23 @@
 @layer dy.react {
   /*
    * The initials, as a mask over a tinted fill, so the exported asset needs
-   * no colour of its own (home-sections, BrandMark). It sits in the
-   * inline-start half of its parent's decoration wrapper, vertically centred
-   * and bleeding past both block edges.
+   * no colour of its own (home-sections, BrandMark). It's Figma's size,
+   * 1067 × 1744px at every width, centred in its parent's decoration wrapper
+   * and bleeding past the band's edges, which clip it.
    */
 
   .brand-mark {
     aspect-ratio: 1067 / 1744;
     background-color: var(--dy-color-surface-inverse);
-    block-size: 120%;
-    inset-block-start: -10%;
-    inset-inline-start: 0;
+    /* Figma's 1744px, a raw rem like the other decoration lengths (Token gaps 3) */
+    block-size: 109rem;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
     mask: url('../../assets/brand-mark.svg') center / contain no-repeat;
     /* No opacity token exists: Figma's 3% is the one raw value (Token gaps 5) */
     opacity: 0.03;
     position: absolute;
+    translate: -50% -50%;
 
     /* One breath on load, ending at rest; 8 × 550ms is 4.4s, under 5s (A11Y-10) */
     @media (prefers-reduced-motion: no-preference) {

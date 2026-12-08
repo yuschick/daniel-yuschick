@@ -12,7 +12,7 @@
     --event-ticket-border-cell-inline-start: var(--event-ticket-border-divider);
     --event-ticket-flex-direction: row;
 
-    background-color: var(--dy-color-surface-raised);
+    background-color: var(--dy-color-surface-sunken);
     border: var(--event-ticket-border-divider);
     border-radius: var(--dy-border-radius-rounded-container);
     display: flex;
