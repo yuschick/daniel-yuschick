@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-09T16:34:46.702Z",
+  "createdAt": "2026-12-09T16:43:41.189Z",
   "source": {
     "kind": "pr",
     "branch": "spec/page-aside",
-    "commit": "b67aeefe2351d40d978fc40032e7d2b32139d21a",
+    "commit": "8194acf766b72843b79d6412fce8ce55cd3c77ed",
     "isDirty": false
   },
   "ruleset": {
