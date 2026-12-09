@@ -19,6 +19,7 @@
     --page-aside-flex: 0 0 var(--page-aside-inline-size);
     --page-aside-position: var(--page-aside-position-row);
     --page-aside-position-row: static;
+    --page-aside-size-inline: auto;
     --page-aside-space-margin-inline: 0;
     --page-aside-space-padding-block-end: var(--page-aside-space-padding-row);
     --page-aside-space-padding-block-start: var(--page-aside-space-padding-row);
@@ -35,6 +36,12 @@
     border-inline-start: var(--page-aside-border-width-inline-start) solid
       var(--dy-color-border-subtle);
     flex: var(--page-aside-flex);
+    /*
+     * Stacked, the full column up to the measure: the auto inline margins
+     * that centre it turn off stretching, and SectionHeader's inline-size
+     * container gives it no intrinsic width, so it would shrink to its links.
+     */
+    inline-size: var(--page-aside-size-inline);
     inset-block-start: var(--site-header-space-scroll-offset);
     margin-inline: var(--page-aside-space-margin-inline);
     max-inline-size: var(--dy-size-prose-inline-max);
@@ -71,6 +78,7 @@
       --page-aside-border-width-inline-start: 0;
       --page-aside-flex: none;
       --page-aside-position: static;
+      --page-aside-size-inline: 100%;
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);
@@ -87,6 +95,7 @@
       --page-aside-border-width-inline-start: 0;
       --page-aside-flex: none;
       --page-aside-position: static;
+      --page-aside-size-inline: 100%;
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);
