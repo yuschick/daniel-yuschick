@@ -1,99 +1,14 @@
-import type { AppearanceWithTalk } from '@portfolio-content/events';
-import {
-  hero,
-  type HomeSection,
-  labels,
-  sections,
-} from '@portfolio-content/home';
+import { hero, labels, sections } from '@portfolio-content/home';
 import { formatDate } from '@portfolio-utils/formatDate';
 
+import { eventRow, ticketBlocks } from './events';
 import { heading } from './heading';
 import { image } from './image';
 import { link } from './link';
+import { linkList } from './linkList';
 import { list } from './list';
 import { paragraph } from './paragraph';
-
-/** One link that may not exist yet, such as an appearance's slides. */
-interface OptionalLink {
-  href?: string;
-  label: string;
-}
-
-interface LinkListOptions {
-  links: OptionalLink[];
-}
-
-/** A list of links, leaving out any without an href. */
-function linkList({ links }: LinkListOptions): string {
-  return list({
-    items: links.flatMap(({ href, label }) =>
-      href === undefined ? [] : [link({ href, label })],
-    ),
-  });
-}
-
-interface SectionBlocksOptions {
-  /** The section's content, after its header. */
-  content: string[];
-  section: HomeSection;
-}
-
-/** A section's `##`, description and action, then its content. */
-function sectionBlocks({ content, section }: SectionBlocksOptions): string[] {
-  return [
-    heading({ level: 2, text: section.title }),
-    ...(section.description === undefined
-      ? []
-      : [paragraph({ text: section.description })]),
-    ...(section.action === undefined ? [] : [link(section.action)]),
-    ...content,
-  ];
-}
-
-interface TicketBlocksOptions {
-  upcoming: AppearanceWithTalk;
-}
-
-/** The next talk: its title, event line, date, summary and links. */
-function ticketBlocks({ upcoming }: TicketBlocksOptions): string[] {
-  const { appearance, talk } = upcoming;
-
-  return [
-    heading({ level: 3, text: talk.title }),
-    paragraph({
-      text: `${appearance.event.name} · ${appearance.event.location} · ${appearance.format}`,
-    }),
-    paragraph({ text: formatDate({ iso: appearance.date, style: 'medium' }) }),
-    ...(talk.summary === undefined ? [] : [paragraph({ text: talk.summary })]),
-    linkList({
-      links: [
-        { href: appearance.ticketsHref, label: labels.getTickets },
-        { href: appearance.event.href, label: labels.eventSite },
-      ],
-    }),
-  ];
-}
-
-interface RecentRowOptions {
-  recent: AppearanceWithTalk;
-}
-
-/** One "Recently" row: `event (date · location): title`, then its links. */
-function recentRow({ recent }: RecentRowOptions): string {
-  const { appearance, talk } = recent;
-  const date = formatDate({ iso: appearance.date, style: 'medium' });
-  const links = linkList({
-    links: [
-      { href: appearance.slidesHref, label: labels.slides },
-      { href: appearance.videoHref, label: labels.video },
-    ],
-  });
-  const text = paragraph({
-    text: `${appearance.event.name} (${date} · ${appearance.event.location}): ${talk.title}`,
-  });
-
-  return links === '' ? text : `${text}\n${links}`;
-}
+import { sectionBlocks } from './sectionBlocks';
 
 /**
  * Renders Home's Markdown twin from the same content as the page: the Hero,
@@ -163,7 +78,7 @@ export function renderHome(): string {
         heading({ level: 3, text: labels.recently }),
         link(speaking.recentAction),
         list({
-          items: speaking.recent.map((recent) => recentRow({ recent })),
+          items: speaking.recent.map((recent) => eventRow({ recent })),
         }),
       ],
       section: speaking,

@@ -1,3 +1,4 @@
+import { labels } from '@portfolio-content/home';
 import { EventTicket } from '@portfolio-patterns/EventTicket';
 import { RecentEvents } from '@portfolio-patterns/RecentEvents';
 import { cx } from '@portfolio-utils/cx';
@@ -41,7 +42,11 @@ export const SpeakingContent = function SpeakingContent({
             src={stagePhoto.src}
           />
         </div>
-        <RecentEvents action={recentAction} appearances={recent} />
+        <RecentEvents
+          action={recentAction}
+          appearances={recent}
+          title={labels.recently}
+        />
       </div>
     </div>
   );

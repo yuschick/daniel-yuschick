@@ -29,7 +29,9 @@ import {
   type Appearance,
   type AppearanceWithTalk,
   appearances,
+  BUILD_DATE,
   getRecent,
+  getSpeakingStats,
   getUpcoming,
   withTalk,
 } from './events';
@@ -67,24 +69,18 @@ export interface HomeSections {
 }
 
 /**
- * The fixed link texts and panel title the patterns render. They're content,
- * not interface, so the page and the twin read them from here (D1).
+ * The fixed link texts and panel title Home's patterns render. They're
+ * content, not interface, so the page and the twin read them from here (D1).
+ * The event links' texts are `eventLabels` in `events.ts` (speaking D5).
  */
 export const labels = {
-  eventSite: 'Event site',
-  getTickets: 'Get tickets',
   readArticle: 'Read article',
   /** Followed by the publication's name: "Read on zeroheight". */
   readOn: 'Read on',
   readCaseStudy: 'Read the case study',
   recently: 'Recently',
-  slides: 'Slides',
-  video: 'Video',
   viewOnGitHub: 'View on GitHub',
 } satisfies Record<string, string>;
-
-/** The build date: a rebuild moves the ticket and the rows on (D12). */
-const BUILD_DATE = new Date();
 
 /** The appearance whose photo is the Speaking section's stage photo. */
 const STAGE_PHOTO_APPEARANCE_ID = 'converge-2026';
@@ -102,6 +98,9 @@ function stagePhotoOf(appearanceId: string): NonNullable<Appearance['image']> {
 }
 
 const upcoming = getUpcoming({ now: BUILD_DATE });
+
+/** The counts, derived from `events.ts` (speaking D2, C7). */
+const stats = getSpeakingStats({ now: BUILD_DATE });
 
 export const hero = {
   actions: [
@@ -197,9 +196,7 @@ export const sections = {
   speaking: {
     action: { href: CONTACT_HREF, kind: 'ask', label: 'Invite me to speak' },
     background: 'brand',
-    // Static copy, updated by hand until events.ts holds the full history (C7).
-    description:
-      '42 talks at 24 events in 11 countries since 2023, on accessibility and design systems.',
+    description: `${String(stats.appearances)} talks at ${String(stats.events)} events in ${String(stats.countries)} countries since ${String(stats.since)}, on accessibility and design systems.`,
     id: 'speaking',
     recent: getRecent({ count: 3, now: BUILD_DATE }).map(withTalk),
     recentAction: {

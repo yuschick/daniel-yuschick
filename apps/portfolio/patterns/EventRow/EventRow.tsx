@@ -1,27 +1,30 @@
-import { labels } from '@portfolio-content/home';
-import { Link, linkName } from '@portfolio-patterns/Link';
+import {
+  eventLabels,
+  slidesLinkName,
+  watchLinkName,
+} from '@portfolio-content/events';
+import { Link } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
+import { DownloadIcon, YoutubeIcon } from '@dy/icons/react';
 import { Anchor, Typography } from '@dy/react';
 
 import styles from './EventRow.module.css';
 import type { EventRowProps } from './EventRow.types';
 
 /**
- * One past appearance in "Recently": the event, its date and place, the
- * talk's title, and its slides and video. It renders its own `<li>`, so
- * RecentEvents' list announces the count (home-sections D3). The event's name
- * is text, not a heading (D4).
+ * One past appearance: the event, its date and place, the talk's title, and
+ * its Watch and Slides links, each only when its data exists (speaking D4,
+ * D14). It renders its own `<li>`, so RecentEvents' list announces the count
+ * (home-sections D3). The event's name is text, not a heading (D4).
  *
  * The row becomes a column once its container is too narrow for the event,
  * the title and the links side by side (D4).
  */
 export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
-  const { date, event, slidesHref, videoHref } = appearance;
-  const hasLinks = Boolean(slidesHref) || Boolean(videoHref);
-  // The same talk is given at several events, so the event makes the name unique
-  const context = `${talk.title}, ${event.name}`;
+  const { date, event, slides, videoHref } = appearance;
+  const hasLinks = Boolean(slides) || Boolean(videoHref);
 
   return (
     <li className={styles['event-row']}>
@@ -42,26 +45,38 @@ export const EventRow = function EventRow({ appearance, talk }: EventRowProps) {
         </div>
         {hasLinks && (
           <div className={cx('cluster', styles.links)}>
-            {slidesHref && (
-              <Anchor
-                as={Link}
-                aria-label={linkName({ context, label: labels.slides })}
-                href={slidesHref}
-                intent="brand"
-                variant="inline"
-              >
-                {labels.slides}
-              </Anchor>
-            )}
             {videoHref && (
               <Anchor
+                aria-label={watchLinkName({
+                  event: event.name,
+                  talk: talk.title,
+                })}
                 as={Link}
-                aria-label={linkName({ context, label: labels.video })}
                 href={videoHref}
-                intent="brand"
-                variant="inline"
+                iconLeading={YoutubeIcon}
+                intent="subtle"
+                size="s"
+                variant="outlined"
               >
-                {labels.video}
+                {eventLabels.watch}
+              </Anchor>
+            )}
+            {slides && (
+              <Anchor
+                aria-label={slidesLinkName({
+                  event: event.name,
+                  size: slides.size,
+                  talk: talk.title,
+                })}
+                as={Link}
+                download
+                href={slides.href}
+                iconLeading={DownloadIcon}
+                intent="subtle"
+                size="s"
+                variant="outlined"
+              >
+                {eventLabels.slides}
               </Anchor>
             )}
           </div>
