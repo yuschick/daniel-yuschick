@@ -166,6 +166,7 @@ Nothing here is invented. Where Figma has no token, the code uses a raw content-
 
 ## Accepted differences
 
+- **The Materials heading at 1440.** "Materials" renders at 32px, PageAside's SectionHeader `Heading size="m"` (the fluid display/m), where the 1440 frame draws 24px, so the description and links sit about 13px lower and the aside's rule runs longer. Every aside is the one PageAside, with one set of styles and no per-page specifics, as Speaking's "What I talk about" is (speaking D16, D19; Daniel, 2026-12-09).
 - **The 390 footer's logo.** At 390, SiteFooter stacks the logo mark centred above the quote, where the mobile frame 526:24643 puts the mark beside the quote at the inline start. It's the shell's footer (home-shell, SiteFooter), which this page doesn't change, and the stacked wrap is acceptable (Daniel, 2026-12-08).
 
 ## Done when
