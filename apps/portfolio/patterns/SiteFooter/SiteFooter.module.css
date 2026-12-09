@@ -18,6 +18,8 @@
     --cluster-space: var(--dy-space-l);
   }
 
+  /* Figma's "Footer links": the links, then the copyright, 24px apart */
+  .end,
   .links {
     --cluster-space: var(--dy-space-l);
   }
@@ -35,6 +37,12 @@
 
     .brand {
       --cluster-justify: center;
+    }
+
+    /* The row's own gap, so the centred footer keeps its spacing */
+    .end {
+      --cluster-justify: center;
+      --cluster-space: var(--dy-space-m);
     }
 
     .links {

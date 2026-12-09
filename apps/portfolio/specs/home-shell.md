@@ -156,8 +156,9 @@ The contentinfo: the brand mark, a quote, the footer links and the copyright.
 - **Content:** two wrappers in the content column, because an element can't answer its own container query: the outer one is `container-type: inline-size`, and the inner one is a `cluster` with `--cluster-justify: space-between` and gap `--dy-space-m`. When the wide row would wrap (a measured `74.5rem`), an `@container` query centres everything, as Figma's narrow footer does: the row and the brand and links clusters take `--cluster-justify: center`, and the text `text-align: center`. The inner wrapper holds:
   1. **The brand:** a `cluster` with gap `--dy-space-l`.
      - A `<span aria-hidden="true">` wrapping `Logo` (`lockup="mark"`, `size="m"`). It's decorative, since the copyright carries the name.
-     - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
-  2. **The links:** `<nav aria-label="Footer">` holding a `<ul role="list">` that's a `cluster`. The reset removes the markers only from a list with `role="list"`, which keeps the list semantics Safari drops from a list without markers, so the pattern doesn't set `list-style` itself.
+     - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, straight as Figma types them (Daniel, 2026-12-08), since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
+  2. **The end group:** a `cluster` with gap `--dy-space-l`, Figma's "Footer links", which holds the links, then the copyright, so the row's `space-between` puts the brand at the start and this group at the end (Daniel, 2026-12-08, from About's review). When centred, it takes `--cluster-justify: center` and the row's gap, `--dy-space-m`.
+  3. **The links**, inside the end group: `<nav aria-label="Footer">` holding a `<ul role="list">` that's a `cluster`. The reset removes the markers only from a list with `role="list"`, which keeps the list semantics Safari drops from a list without markers, so the pattern doesn't set `list-style` itself.
      - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centred.
      - Each `<li>` holds an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`, `as={Link}`). From `site.footer.links`:
        - "Media kit" `/media-kit`
@@ -167,7 +168,7 @@ The contentinfo: the brand mark, a quote, the footer links and the copyright.
        - "LinkedIn" `https://www.linkedin.com/in/danielyuschick`
        - "GitHub" `https://github.com/yuschick`
      - The last two go to other sites (D10).
-  3. **The copyright:** `Typography` (`size="s"`, `intent="subtle"`), "© {year} Daniel Yuschick", where the year comes from the build date.
+  4. **The copyright**, inside the end group, after the links: `Typography` (`size="s"`, `intent="subtle"`), "© {year} Daniel Yuschick", where the year comes from the build date.
 
 ### Section
 

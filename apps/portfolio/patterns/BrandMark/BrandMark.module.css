@@ -4,8 +4,8 @@
    * no colour of its own (home-sections, BrandMark). It's Figma's size,
    * 1067 × 1744px at every width, centred in its parent's decoration wrapper
    * and bleeding past the band's edges, which clip it. A parent can start it
-   * at the wrapper's inline start instead, through the two custom properties
-   * (the Hero does).
+   * at the wrapper's inline start instead, through the custom properties
+   * (the Hero does), or pin it to a corner (About, about D14).
    */
 
   .brand-mark {
@@ -13,7 +13,7 @@
     background-color: var(--dy-color-surface-inverse);
     /* Figma's 1744px, a raw rem like the other decoration lengths (Token gaps 3) */
     block-size: 109rem;
-    inset-block-start: 50%;
+    inset-block-start: var(--brand-mark-inset-block-start, 50%);
     inset-inline-start: var(--brand-mark-inset-inline-start, 50%);
     mask: url('../../assets/brand-mark.svg') center / contain no-repeat;
     /* No opacity token exists: Figma's 3% is the one raw value (Token gaps 5) */

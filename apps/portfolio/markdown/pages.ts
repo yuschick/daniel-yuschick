@@ -1,3 +1,4 @@
+import { renderAbout } from './about';
 import { renderHome } from './home';
 
 export interface MarkdownPage {
@@ -16,6 +17,7 @@ export interface MarkdownPage {
  */
 export const markdownPages = {
   index: { path: '/', render: renderHome, title: 'Home' },
+  about: { path: '/about', render: renderAbout, title: 'About' },
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

@@ -28,30 +28,33 @@ export const SiteFooter = function SiteFooter() {
               {site.footer.quote}
             </Typography>
           </div>
-          <nav aria-label="Footer">
-            <ul className={cx('cluster', styles.links)} role="list">
-              {site.footer.links.map((link) => (
-                <li key={link.href}>
-                  <Anchor
-                    as={Link}
-                    href={link.href}
-                    // Intentionally `undefined` for this site's links: only another site gets the arrow (D10).
-                    iconTrailing={
-                      isOtherSite(link.href) ? ArrowUpRightIcon : undefined
-                    }
-                    intent="subtle"
-                    size="s"
-                    variant="ghost"
-                  >
-                    {link.label}
-                  </Anchor>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Typography intent="subtle" size="s">
-            © {BUILD_YEAR} {site.name}
-          </Typography>
+          {/* Figma's "Footer links": the links and the copyright share one group */}
+          <div className={cx('cluster', styles.end)}>
+            <nav aria-label="Footer">
+              <ul className={cx('cluster', styles.links)} role="list">
+                {site.footer.links.map((link) => (
+                  <li key={link.href}>
+                    <Anchor
+                      as={Link}
+                      href={link.href}
+                      // Intentionally `undefined` for this site's links: only another site gets the arrow (D10).
+                      iconTrailing={
+                        isOtherSite(link.href) ? ArrowUpRightIcon : undefined
+                      }
+                      intent="subtle"
+                      size="s"
+                      variant="ghost"
+                    >
+                      {link.label}
+                    </Anchor>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Typography intent="subtle" size="s">
+              © {BUILD_YEAR} {site.name}
+            </Typography>
+          </div>
         </div>
       </div>
     </footer>

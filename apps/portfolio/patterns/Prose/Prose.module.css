@@ -1,0 +1,6 @@
+@layer dy.react {
+  /* Figma's Bio frame: 24px between paragraphs */
+  .prose {
+    --stack-space: var(--dy-space-l);
+  }
+}

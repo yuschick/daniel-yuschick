@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { renderAbout } from './about';
 import { renderHome } from './home';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
 
@@ -12,6 +13,14 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers About as about → /about (about D12)', () => {
+    expect(markdownPages.about).toEqual({
+      path: '/about',
+      render: renderAbout,
+      title: 'About',
+    });
+  });
+
   it('lists each slug with its segments and twin path', () => {
     expect(markdownPageEntries).toEqual([
       expect.objectContaining({
@@ -19,6 +28,12 @@ describe('markdownPages', () => {
         path: '/',
         segments: ['index'],
         slug: 'index',
+      }),
+      expect.objectContaining({
+        markdownPath: '/about.md',
+        path: '/about',
+        segments: ['about'],
+        slug: 'about',
       }),
     ]);
   });
@@ -35,6 +50,7 @@ describe('markdownPages', () => {
 describe('getMarkdownPage', () => {
   it('finds a page by its segments', () => {
     expect(getMarkdownPage({ segments: ['index'] })?.title).toBe('Home');
+    expect(getMarkdownPage({ segments: ['about'] })?.title).toBe('About');
   });
 
   it('returns undefined for any other slug', () => {

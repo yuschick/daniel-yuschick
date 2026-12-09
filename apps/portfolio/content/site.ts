@@ -44,7 +44,7 @@ export const site = {
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielyuschick' },
       { label: 'GitHub', href: 'https://github.com/yuschick' },
     ],
-    quote: '“I live my life one hot chocolate at a time.”',
+    quote: '"I live my life one hot chocolate at a time."',
   },
   name: 'Daniel Yuschick',
   navigation: [
