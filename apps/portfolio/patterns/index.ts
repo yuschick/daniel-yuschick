@@ -17,6 +17,8 @@ export type {
   MaterialsItem,
   MaterialsProps,
 } from './Materials';
+export { PageAside } from './PageAside';
+export type { PageAsideProps } from './PageAside';
 export { PageIntro } from './PageIntro';
 export type { PageIntroContent, PageIntroProps } from './PageIntro';
 export { PageMain } from './PageMain';

@@ -1,3 +1,4 @@
+import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
 import { SectionHeader } from '@portfolio-patterns/SectionHeader';
@@ -32,7 +33,7 @@ export const SpeakingIntro = function SpeakingIntro({
               <SpeakingStats stats={stats} />
             </div>
           </div>
-          <div className={styles.aside}>
+          <PageAside size="m">
             {/* A region named by its h2, as About's Materials is (speaking D7, D16) */}
             <section
               aria-labelledby={topics.id}
@@ -51,7 +52,7 @@ export const SpeakingIntro = function SpeakingIntro({
                 ))}
               </ul>
             </section>
-          </div>
+          </PageAside>
         </div>
       </div>
     </div>

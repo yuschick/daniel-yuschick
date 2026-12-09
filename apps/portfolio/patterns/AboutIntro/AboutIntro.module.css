@@ -38,41 +38,4 @@
       flex: none;
     }
   }
-
-  /*
-   * Materials' wrapper owns its placement and the separator Figma's variants
-   * draw: an inline-start border beside the bio (wide), a block-start border
-   * below it (narrow), each with xl padding on the same side. In the row it's
-   * sticky below the header (about D10). A border, so it stays visible in
-   * forced colours (CSS-08).
-   */
-
-  .aside {
-    --about-intro-border-width-block-start: 0;
-    --about-intro-border-width-inline-start: var(--dy-border-width-default);
-    --about-intro-space-padding-block-start: 0;
-    --about-intro-space-padding-inline-start: var(--dy-space-xl);
-
-    align-self: start;
-    border-block-start: var(--about-intro-border-width-block-start) solid
-      var(--dy-color-border-subtle);
-    border-inline-start: var(--about-intro-border-width-inline-start) solid
-      var(--dy-color-border-subtle);
-    flex: 0 0 20rem;
-    inset-block-start: var(--site-header-space-scroll-offset);
-    padding-block-start: var(--about-intro-space-padding-block-start);
-    padding-inline-start: var(--about-intro-space-padding-inline-start);
-    position: sticky;
-
-    @container (width < 61rem) {
-      --about-intro-border-width-block-start: var(--dy-border-width-default);
-      --about-intro-border-width-inline-start: 0;
-      --about-intro-space-padding-block-start: var(--dy-space-xl);
-      --about-intro-space-padding-inline-start: 0;
-
-      align-self: stretch;
-      flex: none;
-      position: static;
-    }
-  }
 }

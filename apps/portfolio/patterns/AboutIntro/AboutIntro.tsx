@@ -1,4 +1,5 @@
 import { Materials } from '@portfolio-patterns/Materials';
+import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
@@ -22,9 +23,9 @@ export const AboutIntro = function AboutIntro({ about }: AboutIntroProps) {
             <PageIntro intro={about} />
             <Prose paragraphs={about.bio} />
           </div>
-          <div className={styles.aside}>
+          <PageAside isSticky size="s">
             <Materials materials={about.materials} />
-          </div>
+          </PageAside>
         </div>
       </div>
     </div>
