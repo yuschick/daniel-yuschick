@@ -13,12 +13,13 @@ export interface MaterialsItem {
 
 export interface MaterialsContent {
   description: string;
-  /** The `h2`'s id, which names the section (about D7). */
+  /** The `h2`'s id, which names PageAside's region (about D7). */
   id: string;
   items: MaterialsItem[];
   title: string;
 }
 
 export interface MaterialsProps {
-  materials: MaterialsContent;
+  /** The links, in order; `about.materials`' header goes to PageAside. */
+  items: MaterialsItem[];
 }

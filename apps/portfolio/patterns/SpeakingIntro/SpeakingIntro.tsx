@@ -1,7 +1,6 @@
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
-import { SectionHeader } from '@portfolio-patterns/SectionHeader';
 import { ServiceItem } from '@portfolio-patterns/ServiceItem';
 import { SpeakingStats } from '@portfolio-patterns/SpeakingStats';
 import { cx } from '@portfolio-utils/cx';
@@ -33,25 +32,20 @@ export const SpeakingIntro = function SpeakingIntro({
               <SpeakingStats stats={stats} />
             </div>
           </div>
-          <PageAside size="m">
-            {/* A region named by its h2, as About's Materials is (speaking D7, D16) */}
-            <section
-              aria-labelledby={topics.id}
-              className={cx('stack', styles.topics)}
-            >
-              <SectionHeader
-                description={topics.description}
-                id={topics.id}
-                title={topics.title}
-              />
-              <ul className={cx('stack', styles['topic-list'])} role="list">
-                {topics.topics.map((topic) => (
-                  <li key={topic.title}>
-                    <ServiceItem {...topic} />
-                  </li>
-                ))}
-              </ul>
-            </section>
+          {/* PageAside renders the region, named by its h2, and its header (speaking D7, D16, D19) */}
+          <PageAside
+            description={topics.description}
+            id={topics.id}
+            size="m"
+            title={topics.title}
+          >
+            <ul className={cx('stack', styles['topic-list'])} role="list">
+              {topics.topics.map((topic) => (
+                <li key={topic.title}>
+                  <ServiceItem {...topic} />
+                </li>
+              ))}
+            </ul>
           </PageAside>
         </div>
       </div>

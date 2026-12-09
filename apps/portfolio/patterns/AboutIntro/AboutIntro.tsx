@@ -23,8 +23,14 @@ export const AboutIntro = function AboutIntro({ about }: AboutIntroProps) {
             <PageIntro intro={about} />
             <Prose paragraphs={about.bio} />
           </div>
-          <PageAside isSticky size="s">
-            <Materials materials={about.materials} />
+          <PageAside
+            description={about.materials.description}
+            id={about.materials.id}
+            isSticky
+            size="s"
+            title={about.materials.title}
+          >
+            <Materials items={about.materials.items} />
           </PageAside>
         </div>
       </div>
