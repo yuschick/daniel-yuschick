@@ -308,6 +308,29 @@ describe('useDrawerElement', () => {
       expect(onIsOpenChange).not.toHaveBeenCalled();
     });
 
+    it('never echoes its own closes when their events arrive late', async () => {
+      const onIsOpenChange = vi.fn();
+      const renderOpen = (isOpen: boolean) =>
+        createElement(DrawerHarness, {
+          ariaLabel: 'Menu',
+          isOpen,
+          onIsOpenChange,
+        });
+      const { rerender } = render(renderOpen(true));
+
+      // Two closes, each followed by a reopen, before either queued `close`
+      // event fires: a slow browser can run the next action first.
+      rerender(renderOpen(false));
+      rerender(renderOpen(true));
+      rerender(renderOpen(false));
+      rerender(renderOpen(true));
+      await flushClose();
+
+      expect(close).toHaveBeenCalledTimes(2);
+      expect(readDialog().open).toBe(true);
+      expect(onIsOpenChange).not.toHaveBeenCalled();
+    });
+
     it('prevents cancel and asks to close instead', () => {
       const onIsOpenChange = vi.fn();
       render(
