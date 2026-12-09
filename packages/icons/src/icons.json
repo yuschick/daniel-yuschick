@@ -195,6 +195,22 @@
       },
       "description": "Lucide \"x\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
       "nodes": [["path", { "d": "M18 6 6 18M6 6l12 12" }]]
+    },
+    {
+      "name": "youtube",
+      "figma": {
+        "id": "536:25865",
+        "key": "662fe408b33bd9fc7ce43f8ec8e962fdfdcc638c"
+      },
+      "description": "Lucide \"youtube\" (lucide-static v1.0.0, the last release with brand icons; ISC — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17m7.5-2 5-3-5-3z"
+          }
+        ]
+      ]
     }
   ]
 }
