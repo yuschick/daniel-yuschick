@@ -152,9 +152,11 @@ export function useDrawerElement({
   // Bumped by a close the browser made itself, so the sync effect reopens a
   // drawer whose `isOpen` is still true.
   const [browserCloseCount, setBrowserCloseCount] = useState(0);
-  // Set just before the sync effect's own `close()`, whose `close` event fires
-  // after it returns, so that event never echoes to the callback.
-  const isOwnCloseRef = useRef(false);
+  // Counts Drawer's own `close()` calls whose `close` event hasn't fired yet.
+  // Each event fires after its call returns, and a slow browser can run a
+  // reopen and a second close first, so a count, not a flag, keeps every one
+  // of them from echoing to the callback.
+  const pendingOwnClosesRef = useRef(0);
   const isPressOutsideRef = useRef(false);
   const restoreTargetRef = useRef<HTMLElement | null>(null);
   // A drawer open on the first render doesn't take focus from the page (D28).
@@ -183,12 +185,12 @@ export function useDrawerElement({
     if (!element) {
       return;
     }
-    isOwnCloseRef.current = false;
+    pendingOwnClosesRef.current = 0;
 
     return () => {
       if (isDialog(element)) {
         if (element.open) {
-          isOwnCloseRef.current = true;
+          pendingOwnClosesRef.current += 1;
           element.close();
         }
         return;
@@ -212,7 +214,7 @@ export function useDrawerElement({
       if (isOpen && !element.open) {
         element.showModal();
       } else if (!isOpen && element.open) {
-        isOwnCloseRef.current = true;
+        pendingOwnClosesRef.current += 1;
         element.close();
       }
       return;
@@ -254,8 +256,8 @@ export function useDrawerElement({
 
   // These read refs, so they're stable event callbacks, never called in render.
   const handleClose = useEventCallback(() => {
-    if (isOwnCloseRef.current) {
-      isOwnCloseRef.current = false;
+    if (pendingOwnClosesRef.current > 0) {
+      pendingOwnClosesRef.current -= 1;
       return;
     }
     setIsOpen(false);
