@@ -1,11 +1,12 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { project } from './project.js';
 import { parseSpec } from './spec.js';
 import {
   componentPaths,
+  git,
   isReportRecorded,
   latestReport,
   MAX_INVALID_REPORTS,
@@ -43,6 +44,20 @@ export function parseReport(report) {
     reviewed: report.match(/^REVIEWED: (\S+)/m)?.[1] ?? null,
     verdict: report.match(/^VERDICT: (PASS|FAIL)\s*$/m)?.[1] ?? null,
   };
+}
+
+/**
+ * A reviewer often names a file it already cited in full, or a shared file,
+ * by its name alone. That name stands for the file only when exactly one file
+ * under the review's root has it; otherwise the citation must give the path.
+ *
+ * @param {{ name: string, files: string[] }} options Paths relative to the repo.
+ * @returns {string | null}
+ */
+export function resolveBareName({ name, files }) {
+  if (name.includes('/')) return null;
+  const matches = files.filter((file) => basename(file) === name);
+  return matches.length === 1 ? matches[0] : null;
 }
 
 const flaggedIds = ({ rows }) =>
@@ -119,7 +134,13 @@ export function checkEvidence({ id, row, readSource, hasTile = () => false }) {
 function checkCitations({ id, citations, readSource }) {
   return citations.flatMap(([citation, file, line]) => {
     const source = readSource(file);
-    if (source === null) return [`${id} cites ${file}, which doesn't exist.`];
+    if (source === null) {
+      return [
+        file.includes('/')
+          ? `${id} cites ${file}, which doesn't exist.`
+          : `${id} cites ${file}, which doesn't exist or names more than one file: cite its path.`,
+      ];
+    }
     return Number(line) >= 1 && Number(line) <= source.split('\n').length
       ? []
       : [`${id} cites ${citation}, past the end of the file.`];
@@ -223,10 +244,23 @@ export function processLatestReport(component, skill = 'implement') {
           project.paths.components,
           parseSpec(readFileSync(resolve(spec), 'utf8')).meta.component,
         );
+  let rootFiles;
   const readSource = (path) => {
-    const found = [resolve(path), resolve(root, path)].find(
-      (candidate) => existsSync(candidate) && statSync(candidate).isFile(),
-    );
+    const isFile = (candidate) =>
+      existsSync(candidate) && statSync(candidate).isFile();
+    let found = [resolve(path), resolve(root, path)].find(isFile);
+    if (!found && !path.includes('/')) {
+      rootFiles ??= git([
+        'ls-files',
+        '--cached',
+        '--others',
+        '--exclude-standard',
+        '--',
+        root,
+      ]).output.split('\n');
+      const match = resolveBareName({ name: path, files: rootFiles });
+      found = match && isFile(resolve(match)) ? resolve(match) : undefined;
+    }
     return found ? readFileSync(found, 'utf8') : null;
   };
   const hasTile = (tile) => existsSync(resolve(cache, 'visual', tile));

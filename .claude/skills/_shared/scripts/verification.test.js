@@ -32,6 +32,7 @@ import {
   findRepeats,
   parseReport,
   recordReview,
+  resolveBareName,
 } from './check-review.js';
 import { listGates, runGates } from './run-gates.js';
 import {
@@ -725,6 +726,32 @@ describe('review report', () => {
       '- F1 [FAIL] Unrequested prop at a.tsx:9',
     );
     assert.match(check(unmapped)[0], /PASS, but/);
+  });
+
+  it('resolves a bare file name only when one file has it', () => {
+    const files = [
+      'apps/portfolio/patterns/Section/Section.module.css',
+      'apps/portfolio/patterns/SectionHeader/SectionHeader.tsx',
+      'apps/portfolio/patterns/Card/index.ts',
+      'apps/portfolio/patterns/Section/index.ts',
+    ];
+    assert.equal(
+      resolveBareName({ name: 'Section.module.css', files }),
+      'apps/portfolio/patterns/Section/Section.module.css',
+    );
+    assert.equal(resolveBareName({ name: 'index.ts', files }), null);
+    assert.equal(resolveBareName({ name: 'Invented.tsx', files }), null);
+    assert.equal(
+      resolveBareName({ name: 'Section/Section.module.css', files }),
+      null,
+    );
+  });
+
+  it('asks for the path when a bare file name resolves to nothing', () => {
+    const errors = check(
+      report('| B1 | PASS | a/Chip.tsx:1 |\n| O1 | PASS | Invented.tsx:1 |'),
+    );
+    assert.match(errors[0], /names more than one file: cite its path/);
   });
 
   it('finds rows flagged again in a later round', () => {
