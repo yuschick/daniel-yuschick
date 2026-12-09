@@ -1,34 +1,7 @@
 @layer dy.react {
-  /*
-   * The full-bleed band. It's the containing block of the mark and paints it
-   * below the content without a competing z-index (home-sections, BrandMark's
-   * Placement), as the Hero does.
-   */
-
+  /* The full-bleed band; PageMain places the mark behind it (speaking D8) */
   .about-intro {
-    isolation: isolate;
-    overflow: clip;
     padding-block: var(--dy-space-layout-section-block);
-    position: relative;
-  }
-
-  /*
-   * The mark's wrapper covers the whole band, block padding included. The
-   * mark is pinned to the band's block-end, inline-end corner, with 70.3% of
-   * its width inside the band and its block end 37.6% of its height below
-   * the band's, at every width (about D14, Token gaps 2).
-   */
-
-  .mark {
-    --brand-mark-inset-block-start: 100%;
-    --brand-mark-inset-inline-start: 100%;
-    --brand-mark-translate: -70.3% -62.4%;
-
-    grid-column: full;
-    grid-row: auto;
-    inset: 0;
-    position: absolute;
-    z-index: -1;
   }
 
   /* The container the layout answers to, in the content column (about D9) */
@@ -64,31 +37,6 @@
     @container (width < 61rem) {
       flex: none;
     }
-  }
-
-  .intro {
-    --stack-space: var(--dy-space-s);
-  }
-
-  /* A border, not a background, so it stays visible in forced colours */
-  .accent {
-    border-block-start: var(--dy-border-width-strong) solid
-      var(--dy-color-border-primary);
-    inline-size: 4rem;
-  }
-
-  /*
-   * Figma's display/s, with Heading's own tokens for it: the heading family,
-   * bold, the display-s size, tight line height and no letter spacing
-   * (about D11). TODO: use Typography's display/s step once
-   * `/spec typography` adds display sizes, and remove this rule.
-   */
-
-  .lede {
-    color: var(--dy-color-text-default);
-    font: var(--dy-font-weight-bold) var(--dy-font-size-display-s) /
-      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
-    letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
   }
 
   /*
