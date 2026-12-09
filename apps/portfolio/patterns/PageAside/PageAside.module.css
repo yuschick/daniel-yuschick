@@ -1,0 +1,88 @@
+@layer dy.react {
+  /*
+   * In the row, the aside hugs its content, with 2xl block padding and an xl
+   * inline-start gap behind its rule, so the rule runs as tall as the content
+   * plus equal space at both ends (speaking D19). Stacked, the rule turns to
+   * the block start, with xl above the content, and the aside spans the
+   * column up to the reading measure, centred. A border, not a background,
+   * so it stays visible in forced colours (CSS-08). Its width includes its
+   * border and padding (the reset's border-box).
+   */
+
+  .page-aside {
+    --page-aside-align-self: start;
+    --page-aside-border-width-block-start: 0;
+    --page-aside-border-width-inline-start: var(--dy-border-width-default);
+    --page-aside-flex: 0 0 var(--page-aside-inline-size);
+    --page-aside-position: var(--page-aside-position-row);
+    --page-aside-position-row: static;
+    --page-aside-space-margin-inline: 0;
+    --page-aside-space-padding-block-end: var(--dy-space-2xl);
+    --page-aside-space-padding-block-start: var(--dy-space-2xl);
+    --page-aside-space-padding-inline-start: var(--dy-space-xl);
+
+    align-self: var(--page-aside-align-self);
+    border-block-start: var(--page-aside-border-width-block-start) solid
+      var(--dy-color-border-subtle);
+    border-inline-start: var(--page-aside-border-width-inline-start) solid
+      var(--dy-color-border-subtle);
+    flex: var(--page-aside-flex);
+    inset-block-start: var(--site-header-space-scroll-offset);
+    margin-inline: var(--page-aside-space-margin-inline);
+    max-inline-size: var(--dy-size-prose-inline-max);
+    padding-block: var(--page-aside-space-padding-block-start)
+      var(--page-aside-space-padding-block-end);
+    padding-inline-start: var(--page-aside-space-padding-inline-start);
+    position: var(--page-aside-position);
+
+    /*
+     * Below the sticky header in the row only (about D10). It sets the row's
+     * value, so each size's stacked query, which sets the position itself,
+     * still wins.
+     */
+
+    &[data-sticky='true'] {
+      --page-aside-position-row: sticky;
+    }
+  }
+
+  /*
+   * Each size's row width and the container width below which it stacks:
+   * the measure, the gap and the aside stop fitting there (37.5rem + 3rem +
+   * the width; about Token gaps 1, speaking Token gaps 1). The values are
+   * the same in both queries; only the threshold differs, since a container
+   * query can't read a custom property.
+   */
+
+  .size-s {
+    --page-aside-inline-size: 20rem;
+
+    @container (width < 61rem) {
+      --page-aside-align-self: stretch;
+      --page-aside-border-width-block-start: var(--dy-border-width-default);
+      --page-aside-border-width-inline-start: 0;
+      --page-aside-flex: none;
+      --page-aside-position: static;
+      --page-aside-space-margin-inline: auto;
+      --page-aside-space-padding-block-end: 0;
+      --page-aside-space-padding-block-start: var(--dy-space-xl);
+      --page-aside-space-padding-inline-start: 0;
+    }
+  }
+
+  .size-m {
+    --page-aside-inline-size: 25rem;
+
+    @container (width < 65.5rem) {
+      --page-aside-align-self: stretch;
+      --page-aside-border-width-block-start: var(--dy-border-width-default);
+      --page-aside-border-width-inline-start: 0;
+      --page-aside-flex: none;
+      --page-aside-position: static;
+      --page-aside-space-margin-inline: auto;
+      --page-aside-space-padding-block-end: 0;
+      --page-aside-space-padding-block-start: var(--dy-space-xl);
+      --page-aside-space-padding-inline-start: 0;
+    }
+  }
+}

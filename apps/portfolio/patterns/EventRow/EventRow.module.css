@@ -2,39 +2,63 @@
   /* The container the row responds to (home-shell D4) */
   .event-row {
     container-type: inline-size;
-    padding-block: var(--dy-space-m);
+    padding-block: var(--dy-space-l);
   }
 
-  .row {
-    --event-row-flex-cell: 1 1 0;
-    --event-row-flex-direction: row;
-    --event-row-space: var(--dy-space-l);
+  /*
+   * The event at Figma's 200px (Token gaps 2), the title in the spare width,
+   * then the links. Below 32rem, where the title and the links stop fitting
+   * beside the event, it's a column of full-width children at the same gap
+   * (speaking D14).
+   */
 
-    align-items: start;
+  .row {
+    --event-row-align-items: center;
+    --event-row-flex-direction: row;
+
+    align-items: var(--event-row-align-items);
     display: flex;
     flex-flow: var(--event-row-flex-direction) wrap;
-    gap: var(--event-row-space);
+    gap: var(--dy-space-xl);
 
-    /* About where the title and the links stop fitting beside the event */
     @container (width < 32rem) {
-      --event-row-flex-cell: 0 0 auto;
+      --event-row-align-items: stretch;
       --event-row-flex-direction: column;
-      --event-row-space: var(--dy-space-s);
     }
   }
 
-  /* The event and the title share the row's width, so every row's columns line up */
   .event {
+    --event-row-flex-event: 0 0 12.5rem;
     --stack-space: var(--dy-space-2xs);
 
-    flex: var(--event-row-flex-cell);
+    flex: var(--event-row-flex-event);
+
+    @container (width < 32rem) {
+      --event-row-flex-event: none;
+    }
   }
 
   .title {
-    flex: var(--event-row-flex-cell);
+    --event-row-flex-title: 1 1 0;
+
+    flex: var(--event-row-flex-title);
+
+    @container (width < 32rem) {
+      --event-row-flex-title: none;
+    }
   }
 
+  /* In the column the links stack, each spanning the row (Figma's narrow variant) */
   .links {
-    --cluster-space: var(--dy-space-m);
+    --cluster-space: var(--dy-space-s);
+    --event-row-flex-direction-links: row;
+
+    flex: none;
+    flex-direction: var(--event-row-flex-direction-links);
+
+    @container (width < 32rem) {
+      --cluster-align: stretch;
+      --event-row-flex-direction-links: column;
+    }
   }
 }

@@ -2,8 +2,9 @@ import convergeStage from '@portfolio-assets/events/converge-2026.jpg';
 import type { StaticImageData } from 'next/image';
 
 /**
- * Every speaking appearance, in one place: Home and, later, the Speaking
- * page derive what they show from here (home-sections D12).
+ * Every speaking appearance, in one place: Home and the Speaking page derive
+ * what they show from here, the stats included (home-sections D12, speaking
+ * D2).
  */
 
 /**
@@ -14,6 +15,20 @@ import type { StaticImageData } from 'next/image';
  */
 export const PLACEHOLDER_HREF = '#';
 
+/** The build date: a rebuild moves the tickets, the rows and the stats on (speaking D18). */
+export const BUILD_DATE = new Date();
+
+/**
+ * The event link texts both pages render. They're content, not interface, so
+ * the pages and the twins read them from here (speaking D5).
+ */
+export const eventLabels = {
+  getTickets: 'Get tickets',
+  slides: 'Slides',
+  visit: 'Visit',
+  watch: 'Watch',
+} satisfies Record<string, string>;
+
 export interface Talk {
   /** The abstract, for the ticket. Optional until each talk has one (brain/speaking/talks.md). */
   summary?: string;
@@ -23,19 +38,40 @@ export interface Talk {
 /** The catalog's roles, shown as written. */
 export type AppearanceFormat = 'MC' | 'Talk' | 'Workshop';
 
+/**
+ * The countries the appearances are in, as their locations write them. A new
+ * country is one added member, and a typo fails type-checking (speaking D3).
+ */
+export type CountryCode =
+  'DE' | 'DK' | 'EE' | 'FI' | 'LT' | 'MD' | 'NL' | 'NO' | 'SE' | 'UK' | 'US';
+
 export interface Appearance {
   /** An ISO 8601 date (D2). */
   date: string;
-  /** `href` is the event's site, left out until it exists. */
-  event: { href?: string; location: string; name: string };
+  /**
+   * `href` is the event's site, left out until it exists. `country` is left
+   * out for a virtual or remote appearance, and `location` is the display
+   * text, which ends with the country (speaking D3).
+   */
+  event: {
+    country?: CountryCode;
+    href?: string;
+    location: string;
+    name: string;
+  };
   format: AppearanceFormat;
   id: string;
   /** A photo from this appearance, with its alt text (A11Y-08). */
   image?: { alt: string; src: StaticImageData };
-  /** Each link is left out until it exists, and the page renders none for it. */
-  slidesHref?: string;
+  /**
+   * The deck: a PDF in `public/` and its size, as `formatFileSize` writes it
+   * (speaking D6). Each link is left out until it exists, and the page
+   * renders none for it.
+   */
+  slides?: { href: string; size: string };
   talkId: TalkId;
   ticketsHref?: string;
+  /** A YouTube URL (speaking D5). */
   videoHref?: string;
 }
 
@@ -87,6 +123,7 @@ export const appearances: Appearance[] = [
   {
     date: '2027-01-29',
     event: {
+      country: 'UK',
       location: 'London, UK',
       name: 'NDC London',
     },
@@ -97,6 +134,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-11-26',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Kesko Design System Monthly',
     },
@@ -107,6 +145,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-11-25',
     event: {
+      country: 'FI',
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -117,6 +156,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-11-12',
     event: {
+      country: 'EE',
       location: 'Tallinn, EE',
       name: 'TEDI Community Day',
     },
@@ -127,6 +167,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-10-22',
     event: {
+      country: 'UK',
       location: 'Newcastle, UK',
       name: 'Converge',
     },
@@ -142,6 +183,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-10-07',
     event: {
+      country: 'NL',
       location: 'Amsterdam, NL',
       name: 'Frontmania',
     },
@@ -152,6 +194,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-10-07',
     event: {
+      country: 'NL',
       location: 'Amsterdam, NL',
       name: 'Frontmania',
     },
@@ -161,7 +204,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2026-09-17',
-    event: { location: 'Oslo, NO', name: 'NDC Oslo' },
+    event: { country: 'NO', location: 'Oslo, NO', name: 'NDC Oslo' },
     format: 'Talk',
     id: 'ndc-oslo-2026',
     talkId: 'the-shopping-dead',
@@ -170,6 +213,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-06-08',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -181,6 +225,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-06-03',
     event: {
+      country: 'DK',
       location: 'Copenhagen, DK',
       name: 'NDC Copenhagen',
     },
@@ -199,6 +244,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-23',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -209,6 +255,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-11',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -219,6 +266,7 @@ export const appearances: Appearance[] = [
   {
     date: '2026-02-05',
     event: {
+      country: 'FI',
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -229,6 +277,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-12-17',
     event: {
+      country: 'FI',
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -240,6 +289,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-10-11',
     event: {
+      country: 'MD',
       location: 'Chișinău, MD',
       name: 'Moldova DevCon',
     },
@@ -251,6 +301,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-09-12',
     event: {
+      country: 'DK',
       location: 'Copenhagen, DK',
       name: 'NDC Copenhagen',
     },
@@ -262,6 +313,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-08-27',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -271,7 +323,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2025-06-03',
-    event: { location: 'Berlin, DE', name: 'Webinale' },
+    event: { country: 'DE', location: 'Berlin, DE', name: 'Webinale' },
     format: 'Talk',
     id: 'webinale-2025',
     talkId: 'approach-with-care',
@@ -289,6 +341,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-05-28',
     event: {
+      country: 'FI',
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -299,6 +352,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-05-27',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -308,7 +362,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2025-05-21',
-    event: { location: 'Oslo, NO', name: 'NDC Oslo' },
+    event: { country: 'NO', location: 'Oslo, NO', name: 'NDC Oslo' },
     format: 'Talk',
     id: 'ndc-oslo-2025',
     talkId: 'building-better-components',
@@ -317,6 +371,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-03-11',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -334,6 +389,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-02-24',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Future Frontend',
     },
@@ -344,6 +400,7 @@ export const appearances: Appearance[] = [
   {
     date: '2025-02-06',
     event: {
+      country: 'FI',
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -354,6 +411,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-12-18',
     event: {
+      country: 'FI',
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -364,6 +422,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-12-05',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Posti TechCon',
     },
@@ -374,6 +433,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-11-15',
     event: {
+      country: 'LT',
       location: 'Vilnius, LT',
       name: 'Build Stuff',
     },
@@ -385,6 +445,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-11-02',
     event: {
+      country: 'MD',
       location: 'Chișinău, MD',
       name: 'Moldova DevCon',
     },
@@ -396,6 +457,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-10-24',
     event: {
+      country: 'SE',
       location: 'Stockholm, SE',
       name: 'STHLM Xperience',
     },
@@ -413,6 +475,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-10-02',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Netlight',
     },
@@ -423,6 +486,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-07-11',
     event: {
+      country: 'EE',
       location: 'Tallinn, EE',
       name: 'TallinnJS',
     },
@@ -433,6 +497,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-05-29',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'Hive Helsinki',
     },
@@ -442,7 +507,7 @@ export const appearances: Appearance[] = [
   },
   {
     date: '2024-05-07',
-    event: { location: 'Mainz, DE', name: 'enterJS' },
+    event: { country: 'DE', location: 'Mainz, DE', name: 'enterJS' },
     format: 'Talk',
     id: 'enterjs-2024',
     talkId: 'keys-to-an-accessibility-mindset',
@@ -450,6 +515,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-04-04',
     event: {
+      country: 'FI',
       location: 'Tampere, FI',
       name: 'TampereJS',
     },
@@ -460,6 +526,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-03-22',
     event: {
+      country: 'US',
       location: 'Pontiac, MI, US',
       name: 'Michigan Technology Conference',
     },
@@ -470,6 +537,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-03-21',
     event: {
+      country: 'US',
       location: 'Pontiac, MI, US',
       name: 'Michigan Technology Conference',
     },
@@ -480,6 +548,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-02-29',
     event: {
+      country: 'FI',
       location: 'Helsinki, FI',
       name: 'HelsinkiJS',
     },
@@ -490,6 +559,7 @@ export const appearances: Appearance[] = [
   {
     date: '2024-02-28',
     event: {
+      country: 'FI',
       location: 'Turku, FI',
       name: 'Turku ❤️ Frontend',
     },
@@ -510,6 +580,7 @@ export const appearances: Appearance[] = [
   {
     date: '2023-09-13',
     event: {
+      country: 'DE',
       location: 'Berlin, DE',
       name: 'StackConf Berlin',
     },
@@ -520,10 +591,17 @@ export const appearances: Appearance[] = [
   },
 ];
 
-/** An appearance with its talk, as the Speaking section renders it. */
+/** An appearance with its talk, as the event patterns render it. */
 export interface AppearanceWithTalk {
   appearance: Appearance;
   talk: Talk;
+}
+
+/** One year of past appearances, as Past events renders it (speaking D15). */
+export interface AppearanceYear {
+  /** Newest first. */
+  appearances: AppearanceWithTalk[];
+  year: number;
 }
 
 /** Milliseconds since the epoch for a date's UTC calendar day. */
@@ -536,26 +614,53 @@ export function withTalk(appearance: Appearance): AppearanceWithTalk {
   return { appearance, talk: talks[appearance.talkId] };
 }
 
+export interface ListUpcomingOptions {
+  /** The build date. */
+  now: Date;
+}
+
+/**
+ * Every upcoming appearance: on or after today's UTC day, so a talk stays
+ * upcoming through its own day, soonest first (speaking D13).
+ *
+ * @returns The appearances, empty when nothing is booked.
+ */
+export function listUpcoming({ now }: ListUpcomingOptions): Appearance[] {
+  const today = utcDay(now);
+
+  return appearances
+    .filter((appearance) => utcDay(new Date(appearance.date)) >= today)
+    .sort((first, second) => first.date.localeCompare(second.date));
+}
+
 export interface GetUpcomingOptions {
   /** The build date. */
   now: Date;
 }
 
 /**
- * The next appearance: the earliest on or after today's UTC day, so a talk
- * stays upcoming through its own day (D12).
+ * The next appearance: the first of `listUpcoming` (D12).
  *
  * @returns The appearance, or `undefined` when nothing is booked.
  */
 export function getUpcoming({
   now,
 }: GetUpcomingOptions): Appearance | undefined {
+  return listUpcoming({ now }).at(0);
+}
+
+interface ListPastOptions {
+  /** The build date. */
+  now: Date;
+}
+
+/** Every past appearance: before today's UTC day, newest first (D12). */
+function listPast({ now }: ListPastOptions): Appearance[] {
   const today = utcDay(now);
 
   return appearances
-    .filter((appearance) => utcDay(new Date(appearance.date)) >= today)
-    .sort((first, second) => first.date.localeCompare(second.date))
-    .at(0);
+    .filter((appearance) => utcDay(new Date(appearance.date)) < today)
+    .sort((first, second) => second.date.localeCompare(first.date));
 }
 
 export interface GetRecentOptions {
@@ -571,10 +676,130 @@ export interface GetRecentOptions {
  * @returns Up to `count` appearances.
  */
 export function getRecent({ count, now }: GetRecentOptions): Appearance[] {
-  const today = utcDay(now);
+  return listPast({ now }).slice(0, count);
+}
 
-  return appearances
-    .filter((appearance) => utcDay(new Date(appearance.date)) < today)
-    .sort((first, second) => second.date.localeCompare(first.date))
-    .slice(0, count);
+export interface GroupPastByYearOptions {
+  /** The build date. */
+  now: Date;
+}
+
+/**
+ * The past appearances grouped by their UTC year, newest year first and
+ * newest first within it (speaking D15).
+ *
+ * @returns One entry per year with an appearance.
+ */
+export function groupPastByYear({
+  now,
+}: GroupPastByYearOptions): AppearanceYear[] {
+  const years: AppearanceYear[] = [];
+
+  for (const appearance of listPast({ now })) {
+    const year = new Date(appearance.date).getUTCFullYear();
+    const current = years.at(-1);
+
+    if (current?.year === year) {
+      current.appearances.push(withTalk(appearance));
+    } else {
+      years.push({ appearances: [withTalk(appearance)], year });
+    }
+  }
+
+  return years;
+}
+
+export interface SpeakingStats {
+  /** Every past appearance, whatever its format: a talk, a workshop and an MC slot count once each. */
+  appearances: number;
+  /** The distinct countries; a virtual or remote appearance adds none. */
+  countries: number;
+  /** The distinct event names, so every edition of a series counts once. */
+  events: number;
+  /** The UTC year of the earliest past appearance. */
+  since: number;
+}
+
+export interface GetSpeakingStatsOptions {
+  /** The build date. */
+  now: Date;
+}
+
+/**
+ * The counts Home and Speaking show, derived from the past appearances, so
+ * nobody updates them by hand (speaking D2).
+ *
+ * @returns The counts and the first year.
+ */
+export function getSpeakingStats({
+  now,
+}: GetSpeakingStatsOptions): SpeakingStats {
+  const past = listPast({ now });
+  const earliest = past.at(-1);
+
+  return {
+    appearances: past.length,
+    countries: new Set(
+      past.flatMap(({ event }) => (event.country ? [event.country] : [])),
+    ).size,
+    events: new Set(past.map(({ event }) => event.name)).size,
+    since: earliest
+      ? new Date(earliest.date).getUTCFullYear()
+      : now.getUTCFullYear(),
+  };
+}
+
+export interface WatchLinkNameOptions {
+  /** The event's name. */
+  event: string;
+  /** The talk's title. */
+  talk: string;
+}
+
+/**
+ * The accessible name of a Watch link, which starts with its visible text
+ * (2.5.3, A11Y-04; speaking D5).
+ *
+ * @returns "Watch {talk} from {event} on YouTube".
+ */
+export function watchLinkName({ event, talk }: WatchLinkNameOptions): string {
+  return `${eventLabels.watch} ${talk} from ${event} on YouTube`;
+}
+
+export interface SlidesLinkNameOptions {
+  /** The event's name. */
+  event: string;
+  /** The file's size, as `formatFileSize` writes it. */
+  size: string;
+  /** The talk's title. */
+  talk: string;
+}
+
+/**
+ * The accessible name of a Slides link: a download, so it names the format
+ * and size, and it contains the visible text (2.5.3, A11Y-04; speaking D5).
+ *
+ * @returns "Download {talk} slides from {event} (PDF, {size})".
+ */
+export function slidesLinkName({
+  event,
+  size,
+  talk,
+}: SlidesLinkNameOptions): string {
+  return `Download ${talk} ${eventLabels.slides.toLowerCase()} from ${event} (PDF, ${size})`;
+}
+
+export interface VisitLinkNameOptions {
+  /** The event's name. */
+  event: string;
+}
+
+/**
+ * The accessible name of a Visit link, which starts with its visible text
+ * (2.5.3, A11Y-04; speaking D5).
+ *
+ * @returns "Visit the {event} website".
+ */
+export function visitLinkName({ event }: VisitLinkNameOptions): string {
+  return `${eventLabels.visit} the ${event} website`;
 }

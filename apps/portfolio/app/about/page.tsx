@@ -1,6 +1,7 @@
 import { about } from '@portfolio-content/about';
 import { markdownPages } from '@portfolio-markdown/pages';
 import { AboutIntro } from '@portfolio-patterns/AboutIntro';
+import { PageMain } from '@portfolio-patterns/PageMain';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -12,5 +13,9 @@ export const metadata: Metadata = {
 
 /** About: who Daniel is, and the materials people ask for (about, The page). */
 export default function About() {
-  return <AboutIntro about={about} />;
+  return (
+    <PageMain>
+      <AboutIntro about={about} />
+    </PageMain>
+  );
 }

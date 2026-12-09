@@ -49,7 +49,7 @@ const hrefs = [
     : []),
   speaking.recentAction.href,
   ...speaking.recent.flatMap(({ appearance }) => [
-    appearance.slidesHref,
+    appearance.slides?.href,
     appearance.videoHref,
   ]),
   ...openSource.plugins.map((plugin) => plugin.href),

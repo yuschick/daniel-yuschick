@@ -1,5 +1,5 @@
-import { labels } from '@portfolio-content/home';
-import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { eventLabels, visitLinkName } from '@portfolio-content/events';
+import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
@@ -10,9 +10,11 @@ import styles from './EventTicket.module.css';
 import type { EventTicketProps } from './EventTicket.types';
 
 /**
- * The next talk, as a ticket: a date stub, the event and talk, and its
- * links. Its three cells sit in a row, and stack once the ticket's container
- * is too narrow for them (home-shell D4).
+ * An upcoming talk, as a ticket, for Home and Speaking: a date stub, the
+ * event and talk, and its links. Its cells sit in a row, and stack once the
+ * ticket's container is too narrow for them (home-shell D4, speaking D13).
+ * Each link renders only when its href exists, and with neither the actions
+ * cell is left out (D4).
  *
  * The stub is one `<time>` holding the day and the month, so the date is
  * read once (home-sections D7).
@@ -65,6 +67,10 @@ export const EventTicket = function EventTicket({
           <div className={cx('stack', styles.cell, styles.actions)}>
             {ticketsHref && (
               <Anchor
+                aria-label={linkName({
+                  context: event.name,
+                  label: eventLabels.getTickets,
+                })}
                 as={Link}
                 href={ticketsHref}
                 iconTrailing={linkIcon({
@@ -75,25 +81,23 @@ export const EventTicket = function EventTicket({
                 size="m"
                 variant="outlined"
               >
-                {labels.getTickets}
+                {eventLabels.getTickets}
               </Anchor>
             )}
             {event.href && (
-              // The stack stretches this wrapper, so the inline link keeps its text's width
-              <div className={styles['event-site']}>
-                <Anchor
-                  as={Link}
-                  href={event.href}
-                  iconTrailing={linkIcon({
-                    href: event.href,
-                    icon: ArrowRightIcon,
-                  })}
-                  intent="subtle"
-                  variant="inline"
-                >
-                  {labels.eventSite}
-                </Anchor>
-              </div>
+              <Anchor
+                aria-label={visitLinkName({ event: event.name })}
+                as={Link}
+                href={event.href}
+                iconTrailing={linkIcon({
+                  href: event.href,
+                  icon: ArrowRightIcon,
+                })}
+                intent="subtle"
+                variant="inline"
+              >
+                {eventLabels.visit}
+              </Anchor>
             )}
           </div>
         )}

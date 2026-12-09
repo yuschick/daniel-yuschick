@@ -1,0 +1,35 @@
+@layer dy.react {
+  /*
+   * The page's band below the header: it spans the whole of `main` and is a
+   * page grid itself, so a child sits in the content column and a full-bleed
+   * child spans the width, as it did in `main` (speaking D8). It's the
+   * containing block of the mark and paints it below the content without a
+   * competing z-index (home-sections, BrandMark's Placement).
+   */
+
+  .page-main {
+    grid-column: full;
+    isolation: isolate;
+    overflow: clip;
+    position: relative;
+  }
+
+  /*
+   * The mark's wrapper covers the whole band. The mark is pinned to the
+   * band's block-end, inline-end corner, with 70.3% of its width inside the
+   * band and its block end 37.6% of its height below the band's, at every
+   * width (about D14, speaking D8, Token gaps 4).
+   */
+
+  .mark {
+    --brand-mark-inset-block-start: 100%;
+    --brand-mark-inset-inline-start: 100%;
+    --brand-mark-translate: -70.3% -62.4%;
+
+    grid-column: full;
+    grid-row: auto;
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+  }
+}

@@ -1,0 +1,5 @@
+@layer dy.react {
+  .past-events {
+    --stack-space: var(--dy-space-xl);
+  }
+}

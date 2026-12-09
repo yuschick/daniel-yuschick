@@ -1,0 +1,30 @@
+@layer dy.react {
+  .page-intro {
+    --stack-space: var(--dy-space-xl);
+  }
+
+  .heading {
+    --stack-space: var(--dy-space-s);
+  }
+
+  /* A border, not a background, so it stays visible in forced colours */
+  .accent {
+    border-block-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-primary);
+    inline-size: 4rem;
+  }
+
+  /*
+   * Figma's display/s, with Heading's own tokens for it: the heading family,
+   * bold, the display-s size, tight line height and no letter spacing
+   * (about D11, speaking D9). TODO: use Typography's display/s step once
+   * `/spec typography` adds display sizes, and remove this rule.
+   */
+
+  .lede {
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-bold) var(--dy-font-size-display-s) /
+      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
+  }
+}

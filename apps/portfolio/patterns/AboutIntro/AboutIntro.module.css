@@ -1,34 +1,7 @@
 @layer dy.react {
-  /*
-   * The full-bleed band. It's the containing block of the mark and paints it
-   * below the content without a competing z-index (home-sections, BrandMark's
-   * Placement), as the Hero does.
-   */
-
+  /* The full-bleed band; PageMain places the mark behind it (speaking D8) */
   .about-intro {
-    isolation: isolate;
-    overflow: clip;
     padding-block: var(--dy-space-layout-section-block);
-    position: relative;
-  }
-
-  /*
-   * The mark's wrapper covers the whole band, block padding included. The
-   * mark is pinned to the band's block-end, inline-end corner, with 70.3% of
-   * its width inside the band and its block end 37.6% of its height below
-   * the band's, at every width (about D14, Token gaps 2).
-   */
-
-  .mark {
-    --brand-mark-inset-block-start: 100%;
-    --brand-mark-inset-inline-start: 100%;
-    --brand-mark-translate: -70.3% -62.4%;
-
-    grid-column: full;
-    grid-row: auto;
-    inset: 0;
-    position: absolute;
-    z-index: -1;
   }
 
   /* The container the layout answers to, in the content column (about D9) */
@@ -44,87 +17,35 @@
    */
 
   .layout {
+    --about-intro-align-items: normal;
+    --about-intro-flex-direction: row;
+    --about-intro-size-inline-max: none;
+    --about-intro-space-margin-inline: 0;
+
+    align-items: var(--about-intro-align-items);
     display: flex;
+    flex-flow: var(--about-intro-flex-direction) wrap;
     gap: var(--dy-space-2xl);
     justify-content: center;
+    margin-inline: var(--about-intro-space-margin-inline);
+    max-inline-size: var(--about-intro-size-inline-max);
 
     @container (width < 61rem) {
-      align-items: stretch;
-      flex-direction: column;
-      margin-inline: auto;
-      max-inline-size: var(--dy-size-prose-inline-max);
+      --about-intro-align-items: stretch;
+      --about-intro-flex-direction: column;
+      --about-intro-size-inline-max: var(--dy-size-prose-inline-max);
+      --about-intro-space-margin-inline: auto;
     }
   }
 
   .main {
+    --about-intro-flex-main: 0 1 var(--dy-size-prose-inline-max);
     --stack-space: var(--dy-space-xl);
 
-    flex: 0 1 var(--dy-size-prose-inline-max);
+    flex: var(--about-intro-flex-main);
 
     @container (width < 61rem) {
-      flex: none;
-    }
-  }
-
-  .intro {
-    --stack-space: var(--dy-space-s);
-  }
-
-  /* A border, not a background, so it stays visible in forced colours */
-  .accent {
-    border-block-start: var(--dy-border-width-strong) solid
-      var(--dy-color-border-primary);
-    inline-size: 4rem;
-  }
-
-  /*
-   * Figma's display/s, with Heading's own tokens for it: the heading family,
-   * bold, the display-s size, tight line height and no letter spacing
-   * (about D11). TODO: use Typography's display/s step once
-   * `/spec typography` adds display sizes, and remove this rule.
-   */
-
-  .lede {
-    color: var(--dy-color-text-default);
-    font: var(--dy-font-weight-bold) var(--dy-font-size-display-s) /
-      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
-    letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
-  }
-
-  /*
-   * Materials' wrapper owns its placement and the separator Figma's variants
-   * draw: an inline-start border beside the bio (wide), a block-start border
-   * below it (narrow), each with xl padding on the same side. In the row it's
-   * sticky below the header (about D10). A border, so it stays visible in
-   * forced colours (CSS-08).
-   */
-
-  .aside {
-    --about-intro-border-width-block-start: 0;
-    --about-intro-border-width-inline-start: var(--dy-border-width-default);
-    --about-intro-space-padding-block-start: 0;
-    --about-intro-space-padding-inline-start: var(--dy-space-xl);
-
-    align-self: start;
-    border-block-start: var(--about-intro-border-width-block-start) solid
-      var(--dy-color-border-subtle);
-    border-inline-start: var(--about-intro-border-width-inline-start) solid
-      var(--dy-color-border-subtle);
-    flex: 0 0 20rem;
-    inset-block-start: var(--site-header-space-scroll-offset);
-    padding-block-start: var(--about-intro-space-padding-block-start);
-    padding-inline-start: var(--about-intro-space-padding-inline-start);
-    position: sticky;
-
-    @container (width < 61rem) {
-      --about-intro-border-width-block-start: var(--dy-border-width-default);
-      --about-intro-border-width-inline-start: 0;
-      --about-intro-space-padding-block-start: var(--dy-space-xl);
-      --about-intro-space-padding-inline-start: 0;
-
-      align-self: stretch;
-      flex: none;
-      position: static;
+      --about-intro-flex-main: none;
     }
   }
 }

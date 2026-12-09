@@ -4,36 +4,56 @@
     container-type: inline-size;
   }
 
-  /* Real borders, so the ticket and its cells stay visible in forced colours */
+  /*
+   * A transparent border, which Figma doesn't draw but forced colours paints,
+   * so the ticket keeps its edge there (CSS-08, speaking D13).
+   */
+
   .ticket {
-    --event-ticket-border-divider: var(--dy-border-width-default) solid
-      var(--dy-color-border-subtle);
-    --event-ticket-border-cell-block-start: none;
-    --event-ticket-border-cell-inline-start: var(--event-ticket-border-divider);
     --event-ticket-flex-direction: row;
 
     background-color: var(--dy-color-surface-sunken);
-    border: var(--event-ticket-border-divider);
+    border: var(--dy-border-width-default) solid transparent;
     border-radius: var(--dy-border-radius-rounded-container);
     display: flex;
     flex-flow: var(--event-ticket-flex-direction) wrap;
 
     /* About where the event cell gets too narrow beside the stub and actions */
     @container (width < 44rem) {
-      --event-ticket-border-cell-block-start: var(
-        --event-ticket-border-divider
-      );
-      --event-ticket-border-cell-inline-start: none;
       --event-ticket-flex-direction: column;
     }
   }
 
   .cell {
-    padding: var(--dy-space-l);
+    padding: var(--dy-space-xl);
+  }
 
-    & + & {
-      border-block-start: var(--event-ticket-border-cell-block-start);
-      border-inline-start: var(--event-ticket-border-cell-inline-start);
+  /*
+   * The date stub, at Figma's 200px in the row (Token gaps 2), its day and
+   * month centred at every width. Only it is divided from the rest, by a
+   * dashed rule: inline-end in the row, block-end in the column. A border,
+   * so it stays visible in forced colours.
+   */
+
+  .date {
+    --event-ticket-border-width-block-end: 0;
+    --event-ticket-border-width-inline-end: var(--dy-border-width-default);
+    --event-ticket-flex-date: 0 0 12.5rem;
+    --stack-space: var(--dy-space-2xs);
+
+    align-items: center;
+    border-block-end: var(--event-ticket-border-width-block-end) dashed
+      var(--dy-color-border-default);
+    border-inline-end: var(--event-ticket-border-width-inline-end) dashed
+      var(--dy-color-border-default);
+    flex: var(--event-ticket-flex-date);
+    justify-content: center;
+    text-align: center;
+
+    @container (width < 44rem) {
+      --event-ticket-border-width-block-end: var(--dy-border-width-default);
+      --event-ticket-border-width-inline-end: 0;
+      --event-ticket-flex-date: none;
     }
   }
 
@@ -51,35 +71,34 @@
     letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em);
   }
 
-  .date {
-    --stack-space: var(--dy-space-2xs);
+  /* The event takes the row's spare width; the stub and the actions keep theirs */
+  .event {
+    --event-ticket-flex-event: 1 1 0;
+    --stack-space: var(--dy-space-xs);
 
-    flex: none;
+    flex: var(--event-ticket-flex-event);
+    justify-content: center;
 
-    /* Centred in the full-width stub once the cells stack (Figma 349:12505) */
     @container (width < 44rem) {
-      align-items: center;
+      --event-ticket-flex-event: none;
     }
   }
 
-  /* The event takes the row's spare width; the stub and the actions keep theirs */
-  .event {
-    --stack-space: var(--dy-space-xs);
-
-    flex: 1 1 0;
-  }
+  /*
+   * The links keep their own widths: at the inline end in the row, centred
+   * in the column (Figma's narrow variant).
+   */
 
   .actions {
+    --event-ticket-align-actions: end;
     --stack-space: var(--dy-space-s);
 
+    align-items: var(--event-ticket-align-actions);
     flex: none;
     justify-content: center;
-  }
 
-  /* Centred under the full-width "Get tickets" once the cells stack */
-  .event-site {
     @container (width < 44rem) {
-      text-align: center;
+      --event-ticket-align-actions: center;
     }
   }
 }

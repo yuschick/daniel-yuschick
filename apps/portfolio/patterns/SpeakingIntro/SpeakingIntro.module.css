@@ -1,0 +1,70 @@
+@layer dy.react {
+  .speaking-intro {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /* The container the layout answers to, in the content column (speaking D10) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The main column at the reading measure and the topics in PageAside at
+   * Figma's 400px, centred and aligned to the row's start, so the aside hugs
+   * its content (speaking D19). Below 65.5rem, where
+   * the measure, the gap and the topics stop fitting (37.5rem + 3rem +
+   * 25rem, Token gaps 1), they stack, each up to the measure, centred.
+   */
+
+  .layout {
+    --speaking-intro-flex-direction: row;
+
+    align-items: start;
+    display: flex;
+    flex-flow: var(--speaking-intro-flex-direction) wrap;
+    gap: var(--dy-space-2xl);
+    justify-content: center;
+
+    @container (width < 65.5rem) {
+      --speaking-intro-flex-direction: column;
+    }
+  }
+
+  .main {
+    --speaking-intro-flex-main: 0 1 var(--dy-size-prose-inline-max);
+    --speaking-intro-space-margin-inline-main: 0;
+    --stack-space: var(--dy-space-2xl);
+
+    flex: var(--speaking-intro-flex-main);
+    margin-inline: var(--speaking-intro-space-margin-inline-main);
+    max-inline-size: var(--dy-size-prose-inline-max);
+
+    @container (width < 65.5rem) {
+      --speaking-intro-flex-main: none;
+      --speaking-intro-space-margin-inline-main: auto;
+    }
+  }
+
+  .intro {
+    --stack-space: var(--dy-space-xl);
+  }
+
+  .stats {
+    align-self: center;
+  }
+
+  /* Figma's 48px between the header and the topics, at every width */
+  .topics {
+    --stack-space: var(--dy-space-2xl);
+  }
+
+  /* Figma's 48px between topics in the row, 32px stacked (speaking D16) */
+  .topic-list {
+    --speaking-intro-space-topics: var(--dy-space-2xl);
+    --stack-space: var(--speaking-intro-space-topics);
+
+    @container (width < 65.5rem) {
+      --speaking-intro-space-topics: var(--dy-space-xl);
+    }
+  }
+}

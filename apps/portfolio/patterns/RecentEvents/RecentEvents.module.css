@@ -1,6 +1,6 @@
 @layer dy.react {
   .recent-events {
-    --stack-space: var(--dy-space-l);
+    --stack-space: var(--dy-space-s);
 
     background-color: var(--dy-color-surface-sunken);
     border-radius: var(--dy-border-radius-rounded-container);
