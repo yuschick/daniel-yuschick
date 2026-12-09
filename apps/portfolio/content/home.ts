@@ -1,4 +1,4 @@
-import headshot from '@portfolio-assets/headshot.jpg';
+import headshot from '@portfolio-assets/daniel-yuschick--official.jpg';
 import axeConLogo from '@portfolio-assets/logos/axe-con.png';
 import codebarLogo from '@portfolio-assets/logos/codebar.svg';
 import convergeLogo from '@portfolio-assets/logos/converge.png';
