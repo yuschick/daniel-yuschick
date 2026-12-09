@@ -32,15 +32,16 @@
 
   .main {
     --speaking-intro-flex-main: 0 1 var(--dy-size-prose-inline-max);
+    --speaking-intro-space-margin-inline-main: 0;
     --stack-space: var(--dy-space-2xl);
 
     flex: var(--speaking-intro-flex-main);
+    margin-inline: var(--speaking-intro-space-margin-inline-main);
     max-inline-size: var(--dy-size-prose-inline-max);
 
     @container (width < 65.5rem) {
       --speaking-intro-flex-main: none;
-
-      margin-inline: auto;
+      --speaking-intro-space-margin-inline-main: auto;
     }
   }
 

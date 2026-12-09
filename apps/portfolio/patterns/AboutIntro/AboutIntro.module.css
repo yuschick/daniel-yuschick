@@ -17,25 +17,35 @@
    */
 
   .layout {
+    --about-intro-align-items: normal;
+    --about-intro-flex-direction: row;
+    --about-intro-size-inline-max: none;
+    --about-intro-space-margin-inline: 0;
+
+    align-items: var(--about-intro-align-items);
     display: flex;
+    flex-flow: var(--about-intro-flex-direction) wrap;
     gap: var(--dy-space-2xl);
     justify-content: center;
+    margin-inline: var(--about-intro-space-margin-inline);
+    max-inline-size: var(--about-intro-size-inline-max);
 
     @container (width < 61rem) {
-      align-items: stretch;
-      flex-direction: column;
-      margin-inline: auto;
-      max-inline-size: var(--dy-size-prose-inline-max);
+      --about-intro-align-items: stretch;
+      --about-intro-flex-direction: column;
+      --about-intro-size-inline-max: var(--dy-size-prose-inline-max);
+      --about-intro-space-margin-inline: auto;
     }
   }
 
   .main {
+    --about-intro-flex-main: 0 1 var(--dy-size-prose-inline-max);
     --stack-space: var(--dy-space-xl);
 
-    flex: 0 1 var(--dy-size-prose-inline-max);
+    flex: var(--about-intro-flex-main);
 
     @container (width < 61rem) {
-      flex: none;
+      --about-intro-flex-main: none;
     }
   }
 }

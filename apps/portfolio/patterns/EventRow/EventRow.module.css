@@ -13,17 +13,17 @@
    */
 
   .row {
+    --event-row-align-items: center;
     --event-row-flex-direction: row;
 
-    align-items: center;
+    align-items: var(--event-row-align-items);
     display: flex;
     flex-flow: var(--event-row-flex-direction) wrap;
     gap: var(--dy-space-xl);
 
     @container (width < 32rem) {
+      --event-row-align-items: stretch;
       --event-row-flex-direction: column;
-
-      align-items: stretch;
     }
   }
 
