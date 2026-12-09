@@ -15,7 +15,8 @@
     block-size: 109rem;
     inset-block-start: var(--brand-mark-inset-block-start, 50%);
     inset-inline-start: var(--brand-mark-inset-inline-start, 50%);
-    mask: url('../../assets/brand-mark.svg') center / contain no-repeat;
+    mask: url('../../assets/daniel-yuschick--logo--mark.svg') center / contain
+      no-repeat;
     /* No opacity token exists: Figma's 3% is the one raw value (Token gaps 5) */
     opacity: 0.03;
     position: absolute;
