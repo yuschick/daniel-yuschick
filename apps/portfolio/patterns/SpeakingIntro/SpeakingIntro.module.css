@@ -1,0 +1,95 @@
+@layer dy.react {
+  .speaking-intro {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /* The container the layout answers to, in the content column (speaking D10) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The main column at the reading measure and the topics at Figma's 400px,
+   * centred, the topics stretched to the row's height. Below 65.5rem, where
+   * the measure, the gap and the topics stop fitting (37.5rem + 3rem +
+   * 25rem, Token gaps 1), they stack, each up to the measure, centred.
+   */
+
+  .layout {
+    --speaking-intro-flex-direction: row;
+
+    align-items: stretch;
+    display: flex;
+    flex-flow: var(--speaking-intro-flex-direction) wrap;
+    gap: var(--dy-space-2xl);
+    justify-content: center;
+
+    @container (width < 65.5rem) {
+      --speaking-intro-flex-direction: column;
+    }
+  }
+
+  .main {
+    --speaking-intro-flex-main: 0 1 var(--dy-size-prose-inline-max);
+    --stack-space: var(--dy-space-2xl);
+
+    flex: var(--speaking-intro-flex-main);
+    max-inline-size: var(--dy-size-prose-inline-max);
+
+    @container (width < 65.5rem) {
+      --speaking-intro-flex-main: none;
+
+      margin-inline: auto;
+    }
+  }
+
+  .intro {
+    --stack-space: var(--dy-space-xl);
+  }
+
+  .stats {
+    align-self: center;
+  }
+
+  /*
+   * The topics' wrapper owns the separator the wide frame draws: an
+   * inline-start border, with xl padding on that side, which the narrow
+   * frame leaves out. A border, so it stays visible in forced colours
+   * (CSS-08). Its width includes its border and padding (the reset's
+   * border-box).
+   */
+
+  .aside {
+    --speaking-intro-border-width-inline-start: var(--dy-border-width-default);
+    --speaking-intro-flex-aside: 0 0 25rem;
+    --speaking-intro-space-padding-block-start: var(--dy-space-2xl);
+    --speaking-intro-space-padding-inline-start: var(--dy-space-xl);
+
+    border-inline-start: var(--speaking-intro-border-width-inline-start) solid
+      var(--dy-color-border-subtle);
+    flex: var(--speaking-intro-flex-aside);
+    padding-block-start: var(--speaking-intro-space-padding-block-start);
+    padding-inline-start: var(--speaking-intro-space-padding-inline-start);
+
+    @container (width < 65.5rem) {
+      --speaking-intro-border-width-inline-start: 0;
+      --speaking-intro-flex-aside: none;
+      --speaking-intro-space-padding-block-start: var(--dy-space-xl);
+      --speaking-intro-space-padding-inline-start: 0;
+
+      margin-inline: auto;
+      max-inline-size: var(--dy-size-prose-inline-max);
+    }
+  }
+
+  /* Figma's 48px between the header and the topics, and between topics; 32px stacked */
+  .topics,
+  .topic-list {
+    --speaking-intro-space-topics: var(--dy-space-2xl);
+    --stack-space: var(--speaking-intro-space-topics);
+
+    @container (width < 65.5rem) {
+      --speaking-intro-space-topics: var(--dy-space-xl);
+    }
+  }
+}

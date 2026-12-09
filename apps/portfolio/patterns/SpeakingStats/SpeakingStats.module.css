@@ -1,0 +1,34 @@
+@layer dy.react {
+  /*
+   * The counts, centred. The gap narrows below SpeakingIntro's 65.5rem
+   * container, its narrow variant (speaking, SpeakingStats).
+   */
+
+  .speaking-stats {
+    --cluster-justify: center;
+    --cluster-space: var(--dy-space-2xl);
+
+    @container (width < 65.5rem) {
+      --cluster-space: var(--dy-space-l);
+    }
+  }
+
+  .stat {
+    --stack-space: var(--dy-space-2xs);
+
+    align-items: center;
+  }
+
+  /*
+   * Figma's display/l text style, with Heading's tokens for it, as the
+   * ticket's day (speaking D11, Token gaps 3). TODO: use Typography's display
+   * size once `/spec typography` adds one, and remove this rule.
+   */
+
+  .value {
+    color: var(--dy-color-text-strong);
+    font: var(--dy-font-weight-bold) var(--dy-font-size-display-l) /
+      var(--dy-font-line-height-none) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em);
+  }
+}

@@ -1,5 +1,6 @@
 import { renderAbout } from './about';
 import { renderHome } from './home';
+import { renderSpeaking } from './speaking';
 
 export interface MarkdownPage {
   /** The HTML page's path, which the twin's canonical link points to. */
@@ -18,6 +19,7 @@ export interface MarkdownPage {
 export const markdownPages = {
   index: { path: '/', render: renderHome, title: 'Home' },
   about: { path: '/about', render: renderAbout, title: 'About' },
+  speaking: { path: '/speaking', render: renderSpeaking, title: 'Speaking' },
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

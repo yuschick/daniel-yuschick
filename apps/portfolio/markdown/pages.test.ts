@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { renderAbout } from './about';
 import { renderHome } from './home';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
+import { renderSpeaking } from './speaking';
 
 describe('markdownPages', () => {
   it('registers Home as index → /', () => {
@@ -21,6 +22,14 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers Speaking as speaking → /speaking (speaking D17)', () => {
+    expect(markdownPages.speaking).toEqual({
+      path: '/speaking',
+      render: renderSpeaking,
+      title: 'Speaking',
+    });
+  });
+
   it('lists each slug with its segments and twin path', () => {
     expect(markdownPageEntries).toEqual([
       expect.objectContaining({
@@ -34,6 +43,12 @@ describe('markdownPages', () => {
         path: '/about',
         segments: ['about'],
         slug: 'about',
+      }),
+      expect.objectContaining({
+        markdownPath: '/speaking.md',
+        path: '/speaking',
+        segments: ['speaking'],
+        slug: 'speaking',
       }),
     ]);
   });
@@ -51,6 +66,7 @@ describe('getMarkdownPage', () => {
   it('finds a page by its segments', () => {
     expect(getMarkdownPage({ segments: ['index'] })?.title).toBe('Home');
     expect(getMarkdownPage({ segments: ['about'] })?.title).toBe('About');
+    expect(getMarkdownPage({ segments: ['speaking'] })?.title).toBe('Speaking');
   });
 
   it('returns undefined for any other slug', () => {
