@@ -5,7 +5,6 @@ import { parseArgs } from 'node:util';
 import { APPROVAL_REF, TOKEN_REFERENCE, project } from './project.js';
 import { outOfScopeItems, parseSpec } from './spec.js';
 import { checkApiTypes } from './check-api.js';
-import { isSpecChangeAccepted } from './approval.js';
 import {
   classifyPath,
   componentPaths,
@@ -433,12 +432,6 @@ export function checkScope({
   return errors;
 }
 
-/** The spec as it was approved, at the build's base, or null when it isn't there. */
-export function readApprovedSpec(spec, base) {
-  const { ok, output } = git(['show', `${base}:${spec}`]);
-  return ok ? output : null;
-}
-
 /** Only untracked files at the root are exempt: they're personal notes, never part of a build. */
 export function changedSince(base) {
   const committed = git(['diff', '--name-only', `${base}...HEAD`]).output;
@@ -545,13 +538,8 @@ export function main({ skill = 'implement' } = {}) {
       spec: paths.spec,
       facts: paths.facts,
       isApproved: (file) =>
-        file === paths.spec
-          ? isSpecChangeAccepted({
-              file,
-              approved: readApprovedSpec(paths.spec, values.base),
-              approvals,
-            })
-          : approvals[file] === hashFile(file),
+        // The build PR shows a spec amendment, and merging it approves it.
+        file === paths.spec || approvals[file] === hashFile(file),
     }),
   );
 

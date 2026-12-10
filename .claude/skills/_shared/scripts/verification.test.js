@@ -460,43 +460,25 @@ describe('spec approval', () => {
     );
     assert.deepEqual(
       checkSpecApproval({
-        spec: {
-          local: spec('amended'),
-          approved: spec('a'),
-          isAmendmentApproved: true,
-        },
+        spec: { local: spec('amended'), approved: spec('a') },
         facts: approved,
       }),
       [],
     );
   });
 
-  it('rejects an unapproved amendment, changed facts and a spec not on main', () => {
+  it('rejects changed facts and a spec not on main', () => {
     const errors = (options) => checkSpecApproval(options).join('\n');
     assert.match(
       errors({
-        spec: {
-          local: spec('The `root` wraps.'),
-          approved: spec('The `span` wraps.'),
-        },
-        facts: approved,
-      }),
-      /spec differs/,
-    );
-    assert.match(
-      errors({
-        spec: {
-          local: spec('a'),
-          approved: spec('a'),
-          isAmendmentApproved: true,
-        },
+        spec: { local: spec('a'), approved: spec('a') },
         facts: { local: 'b', approved: 'a' },
       }),
       /facts differs/,
     );
     assert.match(
       errors({
-        spec: { local: spec('a'), approved: null, isAmendmentApproved: true },
+        spec: { local: spec('a'), approved: null },
         facts: approved,
       }),
       /isn't on/,

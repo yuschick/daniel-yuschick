@@ -49,7 +49,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 ### Ask only what the repo can't settle
 
 - A skill settles a question from `A11Y-*`, the standards, Figma and the built components' precedent, in that order, then picks the simplest option, and records the source. It asks the approver only about function, accessibility, usability or public API that none of those settles, in batches. [`_shared/references/questions.md`](_shared/references/questions.md) holds the policy.
-- Every in-scope command and edit runs without a prompt. A prompt means a person is needed: a shared rule, a change to an approved contract, a reset of the review limit, or a write to Figma.
+- Every in-scope command and edit runs without a prompt. A prompt means a person is needed: a shared rule, a reset of the review limit, or a write to Figma. A build amends its own spec without one, because merging the build PR approves the amendment.
 
 ### Only `/pr` goes outside the machine
 
