@@ -6,7 +6,11 @@ import { CopyButton } from './CopyButton';
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
-function renderButton(props: { context?: string; label: string }) {
+function renderButton(props: {
+  context?: string;
+  copiedContext?: string;
+  label: string;
+}) {
   return render(
     <Announcer>
       <CopyButton {...props} text="The text" />
@@ -71,6 +75,26 @@ describe('CopyButton', () => {
       screen.getByRole('button', { name: 'Copied: Official headshot' }),
     ).toBeDefined();
     expect(politeMessage()).toBe('Copied');
+  });
+
+  it('names what was copied while copied, when given a copied context (D8)', async () => {
+    renderButton({
+      context: 'Official headshot',
+      copiedContext: 'Official headshot alt text',
+      label: 'Copy alt text',
+    });
+
+    expect(
+      screen.getByRole('button', { name: 'Copy alt text: Official headshot' }),
+    ).toBeDefined();
+
+    await click();
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Copied: Official headshot alt text',
+      }),
+    ).toBeDefined();
   });
 
   it('names the copied state by its visible label with no context', async () => {

@@ -28,6 +28,7 @@ export const COPY_LABELS = {
  */
 export function useCopyButton({
   context,
+  copiedContext = context,
   label,
   text,
 }: UseCopyButtonOptions): UseCopyButtonReturn {
@@ -68,9 +69,12 @@ export function useCopyButton({
   return {
     buttonProps: {
       'aria-label':
-        context === undefined
+        context === undefined || copiedContext === undefined
           ? undefined
-          : linkName({ context, label: shownLabel }),
+          : linkName({
+              context: isCopied ? copiedContext : context,
+              label: shownLabel,
+            }),
       onClick: handleClick,
     },
     isCopied,

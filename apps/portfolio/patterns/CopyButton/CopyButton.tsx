@@ -15,10 +15,16 @@ import { COPY_LABELS, useCopyButton } from './useCopyButton';
  */
 export const CopyButton = function CopyButton({
   context,
+  copiedContext,
   label,
   text,
 }: CopyButtonProps) {
-  const { buttonProps, isCopied } = useCopyButton({ context, label, text });
+  const { buttonProps, isCopied } = useCopyButton({
+    context,
+    copiedContext,
+    label,
+    text,
+  });
 
   return (
     <Button

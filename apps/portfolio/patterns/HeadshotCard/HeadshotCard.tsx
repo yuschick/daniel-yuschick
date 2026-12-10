@@ -59,6 +59,7 @@ export const HeadshotCard = function HeadshotCard({
           </Typography>
           <CopyButton
             context={title}
+            copiedContext={`${title} ${HEADSHOT_LABELS.altText}`}
             label={HEADSHOT_LABELS.copyAlt}
             text={alt}
           />

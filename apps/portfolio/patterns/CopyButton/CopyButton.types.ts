@@ -7,6 +7,12 @@ export interface CopyButtonProps {
    * (media-kit D8). Left out, the visible label is the name.
    */
   context?: string;
+  /**
+   * The context while the button shows "Copied", when "Copied" alone would
+   * lose what was copied, such as "Official headshot alt text" (media-kit
+   * D8). Left out, `context` is used in both states.
+   */
+  copiedContext?: string;
   /** The visible action, such as "Copy alt text". */
   label: string;
   /** The text the button copies. */
@@ -15,6 +21,7 @@ export interface CopyButtonProps {
 
 export interface UseCopyButtonOptions {
   context?: string;
+  copiedContext?: string;
   label: string;
   text: string;
 }
