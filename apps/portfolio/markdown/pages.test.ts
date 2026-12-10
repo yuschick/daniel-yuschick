@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
 import { renderHome } from './home';
+import { renderMediaKit } from './media-kit';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
 import { renderSpeaking } from './speaking';
 
@@ -39,6 +40,14 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers Media kit as media-kit → /media-kit (media-kit D13)', () => {
+    expect(markdownPages['media-kit']).toEqual({
+      path: '/media-kit',
+      render: renderMediaKit,
+      title: 'Media kit',
+    });
+  });
+
   it('lists each slug with its segments and twin path', () => {
     expect(markdownPageEntries).toEqual([
       expect.objectContaining({
@@ -65,6 +74,12 @@ describe('markdownPages', () => {
         segments: ['accessibility'],
         slug: 'accessibility',
       }),
+      expect.objectContaining({
+        markdownPath: '/media-kit.md',
+        path: '/media-kit',
+        segments: ['media-kit'],
+        slug: 'media-kit',
+      }),
     ]);
   });
 
@@ -84,6 +99,9 @@ describe('getMarkdownPage', () => {
     expect(getMarkdownPage({ segments: ['speaking'] })?.title).toBe('Speaking');
     expect(getMarkdownPage({ segments: ['accessibility'] })?.title).toBe(
       'Accessibility',
+    );
+    expect(getMarkdownPage({ segments: ['media-kit'] })?.title).toBe(
+      'Media kit',
     );
   });
 

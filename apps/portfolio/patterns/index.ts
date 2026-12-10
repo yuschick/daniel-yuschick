@@ -1,15 +1,30 @@
 export { AboutIntro } from './AboutIntro';
 export type { AboutIntroProps } from './AboutIntro';
+export { Announcer, useAnnouncer } from './Announcer';
+export type {
+  AnnounceOptions,
+  AnnouncerProps,
+  Politeness,
+  UseAnnouncerReturn,
+} from './Announcer';
 export { ArticleCard } from './ArticleCard';
 export { AvailabilityStatus } from './AvailabilityStatus';
+export { BioCard } from './BioCard';
+export type { BioCardProps, BioItem } from './BioCard';
 export { BrandMark } from './BrandMark';
 export { CaseStudyCard } from './CaseStudyCard';
 export { ContactRoute } from './ContactRoute';
+export { CopyButton } from './CopyButton';
+export type { CopyButtonProps } from './CopyButton';
 export { EventRow } from './EventRow';
 export { EventTicket } from './EventTicket';
+export { HeadshotCard } from './HeadshotCard';
+export type { HeadshotCardProps, HeadshotItem } from './HeadshotCard';
 export { Hero } from './Hero';
 export { ItemList } from './ItemList';
 export { isCurrentPage, isOtherSite, Link, linkIcon } from './Link';
+export { LogoMarkCard } from './LogoMarkCard';
+export type { LogoMarkCardProps, LogoMarkItem } from './LogoMarkCard';
 export { LogoWall } from './LogoWall';
 export { Materials } from './Materials';
 export type {
@@ -17,6 +32,12 @@ export type {
   MaterialsItem,
   MaterialsProps,
 } from './Materials';
+export { MediaKitIntro } from './MediaKitIntro';
+export type {
+  MediaKitIntroProps,
+  MediaKitSection,
+  ProfileItem,
+} from './MediaKitIntro';
 export { PageAside } from './PageAside';
 export type { PageAsideProps } from './PageAside';
 export { PageIntro } from './PageIntro';

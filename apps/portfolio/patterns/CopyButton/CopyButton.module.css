@@ -1,0 +1,86 @@
+@layer dy.react {
+  /*
+   * Both labels in one grid cell, so the slot is as wide as the wider one in
+   * either state and the button never grows or shrinks (media-kit D7). The
+   * one not shown is transparent; CopyButton hides it from assistive
+   * technology too (D8).
+   */
+
+  .labels {
+    --copy-button-opacity-action: 1;
+    --copy-button-opacity-copied: 0;
+
+    display: grid;
+    justify-items: center;
+
+    &[data-copied='true'] {
+      --copy-button-opacity-action: 0;
+      --copy-button-opacity-copied: 1;
+    }
+  }
+
+  .action,
+  .copied {
+    grid-area: 1 / 1;
+  }
+
+  .action {
+    opacity: var(--copy-button-opacity-action);
+  }
+
+  .copied {
+    opacity: var(--copy-button-opacity-copied);
+  }
+
+  /* A soft cross-fade, only when motion is welcome (CSS-03) */
+  @media (prefers-reduced-motion: no-preference) {
+    .action,
+    .copied {
+      transition: opacity var(--dy-motion-duration-base)
+        var(--dy-motion-easing-standard);
+    }
+  }
+
+  /*
+   * The countdown sweep (media-kit D7): a layer behind the Button, in the
+   * colour of its own pressed surface, which useCopyButton empties over the
+   * five seconds. The wrapper hugs the Button, or stretches with it.
+   */
+
+  .copy-button {
+    display: inline-grid;
+    isolation: isolate;
+    position: relative;
+  }
+
+  .sweep {
+    --copy-button-display-sweep: none;
+
+    background-color: var(--dy-color-surface-action-subtle-active);
+    border-radius: var(--dy-border-radius-rounded);
+    display: var(--copy-button-display-sweep);
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+  }
+
+  /*
+   * Only while copied, and only when motion is welcome (CSS-03). The
+   * Button's hover and pressed surfaces are opaque and would hide the sweep
+   * under a pointer still resting on it, so they turn transparent here.
+   * That reaches into Button's own custom properties, a known coupling until
+   * Button offers a way to do it (media-kit D7).
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .copy-button:has(.labels[data-copied='true']) {
+      & .sweep {
+        --copy-button-display-sweep: block;
+      }
+
+      & > button {
+        --button-color-surface-active: transparent;
+        --button-color-surface-hover: transparent;
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+@layer dy.react {
+  /* The full-bleed band; PageMain places the mark behind it (speaking D8) */
+  .media-kit-intro {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /* The container the layout and PageAside answer to (media-kit D2) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The main column takes the rest of the row beside PageAside s (Figma's
+   * 912px "Main"). Below 61rem, PageAside s's own threshold, they stack at
+   * the reading measure, centred, as About's do (about D9, media-kit D2).
+   */
+
+  .layout {
+    --media-kit-intro-align-items: start;
+    --media-kit-intro-flex-direction: row;
+    --media-kit-intro-size-inline-max: none;
+    --media-kit-intro-space-margin-inline: 0;
+
+    align-items: var(--media-kit-intro-align-items);
+    display: flex;
+    flex-flow: var(--media-kit-intro-flex-direction) wrap;
+    gap: var(--dy-space-2xl);
+    justify-content: center;
+    margin-inline: var(--media-kit-intro-space-margin-inline);
+    max-inline-size: var(--media-kit-intro-size-inline-max);
+
+    @container (width < 61rem) {
+      --media-kit-intro-align-items: stretch;
+      --media-kit-intro-flex-direction: column;
+      --media-kit-intro-size-inline-max: var(--dy-size-prose-inline-max);
+      --media-kit-intro-space-margin-inline: auto;
+    }
+  }
+
+  .main {
+    --media-kit-intro-flex-main: 1 1 0;
+    --stack-space: var(--dy-space-2xl);
+
+    flex: var(--media-kit-intro-flex-main);
+    min-inline-size: 0;
+
+    @container (width < 61rem) {
+      --media-kit-intro-flex-main: none;
+    }
+  }
+
+  /* The h1 and the lede keep Figma's 600px measure in the wider column */
+  .intro {
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+
+  /* The header, then its cards (Figma's 24px) */
+  .section {
+    --stack-space: var(--dy-space-l);
+  }
+
+  /*
+   * Two cards across while the aside sits beside the main column, whose
+   * narrowest width is 61rem - 3rem - 20rem = 38rem, and one per row once
+   * the layout stacks at the 37.5rem measure (media-kit Token gaps 3).
+   */
+
+  .cards {
+    --switcher-space: var(--dy-space-l);
+    --switcher-threshold: 38rem;
+  }
+
+  /* Each card fills its item's height, so the cards' actions line up */
+  .card {
+    display: grid;
+  }
+
+  /* The aside's rows (Figma's 16px), each a term over its value (4px) */
+  .details {
+    --stack-space: var(--dy-space-m);
+  }
+
+  .detail {
+    --stack-space: var(--dy-space-2xs);
+  }
+}
