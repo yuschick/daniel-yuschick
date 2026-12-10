@@ -3,4 +3,20 @@
   .title {
     --stack-space: var(--dy-space-2xs);
   }
+
+  /*
+   * The Copy button at its own width beside the aside, and full width once
+   * MediaKitIntro's frame stacks below 61rem, as the narrow frame draws it
+   * (media-kit D2, BioCard)
+   */
+
+  .actions {
+    --bio-card-align-items-actions: start;
+
+    align-items: var(--bio-card-align-items-actions);
+
+    @container (width < 61rem) {
+      --bio-card-align-items-actions: stretch;
+    }
+  }
 }

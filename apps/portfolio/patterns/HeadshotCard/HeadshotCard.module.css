@@ -4,10 +4,20 @@
     --stack-space: var(--dy-space-2xs);
   }
 
-  /* The download, then the Copy button, each at its own width */
+  /*
+   * The download, then the Copy button, each at its own width beside the
+   * aside, and the Copy button full width once MediaKitIntro's frame stacks
+   * below 61rem, as the narrow frame draws it (media-kit D2, HeadshotCard)
+   */
+
   .actions {
+    --headshot-card-align-items-actions: start;
     --stack-space: var(--dy-space-m);
 
-    align-items: start;
+    align-items: var(--headshot-card-align-items-actions);
+
+    @container (width < 61rem) {
+      --headshot-card-align-items-actions: stretch;
+    }
   }
 }

@@ -58,7 +58,7 @@ As in the other page specs, Figma's `width=wide|narrow` variants document a layo
 - **D7 · Copied: visual feedback without a change in size.** Daniel's interaction note: on a successful copy, the leading icon becomes a check and the label becomes "Copied" for five seconds, then both revert. The change is soft, and the button never grows or shrinks.
   - **Constant size:** the label slot holds both labels in one grid cell (`display: grid`, each child at `grid-area: 1 / 1`), so the slot is as wide as the wider label in either state. The label not shown has `opacity: 0` and `aria-hidden="true"`, so it still sizes the slot but isn't read (D8). `CopyIcon` and `CheckIcon` are the same Icon size (button D38), so swapping them changes nothing either.
   - **Softness:** the labels cross-fade, with `transition: opacity var(--dy-motion-duration-base) var(--dy-motion-easing-standard)`, only inside `@media (prefers-reduced-motion: no-preference)`. Otherwise the swap is instant (CSS-03, A11Y-*'s motion rule). The icon swaps instantly: Button renders one icon.
-  - **Timing:** each successful copy restarts the five seconds. Unmounting clears the timer. The state lives in `data-copied="true"` on the label slot, which CSS reads (CSS-06).
+  - **Timing:** each successful copy restarts the five seconds. Unmounting clears the timer. The state lives in `data-copied="true"` on the label slot, which CSS reads (CSS-06). The slot centres the narrower label (`justify-items: center`), so "Copied" sits in the middle of the space the action label sizes (Daniel, 2026-12-10).
   - **Left out:** the note's other idea, an overlay that sweeps across the button over the five seconds, is "just an idea", and the frames don't draw it. It isn't built for now (the simplest option, questions policy). Daniel may ask for it during the build once he's used the button (Daniel, 2026-12-10); adding it then amends this decision in the build PR.
 - **D8 · The accessible name follows the visible label.** The name always contains the visible text, in both states (2.5.3, A11Y-04, which wins over D7's wish for a stable button, A11Y-01): idle, it's the action ("Copy short bio"); copied, it's "Copied", so a voice-control user saying either word reaches the button. The label not shown is `aria-hidden` (D7). Focus-time name changes aren't announced reliably, so the result is also announced through the polite region (D9, D10). "Copy alt text" repeats on the page for two different images, so those two take `aria-label={linkName({ label, context })}` in each state: "Copy alt text: Official headshot", then "Copied: Official headshot", and likewise for "Background removed" (home-sections D5's rule for repeated text, applied to a button; each name starts with its visible label). "Copy short bio" and "Copy regular bio" are unique, so their visible label is their name.
 - **D9 · Announcer: two live regions for the whole site.** Daniel's requirement: status messages go through exactly two site-wide live regions, one polite and one assertive. They're in the DOM from the first server render, so assistive technology is already watching them before anything is announced, and the regions don't multiply per button (Daniel, 2026-12-10). A new `"use client"` pattern, Announcer, provides them:
@@ -118,7 +118,7 @@ The page's content band (D2). Props: `mediaKit: MediaKitContent`.
 - **Card:** a `Card` with `Card.Media` (D11), then:
   - **`Card.Title`:** a `stack` with `--stack-space: var(--dy-space-2xs)` of a `Heading as="h3" size="xs"` and a `Typography size="s" intent="subtle"` subtitle.
   - **`Card.Content`:** a `stack` with `--stack-space: var(--dy-space-2xs)` of "Suggested alt text" (`Typography size="s" weight="strong" intent="highlight"`, D18) and the alt text (`Typography size="m"`).
-  - **`Card.Actions`:** a `stack` with `--stack-space: var(--dy-space-m)` and the pattern's `align-items: start`, so each keeps its own width. First the download, `Typography as="span" size="m"` holding an `Anchor variant="inline" intent="strong" iconLeading={DownloadIcon} as={Link}` with `download={item.fileName}` and `item.label`, as Materials does. Then a `CopyButton` with `label="Copy alt text"`, `context={item.title}` and `text={item.alt}`.
+  - **`Card.Actions`:** a `stack` with `--stack-space: var(--dy-space-m)` and the pattern's `align-items: start`, so each keeps its own width beside the aside. Below MediaKitIntro's `61rem` container, where the layout stacks (D2), it's `align-items: stretch`, so the Copy button fills the card with its label centred, as the narrow frame draws it (Daniel, 2026-12-10). First the download, `Typography as="span" size="m"` holding an `Anchor variant="inline" intent="strong" iconLeading={DownloadIcon} as={Link}` with `download={item.fileName}` and `item.label`, as Materials does. Then a `CopyButton` with `label="Copy alt text"`, `context={item.title}` and `text={item.alt}`.
 
 ### BioCard
 
@@ -126,7 +126,7 @@ The page's content band (D2). Props: `mediaKit: MediaKitContent`.
 - **Card:** no Media.
   - **`Card.Title`:** the `h3` and the counts, as HeadshotCard's title, with the subtitle from `countText` (D5) in `intent="highlight"` (D18).
   - **`Card.Content`:** the bio, `Typography size="m"`.
-  - **`Card.Actions`:** `CopyButton` with `label={item.copyLabel}` and `text={item.text}`, and no `context`, since the labels are unique (D8).
+  - **`Card.Actions`:** a `stack` holding `CopyButton` with `label={item.copyLabel}` and `text={item.text}`, and no `context`, since the labels are unique (D8). It sizes the button as HeadshotCard's actions do: its own width beside the aside, full width once the layout stacks (Daniel, 2026-12-10).
 
 ### LogoMarkCard
 
@@ -185,6 +185,8 @@ The aside's 320px is PageAside `s`'s existing gap (about Token gaps 1), and the 
 ## Accepted differences
 
 - **The logo mark's preview size.** The tile's padding is `--dy-space-2xl`, so the mark is about 144px tall where Figma draws 56px. Stylelint allows only space tokens on padding, and no token is large enough (D11, Token gaps 1). Accepted (Daniel, 2026-12-10).
+- **The aside's heading size.** At 1440, "Pronouns and profiles" renders at the main sections' `h2` size and wraps as "Pronouns / and profiles", where Figma draws it smaller. It comes from the shared PageAside and SectionHeader, which About, Speaking and Media kit all use, one component across the app. Accepted for now on that condition; a fix belongs in PageAside, once for every page (Daniel, 2026-12-10).
+- **The footer at 390.** SiteFooter stacks the mark above the quote, where the narrow frame puts them side by side. SiteFooter is the shared shell, outside this build's scope, so a fix belongs there, once for every page (home-shell, single site shell).
 
 ## Done when
 

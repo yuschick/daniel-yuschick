@@ -30,7 +30,9 @@ export const BioCard = function BioCard({
         <Typography size="m">{text}</Typography>
       </Card.Content>
       <Card.Actions>
-        <CopyButton label={copyLabel} text={text} />
+        <div className={cx('stack', styles.actions)}>
+          <CopyButton label={copyLabel} text={text} />
+        </div>
       </Card.Actions>
     </Card>
   );
