@@ -50,7 +50,7 @@ It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was wr
 
 It prints one log line before the checks:
 
-- **`LOGGED: <file>`**: it scored every workspace with `<commands.score>` and committed the record, replacing any record an earlier run added to this branch, so a merged PR adds exactly one. On an `implement/*` branch the record also holds the build: every gate run with the component's score (the first run is the first draft) and every review round with the rows it flagged.
+- **`LOGGED: <file>`**: it scored every workspace with `<commands.score>` and committed the record, replacing any record an earlier run added to this branch, so a merged PR adds exactly one. On an `implement/*` branch the record also holds the build: every gate run with the component's score (the first run is the first draft), every review round with the rows it flagged, and what the run cost: its runs and start time, and each prompt and denial its hooks gave. On a `spec/*` branch it holds every `spec-reviewer` round since the spec was last approved, with its verdict and its findings by label, recorded by a `SubagentStop` hook whichever skill started the review.
 - **`LOGGED: kept the record in <commit>`**: the branch hasn't moved since a record was committed.
 - **`WARN:`**: scoring failed, so the PR has no record. Measuring never blocks a PR: carry on, and mention the warning when you report the URL.
 

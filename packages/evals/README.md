@@ -41,15 +41,15 @@ Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX
 
 ## Where scores come from
 
-| Source                             | When                      | Record                                                                                                     |
-| :--------------------------------- | :------------------------ | :--------------------------------------------------------------------------------------------------------- |
-| `/pr`                              | Every pull request        | Every workspace at the branch's head, plus the build behind it when `/implement` made the branch           |
-| `/implement`'s gates               | Every gate run of a build | The component's score, kept in the build's cache. The first run is the agent's first draft, before any fix |
-| `pnpm score --log`                 | By hand                   | Whatever was asked for                                                                                     |
-| `pnpm score --design <file> --log` | After a Figma capture     | A Figma score (see [Design](#design))                                                                      |
-| The eval ladder                    | Later                     | `--source eval --eval-file <run.json>`: a golden prompt's output at one rung of context                    |
+| Source                             | When                      | Record                                                                                                                                         |
+| :--------------------------------- | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/pr`                              | Every pull request        | Every workspace at the branch's head, plus the build behind it when `/implement` made the branch, or the spec reviews behind a `spec/*` branch |
+| `/implement`'s gates               | Every gate run of a build | The component's score, kept in the build's cache. The first run is the agent's first draft, before any fix                                     |
+| `pnpm score --log`                 | By hand                   | Whatever was asked for                                                                                                                         |
+| `pnpm score --design <file> --log` | After a Figma capture     | A Figma score (see [Design](#design))                                                                                                          |
+| The eval ladder                    | Later                     | `--source eval --eval-file <run.json>`: a golden prompt's output at one rung of context                                                        |
 
-`/pr` commits the record itself, before it verifies the branch, so the commit it verifies is the one it pushes. The commit touches only `packages/evals/log/`. A later `/pr` on the same branch keeps it, or replaces it if the branch has moved, so each merged PR adds exactly one record. The build's record holds every gate run (failed gates and the failing checks at each) and every review round, with the ledger rows it flagged and the standards they cite. Across builds, those become the common issues.
+`/pr` commits the record itself, before it verifies the branch, so the commit it verifies is the one it pushes. The commit touches only `packages/evals/log/`. A later `/pr` on the same branch keeps it, or replaces it if the branch has moved, so each merged PR adds exactly one record. The build's record holds every gate run (failed gates and the failing checks at each) and every review round, with the ledger rows it flagged and the standards they cite. Across builds, those become the common issues. It also holds what the build cost the approver: how many runs it took, when the first began, and each prompt and denial the hooks gave. A spec branch's record holds its `spec-reviewer` rounds instead, each with its verdict and its findings counted as blocking, question or minor, so the cost of a review round can be weighed against what it found.
 
 ## The log
 
@@ -62,7 +62,7 @@ Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX
 | `source`  | `kind` (`manual`, `pr` or `eval`), the branch, the commit and whether uncommitted changes were scored                                                  |
 | `ruleset` | A hash of every lint config and of this package's rules map and design scoring, plus the tool versions. When it changes, the rules moved, not the work |
 | `targets` | One per workspace or Figma capture, told apart by `medium` (`code` or `design`), each with the three measures                                          |
-| `build`   | For a skill's build: its gate runs and review rounds, otherwise `null`                                                                                 |
+| `build`   | For a skill's build: its gate runs, review rounds and cost (runs, prompts, denials), or a spec's review rounds, otherwise `null`                       |
 | `eval`    | For an eval run: the prompt, the rung, the repeat, the model and the token usage, otherwise `null`                                                     |
 
 Compare scores only within one ruleset hash. A config change can move a score as far as a code change can.

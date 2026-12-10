@@ -31,6 +31,10 @@ import {
   processLatestReport,
   readReport,
 } from '../../_shared/scripts/check-review.js';
+import {
+  appendEntry,
+  HOOK_EVENTS_FILE,
+} from '../../_shared/scripts/build-evals.js';
 import { lintStyleSheet } from './lint-styles.js';
 import {
   buildKind,
@@ -1045,29 +1049,37 @@ function main() {
   const mode = input.permission_mode;
 
   if (event === 'pre') {
-    respondToPreToolUse(
-      decideTool({
+    const decided = decideTool({
+      tool: input.tool_name,
+      input: input.tool_input ?? {},
+      component,
+      mode,
+      root: process.cwd(),
+      cwd,
+      run: readRun(componentPaths(component).cache),
+      isReadyForPullRequest: () => {
+        const { cache } = componentPaths(component);
+        return (
+          isGatesCurrent(cache) &&
+          hasPassingReview(readReviewState(cache), treeHash())
+        );
+      },
+      findReviewerProblem: (toolInput) =>
+        findReviewerProblem({
+          input: toolInput,
+          cache: componentPaths(component).cache,
+        }),
+    });
+    // Each prompt and denial is friction the conformance record measures.
+    if (decided.decision === 'ask' || decided.decision === 'deny') {
+      appendEntry(componentPaths(component).cache, HOOK_EVENTS_FILE, {
+        at: new Date().toISOString(),
+        decision: decided.decision,
         tool: input.tool_name,
-        input: input.tool_input ?? {},
-        component,
-        mode,
-        root: process.cwd(),
-        cwd,
-        run: readRun(componentPaths(component).cache),
-        isReadyForPullRequest: () => {
-          const { cache } = componentPaths(component);
-          return (
-            isGatesCurrent(cache) &&
-            hasPassingReview(readReviewState(cache), treeHash())
-          );
-        },
-        findReviewerProblem: (toolInput) =>
-          findReviewerProblem({
-            input: toolInput,
-            cache: componentPaths(component).cache,
-          }),
-      }),
-    );
+        reason: decided.reason.slice(0, 160),
+      });
+    }
+    respondToPreToolUse(decided);
   } else if (event === 'post') {
     handlePost({ input, component, mode });
   } else if (event === 'stop') {

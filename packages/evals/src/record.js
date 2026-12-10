@@ -50,6 +50,12 @@ export const SOURCE_KINDS = /** @type {const} */ (['manual', 'pr', 'eval']);
  * @typedef {object} Build
  * @property {string} skill
  * @property {string} component
+ * @property {number} [runs] How many times the approver started the skill
+ * @property {string | null} [startedAt] When the first run began
+ * @property {number} [prompts] Permission prompts the skill's hooks gave
+ * @property {number} [denials] Tool calls the skill's hooks denied
+ * @property {{ at: string, decision: string, tool: string, reason: string }[]} [hookEvents]
+ *   Each prompt and denial, to find the ones worth removing
  * @property {GateRun[]} gateRuns
  * @property {ReviewRound[]} reviewRounds Every round, including any reset
  * @property {number} invalidReports Including any a reset set aside

@@ -5,11 +5,17 @@ import { join } from 'node:path';
 import { after, describe, it } from 'node:test';
 
 import {
+  appendEntry,
   condenseScore,
+  HOOK_EVENTS_FILE,
   readGateRuns,
   recordGateRun,
+  RUN_STARTS_FILE,
   scoreDirectory,
+  SPEC_REVIEWS_FILE,
   summarizeBuild,
+  summarizeSpecReport,
+  summarizeSpecReviews,
 } from './build-evals.js';
 import { project } from './project.js';
 
@@ -151,5 +157,85 @@ describe('the build’s record', () => {
     ]);
     assert.equal(build.invalidReports, 1);
     assert.equal(build.resets, 1);
+  });
+});
+
+describe('what a run cost', () => {
+  it('counts the hooks’ prompts and denials and the runs, from the first start', () => {
+    appendEntry(cache, RUN_STARTS_FILE, { at: '2026-12-10T08:00:00.000Z' });
+    appendEntry(cache, RUN_STARTS_FILE, { at: '2026-12-10T09:00:00.000Z' });
+    for (const decision of ['ask', 'deny', 'ask']) {
+      appendEntry(cache, HOOK_EVENTS_FILE, {
+        at: '2026-12-10T08:10:00.000Z',
+        decision,
+        tool: 'Bash',
+        reason: 'x',
+      });
+    }
+    const build = summarizeBuild({
+      skill: 'implement',
+      component: 'chip',
+      cache,
+    });
+    assert.equal(build.runs, 2);
+    assert.equal(build.startedAt, '2026-12-10T08:00:00.000Z');
+    assert.equal(build.prompts, 2);
+    assert.equal(build.denials, 1);
+  });
+
+  it('never throws when it can’t write', () => {
+    assert.doesNotThrow(() =>
+      appendEntry('/dev/null/no', HOOK_EVENTS_FILE, { at: 'x' }),
+    );
+  });
+});
+
+describe('spec reviews', () => {
+  it('reads the verdict and counts findings by label', () => {
+    assert.deepEqual(
+      summarizeSpecReport(
+        [
+          '1. **Blocking** — States: hover and focus disagree.',
+          '2. **Question**: should it wrap?',
+          '- **Minor**: reword the summary.',
+          '- **Minor**: a typo.',
+          'A sentence that mentions a blocking issue in passing.',
+          'VERDICT: FAIL',
+        ].join('\n'),
+      ),
+      { verdict: 'FAIL', blocking: 1, questions: 1, minor: 2 },
+    );
+  });
+
+  it('keeps only the reviews since the branch began', () => {
+    const specCache = mkdtempSync(join(tmpdir(), 'spec-reviews-'));
+    try {
+      for (const at of [
+        '2026-12-01T00:00:00.000Z',
+        '2026-12-09T00:00:00.000Z',
+      ]) {
+        appendEntry(specCache, SPEC_REVIEWS_FILE, {
+          at,
+          verdict: 'PASS',
+          blocking: 0,
+          questions: 0,
+          minor: 1,
+        });
+      }
+      const build = summarizeSpecReviews({
+        component: 'about',
+        cache: specCache,
+        since: '2026-12-05T00:00:00.000Z',
+      });
+      assert.equal(build.skill, 'spec');
+      assert.equal(build.reviewRounds.length, 1);
+      assert.deepEqual(build.reviewRounds[0]?.findings, {
+        blocking: 0,
+        questions: 0,
+        minor: 1,
+      });
+    } finally {
+      rmSync(specCache, { recursive: true, force: true });
+    }
   });
 });
