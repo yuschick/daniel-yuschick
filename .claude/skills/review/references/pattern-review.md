@@ -77,7 +77,7 @@ REVIEWED: <tree hash from the bundle>
 VERDICT: FAIL
 ```
 
-- Every ledger row gets one line, with no exceptions. Evidence is a `file:line`, or for something that must be missing, `absent: <exact term> in <file>, <file>`, or for a `V` row, the tiles it compared. A script checks these: a line past the end of its file, a term that is in fact there, or a tile that wasn't captured makes the whole report invalid.
+- Every ledger row gets one line, with no exceptions. Evidence is a `file:line`, or for something that must be missing, `absent: <exact term> in <file>, <file>`, or for a `V` row, the tiles it compared. A `DW` row that checks something visual, such as matching the frames, may cite the tiles it compared instead of a `file:line`. A script checks these: a line past the end of its file, a term that is in fact there, or a tile that wasn't captured makes the whole report invalid.
 - Verdicts are `PASS`, `FAIL` or `QUESTION`. `STD` rows may also be `N/A`, with evidence `n/a: <why>`.
 - `## Findings` holds flags with no ledger row, labeled `[FAIL]` or `[QUESTION]`. Write `None.` if there are none.
 - Finish with one line: `VERDICT: PASS` if there are no flags at all, otherwise `VERDICT: FAIL`.
