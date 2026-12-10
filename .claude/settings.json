@@ -31,6 +31,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "spec-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/spec/scripts/record-review.js\"",
+            "timeout": 30
+          }
+        ]
       }
     ]
   },

@@ -21,6 +21,7 @@ import {
   decideGuard,
   findWorkCommit,
   isLogOnlyCommit,
+  lastApproved,
   logConformance,
   readyPath,
   renderBody,
@@ -467,6 +468,46 @@ describe('the conformance record', () => {
       `${LOG}/new.json`,
       `${LOG}/old.json`,
     ]);
+  });
+
+  it('dates a spec’s last approval from the base, in UTC', () => {
+    const runGit = (args) => ({
+      ok: true,
+      output: args.includes('apps/portfolio/specs/about.md')
+        ? '2026-12-10T09:14:48+02:00'
+        : '',
+    });
+    assert.equal(
+      lastApproved({
+        spec: 'apps/portfolio/specs/about.md',
+        base: 'main',
+        runGit,
+      }),
+      '2026-12-10T07:14:48.000Z',
+    );
+    assert.equal(
+      lastApproved({
+        spec: 'apps/portfolio/specs/new.md',
+        base: 'main',
+        runGit,
+      }),
+      null,
+    );
+  });
+
+  it('adds no build to a spec branch with no recorded reviews', () => {
+    let scored = '';
+    logConformance({
+      branch: 'spec/never-reviewed',
+      base: 'main',
+      skill: null,
+      run: (command) => {
+        scored = command;
+        return { status: 1, output: '' };
+      },
+      runGit: () => ({ ok: true, output: '' }),
+    });
+    assert.doesNotMatch(scored, /--build-file/);
   });
 
   it('warns and commits nothing when scoring fails', () => {

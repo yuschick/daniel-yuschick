@@ -2,7 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { summarizeBuild } from '../../_shared/scripts/build-evals.js';
+import {
+  summarizeBuild,
+  summarizeSpecReviews,
+} from '../../_shared/scripts/build-evals.js';
 import { readSpecErrors } from '../../_shared/scripts/check-spec.js';
 import {
   checkHandoffShape,
@@ -17,6 +20,20 @@ import {
   readReviewState,
   treeHash,
 } from '../../_shared/scripts/verification.js';
+
+/**
+ * When a spec was last approved, meaning last changed on the base, as an ISO
+ * time in UTC. Every review since then belongs to this branch's version. Null
+ * for a new spec, or if git can't say.
+ *
+ * @param {{ spec: string, base: string, runGit?: typeof git }} options
+ * @returns {string | null}
+ */
+export function lastApproved({ spec, base, runGit = git }) {
+  const date = runGit(['log', '-1', '--format=%cI', base, '--', spec]);
+  const time = Date.parse(date.output);
+  return date.ok && !Number.isNaN(time) ? new Date(time).toISOString() : null;
+}
 
 /** Recorded once a branch is verified; the guard allows only its commands. */
 export const readyPath = (branch) => `${handoffDirectory(branch)}/ready.json`;
@@ -328,22 +345,34 @@ export function logConformance({
   readKind = readRecordKind,
 }) {
   let buildFlag = '';
-  if (skill === 'implement') {
-    const component = branch.slice(branch.indexOf('/') + 1);
-    const buildPath = `${handoffDirectory(branch)}/build.json`;
-    mkdirSync(resolve(handoffDirectory(branch)), { recursive: true });
-    writeFileSync(
-      resolve(buildPath),
-      JSON.stringify(
-        summarizeBuild({
+  const component = branch.slice(branch.indexOf('/') + 1);
+  // A spec branch's reviews count whether /spec handed it off or not: a page
+  // spec is written outside /spec, but its spec-reviewer rounds are recorded.
+  const build =
+    skill === 'implement'
+      ? summarizeBuild({
           skill,
           component,
           cache: componentPaths(component).cache,
-        }),
-        null,
-        2,
-      ),
-    );
+        })
+      : branch.startsWith('spec/')
+        ? summarizeSpecReviews({
+            component,
+            cache: componentPaths(component, 'spec').cache,
+            since: lastApproved({
+              spec: componentPaths(component, 'spec').spec,
+              base,
+              runGit,
+            }),
+          })
+        : null;
+  if (
+    build !== null &&
+    (skill === 'implement' || build.reviewRounds.length > 0)
+  ) {
+    const buildPath = `${handoffDirectory(branch)}/build.json`;
+    mkdirSync(resolve(handoffDirectory(branch)), { recursive: true });
+    writeFileSync(resolve(buildPath), JSON.stringify(build, null, 2));
     buildFlag = ` --build-file ${buildPath}`;
   }
 

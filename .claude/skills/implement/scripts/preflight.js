@@ -11,6 +11,10 @@ import { readSpecErrors } from '../../_shared/scripts/check-spec.js';
 import { checkPageSpec } from '../../_shared/scripts/page-spec.js';
 import { APPROVAL_REF } from '../../_shared/scripts/project.js';
 import { componentPaths, git } from '../../_shared/scripts/verification.js';
+import {
+  appendEntry,
+  RUN_STARTS_FILE,
+} from '../../_shared/scripts/build-evals.js';
 
 /**
  * The spec's approval, plus the branch the hooks guard. The gates rerun this,
@@ -104,6 +108,10 @@ async function main() {
       await rm(resolve(paths.cache), { recursive: true, force: true });
     }
     await mkdir(resolve(paths.cache), { recursive: true });
+    appendEntry(paths.cache, RUN_STARTS_FILE, {
+      at: new Date().toISOString(),
+      staging: values.staging,
+    });
     await writeFile(
       resolve(paths.cache, 'run.json'),
       JSON.stringify({
