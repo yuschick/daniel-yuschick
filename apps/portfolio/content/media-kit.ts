@@ -27,7 +27,7 @@ export interface MediaKitContent extends PageIntroContent {
 export const mediaKit = {
   eyebrow: 'Media kit',
   lede: "Photos, bios and logos for your event page, publication or promo post. They're free to use as they are.",
-  title: 'Take what you need',
+  title: 'Could have been an email',
   headshots: {
     description:
       'Square, high-resolution photos for event pages and promo graphics.',

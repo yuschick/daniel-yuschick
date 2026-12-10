@@ -21,7 +21,7 @@ const sections = [
 describe('renderMediaKit', () => {
   it('has the page outline: one h1, four h2s and six h3s, in order (D3)', () => {
     expect(headings).toEqual([
-      '# Take what you need',
+      '# Could have been an email',
       '## Headshots',
       '### Official headshot',
       '### Background removed',
