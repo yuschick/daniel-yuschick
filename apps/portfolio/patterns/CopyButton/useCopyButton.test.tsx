@@ -6,6 +6,10 @@ import { CopyButton } from './CopyButton';
 import type { CopyButtonProps } from './CopyButton.types';
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
+const cancel = vi.fn<() => void>();
+// A stand-in with only the `cancel` the hook calls: building a real
+// Animation needs the Web Animations API, which jsdom doesn't have.
+const animate = vi.fn(() => ({ cancel }) as unknown as Animation);
 
 /** CopyButton's props without `text`, keeping each member of the union. */
 type ButtonProps<Props> = Props extends unknown ? Omit<Props, 'text'> : never;
@@ -39,6 +43,10 @@ describe('CopyButton', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     writeText.mockReset().mockResolvedValue(undefined);
+    cancel.mockReset();
+    animate.mockClear();
+    // jsdom has no Web Animations API
+    Element.prototype.animate = animate;
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: { writeText },
@@ -128,6 +136,23 @@ describe('CopyButton', () => {
     ).toBeDefined();
   });
 
+  it('sweeps over the copied five seconds, restarting on a second copy (D7)', async () => {
+    renderButton({ label: 'Copy short bio' });
+
+    await click();
+
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledWith(
+      expect.any(Array),
+      expect.objectContaining({ duration: 5000 }),
+    );
+
+    await click();
+
+    expect(cancel).toHaveBeenCalledTimes(1);
+    expect(animate).toHaveBeenCalledTimes(2);
+  });
+
   it('stays as it is and explains when the copy fails (D10)', async () => {
     writeText.mockRejectedValue(new Error('Denied'));
     renderButton({ label: 'Copy short bio' });
@@ -137,6 +162,7 @@ describe('CopyButton', () => {
     expect(
       screen.getByRole('button', { name: 'Copy short bio' }),
     ).toBeDefined();
+    expect(animate).not.toHaveBeenCalled();
     expect(politeMessage()).toBe(
       "Couldn't copy. Select the text to copy it instead.",
     );

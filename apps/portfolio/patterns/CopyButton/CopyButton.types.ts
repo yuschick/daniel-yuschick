@@ -1,4 +1,4 @@
-import type { MouseEventHandler } from 'react';
+import type { MouseEventHandler, RefObject } from 'react';
 
 interface CopyButtonBaseProps {
   /** The visible action, such as "Copy alt text". */
@@ -62,4 +62,6 @@ export interface UseCopyButtonReturn {
   labelsProps: {
     'data-copied'?: 'true';
   };
+  /** The countdown sweep behind the button, which a copy animates (D7). */
+  sweepRef: RefObject<HTMLSpanElement | null>;
 }

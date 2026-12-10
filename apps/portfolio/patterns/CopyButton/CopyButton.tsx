@@ -12,6 +12,7 @@ import { COPY_LABELS, useCopyButton } from './useCopyButton';
  * a copy it shows a check and "Copied". Both labels share one grid cell, so
  * the button never changes size, and the one not shown is hidden from
  * assistive technology, so the name follows the visible label (D7, D8).
+ * Behind it, a sweep counts the five seconds down, when motion is welcome.
  */
 export const CopyButton = function CopyButton({
   context,
@@ -25,25 +26,30 @@ export const CopyButton = function CopyButton({
     copiedLabelProps,
     isCopied,
     labelsProps,
+    sweepRef,
   } = useCopyButton({ context, copiedContext, label, text });
 
   return (
-    <Button
-      {...buttonProps}
-      iconLeading={isCopied ? CheckIcon : CopyIcon}
-      intent="strong"
-      size="s"
-      type="button"
-      variant="outlined"
-    >
-      <span {...labelsProps} className={styles.labels}>
-        <span {...actionLabelProps} className={styles.action}>
-          {label}
+    <span className={styles['copy-button']}>
+      {/* The countdown sweep behind the button, decoration only (D7) */}
+      <span aria-hidden="true" className={styles.sweep} ref={sweepRef} />
+      <Button
+        {...buttonProps}
+        iconLeading={isCopied ? CheckIcon : CopyIcon}
+        intent="strong"
+        size="s"
+        type="button"
+        variant="outlined"
+      >
+        <span {...labelsProps} className={styles.labels}>
+          <span {...actionLabelProps} className={styles.action}>
+            {label}
+          </span>
+          <span {...copiedLabelProps} className={styles.copied}>
+            {COPY_LABELS.copied}
+          </span>
         </span>
-        <span {...copiedLabelProps} className={styles.copied}>
-          {COPY_LABELS.copied}
-        </span>
-      </span>
-    </Button>
+      </Button>
+    </span>
   );
 };

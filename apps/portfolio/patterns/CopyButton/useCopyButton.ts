@@ -12,6 +12,16 @@ import type {
 /** How long the button shows "Copied", in milliseconds (media-kit D7). */
 const COPIED_FOR = 5000;
 
+/**
+ * The countdown sweep: it starts full and empties toward the inline start
+ * over the copied state's five seconds (media-kit D7). The page is
+ * left-to-right only, so the inset's right side is the inline end.
+ */
+const SWEEP_KEYFRAMES: Keyframe[] = [
+  { clipPath: 'inset(0 0 0 0)' },
+  { clipPath: 'inset(0 100% 0 0)' },
+];
+
 /** CopyButton's interface strings (media-kit D10, home-shell D15). */
 export const COPY_LABELS = {
   copied: 'Copied',
@@ -35,10 +45,13 @@ export function useCopyButton({
   const { announce } = useAnnouncer();
   const [isCopied, setIsCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const sweepRef = useRef<HTMLSpanElement>(null);
+  const sweepAnimationRef = useRef<Animation>(undefined);
 
   useEffect(
     () => () => {
       clearTimeout(timerRef.current);
+      sweepAnimationRef.current?.cancel();
     },
     [],
   );
@@ -57,6 +70,14 @@ export function useCopyButton({
     timerRef.current = setTimeout(() => {
       setIsCopied(false);
     }, COPIED_FOR);
+    // The timer's own duration drives the sweep, so the two can't drift.
+    // CSS shows the sweep only when motion is welcome (CSS-03).
+    sweepAnimationRef.current?.cancel();
+    sweepAnimationRef.current = sweepRef.current?.animate(SWEEP_KEYFRAMES, {
+      duration: COPIED_FOR,
+      easing: 'linear',
+      fill: 'forwards',
+    });
     announce({ clearAfterMs: COPIED_FOR, message: COPY_LABELS.copied });
   }, [announce, text]);
 
@@ -81,5 +102,6 @@ export function useCopyButton({
     copiedLabelProps: { 'aria-hidden': isCopied ? undefined : 'true' },
     isCopied,
     labelsProps: { 'data-copied': isCopied ? 'true' : undefined },
+    sweepRef,
   };
 }
