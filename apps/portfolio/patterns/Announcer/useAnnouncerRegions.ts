@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { RefObject } from 'react';
 
@@ -43,7 +45,7 @@ export function useAnnouncerRegions(): UseAnnouncerRegionsReturn {
 
   const announce = useCallback(
     ({
-      clearAfter = CLEAR_AFTER,
+      clearAfterMs = CLEAR_AFTER,
       message,
       politeness = 'polite',
     }: AnnounceOptions) => {
@@ -64,10 +66,10 @@ export function useAnnouncerRegions(): UseAnnouncerRegionsReturn {
       regionTimers.frame = requestAnimationFrame(() => {
         region.textContent = message;
 
-        if (clearAfter > 0) {
+        if (clearAfterMs > 0) {
           regionTimers.clear = setTimeout(() => {
             region.textContent = '';
-          }, clearAfter);
+          }, clearAfterMs);
         }
       });
     },

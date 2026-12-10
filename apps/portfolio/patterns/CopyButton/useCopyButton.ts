@@ -1,3 +1,5 @@
+'use client';
+
 import { useAnnouncer } from '@portfolio-patterns/Announcer';
 import { linkName } from '@portfolio-patterns/Link';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -54,7 +56,7 @@ export function useCopyButton({
     timerRef.current = setTimeout(() => {
       setIsCopied(false);
     }, COPIED_FOR);
-    announce({ clearAfter: COPIED_FOR, message: COPY_LABELS.copied });
+    announce({ clearAfterMs: COPIED_FOR, message: COPY_LABELS.copied });
   }, [announce, text]);
 
   const handleClick = useCallback(() => {

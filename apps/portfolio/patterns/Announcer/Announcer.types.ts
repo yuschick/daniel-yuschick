@@ -13,7 +13,7 @@ export interface AnnounceOptions {
    * Milliseconds until the region empties again. `0` keeps the message.
    * Defaults to 5000.
    */
-  clearAfter?: number;
+  clearAfterMs?: number;
   /** What assistive technology reads. */
   message: string;
   /** Which region to write to. Defaults to `'polite'`. */

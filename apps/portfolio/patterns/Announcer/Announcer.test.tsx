@@ -90,13 +90,13 @@ describe('Announcer', () => {
     expect(regions().polite?.textContent).toBe('Copied');
   });
 
-  it('clears after 5 seconds by default, and after clearAfter', () => {
+  it('clears after 5 seconds by default, and after clearAfterMs', () => {
     const { result } = renderHook(() => useAnnouncer(), { wrapper });
 
     act(() => {
       result.current.announce({ message: 'Copied' });
       result.current.announce({
-        clearAfter: 1000,
+        clearAfterMs: 1000,
         message: 'Now',
         politeness: 'assertive',
       });
@@ -116,11 +116,11 @@ describe('Announcer', () => {
     expect(regions().polite?.textContent).toBe('');
   });
 
-  it('keeps a message with clearAfter 0', () => {
+  it('keeps a message with clearAfterMs 0', () => {
     const { result } = renderHook(() => useAnnouncer(), { wrapper });
 
     act(() => {
-      result.current.announce({ clearAfter: 0, message: 'Kept' });
+      result.current.announce({ clearAfterMs: 0, message: 'Kept' });
     });
     nextFrame();
     act(() => {
