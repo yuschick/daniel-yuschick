@@ -3,14 +3,14 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CopyButton } from './CopyButton';
+import type { CopyButtonProps } from './CopyButton.types';
 
 const writeText = vi.fn<(text: string) => Promise<void>>();
 
-function renderButton(props: {
-  context?: string;
-  copiedContext?: string;
-  label: string;
-}) {
+/** CopyButton's props without `text`, keeping each member of the union. */
+type ButtonProps<Props> = Props extends unknown ? Omit<Props, 'text'> : never;
+
+function renderButton(props: ButtonProps<CopyButtonProps>) {
   return render(
     <Announcer>
       <CopyButton {...props} text="The text" />

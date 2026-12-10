@@ -24,11 +24,11 @@ export const COPY_LABELS = {
  * site's polite region (media-kit D7 to D10). The name follows the visible
  * label, with the context when the label repeats (D8).
  *
- * @returns The Button's props and whether it shows "Copied".
+ * @returns The Button's and its labels' props, and whether it shows "Copied".
  */
 export function useCopyButton({
   context,
-  copiedContext = context,
+  copiedContext,
   label,
   text,
 }: UseCopyButtonOptions): UseCopyButtonReturn {
@@ -67,16 +67,19 @@ export function useCopyButton({
   const shownLabel = isCopied ? COPY_LABELS.copied : label;
 
   return {
+    actionLabelProps: { 'aria-hidden': isCopied ? 'true' : undefined },
     buttonProps: {
       'aria-label':
-        context === undefined || copiedContext === undefined
+        context === undefined
           ? undefined
           : linkName({
-              context: isCopied ? copiedContext : context,
+              context: isCopied ? (copiedContext ?? context) : context,
               label: shownLabel,
             }),
       onClick: handleClick,
     },
+    copiedLabelProps: { 'aria-hidden': isCopied ? undefined : 'true' },
     isCopied,
+    labelsProps: { 'data-copied': isCopied ? 'true' : undefined },
   };
 }

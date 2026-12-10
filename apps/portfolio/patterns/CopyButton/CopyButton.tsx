@@ -19,12 +19,13 @@ export const CopyButton = function CopyButton({
   label,
   text,
 }: CopyButtonProps) {
-  const { buttonProps, isCopied } = useCopyButton({
-    context,
-    copiedContext,
-    label,
-    text,
-  });
+  const {
+    actionLabelProps,
+    buttonProps,
+    copiedLabelProps,
+    isCopied,
+    labelsProps,
+  } = useCopyButton({ context, copiedContext, label, text });
 
   return (
     <Button
@@ -35,20 +36,11 @@ export const CopyButton = function CopyButton({
       type="button"
       variant="outlined"
     >
-      <span
-        className={styles.labels}
-        data-copied={isCopied ? 'true' : undefined}
-      >
-        <span
-          aria-hidden={isCopied ? 'true' : undefined}
-          className={styles.action}
-        >
+      <span {...labelsProps} className={styles.labels}>
+        <span {...actionLabelProps} className={styles.action}>
           {label}
         </span>
-        <span
-          aria-hidden={isCopied ? undefined : 'true'}
-          className={styles.copied}
-        >
+        <span {...copiedLabelProps} className={styles.copied}>
           {COPY_LABELS.copied}
         </span>
       </span>

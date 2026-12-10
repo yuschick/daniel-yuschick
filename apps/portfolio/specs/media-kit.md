@@ -99,8 +99,8 @@ The site's two live regions and `useAnnouncer` (D9). A `"use client"` pattern. P
 
 A Button that copies a string (D6 to D10). A `"use client"` pattern.
 
-- **Props:** `context?: string`, which names what's copied when the label repeats on the page and gives `aria-label={linkName({ label: shownLabel, context })}`, where `shownLabel` is the label or "Copied" (D8); `copiedContext?: string`, the context while copied, defaulting to `context`, for when "Copied" alone would lose what was copied (D8); `label: string`, the visible action ("Copy alt text"); and `text: string`, what's copied.
-- **Logic:** the clipboard call, the timer, the copied state and the names live in a sibling `useCopyButton.ts`, returning `UseCopyButtonReturn` (`{ buttonProps, isCopied }`), with its test (RX-09, TS-05, FS-05). Announcer's context value is typed `UseAnnouncerReturn`.
+- **Props:** `context?: string`, which names what's copied when the label repeats on the page and gives `aria-label={linkName({ label: shownLabel, context })}`, where `shownLabel` is the label or "Copied" (D8); `copiedContext?: string`, the context while copied, defaulting to `context`, for when "Copied" alone would lose what was copied (D8), which the type allows only with a `context`, as a union whose other member sets both to `never` (TS-08; round 1 review); `label: string`, the visible action ("Copy alt text"); and `text: string`, what's copied.
+- **Logic:** the clipboard call, the timer, the copied state, the names and the labels' `aria-hidden` and `data-copied` live in a sibling `useCopyButton.ts`, returning `UseCopyButtonReturn` (`{ actionLabelProps, buttonProps, copiedLabelProps, isCopied, labelsProps }`), with its test (RX-09, TS-05, FS-05; round 1 review). Announcer's context value is typed `UseAnnouncerReturn`.
 - **Element:** `Button variant="outlined" intent="strong" size="s" type="button"`, with `iconLeading` set to `CheckIcon` while copied and `CopyIcon` otherwise, and the label slot of D7 as its children: a pattern-owned `<span>` holding the action label and the `aria-hidden` "Copied".
 
 ### MediaKitIntro
