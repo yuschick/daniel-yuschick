@@ -114,6 +114,10 @@ Renders `SiteFooterLinks` in the end group, before the copyright, where the `<na
 
 None. Every value is a token, and the page needs no raw length: the column is the measure token and the bar is the strong border width.
 
+## Accepted differences
+
+- **The footer.** SiteFooter draws a block-start rule that the frames don't, and at 390 it stacks the logo mark above the quote, as about's and speaking's Accepted differences already record. It's the one shared shell (home-shell, SiteFooter), which this page changes only by its links' current bar (D7). Accepted (Daniel, 2026-12-09).
+
 ## Done when
 
 - `pnpm dev` shows Accessibility on `localhost:3000/accessibility` at 390 and 1440, matching the frames within the content's natural reflow and D3's arrow: the eyebrow, `h1`, rule, lede and three paragraphs in one column at the measure, centred, over PageMain's brand mark.

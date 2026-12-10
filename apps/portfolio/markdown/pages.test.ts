@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { renderAbout } from './about';
+import { renderAccessibility } from './accessibility';
 import { renderHome } from './home';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
 import { renderSpeaking } from './speaking';
@@ -30,6 +31,14 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers Accessibility as accessibility → /accessibility (accessibility D9)', () => {
+    expect(markdownPages.accessibility).toEqual({
+      path: '/accessibility',
+      render: renderAccessibility,
+      title: 'Accessibility',
+    });
+  });
+
   it('lists each slug with its segments and twin path', () => {
     expect(markdownPageEntries).toEqual([
       expect.objectContaining({
@@ -50,6 +59,12 @@ describe('markdownPages', () => {
         segments: ['speaking'],
         slug: 'speaking',
       }),
+      expect.objectContaining({
+        markdownPath: '/accessibility.md',
+        path: '/accessibility',
+        segments: ['accessibility'],
+        slug: 'accessibility',
+      }),
     ]);
   });
 
@@ -67,6 +82,9 @@ describe('getMarkdownPage', () => {
     expect(getMarkdownPage({ segments: ['index'] })?.title).toBe('Home');
     expect(getMarkdownPage({ segments: ['about'] })?.title).toBe('About');
     expect(getMarkdownPage({ segments: ['speaking'] })?.title).toBe('Speaking');
+    expect(getMarkdownPage({ segments: ['accessibility'] })?.title).toBe(
+      'Accessibility',
+    );
   });
 
   it('returns undefined for any other slug', () => {

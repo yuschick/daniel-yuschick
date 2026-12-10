@@ -18,9 +18,12 @@
     --cluster-space: var(--dy-space-l);
   }
 
-  /* Figma's "Footer links": the links, then the copyright, 24px apart */
-  .end,
-  .links {
+  /*
+   * Figma's "Footer links": the links, then the copyright, 24px apart. The
+   * links' own cluster is SiteFooterLinks' (accessibility D6).
+   */
+
+  .end {
     --cluster-space: var(--dy-space-l);
   }
 
@@ -43,11 +46,6 @@
     .end {
       --cluster-justify: center;
       --cluster-space: var(--dy-space-m);
-    }
-
-    .links {
-      --cluster-justify: center;
-      --cluster-space: var(--dy-space-xs) var(--dy-space-s);
     }
   }
 }
