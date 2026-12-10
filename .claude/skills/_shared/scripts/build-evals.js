@@ -93,18 +93,26 @@ export function summarizeBuild({ skill, component, cache }) {
     skill,
     component,
     gateRuns: readGateRuns(cache),
-    reviewRounds: [...state.history, ...state.rounds].map((round) => ({
-      verdict: round.verdict,
-      flagged: round.flagged.map((id) => {
-        const row = ledger.get(id);
-        return {
-          id,
-          section: row?.section ?? 'unknown',
-          rules: [...new Set(row?.requirement.match(CITED_RULE) ?? [])],
-        };
-      }),
-    })),
-    invalidReports: state.invalid.length,
+    reviewRounds: [...state.history, ...state.rounds]
+      .filter(({ verdict }) => verdict === 'PASS' || verdict === 'FAIL')
+      .map((round) => ({
+        verdict: round.verdict,
+        flagged: (round.flagged ?? []).map((id) => {
+          const row = ledger.get(id);
+          return {
+            id,
+            section: row?.section ?? 'unknown',
+            rules: [...new Set(row?.requirement.match(CITED_RULE) ?? [])],
+          };
+        }),
+      })),
+    // A reset keeps invalid and retried reports in history, so count those too.
+    invalidReports:
+      state.invalid.length +
+      state.history.filter(({ verdict }) => verdict === 'INVALID').length,
+    formatRetries:
+      state.retried.length +
+      state.history.filter(({ verdict }) => verdict === 'RETRIED').length,
     resets: state.resets,
   };
 }

@@ -9,6 +9,7 @@ import {
   git,
   isReportRecorded,
   latestReport,
+  MAX_FORMAT_RETRIES,
   MAX_INVALID_REPORTS,
   MAX_REVIEW_ROUNDS,
   readReviewState,
@@ -61,6 +62,21 @@ export function resolveBareName({ name, files }) {
   if (name.includes('/')) return null;
   const matches = files.filter((file) => basename(file) === name);
   return matches.length === 1 ? matches[0] : null;
+}
+
+// The errors that only say how evidence was cited: a missing or wrong
+// pointer, not a false claim. A report with no others gets one free rerun.
+const FORMAT_ERROR =
+  /needs evidence|needs a reason|which doesn't exist|past the end of the file|wasn't captured/;
+
+/**
+ * Whether a report failed only on citation format.
+ *
+ * @param {string[]} errors
+ * @returns {boolean}
+ */
+export function isFormatOnly(errors) {
+  return errors.length > 0 && errors.every((error) => FORMAT_ERROR.test(error));
 }
 
 const flaggedIds = ({ rows }) =>
@@ -189,13 +205,16 @@ export function checkReport({ report, ledgerIds, hash, readSource, hasTile }) {
  * Records a report once, however many times it's checked. The author never
  * passes in a count, so it can't lose track of a round.
  *
- * @param {{ state: ReturnType<typeof readReviewState>, file: string, verdict: 'PASS' | 'FAIL' | 'INVALID', hash: string, flagged?: string[] }} options
+ * @param {{ state: ReturnType<typeof readReviewState>, file: string, verdict: 'PASS' | 'FAIL' | 'INVALID' | 'RETRIED', hash: string, flagged?: string[] }} options
  * @returns {ReturnType<typeof readReviewState>}
  */
 export function recordReview({ state, file, verdict, hash, flagged = [] }) {
   if (isReportRecorded(state, file)) return state;
   if (verdict === 'INVALID') {
     return { ...state, invalid: [...state.invalid, file] };
+  }
+  if (verdict === 'RETRIED') {
+    return { ...state, retried: [...(state.retried ?? []), file] };
   }
   return {
     ...state,
@@ -285,8 +304,26 @@ export function processLatestReport(component, skill = 'implement') {
   });
 
   if (errors.length > 0) {
-    const updated = recordReview({ state, file, verdict: 'INVALID', hash });
+    const isRetry =
+      isFormatOnly(errors) &&
+      (state.retried?.length ?? 0) < MAX_FORMAT_RETRIES &&
+      !isReportRecorded(state, file);
+    const updated = recordReview({
+      state,
+      file,
+      verdict: isRetry ? 'RETRIED' : 'INVALID',
+      hash,
+    });
     writeReviewState(cache, updated);
+    if (updated.retried?.includes(file)) {
+      return {
+        result: 'INVALID',
+        errors,
+        lines: [
+          `RETRY: only the citation format failed, so this report doesn't count toward the invalid limit. Start a new reviewer, and add these errors to its task so it cites them correctly.`,
+        ],
+      };
+    }
     return {
       result: 'INVALID',
       errors,

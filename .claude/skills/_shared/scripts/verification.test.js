@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { checkSpecApproval } from './approval.js';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -30,6 +36,7 @@ import {
 import {
   checkReport,
   findRepeats,
+  isFormatOnly,
   parseReport,
   recordReview,
   resolveBareName,
@@ -38,6 +45,8 @@ import { listGates, runGates } from './run-gates.js';
 import {
   findReviewLimit,
   hasPassingReview,
+  isReportRecorded,
+  nextReport,
   readReviewState,
   resetReviewRounds,
   writeReviewState,
@@ -824,6 +833,62 @@ describe('review limits', () => {
       assert.equal(resetReviewRounds(cache), false);
     } finally {
       rmSync(cache, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps invalid and retried reports recorded through a reset, and never reuses a number', () => {
+    const cache = mkdtempSync(join(tmpdir(), 'rounds-'));
+    try {
+      let state = recordReview({
+        state: empty,
+        file: 'report-1.md',
+        verdict: 'RETRIED',
+        hash: 'abc',
+      });
+      state = recordReview({
+        state,
+        file: 'report-2.md',
+        verdict: 'INVALID',
+        hash: 'abc',
+      });
+      writeReviewState(cache, state);
+      assert.equal(resetReviewRounds(cache), true);
+      const reset = readReviewState(cache);
+      for (const file of ['report-1.md', 'report-2.md']) {
+        assert.equal(isReportRecorded(reset, file), true, file);
+      }
+      assert.deepEqual(
+        reset.history.map(({ verdict }) => verdict),
+        ['INVALID', 'RETRIED'],
+      );
+      // The reports were deleted by hand, but the next one still gets a new number.
+      assert.equal(nextReport(cache), 'report-3.md');
+      writeFileSync(join(cache, 'report-5.md'), '');
+      assert.equal(nextReport(cache), 'report-6.md');
+    } finally {
+      rmSync(cache, { recursive: true, force: true });
+    }
+  });
+
+  it('gives a free rerun only to a report that failed on citation format', () => {
+    assert.equal(
+      isFormatOnly([
+        'DW1 needs evidence: a file:line, or "absent: <term> in <file>".',
+        "B2 cites Chip.tsx, which doesn't exist or names more than one file: cite its path.",
+      ]),
+      true,
+    );
+    for (const errors of [
+      [],
+      ['Ledger row B1 has no verdict.'],
+      ['The verdict is PASS, but the report has flags.'],
+      ["B1 says role is absent from Chip.tsx, but it's there."],
+      [
+        'B1 needs evidence: a file:line.',
+        'The report reviewed x, but the code is y.',
+      ],
+    ]) {
+      assert.equal(isFormatOnly(errors), false, errors.join(' | '));
     }
   });
 });

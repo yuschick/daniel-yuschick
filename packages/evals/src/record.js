@@ -52,7 +52,9 @@ export const SOURCE_KINDS = /** @type {const} */ (['manual', 'pr', 'eval']);
  * @property {string} component
  * @property {GateRun[]} gateRuns
  * @property {ReviewRound[]} reviewRounds Every round, including any reset
- * @property {number} invalidReports
+ * @property {number} invalidReports Including any a reset set aside
+ * @property {number} [formatRetries] Reports rerun for citation format alone,
+ *   which don't count as invalid
  * @property {number} resets
  */
 

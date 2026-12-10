@@ -140,17 +140,31 @@ export function readRun(cache) {
 
 export const MAX_REVIEW_ROUNDS = 3;
 export const MAX_INVALID_REPORTS = 2;
+// A report that fails only on how it cites its evidence may be rerun this
+// many times per run without counting toward the invalid limit.
+export const MAX_FORMAT_RETRIES = 1;
 const REPORT = /^report-(\d+)\.md$/;
 
 /**
+ * `retried` holds reports that failed only on citation format, which don't
+ * count toward the invalid limit. `history` keeps every report a reset set
+ * aside: rounds as they were, and invalid or retried ones by verdict.
+ *
  * @param {string} cache
- * @returns {{ rounds: { file: string, verdict: string, treeHash: string, flagged: string[] }[], invalid: string[], history: object[], resets: number }}
+ * @returns {{ rounds: { file: string, verdict: string, treeHash: string, flagged: string[] }[], invalid: string[], retried: string[], history: { file: string, verdict: string, flagged?: string[] }[], resets: number }}
  */
 export function readReviewState(cache) {
   const path = resolve(cache, 'rounds.json');
+  const empty = {
+    rounds: [],
+    invalid: [],
+    retried: [],
+    history: [],
+    resets: 0,
+  };
   return existsSync(path)
-    ? JSON.parse(readFileSync(path, 'utf8'))
-    : { rounds: [], invalid: [], history: [], resets: 0 };
+    ? { ...empty, ...JSON.parse(readFileSync(path, 'utf8')) }
+    : empty;
 }
 
 /**
@@ -172,11 +186,24 @@ export function writeReviewState(cache, state) {
  */
 export function resetReviewRounds(cache) {
   const state = readReviewState(cache);
-  if (state.rounds.length === 0 && state.invalid.length === 0) return false;
+  if (
+    state.rounds.length === 0 &&
+    state.invalid.length === 0 &&
+    state.retried.length === 0
+  ) {
+    return false;
+  }
+  // Every report stays recorded, so none reads as new to the next reviewer.
   writeReviewState(cache, {
     rounds: [],
     invalid: [],
-    history: [...state.history, ...state.rounds],
+    retried: [],
+    history: [
+      ...state.history,
+      ...state.rounds,
+      ...state.invalid.map((file) => ({ file, verdict: 'INVALID' })),
+      ...state.retried.map((file) => ({ file, verdict: 'RETRIED' })),
+    ],
     resets: state.resets + 1,
   });
   return true;
@@ -201,9 +228,13 @@ export function findReviewLimit({ rounds, invalid }) {
  * @param {string} file
  * @returns {boolean}
  */
-export function isReportRecorded({ rounds, history, invalid }, file) {
+export function isReportRecorded(
+  { rounds, history, invalid, retried = [] },
+  file,
+) {
   return (
     invalid.includes(file) ||
+    retried.includes(file) ||
     [...rounds, ...history].some((entry) => entry.file === file)
   );
 }
@@ -233,9 +264,20 @@ export function latestReport(cache) {
   return numbers.length > 0 ? `report-${Math.max(...numbers)}.md` : null;
 }
 
-/** @param {string} cache */
+/**
+ * Past every report on disk and every one recorded, so a deleted report's
+ * number is never reused.
+ *
+ * @param {string} cache
+ */
 export function nextReport(cache) {
-  return `report-${Math.max(0, ...reportNumbers(cache)) + 1}.md`;
+  const { rounds, history, invalid, retried } = readReviewState(cache);
+  const recorded = [
+    ...[...rounds, ...history].map(({ file }) => file),
+    ...invalid,
+    ...retried,
+  ].map((file) => Number(file?.match(REPORT)?.[1] ?? 0));
+  return `report-${Math.max(0, ...reportNumbers(cache), ...recorded) + 1}.md`;
 }
 
 /** @param {string[]} args */

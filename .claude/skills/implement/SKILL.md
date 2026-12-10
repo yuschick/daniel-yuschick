@@ -84,7 +84,7 @@ Only on `GATES: PASS`. Commit first, so each round is recoverable, unless this i
 2. Start a **new** `<reviewers.component>` subagent with the contents of the `reviewer-prompt.txt` the ledger printed as its entire prompt. The hook refuses any other wording, a model override, code that hasn't passed the gates, and a reviewer past the limits, so don't describe the work, your reasoning or earlier rounds.
 3. A hook saves the report and records its verdict when the reviewer stops, so you never handle it, and changing the code can't undo a failed round. Read the result with `node .claude/skills/implement/scripts/check-review.js --component <component>`:
    - **`MISSING`**: the hook saved no report. Stop and tell the approver. Never write one yourself.
-   - **`INVALID`**: the report skipped rows, or its evidence didn't hold up. Start another new reviewer; this doesn't use a round, but 2 invalid reports stop the build.
+   - **`INVALID`**: the report skipped rows, or its evidence didn't hold up. Start another new reviewer; this doesn't use a round, but 2 invalid reports stop the build. If `RETRY` is printed, only the citation format failed: that report doesn't count toward the 2, once per run, so start a new reviewer and add the printed errors to its task.
    - **`PASS`**: go to step 8. **`FAIL`**: go to step 7.
 
 ## 7. Route every flag
