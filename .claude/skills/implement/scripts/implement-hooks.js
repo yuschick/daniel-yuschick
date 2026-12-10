@@ -17,17 +17,8 @@ import {
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import {
-  APPROVAL_REF,
-  TOKEN_REFERENCE,
-  project,
-} from '../../_shared/scripts/project.js';
+import { TOKEN_REFERENCE, project } from '../../_shared/scripts/project.js';
 import { parseSpec } from '../../_shared/scripts/spec.js';
-import {
-  isSameContract,
-  specContractHash,
-} from '../../_shared/scripts/spec-contract.js';
-import { toContractKey } from '../../_shared/scripts/approval.js';
 import {
   checkInlineStyles,
   checkRawColors,
@@ -502,7 +493,7 @@ const ask = (reason, mode) =>
     : deny(`${reason} This needs a person, and ${mode} mode may not ask one.`);
 
 /**
- * @param {{ tool: string, input: Record<string, any>, component: string, mode: string, root: string, cwd: string, run: { staging: boolean } | null, isReadyForPullRequest: () => boolean, findReviewerProblem: (input: Record<string, any>) => string | null, isEditorialSpecEdit?: (input: Record<string, any>) => boolean }} options
+ * @param {{ tool: string, input: Record<string, any>, component: string, mode: string, root: string, cwd: string, run: { staging: boolean } | null, isReadyForPullRequest: () => boolean, findReviewerProblem: (input: Record<string, any>) => string | null }} options
  * @returns {{ decision: 'allow' | 'ask' | 'deny' | 'pass', reason: string }}
  */
 export function decideTool({
@@ -515,7 +506,6 @@ export function decideTool({
   run,
   isReadyForPullRequest,
   findReviewerProblem,
-  isEditorialSpecEdit = () => false,
 }) {
   const toRepoPath = (path) => {
     const repoPath = relative(root, toRealPath(resolve(cwd, path)));
@@ -549,17 +539,10 @@ export function decideTool({
         'Run preflight.js first: nothing is written until the spec is proven approved and Figma unchanged.',
       );
     }
-    if (access !== 'ask') return allow();
-    const isSpec = isAmendableSpec(repoPath, component);
-    // Formatting and wording that leave the contract as approved need no one.
-    if (isSpec && isEditorialSpecEdit({ ...input, file: repoPath })) {
+    // A spec amendment needs no prompt: the build PR shows its diff, flags a
+    // contract change, and merging it approves it.
+    if (access !== 'ask' || isAmendableSpec(repoPath, component)) {
       return allow();
-    }
-    if (isSpec) {
-      return ask(
-        `${repoPath} is an approved spec, and this edit changes what it commits the build to. Approve this amendment? The build PR shows its diff, and merging it approves the change.`,
-        mode,
-      );
     }
     return buildKind(component) === 'page' &&
       !repoPath.startsWith(`${project.paths.standards}/`)
@@ -667,38 +650,6 @@ export function decideTool({
   return pass();
 }
 
-/**
- * The spec Markdown an edit tool would leave on disk, or null if it can't tell.
- *
- * @param {Record<string, any>} input
- * @param {string} current
- */
-export function applyEdit(input, current) {
-  if (typeof input.content === 'string') return input.content;
-  if (typeof input.old_string !== 'string') return null;
-  if (typeof input.new_string !== 'string') return null;
-  if (!current.includes(input.old_string)) return null;
-  return input.replace_all
-    ? current.replaceAll(input.old_string, input.new_string)
-    : current.replace(input.old_string, input.new_string);
-}
-
-/**
- * Whether an edit leaves the spec's contract as it was approved: on the
- * default branch, or as the approver last approved it at the prompt.
- */
-function isEditorialSpecEdit({ input, component, cache }) {
-  const spec = input.file ?? componentPaths(component).spec;
-  if (!existsSync(resolve(spec))) return false;
-  const after = applyEdit(input, readFileSync(resolve(spec), 'utf8'));
-  if (after === null) return false;
-  const { ok, output } = git(['show', `${APPROVAL_REF}:${spec}`]);
-  return (
-    (ok && isSameContract(after, output)) ||
-    readApprovals(cache)[toContractKey(spec)] === specContractHash(after)
-  );
-}
-
 function isGatesCurrent(cache) {
   const path = resolve(cache, 'gates.json');
   if (!existsSync(path)) return false;
@@ -761,16 +712,6 @@ function respondToPreToolUse({ decision, reason }) {
 function recordApproval(file, cache) {
   const approvals = readApprovals(cache);
   approvals[file] = hashFile(file);
-  // A spec's contract too, so a later editorial edit to it stays approved.
-  if (
-    (file.startsWith(`${project.paths.specs}/`) ||
-      file.startsWith(`${project.pages.specs}/`)) &&
-    file.endsWith('.md')
-  ) {
-    approvals[toContractKey(file)] = specContractHash(
-      readFileSync(resolve(file), 'utf8'),
-    );
-  }
   mkdirSync(resolve(cache), { recursive: true });
   writeFileSync(
     resolve(cache, 'approvals.json'),
@@ -829,7 +770,11 @@ function handlePost({ input, component, mode }) {
   const { spec, cache } = componentPaths(component);
 
   // Only an edit that got past the prompt reaches here.
-  if (access === 'ask' && PROMPTING_MODES.has(mode)) {
+  if (
+    access === 'ask' &&
+    PROMPTING_MODES.has(mode) &&
+    !isAmendableSpec(file, component)
+  ) {
     recordApproval(file, cache);
     return;
   }
@@ -1032,12 +977,6 @@ function main() {
             hasPassingReview(readReviewState(cache), treeHash())
           );
         },
-        isEditorialSpecEdit: (toolInput) =>
-          isEditorialSpecEdit({
-            input: toolInput,
-            component,
-            cache: componentPaths(component).cache,
-          }),
         findReviewerProblem: (toolInput) =>
           findReviewerProblem({
             input: toolInput,

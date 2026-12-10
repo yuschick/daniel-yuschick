@@ -25,7 +25,7 @@ Each of these, and the two widths, becomes a ledger row: `D1`…, `PT1`…, `TG1
 
 ## Scope
 
-A page build changes the app's code folders, `<pages.app>/` + each of `<pages.open>`, without a prompt. It prompts the approver for an amendment to any page spec, its own or one it builds on, and for any of the app's settings, `<pages.settings>`, because a setting can loosen a check. The shared rules prompt too. Everything else is denied, including the app's `package.json` (a dependency needs approval, AGENTS.md) and every package: a library change goes through its own `/spec` and `/implement`.
+A page build changes the app's code folders, `<pages.app>/` + each of `<pages.open>`, without a prompt. It may amend any page spec, its own or one it builds on, without a prompt: the PR shows the diff and merging it approves it. It prompts the approver for any of the app's settings, `<pages.settings>`, because a setting can loosen a check. The shared rules prompt too. Everything else is denied, including the app's `package.json` (a dependency needs approval, AGENTS.md) and every package: a library change goes through its own `/spec` and `/implement`.
 
 ## The frames
 
@@ -53,7 +53,7 @@ After `GATES: PASS` and a commit:
 A visible difference from a frame is a `QUESTION` on its `V` row in rounds 1 and 2, and a `FAIL` in round 3. So for a `V` row question, show the approver the tiles side by side, with your recommendation, and let them choose:
 
 - **Fix it.** Change the code to match the frame, then return to the gates.
-- **Accept it.** Record it in the spec under `## Accepted differences`, one item per difference, citing the approver and the date. The edit changes the contract, so the hook prompts them to approve it, and the PR shows it. The next reviewer reads it and won't raise it again.
+- **Accept it.** Record it in the spec under `## Accepted differences`, one item per difference, citing the approver and the date. The edit changes the contract, so the PR names it under `Spec amendments`, and merging the PR approves it. The next reviewer reads it and won't raise it again.
 
 Either way the round is used, as every flagged round is. A difference still there in round 3 fails it, and three failed rounds stop the build with no PR.
 

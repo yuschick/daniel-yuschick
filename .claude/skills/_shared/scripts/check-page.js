@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { isSpecChangeAccepted } from './approval.js';
 import {
   changedSince,
   checkRawColors,
@@ -10,7 +9,6 @@ import {
   checkSuppressions,
   checkTokensExist,
   isExampleFile,
-  readApprovedSpec,
 } from './check-component.js';
 import { checkPageSpec } from './page-spec.js';
 import { APPROVAL_REF, project } from './project.js';
@@ -96,17 +94,11 @@ export function main({ skill = 'implement' } = {}) {
       existsSync(resolve(file)) ? readFileSync(resolve(file), 'utf8') : null,
     specText: readFileSync(resolve(paths.spec), 'utf8'),
     manifestTokens: JSON.parse(readFileSync(resolve(MANIFEST), 'utf8')).tokens,
-    // Every page spec takes an amendment the same way as the build's own: an
-    // editorial edit stands, and a contract change needs the approver's prompt.
+    // A page build may amend any page spec: the build PR shows the diff, and
+    // merging it approves it. An app setting needs the approver's prompt.
     isApproved: (file) =>
-      file.startsWith(`${project.pages.specs}/`) && file.endsWith('.md')
-        ? existsSync(resolve(file)) &&
-          isSpecChangeAccepted({
-            file,
-            approved: readApprovedSpec(file, values.base),
-            approvals,
-          })
-        : approvals[file] === hashFile(file),
+      (file.startsWith(`${project.pages.specs}/`) && file.endsWith('.md')) ||
+      approvals[file] === hashFile(file),
   });
 
   for (const error of errors) console.error(`ERROR: ${error}`);

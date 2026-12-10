@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
   chmodSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -326,23 +327,15 @@ describe('hook decisions', () => {
     assert.equal(decide('Write', { file_path: '/tmp/a' }).decision, 'pass');
   });
 
-  it('allows an editorial spec edit, and asks about one that changes the contract', () => {
-    const edit = { file_path: '/repo/packages/react/specs/chip/chip.md' };
+  it('allows any edit to the build’s own spec, but not to a shared rule', () => {
+    // Merging the build PR approves an amendment, so neither kind prompts.
     assert.equal(
-      decide('Edit', edit, { isEditorialSpecEdit: () => true }).decision,
+      decide('Edit', { file_path: '/repo/packages/react/specs/chip/chip.md' })
+        .decision,
       'allow',
     );
     assert.equal(
-      decide('Edit', edit, { isEditorialSpecEdit: () => false }).decision,
-      'ask',
-    );
-    // Only the spec: a shared rule always needs a person.
-    assert.equal(
-      decide(
-        'Edit',
-        { file_path: '/repo/brain/standards/props.md' },
-        { isEditorialSpecEdit: () => true },
-      ).decision,
+      decide('Edit', { file_path: '/repo/brain/standards/props.md' }).decision,
       'ask',
     );
   });
@@ -824,53 +817,34 @@ describe('the hooks, as Claude Code runs them', () => {
       assert.equal(output.hookSpecificOutput.permissionDecision, 'deny');
     });
 
-    it('asks about a spec amendment, then records only what passed the prompt', () => {
+    it('lets any spec amendment through without a prompt or an approval record', () => {
       const file = join(repo, 'packages/react/specs/chip/chip.md');
-      const pre = runHook('pre', {
-        tool_name: 'Edit',
-        tool_input: { file_path: file },
-      });
-      assert.equal(pre.output.hookSpecificOutput.permissionDecision, 'ask');
-      assert.match(
-        pre.output.hookSpecificOutput.permissionDecisionReason,
-        /changes what it commits the build to\. Approve this amendment\?/,
-      );
-
-      runHook('post', { tool_name: 'Edit', tool_input: { file_path: file } });
-      const approvals = JSON.parse(
-        readFileSync(
-          join(repo, 'node_modules/.cache/implement/chip/approvals.json'),
-          'utf8',
-        ),
-      );
-      assert.ok(approvals['packages/react/specs/chip/chip.md']);
-    });
-
-    it('lets an editorial edit to the approved contract through, but not a contract change', () => {
-      // The test above recorded the spec's contract as approved.
-      const file = join(repo, 'packages/react/specs/chip/chip.md');
-      const decision = (old_string, new_string) =>
-        runHook('pre', {
-          tool_name: 'Edit',
-          tool_input: { file_path: file, old_string, new_string },
-        }).output.hookSpecificOutput.permissionDecision;
-
-      assert.equal(
-        decision(
+      for (const [old_string, new_string] of [
+        [
           '| :-- | :-- | :-- | :-- | :-- |',
           '| :--- | :--- | :--- | :--- | :--- |',
-        ),
-        'allow',
+        ],
+        ['`--dy-color-a`', '`--dy-color-b`'],
+      ]) {
+        const pre = runHook('pre', {
+          tool_name: 'Edit',
+          tool_input: { file_path: file, old_string, new_string },
+        });
+        assert.equal(pre.output.hookSpecificOutput.permissionDecision, 'allow');
+      }
+
+      // The PR approves it, so the cache never records one.
+      runHook('post', { tool_name: 'Edit', tool_input: { file_path: file } });
+      const approvals = join(
+        repo,
+        'node_modules/.cache/implement/chip/approvals.json',
       );
-      assert.equal(
-        decision(
-          '## Out of scope\n',
-          '## Out of scope\n\nThe chip is static.\n',
-        ),
-        'allow',
+      assert.ok(
+        !existsSync(approvals) ||
+          !JSON.parse(readFileSync(approvals, 'utf8'))[
+            'packages/react/specs/chip/chip.md'
+          ],
       );
-      assert.equal(decision('`--dy-color-a`', '`--dy-color-b`'), 'ask');
-      assert.equal(decision('not in the file', 'anything'), 'ask');
     });
 
     it('sees through a symlink to a protected file', () => {
