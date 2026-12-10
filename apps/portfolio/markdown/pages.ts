@@ -1,6 +1,7 @@
 import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
 import { renderHome } from './home';
+import { renderMediaKit } from './media-kit';
 import { renderSpeaking } from './speaking';
 
 export interface MarkdownPage {
@@ -25,6 +26,11 @@ export const markdownPages = {
     path: '/accessibility',
     render: renderAccessibility,
     title: 'Accessibility',
+  },
+  'media-kit': {
+    path: '/media-kit',
+    render: renderMediaKit,
+    title: 'Media kit',
   },
 } satisfies Record<string, MarkdownPage>;
 

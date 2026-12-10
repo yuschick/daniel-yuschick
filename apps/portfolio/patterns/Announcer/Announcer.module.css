@@ -1,0 +1,16 @@
+@layer dy.react {
+  /*
+   * Hidden with the clip technique, as SkipLink is, never with display or
+   * visibility, which would take the regions out of the accessibility tree
+   * (media-kit D9). Absolutely positioned, so they're out of the body's flow.
+   */
+
+  .region {
+    block-size: var(--dy-border-width-default);
+    clip-path: inset(50%);
+    inline-size: var(--dy-border-width-default);
+    overflow: clip;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

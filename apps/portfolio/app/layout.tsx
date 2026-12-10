@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { site } from '../content/site';
-import { SiteFooter, SiteHeader, SkipLink } from '../patterns';
+import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
 
 /*
  * The icons and share image are file conventions in this folder (favicon.ico,
@@ -27,12 +27,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SkipLink />
-        <SiteHeader />
-        <main className="page-grid" id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
+        {/* The site's two live regions come first (media-kit D9) */}
+        <Announcer>
+          <SkipLink />
+          <SiteHeader />
+          <main className="page-grid" id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </Announcer>
       </body>
     </html>
   );

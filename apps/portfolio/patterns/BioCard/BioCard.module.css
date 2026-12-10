@@ -1,0 +1,6 @@
+@layer dy.react {
+  /* The title and the counts (Figma's 4px) */
+  .title {
+    --stack-space: var(--dy-space-2xs);
+  }
+}

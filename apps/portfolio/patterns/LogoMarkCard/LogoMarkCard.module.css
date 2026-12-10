@@ -1,0 +1,20 @@
+@layer dy.react {
+  /*
+   * The tile behind the mark: the background the file is for (media-kit
+   * D11). Its padding is the largest space token, so the mark previews larger
+   * than Figma's 56px (Accepted differences). In forced colours it keeps the
+   * colours it previews, as LogoWall's logos do.
+   */
+
+  .tile {
+    --logo-mark-card-color-tile: var(--dy-color-surface-inverse);
+
+    background-color: var(--logo-mark-card-color-tile);
+    forced-color-adjust: none;
+    padding: var(--dy-space-2xl);
+
+    &[data-background='dark'] {
+      --logo-mark-card-color-tile: var(--dy-color-surface-page);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@layer dy.react {
+  /* The title and subtitle, and the alt text's label and text (Figma's 4px) */
+  .tight {
+    --stack-space: var(--dy-space-2xs);
+  }
+
+  /* The download, then the Copy button, each at its own width */
+  .actions {
+    --stack-space: var(--dy-space-m);
+
+    align-items: start;
+  }
+}
