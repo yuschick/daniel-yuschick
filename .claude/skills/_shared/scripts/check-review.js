@@ -27,6 +27,9 @@ const NOT_APPLICABLE = /^n\/a:\s*\S/;
 const STANDARDS_ROW = /^STD\d+$/;
 // A page review's visual rows compare screenshots, so a tile is their evidence.
 const VISUAL_ROW = /^V\d+$/;
+// A "Done when" row can be visual too, such as matching the frames, so it may
+// cite tiles in place of a `file:line`.
+const DONE_WHEN_ROW = /^DW\d+$/;
 const TILE = /\b(?:page|figma)-\d+-\d+\.png\b/g;
 
 /** @param {string} report */
@@ -70,15 +73,19 @@ const flaggedIds = ({ rows }) =>
  * at a real line and a claim that something is missing has to be true.
  *
  * A visual row cites the tiles it compared, which must exist, and may cite
- * the code behind a mismatch too.
+ * the code behind a mismatch too. A "Done when" row that cites tiles is
+ * checked the same way.
  *
  * @param {{ id: string, row: { verdict: string, evidence: string }, readSource: (file: string) => string | null, hasTile?: (file: string) => boolean }} options
  * @returns {string[]}
  */
 export function checkEvidence({ id, row, readSource, hasTile = () => false }) {
   const { verdict, evidence } = row;
-  if (VISUAL_ROW.test(id)) {
-    const tiles = evidence.match(TILE) ?? [];
+  const tiles = evidence.match(TILE) ?? [];
+  if (
+    VISUAL_ROW.test(id) ||
+    (DONE_WHEN_ROW.test(id) && verdict !== 'N/A' && tiles.length > 0)
+  ) {
     if (tiles.length === 0) {
       return [
         `${id} needs evidence: the tiles it compared, such as page-1440-2.png and figma-1440-2.png.`,
