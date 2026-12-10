@@ -1,12 +1,15 @@
 @layer dy.react {
   /*
-   * In the row, the aside hugs its content, with 2xl block padding and an xl
-   * inline-start gap behind its rule, so the rule runs as tall as the content
-   * plus equal space at both ends (speaking D19). Stacked, the rule turns to
-   * the block start, with xl above the content, and the aside spans the
-   * column up to the reading measure, centred. A border, not a background,
-   * so it stays visible in forced colours (CSS-08). Its width includes its
-   * border and padding (the reset's border-box).
+   * In the row, the aside hugs its content, with an xl inline-start gap
+   * behind its rule and the same block padding at both ends, so the rule runs
+   * as tall as the content plus equal space above and below (speaking D19).
+   * That padding is PageIntro's eyebrow line plus its s gap, the space above
+   * the page's h1, so the heading's capitals line up with the h1's within
+   * 1-2px (speaking D19, amended). Stacked, the rule turns to the block
+   * start, with xl above the content, and the aside spans the column up to
+   * the reading measure, centred. A border, not a background, so it stays
+   * visible in forced colours (CSS-08). Its width includes its border and
+   * padding (the reset's border-box). The header and the content sit l apart.
    */
 
   .page-aside {
@@ -16,10 +19,16 @@
     --page-aside-flex: 0 0 var(--page-aside-inline-size);
     --page-aside-position: var(--page-aside-position-row);
     --page-aside-position-row: static;
+    --page-aside-size-inline: auto;
     --page-aside-space-margin-inline: 0;
-    --page-aside-space-padding-block-end: var(--dy-space-2xl);
-    --page-aside-space-padding-block-start: var(--dy-space-2xl);
+    --page-aside-space-padding-block-end: var(--page-aside-space-padding-row);
+    --page-aside-space-padding-block-start: var(--page-aside-space-padding-row);
     --page-aside-space-padding-inline-start: var(--dy-space-xl);
+    --page-aside-space-padding-row: calc(
+      var(--dy-font-size-body-s) * var(--dy-font-line-height-default) +
+        var(--dy-space-s)
+    );
+    --stack-space: var(--dy-space-l);
 
     align-self: var(--page-aside-align-self);
     border-block-start: var(--page-aside-border-width-block-start) solid
@@ -27,6 +36,12 @@
     border-inline-start: var(--page-aside-border-width-inline-start) solid
       var(--dy-color-border-subtle);
     flex: var(--page-aside-flex);
+    /*
+     * Stacked, the full column up to the measure: the auto inline margins
+     * that centre it turn off stretching, and SectionHeader's inline-size
+     * container gives it no intrinsic width, so it would shrink to its links.
+     */
+    inline-size: var(--page-aside-size-inline);
     inset-block-start: var(--site-header-space-scroll-offset);
     margin-inline: var(--page-aside-space-margin-inline);
     max-inline-size: var(--dy-size-prose-inline-max);
@@ -63,6 +78,7 @@
       --page-aside-border-width-inline-start: 0;
       --page-aside-flex: none;
       --page-aside-position: static;
+      --page-aside-size-inline: 100%;
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);
@@ -79,6 +95,7 @@
       --page-aside-border-width-inline-start: 0;
       --page-aside-flex: none;
       --page-aside-position: static;
+      --page-aside-size-inline: 100%;
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);

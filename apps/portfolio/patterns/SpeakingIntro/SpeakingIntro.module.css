@@ -53,11 +53,6 @@
     align-self: center;
   }
 
-  /* Figma's 48px between the header and the topics, at every width */
-  .topics {
-    --stack-space: var(--dy-space-2xl);
-  }
-
   /* Figma's 48px between topics in the row, 32px stacked (speaking D16) */
   .topic-list {
     --speaking-intro-space-topics: var(--dy-space-2xl);

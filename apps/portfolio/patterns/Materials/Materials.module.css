@@ -1,13 +1,10 @@
 @layer dy.react {
-  /* Figma's Materials gap */
+  /*
+   * Figma's "Links (ul)" gap, with no block padding: PageAside's l is the
+   * space under the header (speaking D19).
+   */
+
   .materials {
-    --stack-space: var(--dy-space-xs);
-  }
-
-  /* Figma's "Links (ul)": its gap and its block padding */
-  .items {
     --stack-space: var(--dy-space-m);
-
-    padding-block: var(--dy-space-m);
   }
 }

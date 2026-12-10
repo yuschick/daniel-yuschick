@@ -72,7 +72,7 @@ export const speaking = {
     description:
       "Tell me the date, location, who's in the audience and how long the slot is, and I'll get back to you.",
     id: 'invite',
-    title: 'Book me for your event',
+    title: 'Invite me to speak',
   },
   pastEvents: {
     id: 'past-events',
@@ -86,7 +86,7 @@ export const speaking = {
   ],
   topics: {
     // A curly apostrophe, as typed in Figma (C4)
-    description: 'The themes I’m most passionate about.',
+    description: 'The topics I’m most passionate about.',
     id: 'what-i-talk-about',
     title: 'What I talk about',
     topics: [
