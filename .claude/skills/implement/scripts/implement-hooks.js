@@ -181,15 +181,36 @@ const WRITING_FLAG =
   /^(-i|--in-place|--write|--fix|-delete|-exec|-execdir|-ok)\b/;
 // Beyond the commands above, these still reach the approver: they add
 // dependencies, reach the network, or run a command the hooks can't read.
-const PACKAGE_MANAGERS = new Set([
-  'bun',
-  'bunx',
-  'npm',
-  'npx',
-  'pnpm',
-  'pnpx',
-  'yarn',
+// pnpm runs the repo's own scripts and binaries freely; only these reach it.
+const PACKAGE_MANAGERS = new Set(['bun', 'bunx', 'npm', 'npx', 'pnpx', 'yarn']);
+const PNPM_DEPENDENCY_COMMANDS = new Set([
+  'add',
+  'dedupe',
+  'dlx',
+  'i',
+  'import',
+  'install',
+  'link',
+  'patch',
+  'patch-commit',
+  'prune',
+  'remove',
+  'rm',
+  'self-update',
+  'setup',
+  'store',
+  'un',
+  'uninstall',
+  'unlink',
+  'up',
+  'update',
+  'upgrade',
 ]);
+// pnpm options that take the next argument as their value.
+const PNPM_VALUE_OPTIONS = new Set(['--filter', '-F', '--dir', '-C']);
+// Bringing the build up to date with the default branch, or setting work
+// aside and back, discards nothing.
+const SAFE_STASH = new Set(['list', 'show', 'push', 'pop', 'apply']);
 const NETWORK_COMMANDS = new Set(['curl', 'nc', 'scp', 'ssh', 'wget']);
 const WRAPPER_COMMANDS = new Set([
   'bash',
@@ -433,6 +454,43 @@ export function findPathsInToken(token) {
 }
 
 /**
+ * The pnpm command a call runs, past options such as `--filter <package>`.
+ *
+ * @param {string[]} args
+ * @returns {string}
+ */
+export function toPnpmCommand(args) {
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index] ?? '';
+    if (PNPM_VALUE_OPTIONS.has(arg)) index += 1;
+    else if (!arg.startsWith('-')) return arg;
+  }
+  return '';
+}
+
+/**
+ * A git write that discards nothing: merging the default branch in, or a stash
+ * that keeps its entry.
+ *
+ * @param {string[]} args
+ * @returns {boolean}
+ */
+function isSafeGitWrite([first, second = 'push', ...rest]) {
+  if (first === 'stash') return SAFE_STASH.has(second);
+  if (first !== 'merge') return false;
+  const refs = [second, ...rest].filter((arg) => !arg.startsWith('-'));
+  return (
+    refs.length === 1 &&
+    [project.defaultBranch, `origin/${project.defaultBranch}`].includes(
+      refs[0] ?? '',
+    ) &&
+    [second, ...rest].every(
+      (arg) => !arg.startsWith('-') || arg === '--no-edit',
+    )
+  );
+}
+
+/**
  * Why an unexpected command needs the approver, or `null` when it can run on
  * its own. Only what's hard to undo, reaches outside the machine, adds a
  * dependency (AGENTS.md) or leaves the hooks behind gets a prompt.
@@ -440,12 +498,13 @@ export function findPathsInToken(token) {
  * @param {string[]} tokens
  * @returns {string | null}
  */
-export function findPersonReason([program = '', first = '']) {
+export function findPersonReason([program = '', first = '', ...rest]) {
   const name = program.split('/').at(-1) ?? '';
   if (name === 'git') {
     if (first === 'switch' || first === 'checkout') {
       return 'Leave the build branch? Off an implement/* branch these hooks stop guarding the build.';
     }
+    if (isSafeGitWrite([first, ...rest])) return null;
     if (GIT_WRITING_COMMANDS.has(first)) {
       return `git ${first} can discard work. Run it?`;
     }
@@ -457,7 +516,11 @@ export function findPersonReason([program = '', first = '']) {
   if (project.gh.includes(program) || name === 'gh') {
     return 'This gh command reaches GitHub. Run it?';
   }
-  if (PACKAGE_MANAGERS.has(name)) {
+  if (
+    PACKAGE_MANAGERS.has(name) ||
+    (name === 'pnpm' &&
+      PNPM_DEPENDENCY_COMMANDS.has(toPnpmCommand([first, ...rest])))
+  ) {
     return 'Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?';
   }
   if (NETWORK_COMMANDS.has(name)) {
@@ -469,8 +532,11 @@ export function findPersonReason([program = '', first = '']) {
   return null;
 }
 
+// A branch or a ref isn't a path, and a person still approves leaving the branch.
 const toPathCandidates = (tokens) =>
-  tokens[0] === 'git' && tokens[1] === 'switch' ? [] : tokens;
+  tokens[0] === 'git' && ['fetch', 'merge', 'switch'].includes(tokens[1] ?? '')
+    ? []
+    : tokens;
 
 /** Follows symlinks, so a link can't disguise a protected file as an outside one. */
 function toRealPath(path) {
@@ -555,6 +621,19 @@ export function decideTool({
 
   if (tool === 'Bash') {
     const { commands, isUnsafe, writesTo } = parseCommand(input.command ?? '');
+    // Work in another checkout, such as a fix branch's worktree, isn't the
+    // build's, so the normal permission flow decides it.
+    const directories = commands
+      .filter(([program]) => program === 'cd')
+      .map(([, directory]) => directory ?? '');
+    if (
+      !isUnsafe &&
+      directories.length > 0 &&
+      commands[0]?.[0] === 'cd' &&
+      directories.every((directory) => toRepoPath(directory) === null)
+    ) {
+      return pass();
+    }
     if (
       run?.staging &&
       commands.some(
@@ -626,14 +705,19 @@ export function decideTool({
         'This command can write to a path /implement may not change. Reading one is fine: use a read-only command or the Read tool.',
       );
     }
-    // A script fed through a heredoc names its files inside the script, where
-    // the hook can't tell a read from a write, so a protected one asks.
-    const scriptNamesProtected =
+    // A script that only names a protected path, such as a heredoc fed to
+    // `python3`, runs: the hook can't tell a read from a write, and the scope
+    // gate fails any write it made. The build's own records are the exception,
+    // since no gate checks them: a script naming one asks.
+    const scriptNamesRecords =
       unexpected.some(isWritingCommand) &&
-      commands.flat().flatMap(findPathsInToken).some(isProtected);
-    if (scriptNamesProtected) {
+      commands
+        .flat()
+        .flatMap(findPathsInToken)
+        .some((token) => toRepoPath(token)?.startsWith('node_modules/.cache/'));
+    if (scriptNamesRecords) {
       return ask(
-        'This script names a path /implement may not change, and the hook can’t tell whether it only reads it. Run it?',
+        'This script names the build’s own records, which no gate checks. Run it?',
         mode,
       );
     }
