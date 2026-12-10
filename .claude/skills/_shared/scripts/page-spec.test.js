@@ -263,6 +263,22 @@ describe('page review', () => {
     );
   });
 
+  it('takes tiles as a Done when row’s evidence, checked the same way', () => {
+    const checkDoneWhen = (evidence) =>
+      checkEvidence({
+        id: 'DW1',
+        row: { verdict: 'PASS', evidence },
+        readSource: (file) => (file === 'Bio.tsx' ? 'one\ntwo\n' : null),
+        hasTile: (tile) => tiles.has(tile),
+      });
+
+    assert.deepEqual(checkDoneWhen('page-1440-1.png vs figma-1440-1.png'), []);
+    assert.deepEqual(checkDoneWhen('Bio.tsx:2'), []);
+    assert.match(checkDoneWhen('page-1440-9.png').join(), /wasn't captured/);
+    assert.match(checkDoneWhen('page-1440-1.png; Bio.tsx:40').join(), /past/);
+    assert.match(checkDoneWhen('Looks right.').join(), /a file:line/);
+  });
+
   it('rejects a visual row without tiles, with an uncaptured one, or a bad line', () => {
     assert.match(check('Looks right.').join(), /needs evidence: the tiles/);
     assert.match(check('page-1440-9.png matches').join(), /wasn't captured/);
