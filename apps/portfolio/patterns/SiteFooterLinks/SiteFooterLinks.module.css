@@ -1,0 +1,44 @@
+@layer dy.react {
+  /* Figma's "Footer links": 24px apart */
+  .links {
+    --cluster-space: var(--dy-space-l);
+
+    /*
+     * Below the width the footer's wide row needs on one line, it centres, as
+     * Figma's narrow footer does (home-shell D4). The query answers the
+     * footer's container, the nearest ancestor one (accessibility,
+     * SiteFooterLinks).
+     */
+    @container (width < 74.5rem) {
+      --cluster-justify: center;
+      --cluster-space: var(--dy-space-xs) var(--dy-space-s);
+    }
+  }
+
+  /*
+   * Every item reserves the bar, transparent, so the current one doesn't
+   * shift the row. The current item's bar is Navigation.Item's: the same
+   * width and colour (D7, navigation D17). The selector reads the link's
+   * `aria-current`, so the bar can't drift from the semantics (CSS-11).
+   */
+
+  .item {
+    --site-footer-links-color-border: transparent;
+
+    border-block-end: var(--dy-border-width-strong) solid
+      var(--site-footer-links-color-border);
+
+    &:has(> [aria-current='page']) {
+      --site-footer-links-color-border: var(--dy-color-border-primary);
+    }
+
+    /* The bar stays visible and the others stay hidden (D7, CSS-08) */
+    @media (forced-colors: active) {
+      --site-footer-links-color-border: Canvas;
+
+      &:has(> [aria-current='page']) {
+        --site-footer-links-color-border: Highlight;
+      }
+    }
+  }
+}

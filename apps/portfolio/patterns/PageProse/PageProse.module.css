@@ -1,0 +1,19 @@
+@layer dy.react {
+  /* The full-bleed band; PageMain places the mark behind it (speaking D8) */
+  .page-prose {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /*
+   * One column at the reading measure, centred in the content column. It
+   * shrinks with the column below the measure, so it needs no container
+   * query (accessibility D2).
+   */
+
+  .column {
+    --stack-space: var(--dy-space-xl);
+
+    margin-inline: auto;
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+}
