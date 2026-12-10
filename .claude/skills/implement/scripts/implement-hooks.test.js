@@ -487,16 +487,69 @@ describe('hook decisions', () => {
     }
   });
 
+  it('runs the repo’s own tools and brings the branch up to date without a prompt', () => {
+    for (const command of [
+      'pnpm exec eslint packages/react/src/components/Chip',
+      'pnpm exec tsc --noEmit -p packages/react',
+      'pnpm exec vitest run Chip',
+      'pnpm --filter @dy/react check-types',
+      'pnpm --filter portfolio start',
+      'pnpm turbo run lint check-types build test --force',
+      'pnpm test',
+      'git fetch origin main',
+      'git merge origin/main --no-edit',
+      'git merge main',
+      'git stash',
+      'git stash pop',
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'allow', command);
+    }
+  });
+
+  it('resolves a page build’s paths from the working directory, folders included', () => {
+    const page = (command, cwd = root) =>
+      decide('Bash', { command }, { component: 'accessibility', cwd }).decision;
+    assert.equal(
+      page('pnpm exec prettier --write apps/portfolio/app'),
+      'allow',
+    );
+    assert.equal(
+      page('pnpm exec prettier --write app', join(root, 'apps/portfolio')),
+      'allow',
+    );
+    assert.equal(
+      page('ls app 2>/dev/null', join(root, 'apps/portfolio')),
+      'allow',
+    );
+  });
+
+  it('leaves work in another checkout to the normal permission flow', () => {
+    assert.equal(
+      decide('Bash', {
+        command: `cd ${join(root, '..', 'other-worktree')} && git push -u origin fix/x`,
+      }).decision,
+      'pass',
+    );
+    assert.equal(
+      decide('Bash', { command: 'cd packages && git push origin fix/x' })
+        .decision,
+      'ask',
+    );
+  });
+
   it('asks before what is hard to undo, reaches outside, adds a dependency or hides a command', () => {
     for (const command of [
       'git reset --hard',
       'git clean -fd',
-      'git stash',
+      'git stash drop',
+      'git merge feat/other',
       'git rebase main',
       'git push origin feat/other',
       'gh issue create --title x',
       'npx some-tool',
       'pnpm install',
+      'pnpm --filter portfolio add left-pad',
+      'pnpm dlx some-tool',
       'curl https://example.com',
       'bash -c "git push origin main"',
       'echo $(git push origin feat/other)',
@@ -511,11 +564,20 @@ describe('hook decisions', () => {
     }
   });
 
-  it('asks about a script that names a protected path, and denies a direct write to one', () => {
+  it('runs a script that names a protected path, asks about one naming the build records, and denies a direct write', () => {
+    // The scope gate fails a stray write to the facts, so the hook needn't ask.
     assert.equal(
       decide('Bash', {
         command:
-          "python3 - <<'EOF'\nimport pathlib\npathlib.Path('packages/react/specs/chip/chip.facts.json').write_text('{}')\nEOF",
+          "python3 - <<'EOF'\nimport pathlib\nprint(pathlib.Path('packages/react/specs/chip/chip.facts.json').read_text())\nEOF",
+      }).decision,
+      'allow',
+    );
+    // No gate checks the review rounds, so naming them asks.
+    assert.equal(
+      decide('Bash', {
+        command:
+          "python3 - <<'EOF'\nimport pathlib\npathlib.Path('node_modules/.cache/implement/chip/rounds.json').write_text('{}')\nEOF",
       }).decision,
       'ask',
     );

@@ -79,7 +79,10 @@ export function classifyPath(file, component, kind = buildKind(component)) {
     return 'allow';
   }
   if (kind === 'page') {
-    if (PAGE_OPEN.some((prefix) => path.startsWith(prefix))) return 'allow';
+    // A code folder itself too, such as `prettier --write <pages.app>/app`.
+    if (PAGE_OPEN.some((prefix) => `${path}/`.startsWith(prefix))) {
+      return 'allow';
+    }
     if (
       PAGE_SETTINGS.includes(path) ||
       (path.startsWith(`${PAGE_SPECS}/`) && path.endsWith('.md'))
