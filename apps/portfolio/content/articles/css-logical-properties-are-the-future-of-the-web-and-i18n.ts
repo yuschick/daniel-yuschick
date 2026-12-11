@@ -5,9 +5,7 @@ import codeSnippet2Image from '@portfolio-assets/articles/css-logical-properties
 import codeSnippet4Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-4.png';
 import codeSnippet5Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-5.png';
 import codeSnippet6Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-6.png';
-import codepenDemo1Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/codepen-demo-1.gif';
 import logicalBoxModelImage from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/logical-box-model.jpeg';
-import siteDemo1Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/site-demo-1.gif';
 
 import type { ArticleContent } from './article.types';
 
@@ -768,11 +766,9 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'View demo on CodePen: https://codepen.io/Yuschick/pen/qBaRWJY',
-        src: codepenDemo1Image,
-      },
-      kind: 'image',
+      caption: 'View demo on CodePen: https://codepen.io/Yuschick/pen/qBaRWJY',
+      kind: 'video',
+      src: '/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/codepen-demo-1.mp4',
     },
     {
       kind: 'paragraph',
@@ -1025,11 +1021,9 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'CSS Logical properties in full effect',
-        src: siteDemo1Image,
-      },
-      kind: 'image',
+      caption: 'CSS Logical properties in full effect',
+      kind: 'video',
+      src: '/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/site-demo-1.mp4',
     },
     {
       kind: 'heading',

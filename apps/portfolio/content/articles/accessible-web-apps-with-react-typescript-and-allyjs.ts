@@ -1,5 +1,4 @@
 import codeSetup1Image from '@portfolio-assets/articles/accessible-web-apps-with-react-typescript-and-allyjs/code-setup-1.png';
-import demoProject1Image from '@portfolio-assets/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1.gif';
 
 import type { ArticleContent } from './article.types';
 
@@ -75,11 +74,10 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       ],
     },
     {
-      image: {
-        alt: 'Demo of accessible dialog window using Ally.js within React and TypeScript',
-        src: demoProject1Image,
-      },
-      kind: 'image',
+      caption:
+        'Demo of accessible dialog window using Ally.js within React and TypeScript',
+      kind: 'video',
+      src: '/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1.mp4',
     },
     {
       kind: 'paragraph',
@@ -1648,11 +1646,9 @@ import Key from 'ally.js/when/key';`,
       ],
     },
     {
-      image: {
-        alt: 'Accessible Web Apps with React, TypeScript & AllyJS Demo',
-        src: demoProject1Image,
-      },
-      kind: 'image',
+      caption: 'Accessible Web Apps with React, TypeScript & AllyJS Demo',
+      kind: 'video',
+      src: '/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1.mp4',
     },
     {
       kind: 'paragraph',

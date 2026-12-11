@@ -1,6 +1,3 @@
-import colorContrastDemo1Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-1.gif';
-import colorContrastDemo2Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-2.gif';
-import colorContrastDemo3Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-3.gif';
 import colorContrastDemo4Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-4.jpeg';
 import colorContrastDevtoolsSnippetImage from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-devtools-snippet.jpg';
 import colorContrastSyntax1Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-syntax-1.jpg';
@@ -498,11 +495,10 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       title: 'TBC',
     },
     {
-      image: {
-        alt: 'Results of using color-contrast() for text and ::selection colors',
-        src: colorContrastDemo1Image,
-      },
-      kind: 'image',
+      caption:
+        'Results of using color-contrast() for text and ::selection colors',
+      kind: 'video',
+      src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-1.mp4',
     },
     {
       kind: 'paragraph',
@@ -733,11 +729,10 @@ button {
       title: 'TBC',
     },
     {
-      image: {
-        alt: 'Results of color-contrast() on button :hover and :focus pseudo-classes',
-        src: colorContrastDemo2Image,
-      },
-      kind: 'image',
+      caption:
+        'Results of color-contrast() on button :hover and :focus pseudo-classes',
+      kind: 'video',
+      src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-2.mp4',
     },
     {
       kind: 'paragraph',
@@ -810,11 +805,9 @@ button {
       title: 'TBC',
     },
     {
-      image: {
-        alt: 'Results of dynamic target contrasts',
-        src: colorContrastDemo3Image,
-      },
-      kind: 'image',
+      caption: 'Results of dynamic target contrasts',
+      kind: 'video',
+      src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-3.mp4',
     },
     {
       kind: 'paragraph',
