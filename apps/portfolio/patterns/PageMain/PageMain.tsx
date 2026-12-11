@@ -12,7 +12,8 @@ import type { PageMainProps } from './PageMain.types';
  */
 export const PageMain = function PageMain({ children }: PageMainProps) {
   return (
-    <div className={cx('page-grid', styles['page-main'])}>
+    // base.css stretches main's row to this band, so the mark sits at main's end
+    <div className={cx('page-grid', styles['page-main'])} data-page-main="">
       <div aria-hidden="true" className={styles.mark}>
         <BrandMark />
       </div>
