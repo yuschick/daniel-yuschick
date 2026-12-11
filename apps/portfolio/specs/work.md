@@ -122,8 +122,11 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 - **Title:** "Systems teams actually use".
 - **Lede:** "I lead and build design systems for large organizations, from token architecture and release cycles to the people who rely on them."
 - **Body**, two paragraphs of text segments:
-  1. "At Posti and OP Pohjola, I inherited systems with no roadmap, no governance and little trust left in them. The European Accessibility Act set the deadline, and the work was as much about people as code: roadmaps leadership could sign off, releases teams could plan around, and support they actually used."
-  2. "On the engineering side, I build what keeps a system honest: three-tier token architecture, monorepos of separately shipped packages, visual regression and accessibility testing, and AI-assisted workflows that follow the system's own rules. This site is built the same way."
+  1. "A design system is only as good as the trust teams put in it. When that trust runs out, teams build around the system, and every workaround makes the next one easier. Reversing that is what I do best: taking a legacy system buried in trust debt and giving it a direction people can believe in again."
+  2. "That means owning more than the code and design. I define the roadmap, the release cycles, the governance and the support model, and I build the tokens, components, documentation and AI workflows that bring them all together, with rules clear enough for the people using the system and the agents building with it."
+
+  Rewritten by Daniel, 2026-12-11, in Figma too: his approach to systems in general, not the case studies the cards already name.
+
 - **Call to action:** "Book an intro call" → `INTRO_CALL_HREF` (D9).
 - **Case studies** (`id: 'case-studies'`): "Case studies", "How I’ve rebuilt legacy design systems, and the trust around them."
   1. **Posti**, "Design System Lead" → `/work/case-studies/posti`.

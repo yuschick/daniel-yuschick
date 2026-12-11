@@ -98,13 +98,13 @@ export const work = {
       [
         {
           kind: 'text',
-          text: 'At Posti and OP Pohjola, I inherited systems with no roadmap, no governance and little trust left in them. The European Accessibility Act set the deadline, and the work was as much about people as code: roadmaps leadership could sign off, releases teams could plan around, and support they actually used.',
+          text: 'A design system is only as good as the trust teams put in it. When that trust runs out, teams build around the system, and every workaround makes the next one easier. Reversing that is what I do best: taking a legacy system buried in trust debt and giving it a direction people can believe in again.',
         },
       ],
       [
         {
           kind: 'text',
-          text: "On the engineering side, I build what keeps a system honest: three-tier token architecture, monorepos of separately shipped packages, visual regression and accessibility testing, and AI-assisted workflows that follow the system's own rules. This site is built the same way.",
+          text: 'That means owning more than the code and design. I define the roadmap, the release cycles, the governance and the support model, and I build the tokens, components, documentation and AI workflows that bring them all together, with rules clear enough for the people using the system and the agents building with it.',
         },
       ],
     ],
