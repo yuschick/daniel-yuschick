@@ -40,11 +40,11 @@ export const work = {
         href: '/work/case-studies/posti',
         // Drafted from the deck's Posti page (C1)
         keyPoints: [
-          'Aligned the directors of technology and design on a three-year roadmap, with an annual major release and biweekly sprint releases.',
-          'Introduced shared terminology and a three-tier token architecture.',
+          'Aligned the directions of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases.',
+          'Introduced shared terminology and a three-tier token architecture that served Posti’s multiple brands.',
           'Moved the system into a monorepo of separately shipped packages, so products could adopt it incrementally.',
           'Ran every major release through community planning, visual regression testing and release-candidate testing with core product teams, with migration guides.',
-          'Set up monthly info sessions, biweekly office hours, one support channel with automated release updates, and versioned documentation with deprecation policies.',
+          'Set up monthly info sessions, biweekly office hours, a centralized support channel with automated release updates, and versioned documentation with deprecation policies.',
         ],
         organisation: 'Posti',
         outcomes:
@@ -110,7 +110,7 @@ export const work = {
     ],
     cta: { href: INTRO_CALL_HREF, label: 'Book an intro call' },
     eyebrow: 'Work',
-    lede: 'I lead and build design systems for large organisations, from token architecture and release cycles to the people who rely on them.',
+    lede: 'I lead and build design systems for large organizations, from token architecture and release cycles to the people who rely on them.',
     title: 'Systems teams actually use',
   },
   openSource: {

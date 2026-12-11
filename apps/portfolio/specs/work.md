@@ -120,7 +120,7 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 
 - **Eyebrow:** "Work".
 - **Title:** "Systems teams actually use".
-- **Lede:** "I lead and build design systems for large organisations, from token architecture and release cycles to the people who rely on them."
+- **Lede:** "I lead and build design systems for large organizations, from token architecture and release cycles to the people who rely on them."
 - **Body**, two paragraphs of text segments:
   1. "At Posti and OP Pohjola, I inherited systems with no roadmap, no governance and little trust left in them. The European Accessibility Act set the deadline, and the work was as much about people as code: roadmaps leadership could sign off, releases teams could plan around, and support they actually used."
   2. "On the engineering side, I build what keeps a system honest: three-tier token architecture, monorepos of separately shipped packages, visual regression and accessibility testing, and AI-assisted workflows that follow the system's own rules. This site is built the same way."
@@ -130,11 +130,11 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
      - Summary: "Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time."
      - Outcomes: "2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+"
      - Key points (C1):
-       1. "Aligned the directors of technology and design on a three-year roadmap, with an annual major release and biweekly sprint releases."
-       2. "Introduced shared terminology and a three-tier token architecture."
+       1. "Aligned the directions of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases." (Daniel, 2026-12-11: major releases were about every six months, not annual)
+       2. "Introduced shared terminology and a three-tier token architecture that served Posti’s multiple brands." (Daniel, 2026-12-11: mention the multi-brand token scope)
        3. "Moved the system into a monorepo of separately shipped packages, so products could adopt it incrementally."
        4. "Ran every major release through community planning, visual regression testing and release-candidate testing with core product teams, with migration guides."
-       5. "Set up monthly info sessions, biweekly office hours, one support channel with automated release updates, and versioned documentation with deprecation policies."
+       5. "Set up monthly info sessions, biweekly office hours, a centralized support channel with automated release updates, and versioned documentation with deprecation policies." (Daniel, 2026-12-11)
   2. **OP Pohjola**, "Lead Design System Engineer" → `/work/case-studies/op-pohjola`.
      - Summary: "Turned a web-only system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative."
      - Outcomes: "One system, with shared conventions and docs across 3 platforms · 4 pilot projects through canary releases"
