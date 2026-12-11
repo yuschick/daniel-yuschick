@@ -43,16 +43,7 @@ export const about = {
       { href: '/work/posti', kind: 'link', label: 'Posti' },
       {
         kind: 'text',
-        text: ', rebuilding trust in legacy systems and getting them ready for the ',
-      },
-      {
-        href: 'https://ec.europa.eu/social/main.jsp?catId=1202',
-        kind: 'link',
-        label: 'European Accessibility Act',
-      },
-      {
-        kind: 'text',
-        text: '. Lately that also means AI-driven workflows: tokens and icons synced from Figma, specs before code, and agents held to the same standards as the rest of the team. This site is built exactly that way, and the whole thing is ',
+        text: ', rebuilding trust in legacy systems and getting them ready for the European Accessibility Act. Lately that also means AI-driven workflows: tokens and icons synced from Figma, specs before code, and agents held to the same standards as the rest of the team. This site is built exactly that way, and the whole thing is ',
       },
       {
         href: 'https://github.com/yuschick/daniel-yuschick',
