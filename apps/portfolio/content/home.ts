@@ -25,6 +25,7 @@ import type { Service } from '@portfolio-patterns/ServiceItem/ServiceItem.types'
 
 import { LaptopIcon, MicIcon, PencilIcon } from '@dy/icons/react';
 
+import { type ArticleEntry, getArticles } from './articles';
 import { getCaseStudies } from './case-studies';
 import {
   type Appearance,
@@ -84,6 +85,36 @@ export const labels = {
   recently: 'Recently',
   viewOnGitHub: 'View on GitHub',
 } satisfies Record<string, string>;
+
+/** The articles Home features, newest first. */
+const HOME_ARTICLE_SLUGS = [
+  'refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles',
+  'switching-it-up-with-htmls-latest-control',
+  'linting-defensive-and-logical-css-with-stylelint-plugins',
+] as const;
+
+interface ToArticleCardOptions {
+  article: ArticleEntry;
+}
+
+/**
+ * An article as Home's card takes it. The card always links the original, so
+ * a featured article must have run in a publication.
+ */
+function toArticleCard({ article }: ToArticleCardOptions): Article {
+  if (!article.publication) {
+    throw new Error(`The article "${article.slug}" has no publication.`);
+  }
+
+  return {
+    date: article.date,
+    href: article.href,
+    publication: article.publication.name,
+    publicationHref: article.publication.href,
+    summary: article.summary,
+    title: article.title,
+  };
+}
 
 /** The appearance whose photo is the Speaking section's stage photo. */
 const STAGE_PHOTO_APPEARANCE_ID = 'converge-2026';
@@ -223,39 +254,9 @@ export const sections = {
       kind: 'ask',
       label: 'Commission an article',
     },
-    articles: [
-      {
-        date: '2026-10-14',
-        href: '/writing/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles',
-        publication: 'zeroheight',
-        publicationHref:
-          'https://zeroheight.com/blog/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/',
-        summary:
-          'How slowing down and making releases predictable rebuilt trust in a legacy design system on v89.',
-        title:
-          'Refactoring trust debt in your design system through predictable release cycles',
-      },
-      {
-        date: '2024-05-24',
-        href: '/writing/switching-it-up-with-htmls-latest-control',
-        publication: 'Smashing Magazine',
-        publicationHref:
-          'https://www.smashingmagazine.com/2024/05/switching-it-up-html-latest-control/',
-        summary:
-          'A first look at the proposed native switch attribute for checkbox inputs.',
-        title: "Switching It Up With HTML's Latest Control",
-      },
-      {
-        date: '2023-05-31',
-        href: '/writing/linting-defensive-and-logical-css-with-stylelint-plugins',
-        publication: 'LogRocket',
-        publicationHref:
-          'https://blog.logrocket.com/linting-defensive-logical-css-stylelint-plugins/',
-        summary:
-          'Enforcing defensive and logical CSS with Stylelint, including a real-world team rollout.',
-        title: 'Linting defensive and logical CSS with Stylelint plugins',
-      },
-    ],
+    articles: getArticles({ slugs: HOME_ARTICLE_SLUGS }).map((article) =>
+      toArticleCard({ article }),
+    ),
     description:
       'Accessibility, CSS and design systems, on my own site and for publications like Smashing Magazine and zeroheight.',
     id: 'latest-writing',
