@@ -167,6 +167,9 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 ## Accepted differences
 
 - **The cards in the desktop frame.** Figma's 1440 frame renders each case study card's instance at a fixed 278px inside its 415px list item, so its outcomes overlap "Read the case study" and the closed "Key points" summary is clipped. The page renders each card at its content's height, with every part visible, as the mobile frame and the component draw it. The frame's card height is a Figma artefact, not the design (Daniel, 2026-12-10 alignment notes, D7).
+- **CaseStudyCard's role and outcomes.** The page renders the role as `Typography size="s" weight="strong" intent="brand"` and the outcomes as `size="s" intent="highlight"`, as Home's cards were built (home-sections, CaseStudyCard), where both frames draw an orange regular role and larger neutral outcomes. CaseStudyCard is shared with Home, so a fix belongs in one change for both pages. Accepted (Daniel, 2026-12-11).
+- **PluginCard's cover height.** Card.Media is always 16:9 (card D10), so each cover is about 340px tall at 1440 and 180px at 390, where the frames draw about 225px and 120px, as on Home. Accepted (Daniel, 2026-12-11; media-kit D16's model).
+- **The footer at 390.** SiteFooter stacks the mark above the quote, where the narrow frame puts them side by side. It's the shared shell, so a fix belongs there, once for every page (media-kit, Accepted differences). Accepted (Daniel, 2026-12-11).
 - **OP Pohjola's open disclosure at 390.** The mobile frame draws OP Pohjola's key points open, to show the panel. The page loads with every disclosure closed (D6). The capture's OP Pohjola card is shorter by its panel, and the cards below it sit higher.
 
 ## Done when
