@@ -22,26 +22,9 @@
     position: absolute;
     translate: var(--brand-mark-translate, -50% -50%);
 
-    /* One breath on load, ending at rest; 8 × 550ms is 4.4s, under 5s (A11Y-10) */
-    @media (prefers-reduced-motion: no-preference) {
-      animation: brand-mark-breathe calc(var(--dy-motion-duration-slow) * 8)
-        var(--dy-motion-easing-ease-in-out) 1;
-    }
-
     /* Decoration only (CSS-08) */
     @media (forced-colors: active) {
       display: none;
-    }
-  }
-
-  @keyframes brand-mark-breathe {
-    0%,
-    100% {
-      scale: 1;
-    }
-
-    50% {
-      scale: 1.04;
     }
   }
 }
