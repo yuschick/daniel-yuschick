@@ -14,8 +14,10 @@ export const opPohjola = {
     'Built AI workflows on the system’s own coding rules, with Zeroheight and Figma MCP, so AI-assisted code followed its conventions and EAA requirements.',
   ],
   organization: 'OP Pohjola',
-  outcomes:
-    'One system, with shared conventions and docs across 3 platforms · 4 pilot projects through canary releases',
+  outcomes: [
+    'One system, with shared conventions and docs across 3 platforms',
+    '4 pilot projects through canary releases',
+  ],
   page: {
     approach: [
       [
@@ -63,8 +65,8 @@ export const opPohjola = {
         },
       ],
     ],
-    figure: { alt: 'TBC', caption: 'TBC' },
-    hero: { alt: 'TBC', caption: 'TBC' },
+    figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
+    hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'Turning a web-only design system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative.',
     results: {
       description: 'One system, with shared conventions and docs.',

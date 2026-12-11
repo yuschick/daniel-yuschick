@@ -1,5 +1,6 @@
 import { labels } from '@portfolio-content/home';
 import { work } from '@portfolio-content/work';
+import { outcomesLine } from '@portfolio-patterns/CaseStudyCard/outcomesLine';
 import { describe, expect, it } from 'vitest';
 
 import { escapeMarkdown } from './escapeMarkdown';
@@ -49,7 +50,9 @@ describe('renderWork', () => {
     for (const caseStudy of caseStudies.caseStudies) {
       expect(blocks).toContain(escapeMarkdown(caseStudy.role));
       expect(blocks).toContain(escapeMarkdown(caseStudy.summary));
-      expect(blocks).toContain(escapeMarkdown(caseStudy.outcomes));
+      expect(blocks).toContain(
+        escapeMarkdown(outcomesLine({ outcomes: caseStudy.outcomes })),
+      );
       expect(blocks).toContain(
         caseStudy.keyPoints
           .map((point) => `- ${escapeMarkdown(point)}`)

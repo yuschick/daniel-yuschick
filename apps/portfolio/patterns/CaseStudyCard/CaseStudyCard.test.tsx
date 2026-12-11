@@ -6,6 +6,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { CaseStudyCard } from './CaseStudyCard';
+import { outcomesLine } from './outcomesLine';
 
 const homeCaseStudies = sections['selected-work'].caseStudies;
 const workCaseStudies = work.caseStudies.caseStudies;
@@ -56,7 +57,9 @@ describe('CaseStudyCard', () => {
       </CaseStudyCard>,
     );
 
-    const outcomes = screen.getByText(caseStudy.outcomes);
+    const outcomes = screen.getByText(
+      outcomesLine({ outcomes: caseStudy.outcomes }),
+    );
     const more = screen.getByText('More content');
 
     expect(

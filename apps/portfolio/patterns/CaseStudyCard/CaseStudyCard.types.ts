@@ -5,8 +5,8 @@ export interface CaseStudy {
   href: string;
   /** The organization, which is the card's heading. */
   organization: string;
-  /** The measurable results, as one line. */
-  outcomes: string;
+  /** The measurable results, each one phrase; the card joins them into one line. */
+  outcomes: string[];
   /** Daniel's role there. */
   role: string;
   summary: string;

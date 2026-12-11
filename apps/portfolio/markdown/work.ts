@@ -1,5 +1,6 @@
 import { labels } from '@portfolio-content/home';
 import { work } from '@portfolio-content/work';
+import { outcomesLine } from '@portfolio-patterns/CaseStudyCard/outcomesLine';
 
 import { heading } from './heading';
 import { linkList } from './linkList';
@@ -32,7 +33,7 @@ export function renderWork(): string {
         heading({ level: 3, text: caseStudy.organization }),
         paragraph({ text: caseStudy.role }),
         paragraph({ text: caseStudy.summary }),
-        paragraph({ text: caseStudy.outcomes }),
+        paragraph({ text: outcomesLine({ outcomes: caseStudy.outcomes }) }),
         paragraph({ text: labels.keyPoints }),
         list({
           items: caseStudy.keyPoints.map((point) => paragraph({ text: point })),

@@ -4,14 +4,13 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 /** Each case study's slug: its file's name, and its page's last URL segment. */
 export type CaseStudySlug = 'op-pohjola' | 'portfolio' | 'posti';
 
-/**
- * An image on a case study's page, with its caption. The images don't exist
- * yet, so `src` stays out until the detail page's spec settles their format.
- */
+/** An image on a case study's page, with its caption. */
 export interface CaseStudyFigure {
   /** What the image shows, for its `alt`. */
   alt: string;
   caption: string;
+  /** The image's path. TBC until the images exist. */
+  src: string;
 }
 
 /** One measured result, such as 48 "Sprint releases". */
@@ -41,8 +40,11 @@ export interface CaseStudyPage {
   };
   /** "The challenge": the state of things before. */
   challenge: ProseParagraph[];
-  /** The image after "The approach". */
-  figure: CaseStudyFigure;
+  /**
+   * The images after "The approach": one figure renders on its own, and an
+   * array renders its images together, as a group.
+   */
+  figure: CaseStudyFigure | CaseStudyFigure[];
   /** The image under the intro. */
   hero: CaseStudyFigure;
   /** The paragraph under the `h1`. */

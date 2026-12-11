@@ -15,8 +15,9 @@ export const portfolio = {
     'A conformance scorer that records rules met, escape hatches and adoption on every pull request.',
   ],
   organization: 'Daniel Yuschick',
-  outcomes:
+  outcomes: [
     'Figma to approved spec to reviewed build, for every component and page: measuring impact over time',
+  ],
   page: {
     approach: [
       [
@@ -65,8 +66,8 @@ export const portfolio = {
         },
       ],
     ],
-    figure: { alt: 'TBC', caption: 'TBC' },
-    hero: { alt: 'TBC', caption: 'TBC' },
+    figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
+    hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'A design system serving a single product: this site. AI agents do the building, and every change has to prove itself against the system’s own rules.',
     results: {
       description: 'Every component and page, from Figma to a reviewed build.',

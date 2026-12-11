@@ -7,6 +7,7 @@ import { Anchor, Card, Heading, Typography } from '@dy/react';
 
 import styles from './CaseStudyCard.module.css';
 import type { CaseStudyCardProps } from './CaseStudyCard.types';
+import { outcomesLine } from './outcomesLine';
 
 /**
  * A system Daniel led: the organization and his role, a summary, the outcomes
@@ -41,7 +42,7 @@ export const CaseStudyCard = function CaseStudyCard({
         >
           <Typography size="m">{summary}</Typography>
           <Typography intent="highlight" size="s">
-            {outcomes}
+            {outcomesLine({ outcomes })}
           </Typography>
           {hasMoreContent && <div className={styles.more}>{children}</div>}
         </div>

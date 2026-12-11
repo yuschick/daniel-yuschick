@@ -159,10 +159,10 @@ Services, or Speaking's topics, divided by the slanted accent (Daniel, 2026-12-1
 
 A system Daniel led.
 
-- **Props:** `caseStudy: CaseStudy` (`organization`, `role`, `summary`, `outcomes`, `href`).
+- **Props:** `caseStudy: CaseStudy` (`organization`, `role`, `summary`, `outcomes`, `href`). `outcomes` is a `string[]`, one phrase each (Daniel, 2026-12-11); the card and both twins join it into one line with `outcomesLine({ outcomes })`, " · " between phrases, so the card reads as before.
 - **Anatomy:** a `Card` with no media:
   - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-2xs)`) of `Heading as="h3" size="s" intent="strong"` (the organization) and `Typography size="s" weight="strong" intent="brand"` (the role).
-  - `Card.Content`: a `stack` of `Typography size="m"` (the summary) and `Typography size="s" intent="highlight"` (the outcomes).
+  - `Card.Content`: a `stack` of `Typography size="m"` (the summary) and `Typography size="s" intent="highlight"` (the outcomes, joined into one line).
   - `Card.Actions`: "Read the case study", `Anchor variant="inline" intent="brand"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}` (D5), to the case study's href.
 - **List (Selected work):** `ItemList minItemSize="wide"`.
 - **Items:** Posti (Design System Lead) → `/work/case-studies/posti`; OP Pohjola (Lead Design System Engineer) → `/work/case-studies/op-pohjola` (work D3), read from their own files with `getCaseStudies` (work D2, amended), so their copy is Work's. Like the nav routes, they 404 until those pages exist.

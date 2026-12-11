@@ -15,8 +15,10 @@ export const posti = {
     'Set up monthly info sessions, biweekly office hours, a centralized support channel with automated release updates, and versioned documentation with deprecation policies.',
   ],
   organization: 'Posti',
-  outcomes:
-    '2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+',
+  outcomes: [
+    '2 major versions and 48 sprint releases on time',
+    'info sessions grew from ~25 to 60+',
+  ],
   page: {
     approach: [
       [
@@ -66,15 +68,17 @@ export const posti = {
         },
       ],
     ],
-    // The image is a placeholder in Figma, so its alt is TBC
+    // A placeholder in Figma, so its image and alt are TBC
     figure: {
       alt: 'TBC',
       caption: 'Documentation and release notes for a sprint release.',
+      src: 'TBC',
     },
-    // The image is a placeholder in Figma, so its alt is TBC
+    // A placeholder in Figma, so its image and alt are TBC
     hero: {
       alt: 'TBC',
       caption: 'Posti’s web platform, built on the design system.',
+      src: 'TBC',
     },
     lede: 'An EAA-driven rebuild of a design system teams had stopped trusting: a three-year roadmap, predictable releases and a monorepo of packages they could adopt one at a time.',
     results: {
