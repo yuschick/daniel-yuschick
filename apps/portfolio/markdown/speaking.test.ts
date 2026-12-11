@@ -30,7 +30,6 @@ describe('renderSpeaking', () => {
     ).toEqual(
       [
         topics.title,
-        invite.title,
         ...(upcoming.appearances.length > 0 ? [upcoming.title] : []),
         pastEvents.title,
       ].map((text) => escapeMarkdown(text)),
@@ -71,10 +70,12 @@ describe('renderSpeaking', () => {
     }
   });
 
-  it('renders the invite’s description and its ask as a link', () => {
-    expect(blocks).toContain(escapeMarkdown(invite.description));
-    expect(markdown).toContain(
-      `[${escapeMarkdown(invite.action.label)}](${absoluteUrl({ href: invite.action.href })})`,
+  it('renders the invite as a link before the topics', () => {
+    const inviteLink = `[${escapeMarkdown(invite.label)}](${absoluteUrl({ href: invite.href })})`;
+
+    expect(markdown).toContain(inviteLink);
+    expect(markdown.indexOf(inviteLink)).toBeLessThan(
+      markdown.indexOf(`## ${escapeMarkdown(topics.title)}`),
     );
   });
 

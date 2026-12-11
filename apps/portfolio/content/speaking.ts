@@ -13,13 +13,13 @@ import {
   withTalk,
 } from './events';
 import type { HomeSection } from './home';
-import { CONTACT_HREF } from './site';
+import { CONTACT_HREF, type SiteLink } from './site';
 
 /** Everything Speaking shows, which the page and its Markdown twin both read (speaking D1). */
 export interface SpeakingPageContent {
   intro: PageIntroContent & { pitch: ProseParagraph[] };
-  /** The brand Section's header fields. */
-  invite: HomeSection;
+  /** The call to action under the intro: one link to get in touch (D20). */
+  invite: SiteLink;
   pastEvents: HomeSection & { years: AppearanceYear[] };
   stats: SpeakingStat[];
   topics: {
@@ -67,12 +67,8 @@ export const speaking = {
   },
   invite: {
     // `/contact` in Figma, "the eventual /contact page": CONTACT_HREF holds that switch (C1)
-    action: { href: CONTACT_HREF, kind: 'ask', label: 'Get in touch' },
-    background: 'brand',
-    description:
-      "Tell me the date, location, who's in the audience and how long the slot is, and I'll get back to you.",
-    id: 'invite',
-    title: 'Invite me to speak',
+    href: CONTACT_HREF,
+    label: 'Invite me to speak',
   },
   pastEvents: {
     id: 'past-events',

@@ -105,7 +105,8 @@ const stats = getSpeakingStats({ now: BUILD_DATE });
 export const hero = {
   actions: [
     { href: CONTACT_HREF, label: "Let's talk" },
-    { href: '/speaking#invite', label: 'Book me to speak' },
+    // Speaking's invite band became a CTA to the same contact route (speaking D20)
+    { href: CONTACT_HREF, label: 'Book me to speak' },
   ],
   availability: 'Open to design systems roles · Helsinki / remote',
   eyebrow: 'Design systems lead / architect / engineer',
