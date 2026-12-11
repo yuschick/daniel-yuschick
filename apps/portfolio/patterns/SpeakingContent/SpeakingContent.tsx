@@ -18,7 +18,8 @@ const STAGE_PHOTO_SIZES =
 /**
  * The Speaking section's content: the next talk's ticket, when one is booked
  * (home-sections D12), then the stage photo beside "Recently", which stack
- * once their container is too narrow for both (home-shell D4).
+ * once their container is too narrow for both (home-shell D4). The root is
+ * the container; the stack inside it answers to it.
  */
 export const SpeakingContent = function SpeakingContent({
   recent,
@@ -27,26 +28,28 @@ export const SpeakingContent = function SpeakingContent({
   upcoming,
 }: SpeakingContentProps) {
   return (
-    <div className={cx('stack', styles['speaking-content'])}>
-      {upcoming && (
-        <EventTicket appearance={upcoming.appearance} talk={upcoming.talk} />
-      )}
-      <div className={cx('switcher', styles.media)}>
-        <div className={styles.photo}>
-          <Image
-            alt={stagePhoto.alt}
-            className={styles.image}
-            loading="lazy"
-            placeholder="blur"
-            sizes={STAGE_PHOTO_SIZES}
-            src={stagePhoto.src}
+    <div className={styles['speaking-content']}>
+      <div className={cx('stack', styles.layout)}>
+        {upcoming && (
+          <EventTicket appearance={upcoming.appearance} talk={upcoming.talk} />
+        )}
+        <div className={cx('switcher', styles.media)}>
+          <div className={styles.photo}>
+            <Image
+              alt={stagePhoto.alt}
+              className={styles.image}
+              loading="lazy"
+              placeholder="blur"
+              sizes={STAGE_PHOTO_SIZES}
+              src={stagePhoto.src}
+            />
+          </div>
+          <RecentEvents
+            action={recentAction}
+            appearances={recent}
+            title={labels.recently}
           />
         </div>
-        <RecentEvents
-          action={recentAction}
-          appearances={recent}
-          title={labels.recently}
-        />
       </div>
     </div>
   );
