@@ -1,0 +1,56 @@
+@layer dy.react {
+  /*
+   * The divider sits on the disclosure itself, so it shows whether it's open
+   * or closed: Figma's stroke and 16px top padding (work D6).
+   */
+
+  .disclosure {
+    --stack-space: var(--dy-space-m);
+
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    padding-block-start: var(--dy-space-m);
+  }
+
+  /* The summary is the only control: one indicator and the shared focus ring (D6, A11Y-07) */
+  .summary {
+    align-items: center;
+    border-radius: var(--dy-border-radius-rounded-focus);
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-xs);
+
+    /* Drops the browser's own marker and keeps the summary's semantics in Safari */
+    list-style-type: '';
+
+    /* 2.5.8's 24px, growing with the text (Token gaps 3) */
+    min-block-size: 1.5rem;
+    outline-offset: var(--dy-space-2xs);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+
+  /* Chevron-right while closed, turned down while open (D6, CSS-07) */
+  .chevron {
+    --disclosure-chevron-rotate: 0deg;
+
+    display: inline-grid;
+    rotate: var(--disclosure-chevron-rotate);
+
+    .disclosure[open] & {
+      --disclosure-chevron-rotate: 90deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate var(--dy-motion-duration-fast)
+        var(--dy-motion-easing-standard);
+    }
+  }
+}

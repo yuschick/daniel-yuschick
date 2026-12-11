@@ -3,6 +3,7 @@ import { renderAccessibility } from './accessibility';
 import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { renderSpeaking } from './speaking';
+import { renderWork } from './work';
 
 export interface MarkdownPage {
   /** The HTML page's path, which the twin's canonical link points to. */
@@ -32,6 +33,7 @@ export const markdownPages = {
     render: renderMediaKit,
     title: 'Media kit',
   },
+  work: { path: '/work', render: renderWork, title: 'Work' },
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

@@ -35,7 +35,7 @@ import {
   getUpcoming,
   withTalk,
 } from './events';
-import { CONTACT_HREF } from './site';
+import { CONTACT_HREF, INTRO_CALL_HREF } from './site';
 
 /**
  * Home's content, in page order: the Hero, then each section's header and its
@@ -74,6 +74,8 @@ export interface HomeSections {
  * The event links' texts are `eventLabels` in `events.ts` (speaking D5).
  */
 export const labels = {
+  /** The summary of a case study's key points disclosure (work D7). */
+  keyPoints: 'Key points',
   readArticle: 'Read article',
   /** Followed by the publication's name: "Read on zeroheight". */
   readOn: 'Read on',
@@ -171,7 +173,7 @@ export const sections = {
     action: { href: '/work', kind: 'link', label: 'All work' },
     caseStudies: [
       {
-        href: '/work/posti',
+        href: '/work/case-studies/posti',
         organisation: 'Posti',
         outcomes:
           '2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+',
@@ -180,7 +182,7 @@ export const sections = {
           'Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time.',
       },
       {
-        href: '/work/op-pohjola',
+        href: '/work/case-studies/op-pohjola',
         organisation: 'OP Pohjola',
         outcomes:
           'Web, Android and iOS · light, dark and high-contrast modes · 4 pilot projects',
@@ -285,10 +287,7 @@ export const sections = {
       {
         actions: [
           { href: CONTACT_HREF, label: 'Email me' },
-          {
-            href: 'https://cal.com/daniel-yuschick-frzuw9/30min',
-            label: 'Book an intro call',
-          },
+          { href: INTRO_CALL_HREF, label: 'Book an intro call' },
         ],
         description: 'Tell me about your team, the system and your timeline.',
         icon: LaptopIcon,

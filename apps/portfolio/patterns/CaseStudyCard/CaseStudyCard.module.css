@@ -2,4 +2,36 @@
   .title {
     --stack-space: var(--dy-space-2xs);
   }
+
+  /*
+   * Card's content row is `1fr`, so with key points the stack fills it, and
+   * the disclosure's auto margin sends it to the row's end. The stack spaces
+   * with `gap`, so the margin adds to it (work D7). Without key points the
+   * stack is as Home has it.
+   */
+
+  .content {
+    --case-study-card-size-block: auto;
+
+    block-size: var(--case-study-card-size-block);
+
+    &[data-has-key-points='true'] {
+      --case-study-card-size-block: 100%;
+    }
+  }
+
+  .key-points {
+    margin-block-start: auto;
+  }
+
+  /* The list's own markers, in brand, so it keeps its semantics (D7) */
+  .points {
+    --stack-space: var(--dy-space-s);
+
+    padding-inline-start: var(--dy-space-m);
+
+    & ::marker {
+      color: var(--dy-color-text-brand);
+    }
+  }
 }

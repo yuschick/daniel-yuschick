@@ -31,6 +31,9 @@ export interface SiteContent {
  */
 export const CONTACT_HREF = 'mailto:daniel.yuschick@gmail.com';
 
+/** Where every "Book an intro call" goes: Daniel's Cal.com booking page (work D9). */
+export const INTRO_CALL_HREF = 'https://cal.com/daniel-yuschick-frzuw9/30min';
+
 export const site = {
   cta: { label: "Let's talk", href: CONTACT_HREF },
   description:
