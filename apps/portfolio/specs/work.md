@@ -1,0 +1,187 @@
+---
+page: Work
+route: /work
+figmaNodes:
+  desktop: 553:20812
+  mobile: 553:21839
+---
+
+# Work
+
+## Purpose
+
+The Work hub: what Daniel does, in an intro with one call to action, then the systems he's led as case study cards, each with its key points in a disclosure, then his open-source plugins. It sits in the shell [`home-shell.md`](home-shell.md) defines, follows the content and Markdown conventions of [`home-sections.md`](home-sections.md), and renders the shared PageMain and PageIntro of [`speaking.md`](speaking.md) and Home's Section, ItemList, CaseStudyCard and PluginCard. Their decisions (home-shell D1 to D17, home-sections D1 to D12, about D1 to D16, speaking D1 to D20, media-kit D1 to D18) apply here unchanged unless this spec says otherwise.
+
+It's the first hub of the site's hub and collection model (Daniel, 2026-12-10): a hub previews each of its collections, a collection page later holds the full list, and an item lives at `/<section>/<collection>/<slug>`. So the case studies move to `/work/case-studies/<slug>`, and Home's and About's links to them change with this build (D3). The collection page and the case study pages aren't part of this spec.
+
+It adds one app pattern, Disclosure, on native `<details>` and `<summary>`. It stays in `apps/portfolio` for now and can move to `@dy/react` through `/spec` once its needs are known (Daniel, 2026-12-10; D6).
+
+## Sources
+
+| What                               | Figma node                                                                                                                                               |
+| :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Work, desktop (1440)               | 553:20812                                                                                                                                                |
+| Work, mobile (390)                 | 553:21839                                                                                                                                                |
+| Disclosure (`open=false\|true`)    | 548:48721, in "Patterns — Sections"                                                                                                                      |
+| CaseStudyCard                      | 516:10875, with its exposed "Key points (Disclosure)"                                                                                                    |
+| PageMain                           | 536:25890                                                                                                                                                |
+| Section, SectionHeader, PluginCard | Home's (home-shell, home-sections)                                                                                                                       |
+| Daniel's annotations on the frames | The layer names: each link's href and `aria-label`, and each summary's `aria-label`, except the third card's names, where its visible heading wins (D12) |
+| Key points source copy             | Daniel's portfolio deck (Canva DAHbvOMV7S8), Work pages: Posti and OP Pohjola                                                                            |
+
+As in the other page specs, SiteHeader's current item in a frame is derived from the URL in code (home-shell D9). Every string below is Figma's, verbatim, except the stand-ins in Content to confirm.
+
+## Decisions
+
+- **D1 · One content source, two renderings.** Everything the page shows comes from `apps/portfolio/content/work.ts`, a typed module like `media-kit.ts` (media-kit D1), which the page and its Markdown twin (D10) both read. It exports one `work` object, `satisfies WorkContent`:
+
+  ```ts
+  export interface WorkContent {
+    caseStudies: HomeSection & { caseStudies: CaseStudy[] };
+    intro: PageIntroContent & { body: ProseParagraph[]; cta: SiteLink };
+    openSource: HomeSection & { plugins: Plugin[] };
+  }
+  ```
+
+  `HomeSection` is `home.ts`'s section header type, `PageIntroContent` PageIntro's (speaking D9), `ProseParagraph` Prose's (about D2), `SiteLink` `site.ts`'s, and `CaseStudy` and `Plugin` CaseStudyCard's and PluginCard's (home-sections D2). The plugins are Home's, read from `sections['open-source'].plugins`, so they have one source; only the section's title differs (D8). The page's `<title>` reads the registry's title, "Work" (D10).
+
+- **D2 · Home keeps its own case study teasers.** Home's frames still draw the earlier OP Pohjola summary and outcomes, and Figma wins on copy, so `home.ts` keeps its two entries as they are, apart from their hrefs (D3). Work's three entries live in `work.ts`. A content test (`content/work.test.ts`) checks that every Home case study's `href`, and every About bio link under `/work/`, is one of Work's case study `href`s, so no page can point at a case study Work doesn't list (C4).
+- **D3 · Case study URLs: `/work/case-studies/<slug>`.** The approved hub and collection model, with a plural collection name (Daniel, 2026-12-10). The cards link to `/work/case-studies/posti`, `/work/case-studies/op-pohjola` and `/work/case-studies/portfolio`, Figma's annotations. They're site links, coded now and 404 until the pages exist (about D3); Daniel approved changing Home's links with this model, knowing they 404 until the case study pages are built (2026-12-10). This build changes the same links on other pages, and amends their specs to match:
+  - `home.ts`: `sections['selected-work'].caseStudies`' two `href`s, `/work/posti` → `/work/case-studies/posti` and `/work/op-pohjola` → `/work/case-studies/op-pohjola`. Their copy is unchanged (D2). `home-sections.md`: the CaseStudyCard **Items** line gets the same two URLs, and D9's **Route** example becomes `/work/case-studies/posti.md`, key `work/case-studies/posti`, segments `['work', 'case-studies', 'posti']`.
+  - `about.ts`: the second bio paragraph's two link segments, the same two URL changes, their labels ("OP Pohjola", "Posti") unchanged. They stay literals, checked by D2's content test. `about.md`: D3's **Site links** entries "OP Pohjola → `/work/op-pohjola`, Posti → `/work/posti`" and the second bio paragraph under Content get the same two URLs, and nothing else changes.
+- **D4 · Layout.** PageMain holds three bands, in one DOM order at every width (A11Y-06):
+  1. **WorkIntro**, the intro band (Patterns). Figma draws the intro column alone at the content column's start, capped at the 600px measure.
+  2. **Case studies**, Home's default `Section`, with no action and no divider, with the cards in `ItemList minItemSize="wide"`: three across at 1440 (Figma's 410.67px-wide cards), one per row at 390.
+  3. **Open source**, Home's `Section` with `background="brand"`, the full-bleed rhubarb band that now marks content sectioning (speaking D20), with Home's two PluginCards in `ItemList minItemSize="wide"`: two across at 1440, one per row at 390.
+- **D5 · Headings and landmarks.** The page's one `h1` is "Systems teams actually use" (PageIntro), with the eyebrow "Work". The `h2`s are "Case studies" and "Open source", each heading its Section's `<section aria-labelledby>` (home-shell D13). Each card's title is an `h3`: "Posti", "OP Pohjola", "Daniel Yuschick", "Stylelint Logical CSS Plugin" and "Stylelint Defensive CSS Plugin" (home-sections D4, A11Y-13). A disclosure's summary isn't a heading. The nav's Work item is current through `SiteNavigation` (home-shell D9).
+- **D6 · Disclosure: native `<details>` and `<summary>`.** Figma's Disclosure description: closed by default, the summary is the only control, with no extra button and no role overrides. So the browser gives it its keyboard support (Enter and Space toggle it), its expanded state and find-in-page, which opens a closed `<details>` where the browser supports it. It's a Server Component: it needs no state or script (home-sections D10). Its parts:
+  - **Summary:** a flex row with gap `--dy-space-xs` of the chevron and the label, `Typography size="m" weight="strong"` (Figma's body/m-strong `text/default`). `list-style: none` and `::-webkit-details-marker { display: none; }` remove the browser's own triangle, so there's one indicator. `cursor: pointer`. It takes the shared focus ring, as SiteHeader's home link does: `outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus)` on `:focus-visible`, `outline-offset: var(--dy-space-2xs)`, `border-radius: var(--dy-border-radius-rounded-focus)` (A11Y-07). It has `min-block-size: 1.5rem`, Figma's 24px and the 2.5.8 minimum, so it grows with the text, and its label wraps rather than clipping. It spans the card's content width, so its target is wide. The focus ring's offset and width sit inside the card's inline padding, and Card clips only its media (card spec), so the ring is never cut off (prefer `overflow: clip`, inset rings only inside clipped containers). The `aria-label` adds the context after the visible label, so the name still contains it (2.5.3).
+  - **Chevron:** `ChevronRightIcon` at Icon size `s`, `aria-hidden`, turned to point down with `rotate: 90deg` while `[open]`, Figma's chevron-right to chevron-down. The turn transitions with `var(--dy-motion-duration-fast) var(--dy-motion-easing-standard)` only inside `@media (prefers-reduced-motion: no-preference)` (CSS-03); otherwise it turns instantly.
+  - **Divider:** the `<details>` element itself carries Figma's divider above "Key points", so it shows whether the disclosure is open or closed: `border-block-start: var(--dy-border-width-default) solid var(--dy-color-border-subtle)` and `padding-block-start: var(--dy-space-m)` (Figma's 1px stroke and 16px top padding on the Disclosure frame).
+  - **Panel:** the `children`, below the summary at the `<details>` stack's `--dy-space-m` gap (Figma's 16px). It has no border or padding of its own, so the summary and the first point are 16px apart, as the open frame draws them.
+  - **Name:** "Key points" repeats on the page with different panels, so each summary takes `aria-label={linkName({ label: summary, context })}`, "Key points: Posti", Figma's annotation, by home-sections D5's rule for repeated text. HTML-ARIA allows `aria-label` on `<summary>`, and the name starts with the visible label (2.5.3, A11Y-04).
+- **D7 · Key points in CaseStudyCard.** `CaseStudy` gains `keyPoints?: string[]`, and CaseStudyCard renders the Disclosure only when it's present, so Home, whose entries have none, is unchanged (Figma's CaseStudyCard: "hidden by default, shown on the Work page"). No boolean prop is needed: the data decides, the simplest option.
+  - **Placement:** the Disclosure is the last child of `Card.Content`, after the outcomes. Card's grid rows are `auto 1fr auto`, title, content and actions (`Card.module.css`), and each ItemList `<li>` is `display: grid`, so its Card stretches to the row's height (home-sections D3). So, only when `keyPoints` is present, CaseStudyCard's own inner `stack` inside `Card.Content` fills it (`block-size: 100%`, on the pattern's class, never on `Card.Content`) and the Disclosure takes `margin-block-start: auto`. The `stack` composition spaces its children with `gap` (`styles/compositions.css`), not margins, so the auto margin adds to the gap and nothing overrides it. A card without key points keeps today's Content exactly, so Home is unchanged. The auto margin puts every closed card's divider, summary and link on the same lines across a row, as Daniel aligned them in the frame (2026-12-10).
+  - **Opening one in a row:** the row grows to the open card, and the neighbours stretch with it (ItemList D3), so their closed disclosures and links sit lower than the open card's summary until it's closed. That's the trade-off of equal-height cards that was accepted with the three-across layout (Daniel, 2026-12-10).
+  - **The panel:** a `<ul>` whose `<li>`s each hold a `Typography as="span" size="m"` (Typography renders no `li`), stacked at `--dy-space-s` (Figma's 12px). The markers stay the list's own `disc`, so the list keeps its semantics in every browser, coloured `--dy-color-text-brand` through `::marker` (Figma's brand dots), with `padding-inline-start: var(--dy-space-m)`. Its "Key points" label comes from `labels.keyPoints` in `home.ts`, beside "Read the case study" (home-sections D1).
+- **D8 · Open source is Home's section, retitled.** Figma renames the `h2` from Home's "I build tools for better CSS" to "Open source", and keeps the description and both PluginCards. `work.ts` sets `id: 'open-source'`, `title: 'Open source'`, the description and plugins from `sections['open-source']`, and `background: 'brand'`. PluginCard is unchanged, including its `sizes`, since its section is as wide as Home's.
+- **D9 · The call to action.** One `Anchor as={Link} variant="filled" intent="brand" size="l"` under the intro's prose, "Book an intro call", to Figma's `https://cal.com/daniel-yuschick-frzuw9/30min`, which the build adds to `site.ts` as `export const INTRO_CALL_HREF`, beside `CONTACT_HREF`. `work.ts` uses it, and so does Home's "Book an intro call" in `sections['lets-work-together']`, which holds the same URL as a literal today, so the link has one source and Home renders the same. `SiteLink` is `{ href, label }`. The icon isn't stored: it's another site, so `linkIcon({ href })` gives it `ArrowUpRightIcon`, the arrow Figma draws (home-sections D5). It opens in the same tab, with no `target`, like every other link to another site, such as "View on GitHub" and the footer's profiles (home-sections D5, home-shell D10), so it announces nothing extra (anchor D12). It sits in a wrapper `div` that's `display: block` at the measure, so the Anchor keeps its own width at the column's start (Figma's 233px), and `display: grid` below a `37.5rem` container, the measure, so it fills the column as the mobile frame draws it (Figma's 342px), as Speaking's invite does (speaking D20).
+- **D10 · The Markdown twin.** `/work.md`, from one new registry entry in `markdown/pages.ts`: `work: { path: '/work', render: renderWork, title: 'Work' }` (home-sections D9).
+  - **Shape:** `# Systems teams actually use`, then the eyebrow and the lede as paragraphs, the two prose paragraphs, and the call to action as a list of one link, as Speaking's invite is (speaking D17). `## Case studies` and its description, then each case study as `### {organisation}`, its role, summary and outcomes as paragraphs, "Key points" as a paragraph followed by a list of the points, and "Read the case study" as a link with an absolute `href`. `## Open source` and its description, then each plugin in Home's twin's shape. The disclosure, chevrons, covers and decoration have no Markdown, and the twin shows every key point, since it has nothing to collapse.
+  - **Test:** `markdown/work.test.ts` checks that the title, eyebrow, lede, both paragraphs, the call to action's label and `href`, both section titles and descriptions, every case study's organisation, role, summary, outcomes, the "Key points" label and every key point, every case study link's absolute `href`, and both plugins' names and links appear in the output (home-sections D9).
+  - **Discovery:** the page's `metadata` sets `title` from the registry and `alternates.types['text/markdown']` to `'/work.md'`. `/llms.txt` lists it from the registry.
+- **D11 · Server only.** WorkIntro, Disclosure, the cards and the page are Server Components (home-sections D10). The page adds no client code.
+- **D12 · The third card is "Daniel Yuschick".** Figma's visible heading is "Daniel Yuschick", while its layers' annotations say "This portfolio". The visible text wins (Figma wins on names), and the accessible names follow the heading as every card's do (home-sections D5): "Read the case study: Daniel Yuschick" and "Key points: Daniel Yuschick". Its role is "Design Systems Architect" and its slug `portfolio` (D3; C3).
+
+## Patterns
+
+Each pattern follows home-shell D1 to D3: a folder in `apps/portfolio/patterns/`, a module CSS file in `@layer dy.react`, layout through the global compositions joined with `cx`, and its Props list as its whole API. Where this spec gives no gap, the build uses Figma's.
+
+### Disclosure
+
+A show and hide panel on native `<details>` and `<summary>` (D6). New.
+
+- **Props:** `children: ReactNode`, the panel; `context?: string`, which names the panel when the summary's text repeats on the page and gives the summary `aria-label={linkName({ label: summary, context })}`; and `summary: string`, the visible label.
+- **Element:** `<details className={styles.disclosure}>`, a `stack` with `--stack-space: var(--dy-space-m)` that carries the divider (D6), holding the `<summary>` and a `<div>` of the `children`. It's closed on load: there's no `open` prop until a consumer needs one.
+- **States:** the values that change with `[open]` (the chevron's turn) go through the pattern's own custom property, `--disclosure-chevron-rotate`, set to `0deg` and `90deg` (CSS-07). `90deg` and `1.5rem` are raw, content-driven values, as Token gaps 3 records.
+- **Later:** the API is the one a `@dy/react` Disclosure would start from, but its prop names are provisional: that `/spec` settles them against PROP-07. Moving it needs its own `/spec` (Daniel, 2026-12-10).
+
+### CaseStudyCard (changed)
+
+Home's card (home-sections, CaseStudyCard), with optional key points (D7).
+
+- **Props:** unchanged, `caseStudy: CaseStudy`, which gains `keyPoints?: string[]`.
+- **`Card.Content`:** the existing stack of the summary and the outcomes, made to fill the content row only when key points are present (D7), then, when `keyPoints` is present, `<Disclosure summary={labels.keyPoints} context={organisation}>` holding the `<ul>` of D7.
+- Everything else is unchanged, so Home renders exactly as before.
+
+### WorkIntro
+
+The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
+
+- **Element:** `<div className="full-bleed">` in PageMain, with block padding `--dy-space-layout-section-block` at both ends ("Intro band"), as SpeakingIntro's (speaking D10). PageMain owns the brand mark (speaking D8).
+- **Column:** a frame with `container-type: inline-size`, holding a `stack` with `--stack-space: var(--dy-space-xl)` (Figma's 32px), capped at `max-inline-size: var(--dy-size-prose-inline-max)` and left at the frame's inline start, as Figma draws it. It holds `PageIntro`, `Prose` with `intro.body`, and the call to action's wrapper (D9).
+
+### The page
+
+`app/work/page.tsx` renders, in the root layout's `main`, `<PageMain>` holding `WorkIntro`, the Case studies `Section` with an `ItemList minItemSize="wide"` of `<li>`-wrapped CaseStudyCards, and the Open source `Section` with an `ItemList minItemSize="wide"` of `<li>`-wrapped PluginCards, each `<li>` keyed by its `href`, as Home's are. It exports `metadata` (D10).
+
+## Content
+
+`content/work.ts` holds this copy exactly as typed in Figma, apostrophes included, apart from the drafted key points of C1 and C2.
+
+- **Eyebrow:** "Work".
+- **Title:** "Systems teams actually use".
+- **Lede:** "I lead and build design systems for large organisations, from token architecture and release cycles to the people who rely on them."
+- **Body**, two paragraphs of text segments:
+  1. "At Posti and OP Pohjola, I inherited systems with no roadmap, no governance and little trust left in them. The European Accessibility Act set the deadline, and the work was as much about people as code: roadmaps leadership could sign off, releases teams could plan around, and support they actually used."
+  2. "On the engineering side, I build what keeps a system honest: three-tier token architecture, monorepos of separately shipped packages, visual regression and accessibility testing, and AI-assisted workflows that follow the system's own rules. This site is built the same way."
+- **Call to action:** "Book an intro call" → `INTRO_CALL_HREF` (D9).
+- **Case studies** (`id: 'case-studies'`): "Case studies", "How I’ve rebuilt legacy design systems, and the trust around them."
+  1. **Posti**, "Design System Lead" → `/work/case-studies/posti`.
+     - Summary: "Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time."
+     - Outcomes: "2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+"
+     - Key points (C1):
+       1. "Aligned the directors of technology and design on a three-year roadmap, with an annual major release and biweekly sprint releases."
+       2. "Introduced shared terminology and a three-tier token architecture."
+       3. "Moved the system into a monorepo of separately shipped packages, so products could adopt it incrementally."
+       4. "Ran every major release through community planning, visual regression testing and release-candidate testing with core product teams, with migration guides."
+       5. "Set up monthly info sessions, biweekly office hours, one support channel with automated release updates, and versioned documentation with deprecation policies."
+  2. **OP Pohjola**, "Lead Design System Engineer" → `/work/case-studies/op-pohjola`.
+     - Summary: "Turned a web-only system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative."
+     - Outcomes: "One system, with shared conventions and docs across 3 platforms · 4 pilot projects through canary releases"
+     - Key points, as in the mobile frame:
+       1. "Reshaped the system team around designers and web, Android and iOS developers."
+       2. "Set up a core system team, with extension libraries for the banking and insurance domains."
+       3. "Defined one taxonomy for tokens, components and properties, and a three-tier token architecture for light, dark and high-contrast modes."
+       4. "Replaced manual icon and token handoffs with AI-assisted pipelines from Figma to each platform’s codebase."
+       5. "Built AI workflows on the system’s own coding rules, with Zeroheight and Figma MCP, so AI-assisted code followed its conventions and EAA requirements."
+  3. **Daniel Yuschick**, "Design Systems Architect" → `/work/case-studies/portfolio` (D12).
+     - Summary: "A design system serving a single product: this site. AI agents do the building, and every change has to prove itself against the system’s own rules."
+     - Outcomes: "Figma to approved spec to reviewed build, for every component and page: measuring impact over time"
+     - Key points (C2):
+       1. "Tokens and icons synced from Figma, built to CSS, SVG and React, with contrast pairs checked at build time."
+       2. "Every component and page starts as a spec, approved only when a person merges it."
+       3. "Builds held to deterministic gates, hooks and a cold AI reviewer, for three review rounds at most."
+       4. "Coding standards with permanent rule IDs, enforced by ESLint and Stylelint wherever a tool can check them."
+       5. "A conformance scorer that records rules met, escape hatches and adoption on every pull request."
+- **Open source** (`id: 'open-source'`): "Open source", "Stylelint plugins for CSS that holds up in the real world.", with Home's two plugins (D8).
+
+## Content to confirm
+
+`work.ts` holds every value below in one place. The build uses the stand-in shown, and Daniel can correct any of them in the spec PR's review.
+
+| #   | What                                                                                                                                                               | Stand-in                        |
+| :-- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------ |
+| C1  | Posti's key points. The final frames draw Posti's disclosure closed, so Figma holds none. They're drafted from the deck's Posti page in the shape of OP Pohjola's. | As in Content                   |
+| C2  | The portfolio's key points. Figma holds none. They're drafted from what the repo does (AGENTS.md, `/spec`, `/implement`, `@dy/evals`).                             | As in Content                   |
+| C3  | The third card's heading, "Daniel Yuschick", where its layers say "This portfolio" (D12).                                                                          | As in Figma's visible text      |
+| C4  | Home's OP Pohjola summary and outcomes differ from Work's, as their frames do (D2).                                                                                | Each page as its frames draw it |
+| C5  | The Cal.com link, Figma's annotation, `https://cal.com/daniel-yuschick-frzuw9/30min`.                                                                              | As in Figma                     |
+
+## Token gaps
+
+1. **The call to action's container threshold.** `37.5rem` (D9), the measure's value as a raw content-driven length, since a container query can't read a custom property (home-shell D4).
+2. **The key points' markers.** Figma draws a 6px brand dot. The list's own `disc` marker, coloured with `--dy-color-text-brand`, is the font's dot, so it can differ by a pixel or two. A drawn dot would need a size token and would drop the native marker (D7). The marker's size isn't a visual difference to raise: its position and colour are.
+3. **The disclosure's raw values.** The chevron's `90deg` turn and the summary's `1.5rem` minimum block size, 2.5.8's 24px, have no tokens (D6).
+
+## Accepted differences
+
+- **The cards in the desktop frame.** Figma's 1440 frame renders each case study card's instance at a fixed 278px inside its 415px list item, so its outcomes overlap "Read the case study" and the closed "Key points" summary is clipped. The page renders each card at its content's height, with every part visible, as the mobile frame and the component draw it. The frame's card height is a Figma artefact, not the design (Daniel, 2026-12-10 alignment notes, D7).
+- **OP Pohjola's open disclosure at 390.** The mobile frame draws OP Pohjola's key points open, to show the panel. The page loads with every disclosure closed (D6). The capture's OP Pohjola card is shorter by its panel, and the cards below it sit higher.
+
+## Done when
+
+- `pnpm dev` shows Work on `localhost:3000/work` at 390 and 1440, matching the frames within the content's natural reflow and the accepted differences. At 1440, the intro column is at the content's inline start, the three case study cards are across one row with their key points summaries and links aligned, and the two plugins are side by side on the brand band. At 390, everything is in one column and the call to action fills it.
+- The nav's Work item has `aria-current="page"`. No footer link does.
+- A closed card shows only the divider, its padding and the summary below the outcomes, and the panel's gap appears only when it's open.
+- Each "Key points" summary toggles its panel with a click, Enter and Space, exposes its expanded state, and has the name "Key points: {organisation}". Its chevron points right when closed and down when open, and turns without a transition under reduced motion. Find-in-page reaches a closed panel's text in Chromium; elsewhere it's the browser's own behaviour and not a gate (D6). A Vitest test finds each summary (`getAllByText('Key points')`) and asserts its `aria-label` with `toHaveAttribute`, and axe checks it in the build.
+- Home renders exactly as before, its case study links going to `/work/case-studies/posti` and `/work/case-studies/op-pohjola`, and About's bio links go to the same two URLs. `home-sections.md` and `about.md` are amended to match (D3).
+- `curl localhost:3000/work.md` returns `text/markdown` with D10's shape, its links absolute. `/llms.txt` lists `/work.md`. The page's head has the `text/markdown` alternate and the title "Work · Daniel Yuschick".
+- Keyboard: the call to action, every summary, every "Read the case study" and every "View on GitHub" link are reachable in DOM order at both widths, each with a visible focus ring.
+- axe reports no violations. The outline is one `h1`, two `h2`s and five `h3`s. Each section is a region named by its `h2`. The case study list announces three items and the plugin list two, and each open panel's list announces its five points.
+- In forced colours, the disclosures' dividers, the chevrons, the key points' markers (forced colours replace `::marker`'s brand colour with the system text colour, which the build checks in Chromium's forced-colors emulation), the summaries' focus rings, the cards' borders and the accent rules stay visible, and the BrandMark drops out.
+- The gates pass (`pnpm turbo run lint check-types build test`, `pnpm format:check`), with Vitest coverage for Disclosure (closed by default, its name with and without `context`, the panel's content), CaseStudyCard with and without key points, the content test of D2 and the Work renderer, and a `pattern-reviewer` pass finds no violations of this spec or the standards.
+
+## Open questions
+
+None.
