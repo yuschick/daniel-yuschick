@@ -40,7 +40,7 @@ export const work = {
         href: '/work/case-studies/posti',
         // Drafted from the deck's Posti page (C1)
         keyPoints: [
-          'Aligned the directions of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases.',
+          'Aligned the directors of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases.',
           'Introduced shared terminology and a three-tier token architecture that served Posti’s multiple brands.',
           'Moved the system into a monorepo of separately shipped packages, so products could adopt it incrementally.',
           'Ran every major release through community planning, visual regression testing and release-candidate testing with core product teams, with migration guides.',

@@ -130,7 +130,7 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
      - Summary: "Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time."
      - Outcomes: "2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+"
      - Key points (C1):
-       1. "Aligned the directions of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases." (Daniel, 2026-12-11: major releases were about every six months, not annual)
+       1. "Aligned the directors of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases." (Daniel, 2026-12-11: major releases were about every six months, not annual)
        2. "Introduced shared terminology and a three-tier token architecture that served Posti’s multiple brands." (Daniel, 2026-12-11: mention the multi-brand token scope)
        3. "Moved the system into a monorepo of separately shipped packages, so products could adopt it incrementally."
        4. "Ran every major release through community planning, visual regression testing and release-candidate testing with core product teams, with migration guides."
