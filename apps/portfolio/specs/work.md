@@ -122,8 +122,8 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 - **Title:** "Systems teams actually use".
 - **Lede:** "I lead and build design systems for large organizations, from token architecture and release cycles to the people who rely on them."
 - **Body**, two paragraphs of text segments:
-  1. "A design system is only as good as the trust teams put in it. When that trust runs out, teams build around the system, and every workaround makes the next one easier. Reversing that is what I do best: taking a legacy system buried in trust debt and giving it a direction people can believe in again."
-  2. "That means owning more than the code and design. I define the roadmap, the release cycles, the governance and the support model, and I build the tokens, components, documentation and AI workflows that bring them all together, with rules clear enough for the people using the system and the agents building with it."
+  1. "A design system is only as good as the trust teams put in it. When that trust runs out, teams build around the system, and every workaround makes the next one easier. Reversing that is what I do best: taking a legacy system buried in trust debt and giving it a direction people can believe in again. Most of that work happens with people: making the case to leadership, listening to the teams who rely on the system, and mentoring the ones who’ll carry it forward."
+  2. "That means owning more than the code and design. I define the roadmap, the release cycles, the governance and the support model, and the measures that show whether any of it is working. Then I build the tokens, components, documentation and AI workflows that bring them all together, with rules clear enough for the people using the system and the agents building with it."
 
   Rewritten by Daniel, 2026-12-11, in Figma too: his approach to systems in general, not the case studies the cards already name.
 
