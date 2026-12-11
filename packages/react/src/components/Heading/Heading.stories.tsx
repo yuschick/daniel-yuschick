@@ -13,12 +13,11 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/heading/heading.facts.json';
-import { SIZES } from '@package-types/common';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
 import { Heading } from './Heading';
-import { HEADING_ELEMENTS } from './Heading.types';
+import { HEADING_ELEMENTS, HEADING_SIZES } from './Heading.types';
 import type { HeadingProps } from './Heading.types';
 
 const HEADING_INTENTS = [
@@ -26,12 +25,23 @@ const HEADING_INTENTS = [
   'neutral',
 ] as const satisfies readonly NonNullable<HeadingProps['intent']>[];
 
-// The sizes Figma uppercases and spaces out (D7, D8).
-const STATEMENT_CASE_SIZES = [
+// The sizes Figma uppercases (D8, D15).
+const UPPERCASE_SIZES = [
+  '2xs',
   'm',
   'l',
   'xl',
 ] as const satisfies readonly NonNullable<HeadingProps['size']>[];
+
+// Each size's letter spacing, named in full so its token is checked (D7, D15).
+const LETTER_SPACINGS = {
+  '2xs': 'calc(var(--dy-font-letter-spacing-loose) * 1em)',
+  l: 'calc(var(--dy-font-letter-spacing-tight) * 1em)',
+  m: 'calc(var(--dy-font-letter-spacing-tight) * 1em)',
+  s: 'calc(var(--dy-font-letter-spacing-none) * 1em)',
+  xl: 'calc(var(--dy-font-letter-spacing-tight) * 1em)',
+  xs: 'calc(var(--dy-font-letter-spacing-none) * 1em)',
+} satisfies Record<NonNullable<HeadingProps['size']>, string>;
 
 // Each surface named in full so its token is checked.
 const SURFACES = {
@@ -52,6 +62,7 @@ const INTENT_SURFACES = {
 
 // Each size's font size token, named in full so it's checked.
 const DISPLAY_FONT_SIZES = {
+  '2xs': 'var(--dy-font-size-body-l)',
   l: 'var(--dy-font-size-display-l)',
   m: 'var(--dy-font-size-display-m)',
   s: 'var(--dy-font-size-display-s)',
@@ -118,7 +129,7 @@ const meta: Meta<typeof Heading> = {
     children: createArgType({
       control: 'text',
       description:
-        'The heading text, written in its natural case. Sizes `m`, `l` and `xl` uppercase it with CSS.',
+        'The heading text, written in its natural case. Sizes `2xs`, `m`, `l` and `xl` uppercase it with CSS.',
       type: 'string',
     }),
     intent: createArgType({
@@ -135,9 +146,9 @@ const meta: Meta<typeof Heading> = {
     size: createArgType({
       defaultValue: 'm',
       description:
-        "The heading's step on the display type scale. `l` and `xl` are statement sizes: step them down in narrow containers.",
-      options: SIZES,
-      type: 'Size',
+        "The heading's step on the display type scale. `2xs` is a small uppercase title for services and topics. `l` and `xl` are statement sizes: step them down in narrow containers.",
+      options: HEADING_SIZES,
+      type: 'HeadingSize',
     }),
     ...createAdditionalTableGroups({
       htmlAttributes:
@@ -149,7 +160,7 @@ const meta: Meta<typeof Heading> = {
       description: {
         component: `The system's one heading component, for every section, card, feature and hero title. It renders a native \`<h1>\`–\`<h6>\` chosen by the required \`as\` prop, and is styled by \`size\` from the display type scale. The level and the size are independent: pick the level from the document outline and the size from the design. It's static and non-interactive.
 
-Keep one \`h1\` per page, and never skip a level. As a guide: the hero name is an \`h1\` at \`xl\`, section titles are \`h2\` at \`m\`, and card, feature and list titles are \`h3\` at \`xs\` or \`s\`. \`l\` and \`xl\` are statement sizes, to be stepped down in narrow containers.
+Keep one \`h1\` per page, and never skip a level. As a guide: the hero name is an \`h1\` at \`xl\`, section titles are \`h2\` at \`m\`, card, feature and list titles are \`h3\` at \`xs\` or \`s\`, and service and topic titles are \`h3\` at \`2xs\`, a small uppercase title. \`l\` and \`xl\` are statement sizes, to be stepped down in narrow containers.
 
 Every size is fluid: it scales with the viewport between its compact and wide values. A long word breaks only when it would overflow its container. In a grid, give the track holding a heading \`minmax(0, 1fr)\`, not \`auto\` or \`1fr\`, so long words can wrap instead of widening the track.
 
@@ -215,13 +226,13 @@ export const Elements: Story = {
 };
 
 /**
- * Every size on the display scale, each larger than the one before it. The
+ * Every size on the scale, from `2xs` to `xl`, each larger than the one before it. The
  * level stays the `h2` given to `as` at every size.
  */
 export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
-      {SIZES.map((size) => (
+      {HEADING_SIZES.map((size) => (
         <Heading key={size} {...args} data-testid={size} size={size} />
       ))}
     </div>
@@ -235,9 +246,9 @@ export const Sizes: Story = {
         }),
       );
 
-    for (const [index, size] of SIZES.entries()) {
+    for (const [index, size] of HEADING_SIZES.entries()) {
       await expect(canvas.getByTestId(size).tagName).toBe('H2');
-      const previous = SIZES[index - 1];
+      const previous = HEADING_SIZES[index - 1];
       if (previous) {
         await expect(readFontSize(size)).toBeGreaterThan(
           readFontSize(previous),
@@ -287,10 +298,11 @@ export const LevelAndSize: Story = {
 };
 
 /**
- * The line height, letter spacing and text transform of every size. `m`, `l`
- * and `xl` are uppercased by `text-transform` and spaced by the tight letter
- * spacing. `xs` and `s` set no transform and no letter spacing explicitly, so a
- * parent's never reaches them. The text keeps its source case in the DOM.
+ * The line height, letter spacing and text transform of every size. `2xs`,
+ * `m`, `l` and `xl` are uppercased by `text-transform`; `2xs` is spaced by the
+ * loose letter spacing and the others by the tight one. `xs` and `s` set no
+ * transform and no letter spacing explicitly, so a parent's never reaches
+ * them. The text keeps its source case in the DOM.
  */
 export const Typography: Story = {
   render: (args) => (
@@ -302,20 +314,16 @@ export const Typography: Story = {
         textTransform: 'lowercase',
       }}
     >
-      {SIZES.map((size) => (
+      {HEADING_SIZES.map((size) => (
         <Heading key={size} {...args} data-testid={size} size={size} />
       ))}
-      {SIZES.map((size) => (
+      {HEADING_SIZES.map((size) => (
         <span
           key={`probe-${size}`}
           data-testid={`probe-${size}`}
           style={{
             fontSize: DISPLAY_FONT_SIZES[size],
-            letterSpacing: STATEMENT_CASE_SIZES.some(
-              (statementSize) => statementSize === size,
-            )
-              ? 'calc(var(--dy-font-letter-spacing-tight) * 1em)'
-              : 'calc(var(--dy-font-letter-spacing-none) * 1em)',
+            letterSpacing: LETTER_SPACINGS[size],
             lineHeight: ['l', 'xl'].includes(size)
               ? 'var(--dy-font-line-height-none)'
               : 'var(--dy-font-line-height-tight)',
@@ -325,17 +333,17 @@ export const Typography: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    for (const size of SIZES) {
+    for (const size of HEADING_SIZES) {
       const root = canvas.getByTestId(size);
       const probe = canvas.getByTestId(`probe-${size}`);
-      const isStatementCase = STATEMENT_CASE_SIZES.some(
-        (statementSize) => statementSize === size,
+      const isUppercase = UPPERCASE_SIZES.some(
+        (uppercaseSize) => uppercaseSize === size,
       );
 
       await expect(root.textContent).toBe(TEXT);
       await expect(
         readStyle({ cssProperty: 'text-transform', element: root }),
-      ).toBe(isStatementCase ? 'uppercase' : 'none');
+      ).toBe(isUppercase ? 'uppercase' : 'none');
       await expect(
         readStyle({ cssProperty: 'line-height', element: root }),
       ).toBe(readStyle({ cssProperty: 'line-height', element: probe }));
@@ -539,7 +547,7 @@ export const ForcedColors: Story = {
 export const TextResize: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
-      {SIZES.map((size) => (
+      {HEADING_SIZES.map((size) => (
         <Heading key={size} {...args} data-testid={size} size={size} />
       ))}
     </div>
@@ -561,14 +569,14 @@ export const TextResize: Story = {
     };
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;
-    const atDefault = SIZES.map(measure);
+    const atDefault = HEADING_SIZES.map(measure);
     const defaultFontSize = Number.parseFloat(
       getComputedStyle(document.documentElement).fontSize,
     );
 
     rootStyle.fontSize = `${String(defaultFontSize * 2)}px`;
     try {
-      for (const [index, size] of SIZES.entries()) {
+      for (const [index, size] of HEADING_SIZES.entries()) {
         const before = atDefault[index];
         const after = measure(size);
         if (!before) {
@@ -611,7 +619,7 @@ export const Reflow: Story = {
         inlineSize: '320px',
       }}
     >
-      {SIZES.flatMap((size) => [
+      {HEADING_SIZES.flatMap((size) => [
         <Heading
           key={`word-${size}`}
           {...args}
@@ -643,7 +651,7 @@ export const Reflow: Story = {
     document.head.append(textSpacing);
 
     try {
-      for (const size of SIZES) {
+      for (const size of HEADING_SIZES) {
         for (const kind of ['word', 'long']) {
           const root = canvas.getByTestId(`${kind}-${size}`);
 
@@ -693,7 +701,11 @@ export const Conformance: Story = {
               name: 'intent',
               options: HEADING_INTENTS,
             })}
-            size={getConformanceAxis({ axes, name: 'size', options: SIZES })}
+            size={getConformanceAxis({
+              axes,
+              name: 'size',
+              options: HEADING_SIZES,
+            })}
           />
         );
       })}

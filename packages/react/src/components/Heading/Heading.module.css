@@ -27,7 +27,14 @@
       --heading-text-transform: uppercase;
     }
 
-    &:is(.size-xs, .size-s, .size-m) {
+    /* Small uppercase text, spaced out; it borrows body/l's size (D15) */
+    &.size-2xs {
+      --heading-font-letter-spacing: var(--dy-font-letter-spacing-loose);
+      --heading-font-size: var(--dy-font-size-body-l);
+      --heading-text-transform: uppercase;
+    }
+
+    &:is(.size-2xs, .size-xs, .size-s, .size-m) {
       --heading-font-line-height: var(--dy-font-line-height-tight);
     }
 

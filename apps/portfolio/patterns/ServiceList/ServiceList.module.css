@@ -1,0 +1,72 @@
+@layer dy.react {
+  /* The container the row or column answers to */
+  .service-list {
+    container-type: inline-size;
+  }
+
+  /*
+   * A column by default: each slant turned a quarter to lie flat, with
+   * Figma's 24px either side. Where three items fit at 16rem, beside two
+   * gaps of 48px, a slant and 48px (3 × 16rem + 2 × 7.5625rem), they sit in
+   * a row, stretched to its height, so the titles align at the top and each
+   * slant centres on the row. The slant's sizes are Figma's, raw rem like
+   * the other decoration lengths (home-sections Token gaps 3).
+   */
+
+  .list {
+    --service-list-direction: column;
+    --service-list-item-flex: none;
+    --service-list-slant-block-size: 2.125rem;
+    --service-list-slant-inline-size: 1.25rem;
+    --service-list-slant-rotate: 90deg;
+    --service-list-space: var(--dy-space-l);
+    --service-list-space-gap: calc(
+      2 * var(--service-list-space) + var(--service-list-slant-inline-size)
+    );
+    --service-list-slant-inset-block-start: calc(
+      var(--service-list-space-gap) / -2
+    );
+    --service-list-slant-inset-inline-start: 50%;
+
+    display: flex;
+    flex-flow: var(--service-list-direction) wrap;
+    gap: var(--service-list-space-gap);
+
+    @container (width >= 63.125rem) {
+      --service-list-direction: row;
+      --service-list-item-flex: 1 1 0;
+      --service-list-slant-block-size: 2.625rem;
+      --service-list-slant-inline-size: 1.5625rem;
+      --service-list-slant-rotate: 0deg;
+      --service-list-space: var(--dy-space-2xl);
+      --service-list-slant-inset-block-start: 50%;
+      --service-list-slant-inset-inline-start: calc(
+        var(--service-list-space-gap) / -2
+      );
+    }
+  }
+
+  .item {
+    flex: var(--service-list-item-flex);
+    position: relative;
+  }
+
+  /* The slant, centred in the gap before every item but the first */
+  .item + .item::before {
+    background-color: var(--dy-color-surface-attention-strong);
+    block-size: var(--service-list-slant-block-size);
+    clip-path: polygon(55.7% 0, 100% 0, 44.3% 100%, 0 100%);
+    content: '';
+    inline-size: var(--service-list-slant-inline-size);
+    inset-block-start: var(--service-list-slant-inset-block-start);
+    inset-inline-start: var(--service-list-slant-inset-inline-start);
+    position: absolute;
+    rotate: var(--service-list-slant-rotate);
+    translate: -50% -50%;
+
+    /* Decoration only: the gap still divides the items (CSS-08) */
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+}

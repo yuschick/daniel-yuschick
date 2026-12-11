@@ -1,13 +1,27 @@
 @layer dy.react {
   /*
-   * The container the photo responds to. It's as wide as the switcher, so
-   * its query and the switcher's threshold agree on when the two stack.
+   * The container the stack and the photo respond to. It's as wide as the
+   * switcher, so its query and the switcher's threshold agree on when the
+   * two stack.
    */
 
   .speaking-content {
-    --stack-space: var(--dy-space-2xl);
-
     container-type: inline-size;
+  }
+
+  /*
+   * Figma's 48px between the ticket and the media row. Once the photo and
+   * "Recently" stack, it's 24px, the switcher's own gap, so the photo has the
+   * same space above and below it (Daniel, 2026-12-11).
+   */
+
+  .layout {
+    --speaking-content-space-layout: var(--dy-space-2xl);
+    --stack-space: var(--speaking-content-space-layout);
+
+    @container (width < 48rem) {
+      --speaking-content-space-layout: var(--dy-space-l);
+    }
   }
 
   /* The photo beside "Recently" until their container is under 48rem (D4) */

@@ -1,5 +1,6 @@
 import type { SanitizedHTMLAttributes } from '@package-internal/types/type-helpers';
-import type { Intent, Size } from '@package-types/common';
+import { SIZES } from '@package-types/common';
+import type { Intent } from '@package-types/common';
 
 /**
  * The elements a Heading renders, chosen from the document outline and never
@@ -18,6 +19,13 @@ export type HeadingElement = Extract<
   (typeof HEADING_ELEMENTS)[number]
 >;
 
+/**
+ * Heading's sizes: the registry's `SIZES` plus `2xs`, a small uppercase title
+ * for services and topics (D15). `SIZES` itself doesn't change.
+ */
+export const HEADING_SIZES = ['2xs', ...SIZES] as const;
+export type HeadingSize = (typeof HEADING_SIZES)[number];
+
 export interface HeadingProps extends SanitizedHTMLAttributes<
   React.HTMLAttributes<HTMLHeadingElement>,
   'aria-level' | 'children' | 'dangerouslySetInnerHTML' | 'role'
@@ -30,7 +38,7 @@ export interface HeadingProps extends SanitizedHTMLAttributes<
   intent?: Extract<Intent, 'strong' | 'neutral'>;
   ref?: React.Ref<HTMLHeadingElement>;
   /** The heading's step on the display type scale. */
-  size?: Size;
+  size?: HeadingSize;
 }
 
 type HeadingOwnProps = 'as' | 'children' | 'intent' | 'ref' | 'size';

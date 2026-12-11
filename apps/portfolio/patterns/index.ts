@@ -57,6 +57,8 @@ export type { SectionProps } from './Section';
 export { SectionHeader } from './SectionHeader';
 export type { SectionAction, SectionHeaderProps } from './SectionHeader';
 export { ServiceItem } from './ServiceItem';
+export { ServiceList } from './ServiceList';
+export type { ServiceListProps } from './ServiceList';
 export { SiteFooter } from './SiteFooter';
 export { SiteFooterLinks } from './SiteFooterLinks';
 export { SiteHeader } from './SiteHeader';

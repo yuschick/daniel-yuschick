@@ -10,7 +10,7 @@ import {
   LogoWall,
   PluginCard,
   Section,
-  ServiceItem,
+  ServiceList,
   SpeakingContent,
 } from '../patterns';
 
@@ -41,13 +41,7 @@ export default function Home() {
         <LogoWall logos={goodCompany.logos} />
       </Section>
       <Section {...services}>
-        <ItemList minItemSize="narrow" space="2xl">
-          {services.services.map((service) => (
-            <li key={service.title}>
-              <ServiceItem {...service} />
-            </li>
-          ))}
-        </ItemList>
+        <ServiceList services={services.services} />
       </Section>
       <Section {...selectedWork}>
         <ItemList minItemSize="wide">

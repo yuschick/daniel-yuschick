@@ -11,7 +11,6 @@ import type { ItemListProps } from './ItemList.types';
 export const ItemList = function ItemList({
   children,
   minItemSize,
-  space = 'l',
 }: ItemListProps) {
   return (
     <ul
@@ -19,7 +18,6 @@ export const ItemList = function ItemList({
         'grid',
         styles.list,
         styles[`min-item-size-${minItemSize}`],
-        styles[`space-${space}`],
       )}
       role="list"
     >

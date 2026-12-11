@@ -53,13 +53,18 @@
     align-self: center;
   }
 
-  /* Figma's 48px between topics in the row, 32px stacked (speaking D16) */
-  .topic-list {
-    --speaking-intro-space-topics: var(--dy-space-2xl);
-    --stack-space: var(--speaking-intro-space-topics);
+  /*
+   * The invite at its own width at the main column's start, and full width
+   * once the layout stacks, as the mobile frame draws it (D20)
+   */
+
+  .invite {
+    --speaking-intro-display-invite: block;
+
+    display: var(--speaking-intro-display-invite);
 
     @container (width < 65.5rem) {
-      --speaking-intro-space-topics: var(--dy-space-xl);
+      --speaking-intro-display-invite: grid;
     }
   }
 }

@@ -29,6 +29,7 @@ These are app patterns in `apps/portfolio`, not `@dy/react` components (home-she
 | BrandMark                                  | 517:15489                   |
 | LogoWall                                   | 517:15351                   |
 | ServiceItem                                | 516:10563                   |
+| ServiceList's slant (SlantDivider)         | 556:23294                   |
 | CaseStudyCard                              | 516:10875                   |
 | EventTicket (`width`)                      | 517:13375                   |
 | RecentEvents and EventRow                  | 517:14381 and 517:13696     |
@@ -55,7 +56,7 @@ As in the shell, Figma's `width=wide|narrow` variants document a layout at each 
 
   Each date renders as `Typography as="time"` with `dateTime` set to the ISO value. The one exception is EventTicket's date stub, which splits one date into two styled parts: there a pattern-owned `<time dateTime>` element holds the day, a pattern-owned `<span>` in Figma's display/l (Token gaps 2, the one exception to home-shell D1's text rule), and the month and year as `Typography as="span"`, so the date is one element and is read once.
 
-- **D8 · Motion.** Two decorative animations come from Daniel's comments on 340:6542: the status dot's ring and the BrandMark's breathing. Each runs only under `@media (prefers-reduced-motion: no-preference)` (CSS-03) and is **finite: it ends within 5 seconds**, so it needs no pause control (A11Y-10, 2.2.2). Each plays a fixed number of cycles on load, with no delay, and ends in its resting state, which is the same as the reduced-motion rendering. The exact values are in AvailabilityStatus and BrandMark, and the durations are `calc()`s of `--dy-motion-duration-slow` (Token gaps 1).
+- **D8 · Motion.** One decorative animation comes from Daniel's comments on 340:6542: the status dot's ring. It runs only under `@media (prefers-reduced-motion: no-preference)` (CSS-03) and is **finite: it ends within 5 seconds**, so it needs no pause control (A11Y-10, 2.2.2). It plays a fixed number of cycles on load, with no delay, and ends in its resting state, which is the same as the reduced-motion rendering. The exact values are in AvailabilityStatus, and the duration is a `calc()` of `--dy-motion-duration-slow` (Token gaps 1). The BrandMark is static: its breathing was removed on every page (Daniel, 2026-12-11).
 - **D9 · The Markdown twin.** Every page has a Markdown version at its path plus `.md`, rendered from D1's content:
   - **Route:** one Route Handler, `app/md/[...slug]/route.ts`, serves every twin. A rewrite in `next.config.js` maps `/:path(.+)\\.md` to `/md/:path`, so `/index.md` reaches slug `index` and a later `/about.md` reaches `about`. A registry key is the HTML path without its leading slash (`index` for `/`), and its catch-all segments are the key split on `/`, so `/work/posti.md` is key `work/posti` and segments `['work', 'posti']`. `/md/index` is also reachable directly; it's the same public content, so nothing blocks it, and the response's `Link: <{html URL}>; rel="canonical"` header points to the page. The handler returns `text/markdown; charset=utf-8`. It's static: `generateStaticParams` lists the registry's slugs and `dynamicParams = false`, so any other `.md` path, which reaches the handler only through the rewrite, gets a 404 at request time from the prerendered set.
   - **Registry:** `apps/portfolio/markdown/pages.ts` maps each slug to its HTML path, title and a render function. Adding a page adds one entry. Home is `index` → `/`.
@@ -83,8 +84,8 @@ Each pattern follows home-shell D1 to D3: a folder in `apps/portfolio/patterns/`
 
 The list every row of like items uses (D3).
 
-- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `space?: 'l' | '2xl'`, default `l`, the gap token. `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
-- **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` from `space` (`--dy-space-l` or `--dy-space-2xl`). The reset removes markers from `role="list"`, as in the footer.
+- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
+- **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` to `--dy-space-l`. Services, which used `2xl`, moved to ServiceList (Daniel, 2026-12-11), so the gap is no longer a prop. The reset removes markers from `role="list"`, as in the footer.
 - **Items:** its module styles `.list > li` as `display: grid`, so a Card fills the row's height (D3).
 
 ### Hero
@@ -103,7 +104,7 @@ The page's introduction and its `h1`. It isn't a Section: it has no `h2`, no hea
   5. **Lede:** `Typography size="l"`, "I turn design intent into accessible, AI-ready design systems that teams actually want to use."
   6. **Actions:** a `cluster` with `--cluster-space: var(--dy-space-m)`, which in the column (below the `48rem` container) becomes a column whose actions span the full width, as in Figma's 390 frame (`--cluster-align: stretch`, `flex-direction: column`; Daniel, 2026-12-08), holding `hero.actions`, a `[HeroAction, HeroAction]` tuple where `HeroAction` is the shell's `SiteLink`. The Hero, not the content, sets each one's appearance by position:
      - "Let's talk": `Anchor variant="filled" intent="brand" size="m"` to `CONTACT_HREF`, the header CTA's destination, so one label has one destination (C1). Its icon is `linkIcon({ href, icon: ArrowRightIcon })` (D5): none while `CONTACT_HREF` is a `mailto:`, and the arrow once it's `/contact`.
-     - "Book me to speak": `Anchor variant="outlined" intent="strong" size="m"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}`, to `/speaking#invite` (C1). It 404s until the Speaking page exists, like the nav routes.
+     - "Book me to speak": `Anchor variant="outlined" intent="strong" size="m"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}`, to `CONTACT_HREF` (C1; Speaking's invite band and its `#invite` target were replaced by a CTA under the intro, speaking D20, Daniel 2026-12-11).
 - **Headshot:** `next/image` from `assets/daniel-yuschick--official.*`, `alt="Daniel Yuschick headshot, smiling at the camera with a rhubarb wallpaper in the background."`, eager and high priority (D6), with `--dy-border-radius-rounded-container`. It keeps its intrinsic aspect ratio (`inline-size: 100%`, `block-size: auto`) inside a wrapper whose `max-inline-size` is `23.125rem`, Figma's 370px.
 
 ### AvailabilityStatus
@@ -124,7 +125,7 @@ The oversized initials behind the Hero and the brand Sections. Decoration only.
 - **Asset:** the initials, exported from Figma's "Logo Initials" (340:6552) as `apps/portfolio/assets/daniel-yuschick--logo--mark.svg`. Like the site icons (home-shell D17), an exported asset can't read a token, so it's re-exported when the mark changes.
 - **Rendering:** an `aria-hidden` `<span>` whose `mask-image` is the asset and whose `background-color` is `var(--dy-color-surface-inverse)` (the Figma layer's variable) at `opacity: 0.03` (Token gaps 5). At 3% it's a tint of whatever fill it sits on, page or brand, and as decoration it has no contrast requirement. Its parent places it (Placement, below), and within that area it's centred on both axes (`inset-block-start` and `inset-inline-start` at `50%`, `translate: -50% -50%`) at Figma's size, 1067 × 1744px at every width: `block-size: 109rem` and `aspect-ratio: 1067 / 1744`, a raw decoration length (Token gaps 3). It bleeds past the band's edges, which clip it (Daniel, 2026-12-08, replacing the earlier inline-start, 120% placement). In forced colours it's `display: none`: decoration only (CSS-08).
 - **Placement:** the parent (a brand Section or the Hero) is the full-bleed grid and has `position: relative` and `overflow: clip` (the site-wide preference). Its decoration is one `aria-hidden` wrapper, the first child, with `position: absolute`, `inset: 0`, `grid-column: full` and `grid-row: auto`. For an absolute grid child, `auto` is the padding edge, so the wrapper covers the band's block padding too; `1 / -1` would start at the content edge, with no explicit rows. The Hero splits its decoration into two wrappers. The mark's is the root's absolute grid child, spanning `content`, and comes first. The brand panel's sits inside the frame (Hero, Layout), so the frame's container query can hide it, and with the root as its containing block it covers the whole band; being later in the DOM, it paints above the mark and covers its fourth slash, as in Figma. Because the mark's wrapper spans `content`, the mark's inline start is the content column's, with no bleed past it, and it stays vertically centred. BrandMark reads `--brand-mark-inset-inline-start` (default `50%`) and `--brand-mark-translate` (default `-50% -50%`), which the Hero's mark wrapper sets to `0` and `0 -50%` (Daniel, 2026-12-08). That overrides the `.full-bleed > *` content-column rule, because the patterns' `dy.react` layer comes after the compositions' `dy.base`, and an absolute grid child's containing block is the area it names. Being absolute, it adds no grid row. Content follows it in DOM order and is painted above it (`isolation: isolate` on the parent, the decoration at `z-index: -1`, so no layer number competes with the header's).
-- **Breathing (D8):** one cycle under `no-preference` only, as one shorthand (CSS-14): `animation: brand-mark-breathe calc(var(--dy-motion-duration-slow) * 8) var(--dy-motion-easing-ease-in-out) 1`, 4.4s. The keyframes go from `scale: 1` to `scale: 1.04` at 50% and back to `scale: 1`, so it ends at rest. Opacity stays at its 3%.
+- **Motion (D8):** none. The mark is static at every motion preference (Daniel, 2026-12-11).
 
 ### LogoWall
 
@@ -141,10 +142,17 @@ Good company's content: the companies, events and publications Daniel has worked
 One way to work together.
 
 - **Props:** `title: string`, `description: string`.
-- **Anatomy:** the list item's content: a flex row with gap `--dy-space-l` holding the accent bar and a `stack` (`--stack-space: var(--dy-space-s)`):
-  - **Accent bar:** an `aria-hidden` `<span>` with `border-inline-start: var(--dy-border-width-strong) solid var(--dy-color-border-attention)`, the gold Figma's bar fills with (`surface/attention/strong`, the same value; Daniel, 2026-12-08), a border so it stays visible in forced colours (as SectionHeader's rule). It stretches to the item's height (`align-self: stretch`).
-  - `Heading as="h3" size="xs" intent="strong"` and `Typography size="m"`.
-- **List (Services):** `ItemList minItemSize="narrow" space="2xl"`.
+- **Anatomy:** the list item's content: a `stack` (`--stack-space: var(--dy-space-s)`) of `Heading as="h3" size="2xs" intent="strong"`, Heading's small bold uppercase title (Heading D15), and `Typography size="m"`. Each item's accent bar was removed: the slants between items replace it (Daniel, 2026-12-11).
+- **List (Services):** `ServiceList`.
+
+### ServiceList
+
+Services, or Speaking's topics, divided by the slanted accent (Daniel, 2026-12-11; Figma's SlantDivider 556:23294).
+
+- **Props:** `services: readonly Service[]`, each rendered as a ServiceItem keyed by its title.
+- **Element:** a `div`, the `inline-size` container, holding a `<ul role="list">`, a flex list with one `<li>` per item. A list, so a screen reader announces how many there are.
+- **Layout:** a column by default, with `--dy-space-l` either side of each slant (Figma's 24px, the mobile frames and Speaking's topics). From a `63.125rem` container, where three items fit at `16rem` beside two gaps of 48px, a slant and 48px (3 × 16rem + 2 × 7.5625rem), it's a row: `--dy-space-2xl` either side of each slant (Figma's 48px), each item `flex: 1 1 0` and stretched to the row's height, so the titles align at the top. The gap is `calc(2 × space + the slant's thickness)`. Speaking's topics sit in a 25rem aside, so they're always a column.
+- **Slant:** `.item + .item::before`, absolutely positioned at the middle of the gap before every item but the first and centred on that point (`translate: -50% -50%`, as BrandMark): CSS decoration, never content, so it needs no `aria-hidden`. Its fill is `--dy-color-surface-attention-strong`, Figma's variable, and its shape is Figma's parallelogram as a `clip-path: polygon(55.7% 0, 100% 0, 44.3% 100%, 0 100%)`. In the row it's Figma's 25 × 42px (`1.5625rem` × `2.625rem`), centred on the row's height. In the column it's Figma's 20 × 34px (`1.25rem` × `2.125rem`) turned a quarter (`rotate: 90deg`) to lie flat, centred on the column. Raw `rem` decoration lengths (Token gaps 3). In forced colours it's `display: none`, decoration only, and the gap still divides the items (CSS-08), as BrandMark.
 - **Items (`home.ts`):** Design System Leadership; Design System Architecture & Engineering; Speaking, Workshops & Coaching, with Figma's descriptions.
 
 ### CaseStudyCard
@@ -174,7 +182,7 @@ The next talk, as a ticket. One pattern for Home and the Speaking page, as Figma
 
 The Speaking section's "Recently" panel, beside a stage photo. The Speaking page renders one RecentEvents per year (speaking D15).
 
-- **Layout (Speaking):** a `SpeakingContent` pattern (props `upcoming?`, `recent`, `recentAction`, `stagePhoto`, from `sections.speaking`) owns it, since `app/` holds no styles (home-shell D2): a `stack` (`--stack-space: var(--dy-space-2xl)`, Figma's 48px) holding the EventTicket, when there's an upcoming appearance, then a `switcher` of the stage photo and RecentEvents (`--switcher-threshold: 48rem`).
+- **Layout (Speaking):** a `SpeakingContent` pattern (props `upcoming?`, `recent`, `recentAction`, `stagePhoto`, from `sections.speaking`) owns it, since `app/` holds no styles (home-shell D2): its root is the `inline-size` container, holding a `stack` (`--stack-space: var(--dy-space-2xl)`, Figma's 48px) of the EventTicket, when there's an upcoming appearance, then a `switcher` of the stage photo and RecentEvents (`--switcher-threshold: 48rem`). Below a `48rem` container, where the photo and RecentEvents stack, the stack's space is `--dy-space-l`, the switcher's own gap, so the photo has 24px above and below it, as the mobile frame draws it (Daniel, 2026-12-11).
 - **Stage photo:** `next/image` from the Converge 2026 appearance's `image` in `events.ts` (D12), its file in `assets/events/`, with the annotated alt ("Daniel Yuschick speaking on stage at Zeroheight's Converge conference in October 2026. …"), lazy, in flow with `object-fit: cover` (no `fill`, so nothing is absolutely positioned; Daniel, 2026-12-08), inside a grid wrapper with `--dy-border-radius-rounded-container` and `overflow: clip`. Beside RecentEvents the wrapper stretches to the panel's height (the switcher's stretch) with `min-block-size: 16rem`, and the image's `block-size: 0` with `min-block-size: 100%` keeps its own height out of the row while filling the frame; stacked, the image takes its natural height at full width.
 - **RecentEvents props:** `appearances: { appearance: Appearance; talk: Talk }[]` (D12, from `getRecent({ now, count: 3 })`), `title: string` (`labels.recently`) and `action?: SectionAction` ("All talks and events" → `/speaking`).
 - **RecentEvents anatomy:** a surface (`--dy-color-surface-sunken`, as in Figma, the container radius, padding `--dy-space-xl`) that's a `stack` (`--stack-space: var(--dy-space-s)`, Figma 517:14381) holding a header row (a `cluster` with `--cluster-justify: space-between`): `Heading as="h3" size="m" intent="strong"` (the `title`, D4) and the action, when there is one, as SectionHeader's `link` Anchor; then a `<ul role="list">` with one `EventRow` per item, separated by `--dy-color-border-subtle` block borders between rows, never after the last.
@@ -236,9 +244,9 @@ One way to get in touch.
 
 Nothing here is invented. Where Figma has no token, the code uses the nearest token or leaves the effect out.
 
-1. **Animation length (D8).** There's no duration for a slow ambient cycle. The ring is 3 × 3 × `--dy-motion-duration-slow` (4.95s) and the breathing 8 × (4.4s), both under A11Y-10's 5s. If the token changes, the build re-checks the totals. A dedicated token would replace the `calc()`s.
+1. **Animation length (D8).** There's no duration for a slow ambient cycle. The ring is 3 × 3 × `--dy-motion-duration-slow` (4.95s), under A11Y-10's 5s. If the token changes, the build re-checks the totals. A dedicated token would replace the `calc()`s.
 2. **Display figure.** The ticket's day ("29") is Figma's `display/l` styled text, not a Heading: it's a figure (D4), and Heading renders only `h1` to `h6`. Typography's sizes stop at `xl`, so the day is a pattern-owned `<span>` inside the ticket's `<time>`, set with Heading's display/l tokens (`--dy-font-size-display-l`, `--dy-font-weight-bold`, `--dy-font-family-heading`, `--dy-font-line-height-none`, `--dy-font-letter-spacing-tight`) and `--dy-color-text-strong`. It's the one exception to home-shell D1's every-glyph-is-Typography rule (Daniel, 2026-12-08), removed once a `/spec typography` adds display sizes to Typography.
-3. **Accent rule and bar lengths.** Raw `rem` lengths, as in home-shell's token gap 3.
+3. **Accent rule and slant lengths.** Raw `rem` lengths, as in home-shell's token gap 3.
 4. **Logo block size.** A shared raw `rem` block size for the wall's logos, measured from Figma; content-driven, like home-shell D4's thresholds.
 5. **BrandMark opacity.** Figma draws the mark at 3% opacity, and there's no opacity token. The mark's colour is `--dy-color-surface-inverse`, as in Figma, with `opacity: 0.03` as the one raw value, until a token exists.
 
@@ -249,5 +257,5 @@ Nothing here is invented. Where Figma has no token, the code uses the nearest to
 - Keyboard: every link is reachable in visual order, and focus is never hidden under the sticky header.
 - axe reports no violations. The outline is one `h1`, seven `h2`s and `h3`s only beneath them (D4). Every list announces its count.
 - In forced colours the logos, the dot, the accent rules and bars, and the ticket's borders stay visible, and the BrandMark and brand panel drop out.
-- With `prefers-reduced-motion: reduce` nothing moves, and with `no-preference` both animations stop within 5s.
+- With `prefers-reduced-motion: reduce` nothing moves, and with `no-preference` the status dot's ring stops within 5s.
 - The gates pass (`pnpm turbo run lint check-types build test`, `pnpm format:check`), with Vitest coverage for `formatDate`, the Markdown helpers, the home renderer and the registry, and a `pattern-reviewer` pass finds no violations of this spec or the standards.

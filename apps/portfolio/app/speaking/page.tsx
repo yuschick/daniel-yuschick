@@ -23,8 +23,12 @@ export default function Speaking() {
 
   return (
     <PageMain>
-      <SpeakingIntro intro={intro} stats={stats} topics={topics} />
-      <Section {...invite} />
+      <SpeakingIntro
+        intro={intro}
+        invite={invite}
+        stats={stats}
+        topics={topics}
+      />
       {upcoming.appearances.length > 0 && (
         <Section id={upcoming.id} title={upcoming.title}>
           <UpcomingEvents appearances={upcoming.appearances} />
