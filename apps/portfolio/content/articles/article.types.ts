@@ -8,28 +8,15 @@ export type ArticleSlug =
   | '5-accessibility-quick-wins-you-can-implement-today'
   | 'a-deep-dive-into-css-individual-transform-properties'
   | 'accessible-web-apps-with-react-typescript-and-allyjs'
-  | 'art-direction-with-gatsby-image-and-the-aspect-ratio-bug'
-  | 'avoiding-common-theming-pitfalls-with-react-and-styled-components'
-  | 'building-custom-and-localized-error-messages-with-joi'
   | 'css-logical-properties-are-the-future-of-the-web-and-i18n'
-  | 'deep-dive-into-my-new-website'
-  | 'easy-peasy-stores-with-public-and-private-actions'
   | 'fluid-typography-with-css-clamp-is-my-new-favorite-thing'
-  | 'getting-dynamic-with-css-variables-and-media-queries'
-  | 'improve-web-app-accessibility-with-react-focus-on'
   | 'keys-to-an-accessibility-mindset'
   | 'linting-defensive-and-logical-css-with-stylelint-plugins'
-  | 'logical-css-with-styled-components-mixins'
   | 'manage-accessible-design-system-themes-with-css-color-contrast'
-  | 'netlify-deploy-treating-warnings-as-errors'
-  | 'organicss-mixins-for-writing-logical-css'
   | 'refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles'
-  | 'rhubarb-css-mixins-for-writing-logical-css'
   | 'simplify-your-color-palette-with-css-color-mix'
   | 'switching-it-up-with-htmls-latest-control'
-  | 'the-key-to-good-component-design-is-selfishness'
-  | 'translating-placeholder-alt-and-title-text-with-react-intl'
-  | 'what-ive-learned-validating-with-joi';
+  | 'the-key-to-good-component-design-is-selfishness';
 
 /** The publications an article first ran in. */
 export type PublicationName =
@@ -58,17 +45,7 @@ export type ArticleText = ArticleInline[];
 
 /** The languages a code block can be highlighted as. */
 export type CodeLanguage =
-  | 'bash'
-  | 'css'
-  | 'html'
-  | 'js'
-  | 'json'
-  | 'jsx'
-  | 'scss'
-  | 'text'
-  | 'ts'
-  | 'tsx'
-  | 'yaml';
+  'bash' | 'css' | 'html' | 'js' | 'json' | 'jsx' | 'ts' | 'tsx';
 
 /** An image in an article, with its alt text (A11Y-08) and an optional caption. */
 export interface ArticleImage {

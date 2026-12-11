@@ -37,12 +37,12 @@ describe('articles', () => {
       getArticles({
         slugs: [
           'keys-to-an-accessibility-mindset',
-          'organicss-mixins-for-writing-logical-css',
+          'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
         ],
       }).map(({ slug }) => slug),
     ).toEqual([
       'keys-to-an-accessibility-mindset',
-      'organicss-mixins-for-writing-logical-css',
+      'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
     ]);
   });
 
@@ -91,7 +91,7 @@ describe('getReadingMinutes', () => {
         ordered: false,
         items: [{ text: [{ kind: 'text', text: words(WORDS_PER_MINUTE) }] }],
       },
-      { code: words(WORDS_PER_MINUTE * 10), kind: 'code', language: 'text' },
+      { code: words(WORDS_PER_MINUTE * 10), kind: 'code', language: 'css' },
     ];
 
     expect(getReadingMinutes({ body })).toBe(2);
