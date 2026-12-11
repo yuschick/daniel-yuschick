@@ -31,5 +31,16 @@
     inset: 0;
     position: absolute;
     z-index: -1;
+
+    /*
+     * Decoration is never the scroll anchor. The wrapper comes first in the
+     * band and covers it, so Chromium anchored to it: opening a disclosure
+     * grew the band, moved the mark down and scrolled the page with it,
+     * pushing the summary off screen (work D6). Safari has no scroll
+     * anchoring, so it needs nothing (CSS-13).
+     */
+    @supports (overflow-anchor: none) {
+      overflow-anchor: none;
+    }
   }
 }
