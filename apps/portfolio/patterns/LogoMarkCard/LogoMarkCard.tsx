@@ -1,4 +1,5 @@
 import { Link, linkName } from '@portfolio-patterns/Link';
+import { cx } from '@portfolio-utils/cx';
 import Image from 'next/image';
 
 import { DownloadIcon } from '@dy/icons/react';
@@ -33,18 +34,20 @@ export const LogoMarkCard = function LogoMarkCard({
       </Card.Title>
       <Card.Content>{null}</Card.Content>
       <Card.Actions>
-        <Anchor
-          aria-label={linkName({ context: title, label })}
-          as={Link}
-          download={fileName}
-          href={image.src}
-          iconLeading={DownloadIcon}
-          intent="brand"
-          size="m"
-          variant="filled"
-        >
-          {label}
-        </Anchor>
+        <div className={cx('stack', styles.actions)}>
+          <Anchor
+            aria-label={linkName({ context: title, label })}
+            as={Link}
+            download={fileName}
+            href={image.src}
+            iconLeading={DownloadIcon}
+            intent="brand"
+            size="m"
+            variant="filled"
+          >
+            {label}
+          </Anchor>
+        </div>
       </Card.Actions>
     </Card>
   );
