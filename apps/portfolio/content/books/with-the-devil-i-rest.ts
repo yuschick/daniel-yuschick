@@ -7,7 +7,7 @@ import type { BookContent } from './book.types';
  */
 export const withTheDevilIRest = {
   facts: {
-    genre: 'Horror',
+    genres: ['Horror'],
   },
   hook: 'You cannot speak to Gods with languages of Man.',
   links: {},

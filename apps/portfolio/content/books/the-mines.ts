@@ -13,7 +13,7 @@ export const theMines = {
   },
   facts: {
     formats: ['Paperback', 'Kindle'],
-    genre: 'Horror',
+    genres: ['Horror'],
     isbn: '978-9529418848',
     pages: 300,
     published: '2019-05-21',

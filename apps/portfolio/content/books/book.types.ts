@@ -21,7 +21,8 @@ export interface BookCover {
 export interface BookFacts {
   /** Such as "Paperback, Kindle". */
   formats?: string[];
-  genre: string;
+  /** One or more, such as "Horror" or "Thriller", most defining first. */
+  genres: string[];
   isbn?: string;
   pages?: number;
   /** An ISO 8601 date: the first edition's publication day. */
@@ -38,7 +39,7 @@ export interface BookLinks {
 
 /**
  * One book: the single source for Writing's books, Home and its own page.
- * Only `slug`, `title`, `status` and `facts.genre` are needed, so a book can
+ * Only `slug`, `title`, `status` and `facts.genres` are needed, so a book can
  * be listed before it has a cover, a synopsis or links.
  */
 export interface BookContent {
