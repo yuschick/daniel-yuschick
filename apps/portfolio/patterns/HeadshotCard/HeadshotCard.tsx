@@ -45,18 +45,17 @@ export const HeadshotCard = function HeadshotCard({
       </Card.Content>
       <Card.Actions>
         <div className={cx('stack', styles.actions)}>
-          <Typography as="span" size="m">
-            <Anchor
-              as={Link}
-              download={fileName}
-              href={image.src}
-              iconLeading={DownloadIcon}
-              intent="strong"
-              variant="inline"
-            >
-              {label}
-            </Anchor>
-          </Typography>
+          <Anchor
+            as={Link}
+            download={fileName}
+            href={image.src}
+            iconLeading={DownloadIcon}
+            intent="brand"
+            size="m"
+            variant="filled"
+          >
+            {label}
+          </Anchor>
           <CopyButton
             context={title}
             copiedContext={`${title} ${HEADSHOT_LABELS.altText}`}
