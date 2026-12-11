@@ -40,8 +40,16 @@ describe('case studies', () => {
       expect(page.challenge.length).toBeGreaterThan(0);
       expect(page.approach.length).toBeGreaterThan(0);
       expect(page.roleDetail.responsibilities.length).toBeGreaterThan(0);
-      expect(page.results.stats.length).toBeGreaterThan(0);
       expect(page.atAGlance.technologies.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives every Outcomes band a description and stats', () => {
+    for (const { results } of caseStudies.map(({ page }) => page)) {
+      if (results !== undefined) {
+        expect(results.description).not.toBe('');
+        expect(results.stats.length).toBeGreaterThan(0);
+      }
     }
   });
 });

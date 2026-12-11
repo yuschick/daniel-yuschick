@@ -132,7 +132,7 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 - **Case studies** (`id: 'case-studies'`): "Case studies", "How I’ve rebuilt legacy design systems, and the trust around them."
   1. **Posti**, "Design System Lead" → `/work/case-studies/posti`.
      - Summary: "Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time."
-     - Outcomes: "2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+"
+     - Outcomes: "2 major versions and 48 sprint releases, all on time · 46 accessibility fixes in one release · info session attendance tripled" (Daniel, 2026-12-11: from the first major release's notes, and average attendance from about 20 to 60)
      - Key points (C1):
        1. "Aligned the directors of technology and design on a three-year roadmap, broken down into major and biweekly “sprint” releases." (Daniel, 2026-12-11: major releases were about every six months, not annual)
        2. "Introduced shared terminology and a three-tier token architecture that served Posti’s multiple brands." (Daniel, 2026-12-11: mention the multi-brand token scope)
@@ -141,13 +141,13 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
        5. "Set up monthly info sessions, biweekly office hours, a centralized support channel with automated release updates, and versioned documentation with deprecation policies." (Daniel, 2026-12-11)
   2. **OP Pohjola**, "Lead Design System Engineer" → `/work/case-studies/op-pohjola`.
      - Summary: "Turned a web-only system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative."
-     - Outcomes: "One system, with shared conventions and docs across 3 platforms · 4 pilot projects through canary releases"
+     - Outcomes: "One system across 3 platforms, up from 1, with shared conventions and docs · 4 pilot projects through canary releases" (Daniel, 2026-12-11)
      - Key points, as in the mobile frame:
        1. "Reshaped the system team around designers and web, Android and iOS developers."
        2. "Set up a core system team, with extension libraries for the banking and insurance domains."
        3. "Defined one taxonomy for tokens, components and properties, and a three-tier token architecture for light, dark and high-contrast modes."
        4. "Replaced manual icon and token handoffs with AI-assisted pipelines from Figma to each platform’s codebase."
-       5. "Built AI workflows on the system’s own coding rules, with Zeroheight and Figma MCP, so AI-assisted code followed its conventions and EAA requirements."
+       5. "Built AI workflows on the system’s own coding rules, with the Zeroheight and Figma MCP servers, so AI-assisted code followed its conventions and EAA requirements."
   3. **Daniel Yuschick**, "Design Systems Architect" → `/work/case-studies/portfolio` (D12).
      - Summary: "A design system serving a single product: this site. AI agents do the building, and every change has to prove itself against the system’s own rules."
      - Outcomes: "Figma to approved spec to reviewed build, for every component and page: measuring impact over time"
