@@ -29,6 +29,7 @@ These are app patterns in `apps/portfolio`, not `@dy/react` components (home-she
 | BrandMark                                  | 517:15489                   |
 | LogoWall                                   | 517:15351                   |
 | ServiceItem                                | 516:10563                   |
+| ServiceList's slant (SlantDivider)         | 556:23294                   |
 | CaseStudyCard                              | 516:10875                   |
 | EventTicket (`width`)                      | 517:13375                   |
 | RecentEvents and EventRow                  | 517:14381 and 517:13696     |
@@ -83,8 +84,8 @@ Each pattern follows home-shell D1 to D3: a folder in `apps/portfolio/patterns/`
 
 The list every row of like items uses (D3).
 
-- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `space?: 'l' | '2xl'`, default `l`, the gap token. `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
-- **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` from `space` (`--dy-space-l` or `--dy-space-2xl`). The reset removes markers from `role="list"`, as in the footer.
+- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
+- **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` to `--dy-space-l`. Services, which used `2xl`, moved to ServiceList (Daniel, 2026-12-11), so the gap is no longer a prop. The reset removes markers from `role="list"`, as in the footer.
 - **Items:** its module styles `.list > li` as `display: grid`, so a Card fills the row's height (D3).
 
 ### Hero
@@ -141,10 +142,17 @@ Good company's content: the companies, events and publications Daniel has worked
 One way to work together.
 
 - **Props:** `title: string`, `description: string`.
-- **Anatomy:** the list item's content: a flex row with gap `--dy-space-l` holding the accent bar and a `stack` (`--stack-space: var(--dy-space-s)`):
-  - **Accent bar:** an `aria-hidden` `<span>` with `border-inline-start: var(--dy-border-width-strong) solid var(--dy-color-border-attention)`, the gold Figma's bar fills with (`surface/attention/strong`, the same value; Daniel, 2026-12-08), a border so it stays visible in forced colours (as SectionHeader's rule). It stretches to the item's height (`align-self: stretch`).
-  - `Heading as="h3" size="xs" intent="strong"` and `Typography size="m"`.
-- **List (Services):** `ItemList minItemSize="narrow" space="2xl"`.
+- **Anatomy:** the list item's content: a `stack` (`--stack-space: var(--dy-space-s)`) of `Heading as="h3" size="2xs" intent="strong"`, Heading's small bold uppercase title (Heading D15), and `Typography size="m"`. Each item's accent bar was removed: the slants between items replace it (Daniel, 2026-12-11).
+- **List (Services):** `ServiceList`.
+
+### ServiceList
+
+Services, or Speaking's topics, divided by the slanted accent (Daniel, 2026-12-11; Figma's SlantDivider 556:23294).
+
+- **Props:** `services: readonly Service[]`, each rendered as a ServiceItem keyed by its title.
+- **Element:** a `div`, the `inline-size` container, holding a `<ul role="list">`, a flex list with one `<li>` per item. A list, so a screen reader announces how many there are.
+- **Layout:** a column by default, with `--dy-space-l` either side of each slant (Figma's 24px, the mobile frames and Speaking's topics). From a `63.125rem` container, where three items fit at `16rem` beside two gaps of 48px, a slant and 48px (3 × 16rem + 2 × 7.5625rem), it's a row: `--dy-space-2xl` either side of each slant (Figma's 48px), each item `flex: 1 1 0` and stretched to the row's height, so the titles align at the top. The gap is `calc(2 × space + the slant's thickness)`. Speaking's topics sit in a 25rem aside, so they're always a column.
+- **Slant:** `.item + .item::before`, absolutely positioned at the middle of the gap before every item but the first and centred on that point (`translate: -50% -50%`, as BrandMark): CSS decoration, never content, so it needs no `aria-hidden`. Its fill is `--dy-color-surface-attention-strong`, Figma's variable, and its shape is Figma's parallelogram as a `clip-path: polygon(55.7% 0, 100% 0, 44.3% 100%, 0 100%)`. In the row it's Figma's 25 × 42px (`1.5625rem` × `2.625rem`), centred on the row's height. In the column it's Figma's 20 × 34px (`1.25rem` × `2.125rem`) turned a quarter (`rotate: 90deg`) to lie flat, centred on the column. Raw `rem` decoration lengths (Token gaps 3). In forced colours it's `display: none`, decoration only, and the gap still divides the items (CSS-08), as BrandMark.
 - **Items (`home.ts`):** Design System Leadership; Design System Architecture & Engineering; Speaking, Workshops & Coaching, with Figma's descriptions.
 
 ### CaseStudyCard
@@ -238,7 +246,7 @@ Nothing here is invented. Where Figma has no token, the code uses the nearest to
 
 1. **Animation length (D8).** There's no duration for a slow ambient cycle. The ring is 3 × 3 × `--dy-motion-duration-slow` (4.95s), under A11Y-10's 5s. If the token changes, the build re-checks the totals. A dedicated token would replace the `calc()`s.
 2. **Display figure.** The ticket's day ("29") is Figma's `display/l` styled text, not a Heading: it's a figure (D4), and Heading renders only `h1` to `h6`. Typography's sizes stop at `xl`, so the day is a pattern-owned `<span>` inside the ticket's `<time>`, set with Heading's display/l tokens (`--dy-font-size-display-l`, `--dy-font-weight-bold`, `--dy-font-family-heading`, `--dy-font-line-height-none`, `--dy-font-letter-spacing-tight`) and `--dy-color-text-strong`. It's the one exception to home-shell D1's every-glyph-is-Typography rule (Daniel, 2026-12-08), removed once a `/spec typography` adds display sizes to Typography.
-3. **Accent rule and bar lengths.** Raw `rem` lengths, as in home-shell's token gap 3.
+3. **Accent rule and slant lengths.** Raw `rem` lengths, as in home-shell's token gap 3.
 4. **Logo block size.** A shared raw `rem` block size for the wall's logos, measured from Figma; content-driven, like home-shell D4's thresholds.
 5. **BrandMark opacity.** Figma draws the mark at 3% opacity, and there's no opacity token. The mark's colour is `--dy-color-surface-inverse`, as in Figma, with `opacity: 0.03` as the one raw value, until a token exists.
 

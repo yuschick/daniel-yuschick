@@ -67,14 +67,4 @@
       --speaking-intro-display-invite: grid;
     }
   }
-
-  /* Figma's 48px between topics in the row, 32px stacked (speaking D16) */
-  .topic-list {
-    --speaking-intro-space-topics: var(--dy-space-2xl);
-    --stack-space: var(--speaking-intro-space-topics);
-
-    @container (width < 65.5rem) {
-      --speaking-intro-space-topics: var(--dy-space-xl);
-    }
-  }
 }

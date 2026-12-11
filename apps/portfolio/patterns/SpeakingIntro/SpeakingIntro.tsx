@@ -2,7 +2,7 @@ import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
-import { ServiceItem } from '@portfolio-patterns/ServiceItem';
+import { ServiceList } from '@portfolio-patterns/ServiceList';
 import { SpeakingStats } from '@portfolio-patterns/SpeakingStats';
 import { cx } from '@portfolio-utils/cx';
 
@@ -60,13 +60,7 @@ export const SpeakingIntro = function SpeakingIntro({
             size="m"
             title={topics.title}
           >
-            <ul className={cx('stack', styles['topic-list'])} role="list">
-              {topics.topics.map((topic) => (
-                <li key={topic.title}>
-                  <ServiceItem {...topic} />
-                </li>
-              ))}
-            </ul>
+            <ServiceList services={topics.topics} />
           </PageAside>
         </div>
       </div>

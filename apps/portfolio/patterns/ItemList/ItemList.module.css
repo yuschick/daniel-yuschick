@@ -17,13 +17,7 @@
       --grid-min: 24rem;
     }
 
-    &.space-l {
-      --grid-space: var(--dy-space-l);
-    }
-
-    &.space-2xl {
-      --grid-space: var(--dy-space-2xl);
-    }
+    --grid-space: var(--dy-space-l);
 
     /* A grid item, so its Card fills the row's height (D3) */
     & > li {
