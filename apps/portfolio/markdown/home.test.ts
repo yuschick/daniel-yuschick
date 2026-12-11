@@ -26,7 +26,7 @@ const sectionList = Object.values(sections);
 /** Every titled item, which is a `###` (D4). */
 const itemHeadings = [
   ...services.services.map((service) => service.title),
-  ...selectedWork.caseStudies.map((caseStudy) => caseStudy.organisation),
+  ...selectedWork.caseStudies.map((caseStudy) => caseStudy.organization),
   ...(speaking.upcoming ? [speaking.upcoming.talk.title] : []),
   'Recently',
   ...openSource.plugins.map((plugin) => plugin.name),

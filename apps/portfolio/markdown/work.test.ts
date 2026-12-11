@@ -22,7 +22,7 @@ describe('renderWork', () => {
       `# ${escapeMarkdown(intro.title)}`,
       `## ${escapeMarkdown(caseStudies.title)}`,
       ...caseStudies.caseStudies.map(
-        ({ organisation }) => `### ${escapeMarkdown(organisation)}`,
+        ({ organization }) => `### ${escapeMarkdown(organization)}`,
       ),
       `## ${escapeMarkdown(openSource.title)}`,
       ...openSource.plugins.map(({ name }) => `### ${escapeMarkdown(name)}`),

@@ -55,7 +55,7 @@ export function renderHome(): string {
 
     ...sectionBlocks({
       content: selectedWork.caseStudies.flatMap((caseStudy) => [
-        heading({ level: 3, text: caseStudy.organisation }),
+        heading({ level: 3, text: caseStudy.organization }),
         paragraph({ text: caseStudy.role }),
         paragraph({ text: caseStudy.summary }),
         paragraph({ text: caseStudy.outcomes }),

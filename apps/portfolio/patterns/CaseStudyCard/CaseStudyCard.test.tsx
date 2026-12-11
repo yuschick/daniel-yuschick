@@ -18,7 +18,7 @@ function renderWorkCards() {
         <li key={caseStudy.href}>
           <CaseStudyCard caseStudy={caseStudy}>
             <Disclosure
-              context={caseStudy.organisation}
+              context={caseStudy.organization}
               summary={labels.keyPoints}
             >
               <BulletList items={keyPoints} />
@@ -65,7 +65,7 @@ describe('CaseStudyCard', () => {
     expect(more.closest('[data-has-more-content="true"]')).not.toBeNull();
   });
 
-  it('names each "Key points" summary on Work by its organisation (D6, D7)', () => {
+  it('names each "Key points" summary on Work by its organization (D6, D7)', () => {
     renderWorkCards();
 
     // No jest-dom matchers in the app's setup, so the attribute is read directly
@@ -74,7 +74,7 @@ describe('CaseStudyCard', () => {
       .map((label) => label.closest('summary')?.getAttribute('aria-label'));
 
     expect(names).toEqual(
-      workCaseStudies.map(({ organisation }) => `Key points: ${organisation}`),
+      workCaseStudies.map(({ organization }) => `Key points: ${organization}`),
     );
   });
 
