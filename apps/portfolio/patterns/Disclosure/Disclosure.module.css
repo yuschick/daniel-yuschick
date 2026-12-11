@@ -5,8 +5,6 @@
    */
 
   .disclosure {
-    --stack-space: var(--dy-space-m);
-
     border-block-start: var(--dy-border-width-default) solid
       var(--dy-color-border-subtle);
     padding-block-start: var(--dy-space-m);
@@ -35,6 +33,17 @@
     &:focus-visible {
       outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
     }
+  }
+
+  /*
+   * The 16px between the summary and the panel belongs to the panel, so a
+   * closed disclosure, which hides it, adds no space. A gap on the
+   * `<details>` would stay while closed, since Chromium keeps its closed
+   * content box as a flex item (work D6, round 1 review).
+   */
+
+  .panel {
+    padding-block-start: var(--dy-space-m);
   }
 
   /* Chevron-right while closed, turned down while open (D6, CSS-07) */

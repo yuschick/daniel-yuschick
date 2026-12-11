@@ -1,5 +1,4 @@
 import { linkName } from '@portfolio-patterns/Link';
-import { cx } from '@portfolio-utils/cx';
 
 import { ChevronRightIcon } from '@dy/icons/react';
 import { Icon, Typography } from '@dy/react';
@@ -21,7 +20,7 @@ export const Disclosure = function Disclosure({
   summary,
 }: DisclosureProps) {
   return (
-    <details className={cx('stack', styles.disclosure)}>
+    <details className={styles.disclosure}>
       <summary
         aria-label={
           context === undefined
@@ -38,7 +37,7 @@ export const Disclosure = function Disclosure({
           {summary}
         </Typography>
       </summary>
-      <div>{children}</div>
+      <div className={styles.panel}>{children}</div>
     </details>
   );
 };

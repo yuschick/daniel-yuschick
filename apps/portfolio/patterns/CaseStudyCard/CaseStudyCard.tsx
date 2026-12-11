@@ -33,7 +33,8 @@ export const CaseStudyCard = function CaseStudyCard({
         {/* With key points, it fills the content row, so each card's disclosure lines up across a row (work D7) */}
         <div
           className={cx('stack', styles.content)}
-          data-has-key-points={keyPoints !== undefined}
+          // Only with key points, so Home's markup is unchanged (D7)
+          data-has-key-points={keyPoints === undefined ? undefined : 'true'}
         >
           <Typography size="m">{summary}</Typography>
           <Typography intent="highlight" size="s">

@@ -5,52 +5,84 @@ import { describe, expect, it } from 'vitest';
 
 import { CaseStudyCard } from './CaseStudyCard';
 
-const [homeCaseStudy] = sections['selected-work'].caseStudies;
-const [workCaseStudy] = work.caseStudies.caseStudies;
+const homeCaseStudies = sections['selected-work'].caseStudies;
+const workCaseStudies = work.caseStudies.caseStudies;
+
+/** Every Work card, as the page renders them. */
+function renderWorkCards() {
+  return render(
+    <ul>
+      {workCaseStudies.map((caseStudy) => (
+        <li key={caseStudy.href}>
+          <CaseStudyCard caseStudy={caseStudy} />
+        </li>
+      ))}
+    </ul>,
+  );
+}
 
 describe('CaseStudyCard', () => {
-  it('has no disclosure without key points, as on Home (D7)', () => {
-    if (!homeCaseStudy) {
-      throw new Error('Home has no case study.');
+  it("renders Home's cards as before: no disclosure, no key points marker (D7)", () => {
+    for (const caseStudy of homeCaseStudies) {
+      const { container, unmount } = render(
+        <CaseStudyCard caseStudy={caseStudy} />,
+      );
+
+      expect(container.querySelector('details')).toBeNull();
+      expect(container.querySelector('[data-has-key-points]')).toBeNull();
+      unmount();
     }
-
-    const { container } = render(<CaseStudyCard caseStudy={homeCaseStudy} />);
-
-    expect(container.querySelector('details')).toBeNull();
   });
 
-  it('lists the key points in a "Key points" disclosure named by its organisation (D7)', () => {
-    if (!workCaseStudy) {
-      throw new Error('Work has no case study.');
-    }
+  it('names each "Key points" summary by its organisation (D6, D7)', () => {
+    renderWorkCards();
 
-    const { container } = render(<CaseStudyCard caseStudy={workCaseStudy} />);
-    const summary = container.querySelector('summary');
+    // No jest-dom matchers in the app's setup, so the attribute is read directly
+    const names = screen
+      .getAllByText('Key points')
+      .map((label) => label.closest('summary')?.getAttribute('aria-label'));
 
-    expect(summary?.getAttribute('aria-label')).toBe(
-      `Key points: ${workCaseStudy.organisation}`,
+    expect(names).toEqual(
+      workCaseStudies.map(({ organisation }) => `Key points: ${organisation}`),
     );
-    expect(container.querySelectorAll('details ul > li')).toHaveLength(
-      workCaseStudy.keyPoints.length,
-    );
+  });
 
-    for (const point of workCaseStudy.keyPoints) {
-      expect(screen.getByText(point).closest('details')).not.toBeNull();
+  it("lists each card's key points inside its disclosure (D7)", () => {
+    const { container } = renderWorkCards();
+    const disclosures = [...container.querySelectorAll('details')];
+
+    expect(disclosures).toHaveLength(workCaseStudies.length);
+
+    for (const [index, caseStudy] of workCaseStudies.entries()) {
+      expect(disclosures[index]?.querySelectorAll('ul > li')).toHaveLength(
+        caseStudy.keyPoints.length,
+      );
+
+      for (const point of caseStudy.keyPoints) {
+        expect(screen.getByText(point).closest('details')).toBe(
+          disclosures[index],
+        );
+      }
     }
   });
 
   it('puts the disclosure after the outcomes, in the content (D7)', () => {
-    if (!workCaseStudy) {
+    const [caseStudy] = workCaseStudies;
+
+    if (!caseStudy) {
       throw new Error('Work has no case study.');
     }
 
-    const { container } = render(<CaseStudyCard caseStudy={workCaseStudy} />);
-    const outcomes = screen.getByText(workCaseStudy.outcomes);
+    const { container } = render(<CaseStudyCard caseStudy={caseStudy} />);
+    const outcomes = screen.getByText(caseStudy.outcomes);
     const details = container.querySelector('details');
 
-    expect(details).not.toBeNull();
+    if (!details) {
+      throw new Error('The card renders no disclosure.');
+    }
+
     expect(
-      outcomes.compareDocumentPosition(details as Node) &
+      outcomes.compareDocumentPosition(details) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
