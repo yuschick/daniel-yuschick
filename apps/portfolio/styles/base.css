@@ -39,5 +39,15 @@
     /* Rows hug their content, even when a short page leaves space over */
     align-content: start;
     flex: 1;
+
+    /*
+     * Except PageMain's band, the one row of every page but Home: it fills
+     * main, so the mark pinned to its end sits at the end of the main
+     * content area, however short the page (accessibility).
+     */
+
+    &:has(> [data-page-main]) {
+      align-content: stretch;
+    }
   }
 }

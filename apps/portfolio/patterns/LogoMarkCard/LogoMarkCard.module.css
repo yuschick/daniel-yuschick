@@ -17,4 +17,20 @@
       --logo-mark-card-color-tile: var(--dy-color-surface-page);
     }
   }
+
+  /*
+   * The download at its own width beside the aside, and full width once
+   * MediaKitIntro's frame stacks below 61rem, as HeadshotCard's and
+   * BioCard's actions are (media-kit D2)
+   */
+
+  .actions {
+    --logo-mark-card-align-items-actions: start;
+
+    align-items: var(--logo-mark-card-align-items-actions);
+
+    @container (width < 61rem) {
+      --logo-mark-card-align-items-actions: stretch;
+    }
+  }
 }
