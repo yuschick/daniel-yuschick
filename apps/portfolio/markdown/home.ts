@@ -1,4 +1,5 @@
 import { hero, labels, sections } from '@portfolio-content/home';
+import { outcomesLine } from '@portfolio-patterns/CaseStudyCard/outcomesLine';
 import { formatDate } from '@portfolio-utils/formatDate';
 
 import { eventRow, ticketBlocks } from './events';
@@ -55,10 +56,10 @@ export function renderHome(): string {
 
     ...sectionBlocks({
       content: selectedWork.caseStudies.flatMap((caseStudy) => [
-        heading({ level: 3, text: caseStudy.organisation }),
+        heading({ level: 3, text: caseStudy.organization }),
         paragraph({ text: caseStudy.role }),
         paragraph({ text: caseStudy.summary }),
-        paragraph({ text: caseStudy.outcomes }),
+        paragraph({ text: outcomesLine({ outcomes: caseStudy.outcomes }) }),
         linkList({
           links: [{ href: caseStudy.href, label: labels.readCaseStudy }],
         }),

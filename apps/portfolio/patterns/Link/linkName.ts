@@ -1,5 +1,5 @@
 export interface LinkNameOptions {
-  /** What the link points at: the item its list item names, such as a case study's organisation. */
+  /** What the link points at: the item its list item names, such as a case study's organization. */
   context: string;
   /** The link's visible text, such as "Slides". */
   label: string;

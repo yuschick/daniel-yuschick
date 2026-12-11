@@ -7,16 +7,17 @@ import { Anchor, Card, Heading, Typography } from '@dy/react';
 
 import styles from './CaseStudyCard.module.css';
 import type { CaseStudyCardProps } from './CaseStudyCard.types';
+import { outcomesLine } from './outcomesLine';
 
 /**
- * A system Daniel led: the organisation and his role, a summary, the outcomes
+ * A system Daniel led: the organization and his role, a summary, the outcomes
  * and a link to the case study (home-sections, CaseStudyCard). The link's
- * text repeats on the page, so its accessible name adds the organisation (D5).
+ * text repeats on the page, so its accessible name adds the organization (D5).
  * Any `children` follow the outcomes, pinned to the content's end, as Work's
  * key points are (work D7).
  */
 export const CaseStudyCard = function CaseStudyCard({
-  caseStudy: { href, organisation, outcomes, role, summary },
+  caseStudy: { href, organization, outcomes, role, summary },
   children,
 }: CaseStudyCardProps) {
   const hasMoreContent = children !== undefined;
@@ -26,7 +27,7 @@ export const CaseStudyCard = function CaseStudyCard({
       <Card.Title>
         <div className={cx('stack', styles.title)}>
           <Heading as="h3" intent="strong" size="s">
-            {organisation}
+            {organization}
           </Heading>
           <Typography intent="brand" size="s" weight="strong">
             {role}
@@ -41,7 +42,7 @@ export const CaseStudyCard = function CaseStudyCard({
         >
           <Typography size="m">{summary}</Typography>
           <Typography intent="highlight" size="s">
-            {outcomes}
+            {outcomesLine({ outcomes })}
           </Typography>
           {hasMoreContent && <div className={styles.more}>{children}</div>}
         </div>
@@ -50,7 +51,7 @@ export const CaseStudyCard = function CaseStudyCard({
         <Anchor
           as={Link}
           aria-label={linkName({
-            context: organisation,
+            context: organization,
             label: labels.readCaseStudy,
           })}
           href={href}

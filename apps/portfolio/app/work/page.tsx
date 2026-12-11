@@ -39,7 +39,7 @@ export default function Work() {
               {/* The key points are the card's content, not its data (work D7) */}
               <CaseStudyCard caseStudy={caseStudy}>
                 <Disclosure
-                  context={caseStudy.organisation}
+                  context={caseStudy.organization}
                   summary={labels.keyPoints}
                 >
                   <BulletList items={keyPoints} />

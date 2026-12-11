@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 export interface CaseStudy {
   /** The case study's page. */
   href: string;
-  /** The organisation, which is the card's heading. */
-  organisation: string;
-  /** The measurable results, as one line. */
-  outcomes: string;
+  /** The organization, which is the card's heading. */
+  organization: string;
+  /** The measurable results, each one phrase; the card joins them into one line. */
+  outcomes: string[];
   /** Daniel's role there. */
   role: string;
   summary: string;

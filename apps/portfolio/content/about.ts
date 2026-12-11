@@ -3,6 +3,11 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
 import { DownloadIcon, NewspaperIcon } from '@dy/icons/react';
 
+import { getCaseStudy } from './case-studies';
+
+const opPohjola = getCaseStudy({ slug: 'op-pohjola' });
+const posti = getCaseStudy({ slug: 'posti' });
+
 /** Everything About shows, which the page and its Markdown twin both read (about D1). */
 export interface AboutContent {
   bio: ProseParagraph[];
@@ -38,13 +43,10 @@ export const about = {
         kind: 'text',
         text: "Most recently I've led design system work at ",
       },
-      {
-        href: '/work/case-studies/op-pohjola',
-        kind: 'link',
-        label: 'OP Pohjola',
-      },
+      // The case study's own href and name, so the link can't drift (work D2, amended)
+      { href: opPohjola.href, kind: 'link', label: opPohjola.organization },
       { kind: 'text', text: ' and ' },
-      { href: '/work/case-studies/posti', kind: 'link', label: 'Posti' },
+      { href: posti.href, kind: 'link', label: posti.organization },
       {
         kind: 'text',
         text: ', rebuilding trust in legacy systems and getting them ready for the European Accessibility Act. Lately that also means AI-driven workflows: tokens and icons synced from Figma, specs before code, and agents held to the same standards as the rest of the team. This site is built exactly that way, and the whole thing is ',

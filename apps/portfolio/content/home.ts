@@ -25,6 +25,7 @@ import type { Service } from '@portfolio-patterns/ServiceItem/ServiceItem.types'
 
 import { LaptopIcon, MicIcon, PencilIcon } from '@dy/icons/react';
 
+import { getCaseStudies } from './case-studies';
 import {
   type Appearance,
   type AppearanceWithTalk,
@@ -171,26 +172,8 @@ export const sections = {
   },
   'selected-work': {
     action: { href: '/work', kind: 'link', label: 'All work' },
-    caseStudies: [
-      {
-        href: '/work/case-studies/posti',
-        organisation: 'Posti',
-        outcomes:
-          '2 major versions and 48 sprint releases on time · info sessions grew from ~25 to 60+',
-        role: 'Design System Lead',
-        summary:
-          'Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time.',
-      },
-      {
-        href: '/work/case-studies/op-pohjola',
-        organisation: 'OP Pohjola',
-        outcomes:
-          'Web, Android and iOS · light, dark and high-contrast modes · 4 pilot projects',
-        role: 'Lead Design System Engineer',
-        summary:
-          'Turned a web-only system into one multi-platform system, with a three-tier token architecture and AI-assisted pipelines from Figma to code.',
-      },
-    ],
+    // Each from its own file, so Home and Work can't drift (work D2, amended)
+    caseStudies: getCaseStudies({ slugs: ['posti', 'op-pohjola'] }),
     description:
       "Rebuilding trust in the design systems of some of Finland's largest institutions.",
     id: 'selected-work',

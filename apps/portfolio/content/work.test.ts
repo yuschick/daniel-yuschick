@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { about } from './about';
+import { caseStudies } from './case-studies';
 import { sections } from './home';
 import { INTRO_CALL_HREF } from './site';
 import { work } from './work';
@@ -38,9 +39,11 @@ describe('work', () => {
     }
   });
 
-  it('gives every case study its key points (D7)', () => {
-    for (const { keyPoints } of work.caseStudies.caseStudies) {
-      expect(keyPoints.length).toBeGreaterThan(0);
+  it('reads every case study from its own file (D2, amended)', () => {
+    expect(work.caseStudies.caseStudies).toEqual(caseStudies);
+
+    for (const caseStudy of sections['selected-work'].caseStudies) {
+      expect(caseStudies).toContainEqual(caseStudy);
     }
   });
 
