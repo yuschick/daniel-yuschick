@@ -38,8 +38,8 @@ export function renderMediaKit(): string {
     ...headshots.items.flatMap((item) => [
       heading({ level: 3, text: item.title }),
       paragraph({ text: item.subtitle }),
-      `${paragraph({ text: `${HEADSHOT_LABELS.suggestedAlt}:` })} ${paragraph({ text: item.alt })}`,
       link({ href: item.image.src, label: item.label }),
+      `${paragraph({ text: `${HEADSHOT_LABELS.suggestedAlt}:` })} ${paragraph({ text: item.alt })}`,
     ]),
     ...sectionStart(bios),
     ...bios.items.flatMap((item) => [

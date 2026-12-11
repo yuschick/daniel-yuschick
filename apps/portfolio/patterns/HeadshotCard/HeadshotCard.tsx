@@ -35,16 +35,8 @@ export const HeadshotCard = function HeadshotCard({
         </div>
       </Card.Title>
       <Card.Content>
-        <div className={cx('stack', styles.tight)}>
-          {/* The label's words carry its meaning, not only its colour (D18) */}
-          <Typography intent="highlight" size="s" weight="strong">
-            {HEADSHOT_LABELS.suggestedAlt}
-          </Typography>
-          <Typography size="m">{alt}</Typography>
-        </div>
-      </Card.Content>
-      <Card.Actions>
-        <div className={cx('stack', styles.actions)}>
+        {/* The download leads, so the alt text sits beside its Copy button (Daniel, 2026-12-11) */}
+        <div className={cx('stack', styles.content)}>
           <Anchor
             as={Link}
             download={fileName}
@@ -56,6 +48,17 @@ export const HeadshotCard = function HeadshotCard({
           >
             {label}
           </Anchor>
+          <div className={cx('stack', styles.tight)}>
+            {/* The label's words carry its meaning, not only its colour (D18) */}
+            <Typography intent="highlight" size="s" weight="strong">
+              {HEADSHOT_LABELS.suggestedAlt}
+            </Typography>
+            <Typography size="m">{alt}</Typography>
+          </div>
+        </div>
+      </Card.Content>
+      <Card.Actions>
+        <div className={cx('stack', styles.actions)}>
           <CopyButton
             context={title}
             copiedContext={`${title} ${HEADSHOT_LABELS.altText}`}
