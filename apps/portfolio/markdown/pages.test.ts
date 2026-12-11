@@ -6,6 +6,7 @@ import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
 import { renderSpeaking } from './speaking';
+import { renderWork } from './work';
 
 describe('markdownPages', () => {
   it('registers Home as index → /', () => {
@@ -48,6 +49,14 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers Work as work → /work (work D10)', () => {
+    expect(markdownPages.work).toEqual({
+      path: '/work',
+      render: renderWork,
+      title: 'Work',
+    });
+  });
+
   it('lists each slug with its segments and twin path', () => {
     expect(markdownPageEntries).toEqual([
       expect.objectContaining({
@@ -79,6 +88,12 @@ describe('markdownPages', () => {
         path: '/media-kit',
         segments: ['media-kit'],
         slug: 'media-kit',
+      }),
+      expect.objectContaining({
+        markdownPath: '/work.md',
+        path: '/work',
+        segments: ['work'],
+        slug: 'work',
       }),
     ]);
   });

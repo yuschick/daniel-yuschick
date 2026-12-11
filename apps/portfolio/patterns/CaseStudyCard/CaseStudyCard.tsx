@@ -12,10 +12,15 @@ import type { CaseStudyCardProps } from './CaseStudyCard.types';
  * A system Daniel led: the organisation and his role, a summary, the outcomes
  * and a link to the case study (home-sections, CaseStudyCard). The link's
  * text repeats on the page, so its accessible name adds the organisation (D5).
+ * Any `children` follow the outcomes, pinned to the content's end, as Work's
+ * key points are (work D7).
  */
 export const CaseStudyCard = function CaseStudyCard({
   caseStudy: { href, organisation, outcomes, role, summary },
+  children,
 }: CaseStudyCardProps) {
+  const hasMoreContent = children !== undefined;
+
   return (
     <Card>
       <Card.Title>
@@ -29,11 +34,16 @@ export const CaseStudyCard = function CaseStudyCard({
         </div>
       </Card.Title>
       <Card.Content>
-        <div className="stack">
+        <div
+          className={cx('stack', styles.content)}
+          // Only with more content, so Home's markup is unchanged (work D7)
+          data-has-more-content={hasMoreContent ? 'true' : undefined}
+        >
           <Typography size="m">{summary}</Typography>
           <Typography intent="highlight" size="s">
             {outcomes}
           </Typography>
+          {hasMoreContent && <div className={styles.more}>{children}</div>}
         </div>
       </Card.Content>
       <Card.Actions>

@@ -1,0 +1,12 @@
+@layer dy.react {
+  /* The list's own markers, in brand, so it keeps its semantics (work D7) */
+  .bullet-list {
+    --stack-space: var(--dy-space-s);
+
+    padding-inline-start: var(--dy-space-m);
+
+    & ::marker {
+      color: var(--dy-color-text-brand);
+    }
+  }
+}

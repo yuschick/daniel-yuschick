@@ -1,0 +1,33 @@
+@layer dy.react {
+  .work-intro {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /* The container the call to action answers to, in the content column (work D9) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /* One column at the reading measure, at the frame's inline start (D4) */
+  .column {
+    --stack-space: var(--dy-space-xl);
+
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+
+  /*
+   * The call to action at its own width while the column is at the measure,
+   * and full width once the frame is narrower, 37.5rem, as the mobile frame
+   * draws it (D9, Token gaps 1)
+   */
+
+  .cta {
+    --work-intro-display-cta: block;
+
+    display: var(--work-intro-display-cta);
+
+    @container (width < 37.5rem) {
+      --work-intro-display-cta: grid;
+    }
+  }
+}

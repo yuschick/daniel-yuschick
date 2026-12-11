@@ -38,9 +38,13 @@ export const about = {
         kind: 'text',
         text: "Most recently I've led design system work at ",
       },
-      { href: '/work/op-pohjola', kind: 'link', label: 'OP Pohjola' },
+      {
+        href: '/work/case-studies/op-pohjola',
+        kind: 'link',
+        label: 'OP Pohjola',
+      },
       { kind: 'text', text: ' and ' },
-      { href: '/work/posti', kind: 'link', label: 'Posti' },
+      { href: '/work/case-studies/posti', kind: 'link', label: 'Posti' },
       {
         kind: 'text',
         text: ', rebuilding trust in legacy systems and getting them ready for the European Accessibility Act. Lately that also means AI-driven workflows: tokens and icons synced from Figma, specs before code, and agents held to the same standards as the rest of the team. This site is built exactly that way, and the whole thing is ',
