@@ -25,6 +25,12 @@ describe('getHeadingProps', () => {
       expect(rootProps.className).toContain('intent-neutral');
     });
 
+    it('resolves the 2xs size class', () => {
+      const { rootProps } = renderHeadingProps({ size: '2xs' });
+
+      expect(rootProps.className).toContain('size-2xs');
+    });
+
     it('resolves the default variants', () => {
       const { rootProps } = renderHeadingProps();
 

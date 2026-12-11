@@ -1,2 +1,6 @@
 export { Heading } from './Heading';
-export type { HeadingElement, HeadingProps } from './Heading.types';
+export type {
+  HeadingElement,
+  HeadingProps,
+  HeadingSize,
+} from './Heading.types';
