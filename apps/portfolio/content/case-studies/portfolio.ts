@@ -69,14 +69,8 @@ export const portfolio = {
     figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'A design system serving a single product: this site. AI agents do the building, and every change has to prove itself against the system’s own rules.',
-    results: {
-      description: 'Every component and page, from Figma to a reviewed build.',
-      stats: [
-        { label: 'Product', value: '1' },
-        { label: 'Standards domains', value: '7' },
-        { label: 'Review rounds at most', value: '3' },
-      ],
-    },
+    // No Outcomes band until the conformance scorer and evals have measured
+    // data to show, such as time to production, review rounds or themes
     roleDetail: {
       intro:
         'I designed the system, wrote its rules, and direct the agents that build it.',

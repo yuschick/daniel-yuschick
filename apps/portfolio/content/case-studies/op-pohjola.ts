@@ -11,11 +11,11 @@ export const opPohjola = {
     'Set up a core system team, with extension libraries for the banking and insurance domains.',
     'Defined one taxonomy for tokens, components and properties, and a three-tier token architecture for light, dark and high-contrast modes.',
     'Replaced manual icon and token handoffs with AI-assisted pipelines from Figma to each platform’s codebase.',
-    'Built AI workflows on the system’s own coding rules, with Zeroheight and Figma MCP, so AI-assisted code followed its conventions and EAA requirements.',
+    'Built AI workflows on the system’s own coding rules, with the Zeroheight and Figma MCP servers, so AI-assisted code followed its conventions and EAA requirements.',
   ],
   organization: 'OP Pohjola',
   outcomes: [
-    'One system, with shared conventions and docs across 3 platforms',
+    'One system across 3 platforms, up from 1, with shared conventions and docs',
     '4 pilot projects through canary releases',
   ],
   page: {
@@ -29,13 +29,13 @@ export const opPohjola = {
       [
         {
           kind: 'text',
-          text: 'Then came one language. A system-wide taxonomy named tokens, components and properties the same way on every platform, and a three-tier token architecture carried light, dark and high-contrast modes. AI-assisted pipelines replaced manual icon and token handoffs, publishing from Figma to each platform’s codebase.',
+          text: 'Then came one language. A system-wide taxonomy named tokens, components and properties the same way on every platform, and a three-tier token architecture carried light, dark and high-contrast modes. AI-assisted pipelines replaced manual icon and token handoffs, publishing from Figma to each platform’s codebase, and TypeScript began generating the components’ declaration files, which had been written by hand for years.',
         },
       ],
       [
         {
           kind: 'text',
-          text: 'AI workflows were built on the system’s own coding rules and internal skills, with Zeroheight and Figma MCP, so AI-assisted code followed the system’s conventions and EAA requirements. Four pilot projects adopted it through canary releases, with product owners, design leads and development leads aligned on its direction.',
+          text: 'AI workflows were built on the system’s own coding rules and internal skills, with the Zeroheight and Figma MCP servers, so AI-assisted code followed the system’s conventions and EAA requirements. Four pilot projects adopted it through canary releases, with product owners, design leads and development leads aligned on its direction.',
         },
       ],
     ],
@@ -44,9 +44,11 @@ export const opPohjola = {
       team: 'TBC',
       technologies: [
         'Figma',
+        'TypeScript',
         'Three-tier design tokens',
         'AI-assisted pipelines',
         'Zeroheight',
+        'Zeroheight MCP',
         'Figma MCP',
       ],
       timeline: 'TBC',
@@ -69,11 +71,14 @@ export const opPohjola = {
     hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'Turning a web-only design system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative.',
     results: {
-      description: 'One system, with shared conventions and docs.',
+      // Teams forwarded the invites to others: the community grew on its own (Daniel's Converge talk)
+      description: 'The info session invites started forwarding themselves.',
       stats: [
-        { label: 'Platforms', value: '3' },
+        // Web, then Android and iOS
+        { from: '1', label: 'Platforms', value: '3' },
+        { label: 'Products and teams', value: '75+' },
+        // Light, dark and high contrast
         { label: 'Color modes', value: '3' },
-        { label: 'Pilot projects', value: '4' },
       ],
     },
     roleDetail: {

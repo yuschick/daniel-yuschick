@@ -13,7 +13,7 @@ export type {
   CaseStudyEntry,
   CaseStudyFigure,
   CaseStudyPage,
-  CaseStudyQuote,
+  CaseStudyResults,
   CaseStudySlug,
   CaseStudyStat,
 } from './case-study.types';

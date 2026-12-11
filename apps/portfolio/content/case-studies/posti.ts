@@ -16,21 +16,22 @@ export const posti = {
   ],
   organization: 'Posti',
   outcomes: [
-    '2 major versions and 48 sprint releases on time',
-    'info sessions grew from ~25 to 60+',
+    '2 major versions and 48 sprint releases, all on time',
+    '46 accessibility fixes in one release',
+    'info session attendance tripled',
   ],
   page: {
     approach: [
       [
         {
           kind: 'text',
-          text: 'It started with words. Shared terminology and a three-tier token architecture gave designers and developers one vocabulary. Then the system moved into a monorepo of separately shipped packages, so products could adopt it one package at a time instead of all at once.',
+          text: 'It started with words. Shared terminology and a three-tier token architecture gave designers and developers one vocabulary. Then the system moved into a monorepo of separately shipped packages, so products could adopt it one package at a time instead of all at once. Along the way, Styled Components gave way to CSS Modules, three ID libraries to React’s useId hook and two animation libraries to plain CSS, so every package carried less.',
         },
       ],
       [
         {
           kind: 'text',
-          text: 'Every major release went through four stages: community planning, development with visual regression testing, release-candidate testing with core product teams, and the release itself, with migration guides. Nothing reached a product team without warning.',
+          text: 'Every major release went through four stages: community planning, development with visual regression testing, release-candidate testing with core product teams, and the release itself, with migration guides. Nothing reached a product team without warning. The first major release alone fixed 46 accessibility issues, among them the focus indicators of eight components in Forced Colors Mode.',
         },
       ],
       [
@@ -46,6 +47,7 @@ export const posti = {
       team: 'TBC',
       technologies: [
         'React',
+        'CSS Modules',
         'Figma',
         'Three-tier design tokens',
         'Monorepo of packages',
@@ -58,7 +60,7 @@ export const posti = {
       [
         {
           kind: 'text',
-          text: 'Posti’s design system was a set of React components loosely tied to a Figma kit. It had no governance, no roadmap and unversioned documentation. Focus indicators disappeared in Forced Colors Mode, and every request shipped immediately, even when it broke the products using it.',
+          text: 'Posti’s design system, used across two brands and more than 25 products, was a set of React components loosely tied to a Figma kit. It had no governance, no roadmap and unversioned documentation. Focus indicators disappeared in Forced Colors Mode, and every request shipped immediately, even when it broke the products using it.',
         },
       ],
       [
@@ -82,16 +84,15 @@ export const posti = {
     },
     lede: 'An EAA-driven rebuild of a design system teams had stopped trusting: a three-year roadmap, predictable releases and a monorepo of packages they could adopt one at a time.',
     results: {
-      description: 'Two major versions in, measured against the plan.',
-      quote: {
-        caption:
-          'The support channel, before and after. All 48 sprint releases shipped on time; info sessions grew from about 25 to over 60.',
-        text: '“When will this be fixed?” became “Will this be in this sprint’s release?”',
-      },
+      // The support channel, before and after
+      description:
+        '“When will this be fixed?” became “Will this be in this sprint’s release?”',
       stats: [
-        { label: 'Major versions', value: '2' },
-        { label: 'Sprint releases', value: '48' },
-        { label: 'At info sessions', value: '60+' },
+        // The first major release's notes: 25 accessibility bug fixes and 21 accessibility improvements
+        { label: 'Accessibility fixes in one release', value: '46' },
+        { label: 'On-time sprint releases', value: '48' },
+        // Average attendance, from about 20 to 60 in a year
+        { label: 'Average info session attendance', value: '3×' },
       ],
     },
     roleDetail: {

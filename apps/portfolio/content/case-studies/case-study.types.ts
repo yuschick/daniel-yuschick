@@ -13,18 +13,27 @@ export interface CaseStudyFigure {
   src: string;
 }
 
-/** One measured result, such as 48 "Sprint releases". */
+/** One measured result, such as 48 "On-time sprint releases". */
 export interface CaseStudyStat {
+  /**
+   * Where a change started, such as "1" for 1 → 3 platforms. Stats draws the
+   * arrow, hidden from assistive technology, and reads it as "1 to 3".
+   */
+  from?: string;
   /** In sentence case: CSS uppercases it (A11Y-15). */
   label: string;
-  /** As written, so it can carry a qualifier, such as "60+". */
+  /** As written, so it can carry a qualifier, such as "75+" or "3×". */
   value: string;
 }
 
-/** A quote from the work, with a caption that places it. */
-export interface CaseStudyQuote {
-  caption: string;
-  text: string;
+/** The "Outcomes" band: one line that sets up the stats, then the stats. */
+export interface CaseStudyResults {
+  /**
+   * The band's description: an anecdote of the impact, such as a quote from
+   * the work in curly quotation marks, as a paragraph (not a blockquote).
+   */
+  description: string;
+  stats: CaseStudyStat[];
 }
 
 /** Everything a case study's own page shows beyond its card. */
@@ -49,12 +58,11 @@ export interface CaseStudyPage {
   hero: CaseStudyFigure;
   /** The paragraph under the `h1`. */
   lede: string;
-  /** The "Outcomes" band: its description, the stats and a quote. */
-  results: {
-    description: string;
-    quote?: CaseStudyQuote;
-    stats: CaseStudyStat[];
-  };
+  /**
+   * The "Outcomes" band. Left out until there's measured data to show, and
+   * the page leaves the band out with it.
+   */
+  results?: CaseStudyResults;
   /** "My role": a sentence on it, then what it held. The title is `role`. */
   roleDetail: {
     intro: string;
