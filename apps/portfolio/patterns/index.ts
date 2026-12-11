@@ -12,6 +12,8 @@ export { AvailabilityStatus } from './AvailabilityStatus';
 export { BioCard } from './BioCard';
 export type { BioCardProps, BioItem } from './BioCard';
 export { BrandMark } from './BrandMark';
+export { BulletList } from './BulletList';
+export type { BulletListProps } from './BulletList';
 export { CaseStudyCard } from './CaseStudyCard';
 export { ContactRoute } from './ContactRoute';
 export { CopyButton } from './CopyButton';

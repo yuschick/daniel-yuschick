@@ -6,9 +6,17 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import { type HomeSection, sections } from './home';
 import { INTRO_CALL_HREF, type SiteLink } from './site';
 
+/**
+ * A case study as Work shows it: the card's content, plus the key points the
+ * page puts in the card as content of its own (work D7).
+ */
+export interface WorkCaseStudy extends CaseStudy {
+  keyPoints: string[];
+}
+
 /** Everything Work shows, which the page and its Markdown twin both read (work D1). */
 export interface WorkContent {
-  caseStudies: HomeSection & { caseStudies: CaseStudy[] };
+  caseStudies: HomeSection & { caseStudies: WorkCaseStudy[] };
   intro: PageIntroContent & {
     /** The paragraphs under the lede. */
     body: ProseParagraph[];

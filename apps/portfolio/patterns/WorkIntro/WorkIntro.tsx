@@ -3,7 +3,6 @@ import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
 
-import { ArrowRightIcon } from '@dy/icons/react';
 import { Anchor } from '@dy/react';
 
 import styles from './WorkIntro.module.css';
@@ -28,7 +27,7 @@ export const WorkIntro = function WorkIntro({ intro }: WorkIntroProps) {
             <Anchor
               as={Link}
               href={cta.href}
-              iconTrailing={linkIcon({ href: cta.href, icon: ArrowRightIcon })}
+              iconTrailing={linkIcon({ href: cta.href })}
               intent="brand"
               size="l"
               variant="filled"
