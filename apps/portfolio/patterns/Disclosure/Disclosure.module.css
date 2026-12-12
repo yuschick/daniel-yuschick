@@ -30,10 +30,12 @@
       display: none;
     }
 
-    /* The ghost Button's hover fill (CSS-09) */
+    /* One step softer than the ghost Button's hover fill (CSS-09, work D6, amended) */
     @media (hover: hover) {
       &:hover {
-        --disclosure-color-surface: var(--dy-color-surface-action-subtle-hover);
+        --disclosure-color-surface: var(
+          --dy-color-surface-action-subtle-default
+        );
       }
     }
 
