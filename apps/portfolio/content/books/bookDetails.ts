@@ -13,13 +13,13 @@ export interface BookFact {
 /** An unpublished book's status, as its facts word it. */
 const STATUS_TEXT = {
   'developmental-edit': 'Developmental edit',
-  'developmental-edit-paused': 'Developmental edit (paused)',
+  'developmental-edit-paused': 'Paused — Developmental edit',
 } satisfies Record<Exclude<BookStatus, 'published'>, string>;
 
 /** An unpublished book's status, as the line above its title words it. */
 const STATUS_EYEBROW = {
   'developmental-edit': 'In developmental edit',
-  'developmental-edit-paused': 'Developmental edit paused',
+  'developmental-edit-paused': 'Paused — Developmental edit',
 } satisfies Record<Exclude<BookStatus, 'published'>, string>;
 
 /**
