@@ -10,10 +10,12 @@
     --section-space-padding-block: calc(
       var(--dy-space-layout-section-block) + var(--dy-space-2xl)
     );
+    --section-space-padding-block-start: var(--section-space-padding-block);
 
     background-color: var(--section-color-surface);
     border-block-start: var(--section-border-block-start);
-    padding-block: var(--section-space-padding-block);
+    padding-block: var(--section-space-padding-block-start)
+      var(--section-space-padding-block);
 
     /* The fill and the divider reach the viewport edges (D6) */
     &.background-brand {
@@ -31,6 +33,17 @@
     &[data-has-divider='true'] {
       --section-border-block-start: var(--dy-border-width-default) solid
         var(--dy-color-border-subtle);
+    }
+
+    /*
+     * Where two sections meet with no fill or divider between them, their
+     * padding reads as one gap, so the second starts with less: the same gap
+     * as between a page's intro and its first section (home-shell D13).
+     */
+
+    .section:not(.background-brand)
+      + &:not(.background-brand, [data-has-divider='true']) {
+      --section-space-padding-block-start: var(--dy-space-layout-section-block);
     }
   }
 
