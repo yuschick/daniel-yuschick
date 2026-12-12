@@ -8,16 +8,6 @@ export interface MediaKitSection {
   title: string;
 }
 
-/** One row of the aside's description list (D12). */
-export interface ProfileItem {
-  /** Another site's profile; left out, the value is plain text. */
-  href?: string;
-  /** The `dt`. */
-  term: string;
-  /** The `dd`, or the link's visible text. */
-  value: string;
-}
-
 export interface MediaKitIntroProps {
   mediaKit: MediaKitContent;
 }

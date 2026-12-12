@@ -5,18 +5,19 @@ import officialHeadshot from '@portfolio-assets/daniel-yuschick--official.jpg';
 import type { BioItem } from '@portfolio-patterns/BioCard/BioCard.types';
 import type { HeadshotItem } from '@portfolio-patterns/HeadshotCard/HeadshotCard.types';
 import type { LogoMarkItem } from '@portfolio-patterns/LogoMarkCard/LogoMarkCard.types';
-import type {
-  MediaKitSection,
-  ProfileItem,
-} from '@portfolio-patterns/MediaKitIntro/MediaKitIntro.types';
+import type { MediaKitSection } from '@portfolio-patterns/MediaKitIntro/MediaKitIntro.types';
 import type { PageIntroContent } from '@portfolio-patterns/PageIntro/PageIntro.types';
+import type { ProfilesContent } from '@portfolio-patterns/Profiles/Profiles.types';
+
+import { profiles } from './profiles';
 
 /** Everything the Media kit shows, which the page and its twin both read (D1). */
 export interface MediaKitContent extends PageIntroContent {
   bios: MediaKitSection & { items: BioItem[] };
   headshots: MediaKitSection & { items: HeadshotItem[] };
   logoMarks: MediaKitSection & { items: LogoMarkItem[] };
-  profiles: MediaKitSection & { items: ProfileItem[] };
+  /** Shared with About (D12). */
+  profiles: ProfilesContent;
 }
 
 /**
@@ -90,22 +91,5 @@ export const mediaKit = {
       },
     ],
   },
-  profiles: {
-    description: 'For introductions, and for tagging me in promo posts.',
-    id: 'pronouns-and-profiles',
-    title: 'Pronouns and profiles',
-    items: [
-      { term: 'Pronouns', value: 'He / Him' },
-      {
-        href: 'https://www.linkedin.com/in/danielyuschick',
-        term: 'LinkedIn',
-        value: 'linkedin.com/in/danielyuschick',
-      },
-      {
-        href: 'https://github.com/yuschick',
-        term: 'GitHub',
-        value: 'github.com/yuschick',
-      },
-    ],
-  },
+  profiles,
 } satisfies MediaKitContent;

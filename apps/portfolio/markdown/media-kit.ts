@@ -4,8 +4,8 @@ import { formatTextCount } from '@portfolio-utils/countText';
 
 import { heading } from './heading';
 import { link } from './link';
-import { list } from './list';
 import { paragraph } from './paragraph';
+import { profileList } from './profileList';
 
 /** A section's `##` and description (media-kit D13). */
 function sectionStart({
@@ -53,16 +53,7 @@ export function renderMediaKit(): string {
       link({ href: item.image.src, label: item.label }),
     ]),
     ...sectionStart(profiles),
-    list({
-      items: profiles.items.map(
-        ({ href, term, value }) =>
-          `${paragraph({ text: term })}: ${
-            href === undefined
-              ? paragraph({ text: value })
-              : link({ href, label: value })
-          }`,
-      ),
-    }),
+    profileList({ items: profiles.items }),
   ];
 
   return `${blocks.join('\n\n')}\n`;
