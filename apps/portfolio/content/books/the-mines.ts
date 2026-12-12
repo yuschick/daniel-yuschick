@@ -8,7 +8,7 @@ import type { BookContent } from './book.types';
  */
 export const theMines = {
   cover: {
-    alt: 'The cover of The Mines by Daniel Yuschick.',
+    alt: 'The cover of The Mines by Daniel Yuschick: looking down a broken wooden staircase into a dark, abandoned house, with rubble on the floor below.',
     src: cover,
   },
   facts: {
