@@ -18,18 +18,18 @@ These are app patterns in `apps/portfolio`, not `@dy/react` components (home-she
 
 ## Sources
 
-| What                                | Figma node                                                                                    |
-| :---------------------------------- | :-------------------------------------------------------------------------------------------- |
-| Speaking, desktop (1440)            | 533:25409                                                                                     |
-| Speaking, mobile (390)              | 533:25528                                                                                     |
-| PageMain                            | 536:25890 (instances 536:25891 at 1440, 536:34136 at 390)                                     |
-| SpeakingStats                       | 533:25289                                                                                     |
-| EventTicket (`width`)               | 517:13375                                                                                     |
-| EventRow (`width`)                  | 517:13696                                                                                     |
-| RecentEvents (`width`)              | 517:14381                                                                                     |
-| Section, SectionHeader, ServiceItem | 497:2624, 497:2573, 516:10563                                                                 |
-| PageAside (`width`)                 | 542:47013 (`wide` 542:46987, `narrow` 542:47000)                                              |
-| Daniel's annotations on the frames  | PageMain, SpeakingStats, Topics (ul), Invite's ask, Upcoming, each year, Visit, Watch, Slides |
+| What                                | Figma node                                                                            |
+| :---------------------------------- | :------------------------------------------------------------------------------------ |
+| Speaking, desktop (1440)            | 533:25409                                                                             |
+| Speaking, mobile (390)              | 533:25528                                                                             |
+| PageMain                            | 536:25890 (instances 536:25891 at 1440, 536:34136 at 390)                             |
+| Stats                               | 533:25289                                                                             |
+| EventTicket (`width`)               | 517:13375                                                                             |
+| EventRow (`width`)                  | 517:13696                                                                             |
+| RecentEvents (`width`)              | 517:14381                                                                             |
+| Section, SectionHeader, ServiceItem | 497:2624, 497:2573, 516:10563                                                         |
+| PageAside (`width`)                 | 542:47013 (`wide` 542:46987, `narrow` 542:47000)                                      |
+| Daniel's annotations on the frames  | PageMain, Stats, Topics (ul), Invite's ask, Upcoming, each year, Visit, Watch, Slides |
 
 As in the Home and About specs, Figma's `width=wide|narrow` variants document a layout at each container size and are never props (home-shell D4). Every string below is Figma's, verbatim, from Daniel's copy pass on both frames (2026-12-09).
 
@@ -42,7 +42,7 @@ As in the Home and About specs, Figma's `width=wide|narrow` variants document a 
     intro: PageIntroContent & { pitch: ProseParagraph[] };
     invite: SiteLink; // the call to action under the intro (D20)
     pastEvents: HomeSection & { years: AppearanceYear[] };
-    stats: SpeakingStat[];
+    stats: Stat[];
     topics: {
       description: string;
       id: string;
@@ -53,7 +53,7 @@ As in the Home and About specs, Figma's `width=wide|narrow` variants document a 
   }
   ```
 
-  `PageIntroContent` comes from PageIntro (D9), `ProseParagraph` from Prose (about D2), `Service` from ServiceItem, `SpeakingStat` from SpeakingStats, and `HomeSection`, `AppearanceWithTalk` and `AppearanceYear` from `home.ts` and `events.ts`. The page's `<title>` reads the registry's title, "Speaking" (D17), as About's does (about D1).
+  `PageIntroContent` comes from PageIntro (D9), `ProseParagraph` from Prose (about D2), `Service` from ServiceItem, `Stat` from Stats, and `HomeSection`, `AppearanceWithTalk` and `AppearanceYear` from `home.ts` and `events.ts`. The page's `<title>` reads the registry's title, "Speaking" (D17), as About's does (about D1).
 
 - **D2 · The stats are derived, never typed.** One function, `getSpeakingStats({ now })` in `content/events.ts`, counts the appearances before `now`'s UTC day, the same past set `getRecent` reads (home-sections D12), and returns `{ appearances, countries, events, since }`:
   - `appearances`: every past appearance, whatever its `format`, so a talk, a workshop and an MC slot each count once (Daniel, 2026-12-09). The page labels it "Talks", as Figma and Home do.
@@ -88,11 +88,11 @@ As in the Home and About specs, Figma's `width=wide|narrow` variants document a 
   - **About:** `app/about/page.tsx` renders `<PageMain><AboutIntro about={about} /></PageMain>`, and AboutIntro drops its mark wrapper and its `position`, `overflow` and `isolation`, keeping `full-bleed` and its block padding. PageMain's only child is AboutIntro and it adds no padding, so their boxes coincide and the mark lands exactly where about D14 put it: About renders identically (about D14, amended). Home keeps the Hero's and the brand Sections' own marks and doesn't use PageMain.
   - **Speaking:** the mark sits at the corner of the page's last band, Past events, where both frames draw it. The brand Section paints its own fill and mark above PageMain's (home-sections D11). The year panels' `--dy-color-surface-sunken` fill is opaque and paints above the mark (`z-index: -1` in PageMain's isolated stack), so no row text or link sits on the mark: with today's four year panels it shows only in the gaps around them (with fewer, shorter panels it could reach the section's header), and as a 3% tint it's decoration with no contrast requirement (home-sections, BrandMark). The same crop therefore serves Speaking unchanged.
 
-- **D9 · PageIntro: one intro heading block.** About's eyebrow, `h1`, accent rule and lede move from AboutIntro into a shared PageIntro pattern, which AboutIntro and SpeakingIntro both render, so the lede's display/s stopgap (about D11) lives in one module. Its markup and CSS are AboutIntro's, moved: a `stack` with `--stack-space: var(--dy-space-xl)` of (1) a `stack` with `--stack-space: var(--dy-space-s)` holding the eyebrow (`Typography size="s" weight="strong" casing="uppercase" intent="brand"`), the `Heading as="h1" size="l" intent="strong"` and the `aria-hidden` accent rule, and (2) the lede, the pattern-owned display/s `<p>` with about D11's declarations and `TODO`. AboutIntro's main column then holds PageIntro and its Prose at the same `xl` gap, so About is unchanged (about D11, amended). Props: `intro: PageIntroContent`, `{ eyebrow: string; lede: string; title: string }`.
+- **D9 · PageIntro: one intro heading block.** About's eyebrow, `h1`, accent rule and lede move from AboutIntro into a shared PageIntro pattern, which AboutIntro and SpeakingIntro both render, so the lede's display/s stopgap (about D11) lives in one module. Its markup and CSS are AboutIntro's, moved: a `stack` with `--stack-space: var(--dy-space-xl)` of (1) a `stack` with `--stack-space: var(--dy-space-s)` holding the eyebrow (`Typography size="s" weight="strong" casing="uppercase" intent="brand"`), the `Heading as="h1" size="l" intent="strong"` and the `aria-hidden` accent rule, and (2) the lede, the pattern-owned display/s `<p>` with about D11's declarations and `TODO`. AboutIntro's main column then holds PageIntro and its Prose at the same `xl` gap, so About is unchanged (about D11, amended). Props: `intro: PageIntroContent`, `{ eyebrow: string; lede: string; title: string }`. **Amended by case-study D4:** a page below another passes `breadcrumbs` in the eyebrow's place.
 
 - **D10 · The intro's layout responds to its container.** SpeakingIntro follows AboutIntro's model (about D9): a full-bleed band with `--dy-space-layout-section-block` block padding, a content-column frame with `container-type: inline-size`, and one layout child, a flex row with gap `--dy-space-2xl`, `justify-content: center` and `align-items: start`, of the main column (`flex: 0 1 var(--dy-size-prose-inline-max)`, Figma's 600px) and the topics aside, a `PageAside size="m"` (Figma's 400px, Token gaps 1), which hugs its content rather than running the row's full height (D19, the revised 1440 frame). Long text wraps inside each column, and every width is in `rem`, so the columns grow with the text size. Below a `65.5rem` container, where the measure, the gap and the aside stop fitting (37.5rem + 3rem + 25rem; the build measures it and records the final raw `rem` here, home-shell D4), it becomes a column whose children take `flex: none`, up to the same measure, centred (`max-inline-size: var(--dy-size-prose-inline-max)`, `margin-inline: auto`). One DOM order at every width: the intro, the pitch, the stats, then the aside (A11Y-06). The aside isn't sticky: no annotation asks for it, and at about 44rem tall it would outgrow a short viewport.
 
-- **D11 · SpeakingStats' number is a pattern-owned display/l span.** Typography has no display sizes, so each count is a pattern-owned `<span>` with EventTicket's day declarations (home-sections Token gaps 2): `font: var(--dy-font-weight-bold) var(--dy-font-size-display-l) / var(--dy-font-line-height-none) var(--dy-font-family-heading)`, `letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em)` and `color: var(--dy-color-text-strong)`, with the same `TODO` to become a Typography display size once `/spec typography` adds one. It's the third exception to home-shell D1's text rule, after EventTicket's day and the lede (D9), and Figma's SpeakingStats description names it. It isn't a heading (A11Y-13).
+- **D11 · Stats' number is a pattern-owned display/l span.** Typography has no display sizes, so each count is a pattern-owned `<span>` with EventTicket's day declarations (home-sections Token gaps 2): `font: var(--dy-font-weight-bold) var(--dy-font-size-display-l) / var(--dy-font-line-height-none) var(--dy-font-family-heading)`, `letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em)` and `color: var(--dy-color-text-strong)`, with the same `TODO` to become a Typography display size once `/spec typography` adds one. It's the third exception to home-shell D1's text rule, after EventTicket's day and the lede (D9), and Figma's Stats description names it. It isn't a heading (A11Y-13). **Amended by case-study D8:** the pattern is now `Stats` (it was SpeakingStats), shared with the case studies' outcomes. Speaking's appearance is unchanged.
 
 - **D12 · Speaking reuses Home's Section, full-bleed brand band included.** Daniel's requirement: the page's three bands below the intro are Home's `Section`, with no second full-bleed implementation (Daniel, 2026-12-09). Section is already shareable (home-shell, Section; home-sections D11), so it's used as it is:
   - **Upcoming** and **Past events:** default Sections, no description, no action, no divider, as the frames draw them.
@@ -146,14 +146,14 @@ The page's first band: the intro, the pitch and the stats beside "What I talk ab
 
 - **Element:** a `<div className="full-bleed">` with block padding `--dy-space-layout-section-block` at both ends, holding the frame and its layout (D10).
 - **Props:** `intro`, `invite`, `stats` and `topics`, from `speaking` (D1, D20).
-- **Main column:** a `stack` with `--stack-space: var(--dy-space-2xl)` (Figma's 48px) of a `stack` with `--stack-space: var(--dy-space-xl)` holding `PageIntro` and a `Prose` of `intro.pitch` (about's Prose), then `SpeakingStats`, centred in the column (`align-self: center`).
+- **Main column:** a `stack` with `--stack-space: var(--dy-space-2xl)` (Figma's 48px) of a `stack` with `--stack-space: var(--dy-space-xl)` holding `PageIntro` and a `Prose` of `intro.pitch` (about's Prose), then `Stats`, centred in the column (`align-self: center`).
 - **Aside:** the topics (D16), in a `PageAside size="m"` with the topics' `id`, `title` and `description` (D10, D19).
 
-### SpeakingStats
+### Stats
 
 The counts, from D2 (Figma 533:25289).
 
-- **Props:** `stats: SpeakingStat[]`, where `SpeakingStat` is `{ label: string; value: number }`. `speaking.ts` builds the three, in order, from `getSpeakingStats`: `appearances` "Talks", `events` "Events", `countries` "Countries".
+- **Props:** `stats: Stat[]`, where `Stat` is `{ label: string; value: number }`. `speaking.ts` builds the three, in order, from `getSpeakingStats`: `appearances` "Talks", `events` "Events", `countries` "Countries".
 - **Element:** a `<ul role="list">` that's a `cluster` with `--cluster-justify: center` and `--cluster-space: var(--dy-space-2xl)`, or `var(--dy-space-l)` below SpeakingIntro's `65.5rem` container (its narrow variant), answering the intro frame's query. Each `<li>` is a `stack` with `--stack-space: var(--dy-space-2xs)` and `align-items: center`, holding the number (D11) and the label, `Typography as="span" size="s" weight="strong" casing="uppercase" intent="brand"`, uppercased by CSS (A11Y-15). Each item reads as one phrase, "43 Talks": the two spans are separated by a literal space in the JSX (`{' '}`), which the flex layout hides visually, so the accessible text is "43 Talks", never "43Talks". Not a `<dl>`: the value comes first (Figma's description).
 
 ### UpcomingEvents
@@ -200,7 +200,7 @@ As D13, D14 and D15 say, for both pages. Their props: EventTicket `appearance` a
 | :-- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
 | C1  | "Get in touch" is annotated `/contact`, "the eventual /contact page"; no Contact page exists, and every other contact ask uses `CONTACT_HREF`. | `CONTACT_HREF` (email today, `/contact` with the one-line switch) |
 | C2  | The frames draw Visit for NDC London, whose `event.href` isn't on `main`. Visit renders once that data merges (D4).                            | No Visit until the href exists                                    |
-| C3  | Figma's SpeakingStats notes ask whether RenderCon and RenderCon Nairobi are one series. D2 counts distinct names, so they're two events.       | Two events: 25 in all on 2026-12-09                               |
+| C3  | Figma's Stats notes ask whether RenderCon and RenderCon Nairobi are one series. D2 counts distinct names, so they're two events.               | Two events: 25 in all on 2026-12-09                               |
 | C4  | "The topics I’m most passionate about." uses a curly apostrophe; every other apostrophe on the page is straight.                               | As typed in Figma                                                 |
 
 ## Token gaps
@@ -209,7 +209,7 @@ Nothing here is invented. Where Figma has no token, the code uses a raw content-
 
 1. **Aside width and threshold.** Figma's aside is 400px with no size token: `25rem`, and the `65.5rem` threshold it implies (D10), like about's Token gaps 1.
 2. **Event and stub widths.** EventRow's event column and EventTicket's date stub are Figma's 200px, `12.5rem`, with no size token.
-3. **Display figure.** SpeakingStats' number is the display/l stopgap (D11, home-sections Token gaps 2).
+3. **Display figure.** Stats' number is the display/l stopgap (D11, home-sections Token gaps 2).
 4. **The mark's crop and accent rule.** As about's Token gaps 2 and 3, now in PageMain and PageIntro.
 
 ## Accepted differences
