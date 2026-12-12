@@ -1,8 +1,15 @@
 @layer dy.react {
   /* The container the row responds to (home-shell D4) */
   .event-row {
+    --event-row-space-padding-block-end: var(--dy-space-l);
+
     container-type: inline-size;
-    padding-block: var(--dy-space-l);
+    padding-block: var(--dy-space-l) var(--event-row-space-padding-block-end);
+
+    /* The panel's own padding ends the list, equal at both ends (speaking D14) */
+    &:last-child {
+      --event-row-space-padding-block-end: 0;
+    }
   }
 
   /*
