@@ -16,12 +16,12 @@
   /*
    * Figma's display/2xs, with Heading's own tokens for it. Heading renders
    * only `h1` to `h6`, and a `<dt>` can't hold a heading, so the term owns
-   * the style. TODO: use Typography's display/2xs step once
+   * the style, and the strong color those topics' titles have. TODO: use Typography's display/2xs step once
    * `/spec typography` adds display sizes, and remove this rule.
    */
 
   .term {
-    color: var(--dy-color-text-subtle);
+    color: var(--dy-color-text-strong);
     font: var(--dy-font-weight-bold) var(--dy-font-size-body-l) /
       var(--dy-font-line-height-tight) var(--dy-font-family-heading);
     letter-spacing: calc(var(--dy-font-letter-spacing-loose) * 1em);
