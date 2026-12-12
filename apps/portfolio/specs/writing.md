@@ -1,0 +1,116 @@
+---
+page: Writing
+route: /writing
+figmaNodes:
+  desktop: 560:33430
+  mobile: 560:35026
+---
+
+# Writing
+
+## Purpose
+
+Daniel's writing in one hub with two views: a paged archive of every article at `/writing`, and his horror fiction at `/writing/books`. Both sit under one intro and one sub-navigation. The content is already in the repo, one file per article and per book (#251), so this page only lists it.
+
+It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the shared PageMain, PageIntro, PageLayout, Prose, Section and LogoWall of [`speaking.md`](speaking.md), [`case-study.md`](case-study.md) and [`home-sections.md`](home-sections.md). Their decisions apply here unchanged unless this spec says otherwise.
+
+The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) aren't part of this spec. The article pages also need a CodeBlock, through its own `/spec`.
+
+## Sources
+
+| What                                 | Figma node                                                                                            |
+| :----------------------------------- | :---------------------------------------------------------------------------------------------------- |
+| Articles, desktop (1440)             | 560:33430                                                                                             |
+| Articles, mobile (390)               | 560:35026                                                                                             |
+| Books, desktop (1440)                | 560:34250                                                                                             |
+| Books, mobile (390)                  | 560:35731                                                                                             |
+| ArticleRow, BookFeature, Pagination  | 560:31344, 560:31451, 560:31517, in "Patterns — Writing", with their descriptions' notes              |
+| Daniel's request and the chosen pass | 2026-12-11 (pass B, the sub-navigation) and 2026-12-12 (app-level patterns now, promotion afterwards) |
+
+## Decisions
+
+- **D1 · Content.** `content/writing.ts` holds the page's own copy: the intro, the sub-navigation, both sections' headers and the link labels. The articles and books come from their registries. The page and its Markdown twins read the same modules (home-sections D1). The article count in the description is derived, never typed.
+- **D2 · Routes.** `/writing` is the archive's first page, `/writing/page/<n>` each later one and `/writing/books` the books. All are static: `generateStaticParams` lists the pages from 2, and `dynamicParams = false` makes any other number, `1` included, a 404, so no page has two URLs. Paths, not Figma's alternative `?page=2`, because reading a query would make the route dynamic. Neither `page` nor `books` can be an article's slug.
+- **D3 · The sub-navigation is links, not tabs.** Articles and Books are pages with their own URLs, as Figma annotates them, so they're `@dy/react`'s Navigation, with `aria-current`, in `<nav aria-label="Writing">`. The ARIA tabs pattern is for panels within one page: it would replace link behavior with arrow keys and lose the shareable URLs. So this page needs no Tabs component at either level.
+- **D4 · Only one item is current.** Navigation marks an item whose path is an ancestor of the current one (navigation D13). Articles lives at `/writing`, an ancestor of `/writing/books`, so both items would be current there. On the books view, WritingNavigation renders the Articles item through an `as` adapter that drops `aria-current`. On `/writing/page/2` Articles stays `aria-current="true"`, which is right. An exact-match option on Navigation.Item would replace the adapter, through `/spec navigation`.
+- **D5 · Pagination is an app pattern.** It has one consumer, and Figma's note says to promote it when a second appears (Daniel, 2026-12-12). It knows nothing about articles: it takes a page, a count, a name and a function from page to `href`, so promoting it moves a folder. It's links only, so it works without JavaScript.
+- **D6 · Six articles a page, newest first,** as the frames show: two pages of the twelve.
+- **D7 · Paging lands on the list.** Pagination links end in `#articles`, the section's `h2`, so nobody scrolls past the intro again. Next scrolls to a fragment but leaves focus alone, and the clicked link is gone, so the hub's layout moves focus to the fragment's target, an `h2` with `tabIndex={-1}`. Each page's title says which it is: "Writing, page 2".
+- **D8 · One layout for both views.** PageMain, the intro and the sub-navigation are a shared Next layout in a route group, `app/writing/(hub)`, which the article pages won't inherit. Switching views replaces only the section below the sub-navigation, so the clicked link keeps focus and the page doesn't jump.
+- **D9 · The article's title is its link.** One link per destination, with no separate "Read article" (Figma). The `h3` sits inside the link, because Heading's `children` is a string (heading D4). It's underlined at rest. "Read on {publication}" repeats, so its name adds the title (home-sections D5). An article first published here has no publication, and shows neither the eyebrow nor that link.
+- **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, where the mobile frame draws it below, because one DOM order can't match both (A11Y-06).
+- **D11 · Article links 404 until the article pages exist,** as Work's did (work D3). They must ship before launch.
+- **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
+- **D13 · Only the books in `BOOK_SLUGS` show:** The Mines and Digging Up The Dark. The frames draw With The Devil I Rest too, but its file keeps it out until Daniel decides.
+- **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
+- **D15 · Published in.** The logos are Good company's, picked by name from `home.ts`, so a logo hidden there is hidden here. LogRocket was hidden on 2026-12-12 (#255), so it's absent until it returns there.
+- **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
+
+## Patterns
+
+### WritingIntro
+
+`intro: WritingContent['intro']` and `publishedIn: WritingContent['publishedIn']`. The first band in `PageLayout mainSize="fill"`: PageIntro, Prose, the call to action as Work's is (work D9), then the "Published in" label over a small LogoWall.
+
+### WritingNavigation
+
+`articles: SiteLink`, `books: SiteLink` and `label: string`. A client island that reads the path (D3, D4) and moves focus after paging (D7). Its links are props, so no article's text reaches the browser as JavaScript. Its bar has a `border/subtle` rule at its end. It starts as far below the intro as any first section does, and the section after it starts `--dy-space-layout-section-block` below it.
+
+### ArticleArchive
+
+`page: number`. The Articles Section: an `<ol>` of ArticleRows, then Pagination. `/writing` and `/writing/page/<n>` both render it (D2).
+
+### ArticleRow
+
+`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. Each row has a rule above it and `--dy-space-xl` block padding.
+
+### Pagination
+
+`currentPage: number`, `getHref: (options: { page: number }) => string`, `label: string`, `newerLabel: string`, `olderLabel: string` and `pageCount: number`. A `<nav>` with the Newer link, the pages and the Older link. The current page is a link with `aria-current="page"`. A missing Newer or Older keeps its slot, so the pages stay centered. Each page link is named "Page {n}". Below a 30rem container the numbers become "Page 1 of 2". With one page it renders nothing.
+
+### BookFeature
+
+`book: BookEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 44rem container, a 20rem cover beside details of at most 40rem, open, under a rule. Below that, a raised card with a 10rem cover above the details. The facts are a `<dl>`: published, pages and formats for a published book, status and genre for the rest.
+
+### LogoWall (changed)
+
+`size?: 'm' | 's'`. `m`, the default, is Good company's wall, unchanged. `s` is 1.5rem high, `text/subtle`, and starts at the content's edge, centered below a 37.5rem container.
+
+### Section and SectionHeader (changed)
+
+`isFocusTarget?: boolean` gives the `h2` `tabIndex={-1}`, so a script or fragment can focus it (D7).
+
+## Content to confirm
+
+| #   | What                                                                                             | Stand-in                    |
+| :-- | :----------------------------------------------------------------------------------------------- | :-------------------------- |
+| C1  | LogRocket in "Published in" (D15). The frames draw it, and two of the twelve articles ran there. | Hidden                      |
+| C2  | With The Devil I Rest (D13).                                                                     | Hidden                      |
+| C3  | Which Amazon store The Mines links to, open since #251.                                          | amazon.com, the Kindle page |
+| C4  | The lede's "zeroheight", lowercase on the desktop frame and capitalized on the other three.      | zeroheight                  |
+
+## Token gaps
+
+1. **Raw lengths.** The containers' thresholds (30rem, 37.5rem, 40rem, 44rem) and the columns (10rem, 20rem, 40rem, 47.5rem) are content-driven (home-shell D4).
+2. **The placeholder's dash.** CSS can't set a dashed border's pattern, so it's the browser's, not Figma's 6px.
+
+## Accepted differences
+
+- **The call to action has no arrow** while it opens a `mailto:` (home-sections D5). It returns with `/contact`.
+- **The meta line above the publication** when stacked (D10).
+- **LogRocket** is missing from the logos (D15).
+- **Books:** "Published in" shows there too, so the views don't jump (D8). Titles are display/m at every width, where the mobile frame draws display/s.
+
+## Done when
+
+- `/writing`, `/writing/page/2` and `/writing/books` render at 390 and 1440 as the frames draw them, within Accepted differences, and `/writing/page/1` and `/writing/page/3` are 404s.
+- Exactly one sub-navigation item is current on each, and the header's Writing item is current on all three.
+- Older and Newer move focus to the "Articles" heading, visible below the sticky header. Switching views keeps focus on the clicked link.
+- All of it works without JavaScript.
+- `/writing.md` lists every article and `/writing/books.md` every shown book, both in `/llms.txt`.
+- axe reports no violations on any of the three, and nothing overflows at 320px.
+- The gates pass, with Vitest coverage for the paging helpers, Pagination, ArticleRow, BookFeature, WritingNavigation and both twins.
+
+## Open questions
+
+None.
