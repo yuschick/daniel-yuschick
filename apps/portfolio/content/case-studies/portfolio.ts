@@ -12,7 +12,7 @@ export const portfolio = {
   keyPoints: [
     'Synced design tokens and icons from Figma, with color contrast pairs checked on every build.',
     'Started every component and page as a spec of facts and decisions, approved by a human before any code.',
-    'Held every agent build to automated checks and a cold AI review, with a human stepping in after (up to) three failed rounds.',
+    'Held every agent build to automated checks and a cold AI review, with a human stepping in after three failed rounds.',
     'Wrote accessibility and coding standards that linters enforce wherever a tool can check them.',
     'Scored every pull request on the rules it met, the exceptions it made and the system’s adoption.',
   ],
