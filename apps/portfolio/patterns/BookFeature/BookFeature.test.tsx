@@ -43,6 +43,15 @@ describe('BookFeature', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
+  it('leaves no gap for a synopsis that is not written yet', () => {
+    const book = getBook({ slug: 'digging-up-the-dark' });
+    const { container } = render(
+      <BookFeature book={{ ...book, synopsis: [] }} />,
+    );
+
+    expect(container.querySelector('div:empty')).toBeNull();
+  });
+
   it('follows an unpublished book on Goodreads', () => {
     render(
       <BookFeature

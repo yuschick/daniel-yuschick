@@ -1,0 +1,10 @@
+@layer dy.react {
+  .badge {
+    background-color: var(--dy-color-surface-raised);
+    /* Draws the pill in forced colors, which drop its fill (CSS-08) */
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-pill);
+    display: inline-block;
+    padding: var(--dy-space-2xs) var(--dy-space-s);
+  }
+}

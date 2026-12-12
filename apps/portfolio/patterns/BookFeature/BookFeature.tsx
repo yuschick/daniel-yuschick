@@ -19,6 +19,7 @@ const COVER_SIZES = '(min-width: 36rem) 20rem, 85vw';
  */
 export const BookFeature = function BookFeature({ book }: BookFeatureProps) {
   const { cover, hook, links, slug, title } = book;
+  const synopsis = bookSynopsis({ book });
   const hasLinks = Boolean(links.amazon) || Boolean(links.goodreads);
 
   return (
@@ -61,13 +62,15 @@ export const BookFeature = function BookFeature({ book }: BookFeatureProps) {
               {hook}
             </Typography>
           )}
-          <div className={cx('stack', styles.synopsis)}>
-            {bookSynopsis({ book }).map((paragraph) => (
-              <Typography key={paragraph} size="m">
-                {paragraph}
-              </Typography>
-            ))}
-          </div>
+          {synopsis.length > 0 && (
+            <div className={cx('stack', styles.synopsis)}>
+              {synopsis.map((paragraph) => (
+                <Typography key={paragraph} size="m">
+                  {paragraph}
+                </Typography>
+              ))}
+            </div>
+          )}
           <dl className={cx('cluster', styles.facts)}>
             {bookFacts({ book }).map(({ description, term }) => (
               <div key={term}>

@@ -70,14 +70,7 @@
   }
 
   .tags {
-    --cluster-space: var(--dy-space-2xs) var(--dy-space-xs);
-  }
-
-  /* A separator no screen reader reads: the list already announces its items */
-  .tag + .tag::before {
-    color: var(--dy-color-text-subtle);
-    content: '·' / '';
-    margin-inline-end: var(--dy-space-xs);
+    --cluster-space: var(--dy-space-xs);
   }
 
   /*

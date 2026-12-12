@@ -1,6 +1,7 @@
 import { tagLabels } from '@portfolio-content/articles';
 import { labels } from '@portfolio-content/home';
 import { readingTime, writingLabels } from '@portfolio-content/writing';
+import { Badge } from '@portfolio-patterns/Badge';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -61,10 +62,8 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             role="list"
           >
             {tagLabels({ tags }).map((tag) => (
-              <li className={styles.tag} key={tag}>
-                <Typography as="span" intent="subtle" size="s">
-                  {tag}
-                </Typography>
+              <li key={tag}>
+                <Badge>{tag}</Badge>
               </li>
             ))}
           </ul>

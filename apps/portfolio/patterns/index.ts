@@ -13,6 +13,8 @@ export { ArticleCard } from './ArticleCard';
 export { ArticleRow } from './ArticleRow';
 export type { ArticleRowProps } from './ArticleRow';
 export { AvailabilityStatus } from './AvailabilityStatus';
+export { Badge } from './Badge';
+export type { BadgeProps } from './Badge';
 export { BioCard } from './BioCard';
 export type { BioCardProps, BioItem } from './BioCard';
 export { BookFeature } from './BookFeature';

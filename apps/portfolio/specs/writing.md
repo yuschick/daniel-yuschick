@@ -46,7 +46,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D15 · Published in** shows all four publications, LogRocket included, though Home's wall hides it (Daniel, 2026-12-12). So every logo lives once in `content/logos.ts`, and each wall picks its own.
 - **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
 - **D17 · Shared page layout (Daniel, 2026-12-12).** Every page but Home is built from the same PageMain, PageLayout, PageIntro and Section, and nothing about their layout is copied into a page. Two copies are removed: the call to action Work, Speaking and Writing each styled is now one `PageAction`, whose width PageLayout decides, and the space above a page's first section is one property, `--page-space-section`, in `base.css`. Neither changes how any page looks.
-- **D18 · Articles have tags (Daniel, 2026-12-12).** Each article's file lists at least one of five high-level tags: accessibility, CSS, design systems, HTML and React. The row and the twin show them. The section's description is built from them, "12 articles on accessibility, CSS, design systems, HTML and React", each tag once and always in that order. The tags are plain text, not links, until there's a page to filter.
+- **D18 · Articles have tags (Daniel, 2026-12-12).** Each article's file lists at least one of five high-level tags: accessibility, CSS, design systems, HTML and React. The row and the twin show them. The section's description is built from them, "12 articles on accessibility, CSS, design systems, HTML and React", each tag once and always in that order. The row shows them as Badges (Daniel, 2026-12-12). They're static, not links, until there's a page to filter.
 - **D19 · Rules go between items, not under the header (Daniel, 2026-12-12).** The first article and the first book have no rule and no space above it. "Horror fiction" has no description.
 - **D20 · Book covers are flat, and span the card on a phone (Daniel, 2026-12-12).** No shadow, since the shadow isn't settled in the tokens. Stacked, the cover and each store link are as wide as the card's content.
 
@@ -75,6 +75,10 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 ### Pagination
 
 `currentPage: number`, `getHref: (options: { page: number }) => string`, `label: string`, `newerLabel: string`, `olderLabel: string` and `pageCount: number`. A `<nav>` with the Newer link, the pages and the Older link. The current page is a link with `aria-current="page"`. A missing Newer or Older keeps its slot, so the pages stay centered. Each page link is named "Page {n}". Below a 30rem container the numbers become "Page 1 of 2". With one page it renders nothing.
+
+### Badge
+
+`children: string`. A static label on a filled `surface/raised` pill, with no border outside forced colors, so it doesn't read as a Button. It has one look, the neutral intent. The other intents wait for a use. It's an app pattern until `/spec badge` promotes it.
 
 ### BookFeature
 
