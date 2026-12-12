@@ -1,10 +1,11 @@
 import { BioCard } from '@portfolio-patterns/BioCard';
+import { ContentSection } from '@portfolio-patterns/ContentSection';
 import { HeadshotCard } from '@portfolio-patterns/HeadshotCard';
 import { LogoMarkCard } from '@portfolio-patterns/LogoMarkCard';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
+import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Profiles } from '@portfolio-patterns/Profiles';
-import { SectionHeader } from '@portfolio-patterns/SectionHeader';
 import { cx } from '@portfolio-utils/cx';
 
 import styles from './MediaKitIntro.module.css';
@@ -22,75 +23,60 @@ export const MediaKitIntro = function MediaKitIntro({
   const { bios, headshots, logoMarks, profiles } = mediaKit;
 
   return (
-    <div className={cx('full-bleed', styles['media-kit-intro'])}>
-      <div className={styles.frame}>
-        <div className={styles.layout}>
-          <div className={cx('stack', styles.main)}>
-            <div className={styles.intro}>
-              <PageIntro intro={mediaKit} />
-            </div>
-            <section
-              aria-labelledby={headshots.id}
-              className={cx('stack', styles.section)}
-            >
-              <SectionHeader
-                description={headshots.description}
-                id={headshots.id}
-                title={headshots.title}
-              />
-              <ul className={cx('switcher', styles.cards)} role="list">
-                {headshots.items.map((item) => (
-                  <li className={styles.card} key={item.fileName}>
-                    <HeadshotCard item={item} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section
-              aria-labelledby={bios.id}
-              className={cx('stack', styles.section)}
-            >
-              <SectionHeader
-                description={bios.description}
-                id={bios.id}
-                title={bios.title}
-              />
-              <ul className={cx('switcher', styles.cards)} role="list">
-                {bios.items.map((item) => (
-                  <li className={styles.card} key={item.title}>
-                    <BioCard item={item} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section
-              aria-labelledby={logoMarks.id}
-              className={cx('stack', styles.section)}
-            >
-              <SectionHeader
-                description={logoMarks.description}
-                id={logoMarks.id}
-                title={logoMarks.title}
-              />
-              <ul className={cx('switcher', styles.cards)} role="list">
-                {logoMarks.items.map((item) => (
-                  <li className={styles.card} key={item.fileName}>
-                    <LogoMarkCard item={item} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-          <PageAside
-            description={profiles.description}
-            id={profiles.id}
-            size="s"
-            title={profiles.title}
-          >
-            <Profiles items={profiles.items} />
-          </PageAside>
-        </div>
-      </div>
-    </div>
+    <PageLayout
+      aside={
+        <PageAside
+          description={profiles.description}
+          id={profiles.id}
+          size="s"
+          title={profiles.title}
+        >
+          <Profiles items={profiles.items} />
+        </PageAside>
+      }
+      asideSize="s"
+      mainSize="fill"
+    >
+      <PageIntro intro={mediaKit} />
+      <ContentSection
+        description={headshots.description}
+        id={headshots.id}
+        title={headshots.title}
+      >
+        <ul className={cx('switcher', styles.cards)} role="list">
+          {headshots.items.map((item) => (
+            <li className={styles.card} key={item.fileName}>
+              <HeadshotCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </ContentSection>
+      <ContentSection
+        description={bios.description}
+        id={bios.id}
+        title={bios.title}
+      >
+        <ul className={cx('switcher', styles.cards)} role="list">
+          {bios.items.map((item) => (
+            <li className={styles.card} key={item.title}>
+              <BioCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </ContentSection>
+      <ContentSection
+        description={logoMarks.description}
+        id={logoMarks.id}
+        title={logoMarks.title}
+      >
+        <ul className={cx('switcher', styles.cards)} role="list">
+          {logoMarks.items.map((item) => (
+            <li className={styles.card} key={item.fileName}>
+              <LogoMarkCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </ContentSection>
+    </PageLayout>
   );
 };

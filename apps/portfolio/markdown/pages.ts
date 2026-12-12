@@ -1,9 +1,19 @@
+import {
+  caseStudies,
+  type CaseStudySlug,
+  caseStudyTitle,
+} from '@portfolio-content/case-studies';
+
 import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
+import { renderCaseStudy } from './case-study';
 import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { renderSpeaking } from './speaking';
 import { renderWork } from './work';
+
+/** A case study's registry slug: its path without the leading slash. */
+type CaseStudyPageSlug = `work/case-studies/${CaseStudySlug}`;
 
 export interface MarkdownPage {
   /** The HTML page's path, which the twin's canonical link points to. */
@@ -13,6 +23,22 @@ export interface MarkdownPage {
   /** The page's title, for `/llms.txt`. */
   title: string;
 }
+
+/**
+ * One entry per case study, from its own file, so a new case study's twin
+ * can't be forgotten (case-study D10).
+ */
+const caseStudyPages = Object.fromEntries(
+  caseStudies.map((caseStudy) => [
+    caseStudy.href.slice(1),
+    {
+      path: caseStudy.href,
+      render: () => renderCaseStudy({ caseStudy }),
+      title: caseStudyTitle(caseStudy),
+    },
+  ]),
+  // `Object.fromEntries` widens its keys to `string`; every slug is in `caseStudies`
+) as Record<CaseStudyPageSlug, MarkdownPage>;
 
 /**
  * Every page's Markdown twin, keyed by slug: the HTML path without its
@@ -34,6 +60,7 @@ export const markdownPages = {
     title: 'Media kit',
   },
   work: { path: '/work', render: renderWork, title: 'Work' },
+  ...caseStudyPages,
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {
@@ -55,7 +82,7 @@ export const markdownPageEntries: MarkdownPageEntry[] = Object.entries(
 }));
 
 export interface GetMarkdownPageOptions {
-  /** The route's catch-all segments, such as `['work', 'posti']`. */
+  /** The route's catch-all segments, such as `['work', 'case-studies', 'posti']`. */
   segments: string[];
 }
 

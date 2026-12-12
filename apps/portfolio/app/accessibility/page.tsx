@@ -1,7 +1,9 @@
 import { accessibility } from '@portfolio-content/accessibility';
 import { markdownPages } from '@portfolio-markdown/pages';
+import { PageIntro } from '@portfolio-patterns/PageIntro';
+import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { PageMain } from '@portfolio-patterns/PageMain';
-import { PageProse } from '@portfolio-patterns/PageProse';
+import { Prose } from '@portfolio-patterns/Prose';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -18,7 +20,11 @@ export const metadata: Metadata = {
 export default function Accessibility() {
   return (
     <PageMain>
-      <PageProse intro={accessibility} paragraphs={accessibility.body} />
+      <PageLayout mainSize="prose">
+        <PageIntro intro={accessibility}>
+          <Prose paragraphs={accessibility.body} />
+        </PageIntro>
+      </PageLayout>
     </PageMain>
   );
 }

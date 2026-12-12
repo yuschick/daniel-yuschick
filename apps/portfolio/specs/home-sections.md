@@ -84,9 +84,9 @@ Each pattern follows home-shell D1 to D3: a folder in `apps/portfolio/patterns/`
 
 The list every row of like items uses (D3).
 
-- **Props:** `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
+- **Props:** `align?: 'start' | 'stretch'` (default `stretch`), whether items fill their row's height or keep their own, for items that open on their own (work D7; Daniel, 2026-12-12), `minItemSize: 'narrow' | 'medium' | 'wide'`, the smallest readable width of one item (`16rem`, `18rem` and `24rem`, final: they reproduce Figma's columns at 1440 and one column at 390), and `children`: the `<li>` elements, one per item, which the page renders around each item pattern with a stable `key`.
 - **Element:** `<ul role="list" className={cx('grid', styles.list)}>`, setting `--grid-min` from `minItemSize` and `--grid-space` to `--dy-space-l`. Services, which used `2xl`, moved to ServiceList (Daniel, 2026-12-11), so the gap is no longer a prop. The reset removes markers from `role="list"`, as in the footer.
-- **Items:** its module styles `.list > li` as `display: grid`, so a Card fills the row's height (D3).
+- **Items:** its module styles `.list > li` as `display: grid`, so a Card fills its item: the row's height, or its own with `align="start"` (D3).
 
 ### Hero
 
@@ -159,9 +159,11 @@ Services, or Speaking's topics, divided by the slanted accent (Daniel, 2026-12-1
 
 A system Daniel led.
 
-- **Props:** `caseStudy: CaseStudy` (`organization`, `role`, `summary`, `outcomes`, `href`). `outcomes` is a `string[]`, one phrase each (Daniel, 2026-12-11); the card and both twins join it into one line with `outcomesLine({ outcomes })`, " · " between phrases, so the card reads as before.
-- **Anatomy:** a `Card` with no media:
-  - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-2xs)`) of `Heading as="h3" size="s" intent="strong"` (the organization) and `Typography size="s" weight="strong" intent="brand"` (the role).
+- **Props:** `caseStudy: CaseStudy` (`cover?`, `organization`, `role`, `summary`, `outcomes`, `href`). `outcomes` is a `string[]`, one phrase each (Daniel, 2026-12-11); the card and both twins join it into one line with `outcomesLine({ outcomes })`, " · " between phrases, so the card reads as before. It can be empty, and then neither renders the line (Daniel emptied Posti's and OP Pohjola's, 2026-12-12).
+- **Amended 2026-12-12 (Daniel):** the card shows its case study's hero, and the role takes Figma's highlight.
+- **Anatomy:** a `Card`:
+  - `Card.Media` (`objectFit="cover"`), only with a `cover`: `next/image` as PluginCard's cover is, with the same `sizes`. `getCaseStudy` derives `cover` from the page's hero (case-study D5), so each case study has one image. It's `alt=""`: the title names the case study, and its page describes the image (A11Y-08). The Markdown twins leave it out, as they do every decoration (D9).
+  - `Card.Title`: a `stack` (`--stack-space: var(--dy-space-2xs)`) of `Heading as="h3" size="s" intent="strong"` (the organization) and `Typography size="s" weight="strong" intent="highlight"` (the role).
   - `Card.Content`: a `stack` of `Typography size="m"` (the summary) and `Typography size="s" intent="highlight"` (the outcomes, joined into one line).
   - `Card.Actions`: "Read the case study", `Anchor variant="inline" intent="brand"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}` (D5), to the case study's href.
 - **List (Selected work):** `ItemList minItemSize="wide"`.

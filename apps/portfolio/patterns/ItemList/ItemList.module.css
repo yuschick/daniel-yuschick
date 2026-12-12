@@ -5,6 +5,14 @@
    */
 
   .list {
+    &.align-start {
+      --item-list-align-items: start;
+    }
+
+    &.align-stretch {
+      --item-list-align-items: stretch;
+    }
+
     &.min-item-size-narrow {
       --grid-min: 16rem;
     }
@@ -19,7 +27,9 @@
 
     --grid-space: var(--dy-space-l);
 
-    /* A grid item, so its Card fills the row's height (D3) */
+    align-items: var(--item-list-align-items);
+
+    /* A grid item, so its Card fills the item's height (D3) */
     & > li {
       display: grid;
     }

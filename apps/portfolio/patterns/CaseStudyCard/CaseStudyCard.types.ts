@@ -1,11 +1,17 @@
+import type { StaticImageData } from 'next/image';
 import type { ReactNode } from 'react';
 
 export interface CaseStudy {
+  /**
+   * The case study's hero, left out until it has one. The page describes it;
+   * the card's title names it, so here it's decorative (`alt=""`).
+   */
+  cover?: StaticImageData;
   /** The case study's page. */
   href: string;
   /** The organization, which is the card's heading. */
   organization: string;
-  /** The measurable results, each one phrase; the card joins them into one line. */
+  /** The measurable results, each one phrase; the card joins them into one line, and leaves the line out when there are none. */
   outcomes: string[];
   /** Daniel's role there. */
   role: string;
@@ -15,9 +21,8 @@ export interface CaseStudy {
 export interface CaseStudyCardProps {
   caseStudy: CaseStudy;
   /**
-   * More content after the outcomes, such as Work's "Key points" disclosure.
-   * It's pinned to the content's end, so it lines up across a row of cards
-   * (work D7). Left out, the card is as Home has it.
+   * More content after the outcomes, such as Work's "TL;DR" disclosure.
+   * It sits under a divider (work D7). Left out, the card is as Home has it.
    */
   children?: ReactNode;
 }

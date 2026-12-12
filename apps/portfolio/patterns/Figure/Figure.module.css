@@ -1,0 +1,12 @@
+@layer dy.react {
+  .figure {
+    --stack-space: var(--dy-space-s);
+  }
+
+  /* As wide as its column, at its own ratio, so a screenshot is never cropped */
+  .image {
+    block-size: auto;
+    border-radius: var(--dy-border-radius-rounded-container);
+    inline-size: 100%;
+  }
+}

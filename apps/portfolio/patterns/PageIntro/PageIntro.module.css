@@ -1,6 +1,9 @@
 @layer dy.react {
+  /* Figma's 600px measure, also in a main column wider than it */
   .page-intro {
     --stack-space: var(--dy-space-xl);
+
+    max-inline-size: var(--dy-size-prose-inline-max);
   }
 
   .heading {

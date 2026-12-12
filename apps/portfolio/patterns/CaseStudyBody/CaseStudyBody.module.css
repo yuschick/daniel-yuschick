@@ -1,0 +1,13 @@
+@layer dy.react {
+  /* Text keeps Figma's 600px measure; the images span the wider column */
+  .text {
+    --stack-space: var(--dy-space-2xl);
+
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+
+  /* One image spans the column; two or more share it where 24rem each fits */
+  .figures {
+    --grid-min: 24rem;
+  }
+}

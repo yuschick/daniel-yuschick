@@ -1,7 +1,7 @@
 import type { PageIntroContent } from '@portfolio-patterns/PageIntro/PageIntro.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import type { Service } from '@portfolio-patterns/ServiceItem/ServiceItem.types';
-import type { SpeakingStat } from '@portfolio-patterns/SpeakingStats/SpeakingStats.types';
+import type { Stat } from '@portfolio-patterns/Stats/Stats.types';
 
 import {
   type AppearanceWithTalk,
@@ -21,7 +21,7 @@ export interface SpeakingPageContent {
   /** The call to action under the intro: one link to get in touch (D20). */
   invite: SiteLink;
   pastEvents: HomeSection & { years: AppearanceYear[] };
-  stats: SpeakingStat[];
+  stats: Stat[];
   topics: {
     description: string;
     id: string;

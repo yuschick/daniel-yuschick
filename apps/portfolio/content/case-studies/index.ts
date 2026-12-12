@@ -3,11 +3,19 @@ export {
   caseStudies,
   getCaseStudies,
   getCaseStudy,
+  getOtherCaseStudies,
 } from './case-studies';
 export type {
   GetCaseStudiesOptions,
   GetCaseStudyOptions,
+  GetOtherCaseStudiesOptions,
 } from './case-studies';
+export {
+  caseStudyPage,
+  caseStudyTitle,
+  moreDescription,
+  statText,
+} from './case-study-page';
 export type {
   CaseStudyContent,
   CaseStudyEntry,

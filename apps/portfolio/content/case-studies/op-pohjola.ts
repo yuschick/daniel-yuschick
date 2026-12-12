@@ -1,3 +1,5 @@
+import opPohjolaHero from '@portfolio-assets/case-studies/op-pohjola/hero.png';
+
 import type { CaseStudyContent } from './case-study.types';
 
 /**
@@ -7,17 +9,14 @@ import type { CaseStudyContent } from './case-study.types';
  */
 export const opPohjola = {
   keyPoints: [
-    'Reshaped the system team around designers and web, Android and iOS developers.',
-    'Set up a core system team, with extension libraries for the banking and insurance domains.',
-    'Defined one taxonomy for tokens, components and properties, and a three-tier token architecture for light, dark and high-contrast modes.',
-    'Replaced manual icon and token handoffs with AI-assisted pipelines from Figma to each platform’s codebase.',
-    'Built AI workflows on the system’s own coding rules, with the Zeroheight and Figma MCP servers, so AI-assisted code followed its conventions and EAA requirements.',
+    'Organized new ways of working across design, web, Android and iOS platforms.',
+    'Defined a taxonomy system to govern design tokens, components, properties, and values.',
+    'Led the multi-mode, three-tier design token architecture.',
+    'Automated design tokens and icons pipelines from Figma to platform codebases.',
+    'Implemented AI rules and skills to enforce coding standards and EAA accessibility requirements.',
   ],
   organization: 'OP Pohjola',
-  outcomes: [
-    'One system across 3 platforms, up from 1, with shared conventions and docs',
-    '4 pilot projects through canary releases',
-  ],
+  outcomes: [],
   page: {
     approach: [
       [
@@ -29,47 +28,52 @@ export const opPohjola = {
       [
         {
           kind: 'text',
-          text: 'Then came one language. A system-wide taxonomy named tokens, components and properties the same way on every platform, and a three-tier token architecture carried light, dark and high-contrast modes. AI-assisted pipelines replaced manual icon and token handoffs, publishing from Figma to each platform’s codebase, and TypeScript began generating the components’ declaration files, which had been written by hand for years.',
+          text: 'Then came one language. A system-wide taxonomy for naming tokens, components and properties the same way on every platform, and a three-tier token architecture carried light, dark and high-contrast modes. AI-assisted pipelines replaced manual icon and design token handoffs, publishing from Figma to each platform’s codebase.',
         },
       ],
       [
         {
           kind: 'text',
-          text: 'AI workflows were built on the system’s own coding rules and internal skills, with the Zeroheight and Figma MCP servers, so AI-assisted code followed the system’s conventions and EAA requirements. Four pilot projects adopted it through canary releases, with product owners, design leads and development leads aligned on its direction.',
+          text: 'AI rules and skills were built to enforce coding standards and EAA accessibility requirements, while integrating with Figma and zeroheight MCP servers. Multiple pilot projects adopted the system through early, canary releases, with product owners, design leads and development leads aligned on its direction.',
         },
       ],
     ],
     atAGlance: {
       platforms: ['Web', 'Android', 'iOS'],
-      team: 'TBC',
+      teamSize: '10-14',
       technologies: [
-        'Figma',
+        'React',
         'TypeScript',
-        'Three-tier design tokens',
-        'AI-assisted pipelines',
-        'Zeroheight',
-        'Zeroheight MCP',
+        'CSS Modules',
         'Figma MCP',
+        'Three-tier, multi-mode design tokens',
+        'AI-assisted pipelines',
+        'Zeroheight MCP',
+        'Storybook',
       ],
-      timeline: 'TBC',
+      timeline: '01.2026-12.2026',
     },
     challenge: [
       [
         {
           kind: 'text',
-          text: 'OP Pohjola’s design system was web-only. It had no roadmap, no release management, no version control, no community engagement and no governance model.',
+          text: 'The legacy OP Pohjola design system was web-only. It had no roadmap, no release management, no version control, no community engagement and no governance model.',
         },
       ],
       [
         {
           kind: 'text',
-          text: 'Yet the renewed system had to carry the organization’s 2030 Omnichannel initiative: one experience across web, Android and iOS.',
+          text: 'Yet the renewed system had to carry the organization’s 2030 Omnichannel initiative: one experience across web, Android and iOS that leveraged AI and was built atop the new organization architecture.',
         },
       ],
     ],
-    figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
-    hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
-    lede: 'Turning a web-only design system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative.',
+    // No figures yet, so no `figures`
+    hero: {
+      alt: 'OP Pohjola’s digital services on two screens: the OP-mobile page of op.fi on a laptop, and the app’s home screen on a phone, with payments, accounts and cards.',
+      caption: 'OP Pohjola on the web and in the OP-mobile app.',
+      src: opPohjolaHero,
+    },
+    lede: 'Turning a web-only design system into one AI-enabled, multi-platform system for web, Android and iOS.',
     results: {
       // Teams forwarded the invites to others: the community grew on its own (Daniel's Converge talk)
       description: 'The info session invites started forwarding themselves.',
@@ -86,14 +90,14 @@ export const opPohjola = {
         'I led the system’s engineering across platforms, and its move to AI-assisted workflows.',
       responsibilities: [
         'Reallocated the team across design and web, Android and iOS development.',
-        'Defined the taxonomy and the three-tier token architecture.',
+        'Defined the taxonomy and the three-tier, multi-mode design token architecture.',
         'Built the pipelines and AI workflows from Figma to code.',
-        'Supported the pilot projects, and kept the engineering, frontend and accessibility leads informed.',
+        'Supported the pilot projects, and kept the engineering, design and accessibility leads informed.',
       ],
     },
   },
   role: 'Lead Design System Engineer',
   slug: 'op-pohjola',
   summary:
-    'Turned a web-only system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative.',
+    'Renewing a web-only legacy design system into an AI-enabled system for web, Android and iOS with multi-mode support and EAA requirements.',
 } satisfies CaseStudyContent;

@@ -1,9 +1,6 @@
-import { labels } from '@portfolio-content/home';
 import { work } from '@portfolio-content/work';
 import { markdownPages } from '@portfolio-markdown/pages';
-import { BulletList } from '@portfolio-patterns/BulletList';
-import { CaseStudyCard } from '@portfolio-patterns/CaseStudyCard';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
+import { CaseStudyList } from '@portfolio-patterns/CaseStudyList';
 import { ItemList } from '@portfolio-patterns/ItemList';
 import { PageMain } from '@portfolio-patterns/PageMain';
 import { PluginCard } from '@portfolio-patterns/PluginCard';
@@ -33,21 +30,7 @@ export default function Work() {
     <PageMain>
       <WorkIntro intro={intro} />
       <Section {...caseStudiesSection}>
-        <ItemList minItemSize="wide">
-          {caseStudies.map(({ keyPoints, ...caseStudy }) => (
-            <li key={caseStudy.href}>
-              {/* The key points are the card's content, not its data (work D7) */}
-              <CaseStudyCard caseStudy={caseStudy}>
-                <Disclosure
-                  context={caseStudy.organization}
-                  summary={labels.keyPoints}
-                >
-                  <BulletList items={keyPoints} />
-                </Disclosure>
-              </CaseStudyCard>
-            </li>
-          ))}
-        </ItemList>
+        <CaseStudyList caseStudies={caseStudies} />
       </Section>
       <Section {...openSourceSection}>
         <ItemList minItemSize="wide">

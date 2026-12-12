@@ -1,0 +1,6 @@
+@layer dy.react {
+  /* The header, then its content (Figma's 24px) */
+  .content-section {
+    --stack-space: var(--dy-space-l);
+  }
+}
