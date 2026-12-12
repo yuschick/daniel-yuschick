@@ -70,7 +70,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ### ArticleRow
 
-`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. The body ends with the tags (D18), then the original's link. Rows have a rule between them (D19) and `--dy-space-xl` block padding.
+`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. The body ends with the tags (D18), then the original's link, inline in its own block so that focusing it moves nothing. Rows have a rule between them (D19) and `--dy-space-xl` block padding.
 
 ### Pagination
 

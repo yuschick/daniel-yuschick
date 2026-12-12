@@ -43,29 +43,36 @@ export const ArticleCard = function ArticleCard({
       </Card.Content>
       <Card.Actions>
         <div className={cx('stack', styles.links)}>
-          <Anchor
-            as={Link}
-            aria-label={linkName({ context: title, label: labels.readArticle })}
-            href={href}
-            iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
-            intent="brand"
-            variant="inline"
-          >
-            {labels.readArticle}
-          </Anchor>
-          <Anchor
-            as={Link}
-            href={publicationHref}
-            iconTrailing={linkIcon({
-              href: publicationHref,
-              icon: ArrowRightIcon,
-            })}
-            // Subtle, so the publication's copy reads as secondary to this site's
-            intent="subtle"
-            variant="inline"
-          >
-            {`${labels.readOn} ${publication}`}
-          </Anchor>
+          <div>
+            <Anchor
+              as={Link}
+              aria-label={linkName({
+                context: title,
+                label: labels.readArticle,
+              })}
+              href={href}
+              iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
+              intent="brand"
+              variant="inline"
+            >
+              {labels.readArticle}
+            </Anchor>
+          </div>
+          <div>
+            <Anchor
+              as={Link}
+              href={publicationHref}
+              iconTrailing={linkIcon({
+                href: publicationHref,
+                icon: ArrowRightIcon,
+              })}
+              // Subtle, so the publication's copy reads as secondary to this site's
+              intent="subtle"
+              variant="inline"
+            >
+              {`${labels.readOn} ${publication}`}
+            </Anchor>
+          </div>
         </div>
       </Card.Actions>
     </Card>

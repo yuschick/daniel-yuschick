@@ -60,7 +60,7 @@
     }
   }
 
-  /* The links keep their text's width rather than the stack's stretch */
+  /* The title and tags keep their content's width rather than the stack's stretch */
   .body {
     --stack-space: var(--dy-space-s);
 
