@@ -18,11 +18,7 @@ export const posti = {
     'Set up a centralized support channel and transparent release roadmaps, deprecation policies and governance models.',
   ],
   organization: 'Posti',
-  outcomes: [
-    '2 major versions and 24 sprint releases, all on time',
-    '46+ accessibility fixes in one release',
-    'info session attendance tripled',
-  ],
+  outcomes: [],
   page: {
     approach: [
       [
@@ -49,6 +45,7 @@ export const posti = {
       teamSize: '2–3',
       technologies: [
         'React',
+        'TypeScript',
         'CSS Modules',
         'Figma',
         'Three-tier, multi-brand design tokens',
@@ -106,5 +103,5 @@ export const posti = {
   role: 'Design System Lead',
   slug: 'posti',
   summary:
-    'Led an EAA-driven rebuild: a three-year roadmap, predictable releases and a monorepo of packages teams could adopt one at a time.',
+    'Renewed a legacy design system by implementing multi-year roadmaps, predictable release cycles, multi-brand support and community engagement.',
 } satisfies CaseStudyContent;

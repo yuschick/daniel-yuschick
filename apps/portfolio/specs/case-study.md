@@ -78,12 +78,12 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 
 ## Content to confirm
 
-| #   | What                                                                                                          | Stand-in       |
-| :-- | :------------------------------------------------------------------------------------------------------------ | :------------- |
-| C1  | OP Pohjola's team size and timeline.                                                                          | "TBC", visible |
-| C2  | OP Pohjola's and the portfolio's page copy, drafted without a Figma frame.                                    | Their files'   |
-| C3  | The portfolio's `h1` is its organization, "Daniel Yuschick", as its card's title is (work D12).               | As the card    |
-| C4  | OP Pohjola's and the portfolio's heroes, and every figure. Posti's hero is Figma 569:29795, exported as sRGB. | None (D5)      |
+| #   | What                                                                                                                                                                                                                                                              | Stand-in     |
+| :-- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------- |
+| C1  | Retired 2026-12-12: OP Pohjola's team size and timeline are set.                                                                                                                                                                                                  | -            |
+| C2  | The portfolio's page copy, drafted without a Figma frame. Daniel edited OP Pohjola's, 2026-12-12.                                                                                                                                                                 | Their files' |
+| C3  | Retired 2026-12-12: the portfolio's `h1` is "Portfolio System", as its card's title is (work D12).                                                                                                                                                                | -            |
+| C4  | Every figure. The heroes are Figma 569:29795 (Posti), 571:34165 (OP Pohjola) and 571:30088 (the portfolio), exported as sRGB. OP's laptop screen is a stand-in until there's a clean screenshot. OP's 571:34193 is for a light theme, later (Daniel, 2026-12-12). | None (D5)    |
 
 ## Token gaps
 
