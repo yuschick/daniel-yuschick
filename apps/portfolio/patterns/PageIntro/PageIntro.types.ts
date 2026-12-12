@@ -10,14 +10,19 @@ export interface PageIntroContent {
   title: string;
 }
 
+interface PageIntroBaseProps {
+  /** What follows the lede at the intro's own spacing, such as Prose. */
+  children?: ReactNode;
+}
+
 /** The eyebrow above the title. */
-interface PageIntroEyebrowProps {
+interface PageIntroEyebrowProps extends PageIntroBaseProps {
   breadcrumbs?: never;
   intro: PageIntroContent;
 }
 
 /** Breadcrumbs in the eyebrow's place, on a page below another (case-study D4). */
-interface PageIntroBreadcrumbsProps {
+interface PageIntroBreadcrumbsProps extends PageIntroBaseProps {
   /** A `Breadcrumbs`, which says where the page sits. */
   breadcrumbs: ReactNode;
   intro: Omit<PageIntroContent, 'eyebrow'> & { eyebrow?: never };

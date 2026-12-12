@@ -8,7 +8,7 @@ import { Disclosure } from '@portfolio-patterns/Disclosure';
 import { Figure } from '@portfolio-patterns/Figure';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
-import { PageWithAside } from '@portfolio-patterns/PageWithAside';
+import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
 
@@ -34,7 +34,7 @@ export const CaseStudyBody = function CaseStudyBody({
   const { terms } = caseStudyPage.atAGlance;
 
   return (
-    <PageWithAside
+    <PageLayout
       aside={
         <PageAside
           id={caseStudyPage.atAGlance.id}
@@ -57,21 +57,22 @@ export const CaseStudyBody = function CaseStudyBody({
           />
         </PageAside>
       }
+      asideSize="s"
+      mainSize="fill"
     >
-      <div className={cx('stack', styles.intro)}>
-        <PageIntro
-          breadcrumbs={
-            <Breadcrumbs
-              ancestors={[{ href: '/work', label: 'Work' }]}
-              current={organization}
-            />
-          }
-          intro={{ lede: page.lede, title: organization }}
-        />
+      <PageIntro
+        breadcrumbs={
+          <Breadcrumbs
+            ancestors={[{ href: '/work', label: 'Work' }]}
+            current={organization}
+          />
+        }
+        intro={{ lede: page.lede, title: organization }}
+      >
         <Disclosure context={organization} summary={labels.keyPoints}>
           <BulletList items={keyPoints} />
         </Disclosure>
-      </div>
+      </PageIntro>
       {hero !== undefined && (
         <Figure figure={hero} isEager sizes={FIGURE_SIZES} />
       )}
@@ -97,6 +98,6 @@ export const CaseStudyBody = function CaseStudyBody({
           ))}
         </div>
       )}
-    </PageWithAside>
+    </PageLayout>
   );
 };

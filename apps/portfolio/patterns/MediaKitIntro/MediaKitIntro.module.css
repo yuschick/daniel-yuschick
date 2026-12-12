@@ -1,9 +1,4 @@
 @layer dy.react {
-  /* The h1 and the lede keep Figma's 600px measure in the wider column */
-  .intro {
-    max-inline-size: var(--dy-size-prose-inline-max);
-  }
-
   /*
    * Two cards across while the aside sits beside the main column, whose
    * narrowest width is 61rem - 3rem - 20rem = 38rem, and one per row once

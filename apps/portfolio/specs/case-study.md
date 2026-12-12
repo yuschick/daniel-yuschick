@@ -26,7 +26,7 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 
 - **D1 · Content.** Each case study's copy is its file's in `content/case-studies/` (work D2). The words every page shares, its sections' `id`s and titles and the facts' terms, are `caseStudyPage` in `case-study-page.ts`, which the page and its Markdown twin both read.
 - **D2 · One static route.** `app/work/case-studies/[slug]/page.tsx` lists `CASE_STUDY_SLUGS` in `generateStaticParams` with `dynamicParams = false`, so every page is prerendered and any other slug is a 404. `generateMetadata` gives the title, "Posti case study", the summary as the description, and the Markdown alternate.
-- **D3 · Layout.** CaseStudyBody is the first band: a main column beside "At a glance", in Media kit's layout, now the shared `PageWithAside` (media-kit D2, amended). Text keeps the `--dy-size-prose-inline-max` measure and images span the column. Stacked, "At a glance" comes after the text and before Outcomes, in DOM order at every width (A11Y-06). The three text sections are `ContentSection`s, the region and header Media kit repeated. Then a brand `Section` for Outcomes (D8) and a default one for More case studies (D9).
+- **D3 · Layout.** CaseStudyBody is the first band: a main column beside "At a glance", in the shared `PageLayout` (D13). Text keeps the `--dy-size-prose-inline-max` measure and images span the column. Stacked, "At a glance" comes after the text and before Outcomes, in DOM order at every width (A11Y-06). The three text sections are `ContentSection`s, the region and header Media kit repeated. Then a brand `Section` for Outcomes (D8) and a default one for More case studies (D9).
 - **D4 · Breadcrumbs.** An app pattern, since the writing pages will need it too (Daniel, 2026-12-12). It takes the eyebrow's place in PageIntro, through a `breadcrumbs` prop that excludes `eyebrow` (TS-08). It follows the APG's breadcrumb: `<nav aria-label="Breadcrumb">` with an ordered list, a link per ancestor and the current page as text with `aria-current="page"`. The separators are `aria-hidden`. The trail is Work / {organization}: there's no case studies page to link to.
 - **D5 · Images are optional.** `page.hero` and `page.figures` are left out until there's an image, and the page and twin then render nothing in their place (Daniel, 2026-12-12). With one, `alt` and an imported `src` are required by the type and `caption` is optional. Figure keeps the image's own ratio. One figure spans the column, and several share it as a `grid` with a 24rem minimum. The hero loads eagerly and the rest lazily. It replaces work D2's `figure`, which was one image or an array.
 - **D6 · The asides' content headings.** A term in an aside takes Figma's display/2xs and 24px (`--dy-space-l`) between rows, so it contrasts with its content and matches "What I talk about" (Daniel, 2026-12-12). One pattern, `DescriptionList`, owns both, and Profiles and "At a glance" render through it. It stays a `<dl>`, Figma's "Details (dl)". Heading renders only `h1` to `h6`, and a `<dt>` can't hold a heading, so the term owns the style with Heading's tokens, as PageIntro's lede does (about D11). Its color is `text/strong`, the topics' titles' own (Daniel, 2026-12-12). Materials has no content headings, so its links keep 16px.
@@ -36,6 +36,7 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 - **D10 · The Markdown twin.** Each case study has `/work/case-studies/<slug>.md`, registered from `caseStudies` in `markdown/pages.ts`, so a new file gets its twin and its `/llms.txt` line with no other change. It follows the page's order and headings, with every key point, and images and outcomes only when the page has them.
 - **D11 · Key points.** The page's own Disclosure sits under the lede with no divider, so the divider moved from Disclosure to CaseStudyCard (work D6, amended).
 - **D12 · Bullets.** Every bulleted list is the existing `BulletList`: a `<ul>` with one class and no client code, so there's no second solution to keep in step.
+- **D13 · One page layout.** Every page but Home puts its first band in `PageLayout` (Daniel, 2026-12-12). It owns the block padding, the query container, the columns, the stacking and the `--dy-space-2xl` between blocks, which About, Speaking, Media kit, Work and Accessibility each had a copy of. Two props hold what the Figma frames draw differently. `asideSize` is PageAside's 20rem or 25rem and the container width it stacks below. `mainSize` is `prose`, the measure centred with its aside (About, Speaking, Accessibility), or `fill`, the rest of the row from the content column's start (Media kit, Work, case studies). Stacked, the layout doesn't wrap: a wrapping column measured the stacked aside at its narrowest and reserved too much height. PageIntro holds the reading measure itself and takes what introduces the page further, such as its Prose, as `children` at its own `--dy-space-xl`.
 
 ## Patterns
 
@@ -63,9 +64,13 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 
 `figure: { alt, caption?, src }`, `isEager?` and `sizes` (D5).
 
-### PageWithAside
+### PageLayout
 
-`aside: ReactNode`, a `PageAside size="s"`, and `children`, the main column (D3).
+`mainSize: 'fill' | 'prose'` and `children`, the main column. `aside: ReactNode`, one or more `PageAside`s, with their `asideSize: 's' | 'm'`, both or neither (D13).
+
+### PageIntro (changed)
+
+`breadcrumbs: ReactNode` in place of `intro.eyebrow` (D4), and `children?: ReactNode` after the lede (D13).
 
 ### Stats
 

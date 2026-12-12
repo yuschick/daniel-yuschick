@@ -6,12 +6,6 @@
     max-inline-size: var(--dy-size-prose-inline-max);
   }
 
-  .intro {
-    --stack-space: var(--dy-space-xl);
-
-    max-inline-size: var(--dy-size-prose-inline-max);
-  }
-
   /* One image spans the column; two or more share it where 24rem each fits */
   .figures {
     --grid-min: 24rem;

@@ -4,7 +4,7 @@ import { HeadshotCard } from '@portfolio-patterns/HeadshotCard';
 import { LogoMarkCard } from '@portfolio-patterns/LogoMarkCard';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
-import { PageWithAside } from '@portfolio-patterns/PageWithAside';
+import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Profiles } from '@portfolio-patterns/Profiles';
 import { cx } from '@portfolio-utils/cx';
 
@@ -23,7 +23,7 @@ export const MediaKitIntro = function MediaKitIntro({
   const { bios, headshots, logoMarks, profiles } = mediaKit;
 
   return (
-    <PageWithAside
+    <PageLayout
       aside={
         <PageAside
           description={profiles.description}
@@ -34,10 +34,10 @@ export const MediaKitIntro = function MediaKitIntro({
           <Profiles items={profiles.items} />
         </PageAside>
       }
+      asideSize="s"
+      mainSize="fill"
     >
-      <div className={styles.intro}>
-        <PageIntro intro={mediaKit} />
-      </div>
+      <PageIntro intro={mediaKit} />
       <ContentSection
         description={headshots.description}
         id={headshots.id}
@@ -77,6 +77,6 @@ export const MediaKitIntro = function MediaKitIntro({
           ))}
         </ul>
       </ContentSection>
-    </PageWithAside>
+    </PageLayout>
   );
 };

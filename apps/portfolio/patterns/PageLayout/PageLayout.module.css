@@ -1,0 +1,90 @@
+@layer dy.react {
+  /* The full-bleed band; PageMain places the mark behind it (speaking D8) */
+  .page-layout {
+    padding-block: var(--dy-space-layout-section-block);
+  }
+
+  /* The container the layout, PageAside and the page's own content answer to */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The aside sizes below decide when it stacks. Stacked, it doesn't wrap: a
+   * wrapping column would measure an aside at its narrowest before stretching
+   * it, reserving too much height.
+   */
+
+  .layout {
+    --page-layout-flex-aside: 0 0 auto;
+    --page-layout-flex-direction: row;
+    --page-layout-flex-main: 1 1 0;
+    --page-layout-flex-wrap: wrap;
+    --page-layout-size-inline-max: none;
+
+    display: flex;
+    flex-flow: var(--page-layout-flex-direction) var(--page-layout-flex-wrap);
+    gap: var(--dy-space-2xl);
+    justify-content: center;
+    margin-inline: auto;
+    max-inline-size: var(--page-layout-size-inline-max);
+  }
+
+  .main {
+    --stack-space: var(--dy-space-2xl);
+
+    flex: var(--page-layout-flex-main);
+    min-inline-size: 0;
+  }
+
+  /*
+   * A plain block, so consecutive PageAsides read as one column (about D17).
+   * It's as tall as the row, which gives a sticky PageAside its room.
+   */
+
+  .aside {
+    flex: var(--page-layout-flex-aside);
+  }
+
+  /* The rest of the row, from the content column's start */
+  .main-size-fill {
+    --page-layout-flex-main: 1 1 0;
+  }
+
+  /* The reading measure, centred in the content column with its aside */
+  .main-size-prose {
+    --page-layout-flex-main: 0 1 var(--dy-size-prose-inline-max);
+  }
+
+  /*
+   * PageAside's own widths and thresholds: the measure, the gap and the aside
+   * stop fitting there (37.5rem + 3rem + the width). Below it they stack at
+   * the measure, centred. The values are the same in both queries; only the
+   * threshold differs, since a container query can't read a custom property.
+   * These follow the main sizes, so stacking wins.
+   */
+
+  .aside-size-s {
+    --page-layout-flex-aside: 0 0 20rem;
+
+    @container (width < 61rem) {
+      --page-layout-flex-aside: none;
+      --page-layout-flex-direction: column;
+      --page-layout-flex-main: none;
+      --page-layout-flex-wrap: nowrap;
+      --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
+    }
+  }
+
+  .aside-size-m {
+    --page-layout-flex-aside: 0 0 25rem;
+
+    @container (width < 65.5rem) {
+      --page-layout-flex-aside: none;
+      --page-layout-flex-direction: column;
+      --page-layout-flex-main: none;
+      --page-layout-flex-wrap: nowrap;
+      --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
+    }
+  }
+}
