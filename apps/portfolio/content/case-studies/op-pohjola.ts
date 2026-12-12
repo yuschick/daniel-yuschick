@@ -67,8 +67,6 @@ export const opPohjola = {
         },
       ],
     ],
-    figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
-    hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'Turning a web-only design system into one multi-platform system for web, Android and iOS, built to carry the 2030 Omnichannel initiative.',
     results: {
       // Teams forwarded the invites to others: the community grew on its own (Daniel's Converge talk)

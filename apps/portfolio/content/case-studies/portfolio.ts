@@ -66,8 +66,6 @@ export const portfolio = {
         },
       ],
     ],
-    figure: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
-    hero: { alt: 'TBC', caption: 'TBC', src: 'TBC' },
     lede: 'A design system serving a single product: this site. AI agents do the building, and every change has to prove itself against the system’s own rules.',
     // No Outcomes band until the conformance scorer and evals have measured
     // data to show, such as time to production, review rounds or themes

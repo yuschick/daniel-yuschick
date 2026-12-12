@@ -1,3 +1,4 @@
+import { caseStudies } from '@portfolio-content/case-studies';
 import { describe, expect, it } from 'vitest';
 
 import { renderAbout } from './about';
@@ -57,8 +58,22 @@ describe('markdownPages', () => {
     });
   });
 
+  it('registers every case study by its path (case-study D10)', () => {
+    for (const { href, organization } of caseStudies) {
+      const page = getMarkdownPage({ segments: href.slice(1).split('/') });
+
+      expect(page).toMatchObject({
+        markdownPath: `${href}.md`,
+        path: href,
+        title: `${organization} case study`,
+      });
+      expect(page?.render()).toMatch(new RegExp(`^# ${organization}\n`));
+    }
+  });
+
   it('lists each slug with its segments and twin path', () => {
-    expect(markdownPageEntries).toEqual([
+    // The case studies follow, checked above
+    expect(markdownPageEntries.slice(0, -caseStudies.length)).toEqual([
       expect.objectContaining({
         markdownPath: '/index.md',
         path: '/',

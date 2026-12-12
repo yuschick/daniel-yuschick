@@ -1,0 +1,30 @@
+@layer dy.react {
+  /*
+   * Figma's "Details (dl)": 24px between rows, as between "What I talk
+   * about"'s topics, and 4px between a term and its description (case-study
+   * D6). Every aside with content headings takes its spacing and type here.
+   */
+
+  .description-list {
+    --stack-space: var(--dy-space-l);
+  }
+
+  .row {
+    --stack-space: var(--dy-space-2xs);
+  }
+
+  /*
+   * Figma's display/2xs, with Heading's own tokens for it. Heading renders
+   * only `h1` to `h6`, and a `<dt>` can't hold a heading, so the term owns
+   * the style. TODO: use Typography's display/2xs step once
+   * `/spec typography` adds display sizes, and remove this rule.
+   */
+
+  .term {
+    color: var(--dy-color-text-subtle);
+    font: var(--dy-font-weight-bold) var(--dy-font-size-body-l) /
+      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-loose) * 1em);
+    text-transform: uppercase;
+  }
+}

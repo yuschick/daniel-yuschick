@@ -70,18 +70,11 @@ export const posti = {
         },
       ],
     ],
-    // A placeholder in Figma, so its image and alt are TBC
-    figure: {
-      alt: 'TBC',
-      caption: 'Documentation and release notes for a sprint release.',
-      src: 'TBC',
-    },
-    // A placeholder in Figma, so its image and alt are TBC
-    hero: {
-      alt: 'TBC',
-      caption: 'Posti’s web platform, built on the design system.',
-      src: 'TBC',
-    },
+    /*
+     * No images yet, so no `hero` or `figures`. Figma's drafted captions:
+     * hero: 'Posti’s web platform, built on the design system.'
+     * figures: 'Documentation and release notes for a sprint release.'
+     */
     lede: 'An EAA-driven rebuild of a design system teams had stopped trusting: a three-year roadmap, predictable releases and a monorepo of packages they could adopt one at a time.',
     results: {
       // The support channel, before and after

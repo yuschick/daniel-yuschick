@@ -1,30 +1,19 @@
 import type { CaseStudy } from '@portfolio-patterns/CaseStudyCard/CaseStudyCard.types';
+import type { FigureContent } from '@portfolio-patterns/Figure/Figure.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
+import type { Stat } from '@portfolio-patterns/Stats/Stats.types';
 
 /** Each case study's slug: its file's name, and its page's last URL segment. */
 export type CaseStudySlug = 'op-pohjola' | 'portfolio' | 'posti';
 
-/** An image on a case study's page, with its caption. */
-export interface CaseStudyFigure {
-  /** What the image shows, for its `alt`. */
-  alt: string;
-  caption: string;
-  /** The image's path. TBC until the images exist. */
-  src: string;
-}
+/**
+ * An image on a case study's page. Its `src` is an import from
+ * `assets/case-studies/`, and its `alt` is required with it (A11Y-04).
+ */
+export type CaseStudyFigure = FigureContent;
 
 /** One measured result, such as 48 "On-time sprint releases". */
-export interface CaseStudyStat {
-  /**
-   * Where a change started, such as "1" for 1 → 3 platforms. Stats draws the
-   * arrow, hidden from assistive technology, and reads it as "1 to 3".
-   */
-  from?: string;
-  /** In sentence case: CSS uppercases it (A11Y-15). */
-  label: string;
-  /** As written, so it can carry a qualifier, such as "75+" or "3×". */
-  value: string;
-}
+export type CaseStudyStat = Stat;
 
 /** The "Outcomes" band: one line that sets up the stats, then the stats. */
 export interface CaseStudyResults {
@@ -50,12 +39,13 @@ export interface CaseStudyPage {
   /** "The challenge": the state of things before. */
   challenge: ProseParagraph[];
   /**
-   * The images after "The approach": one figure renders on its own, and an
-   * array renders its images together, as a group.
+   * The images after "The approach": one spans the column, and several share
+   * it as a grid. Left out until there's one to show, and the page leaves
+   * them out too (case-study D5).
    */
-  figure: CaseStudyFigure | CaseStudyFigure[];
-  /** The image under the intro. */
-  hero: CaseStudyFigure;
+  figures?: CaseStudyFigure[];
+  /** The image under the intro, left out in the same way. */
+  hero?: CaseStudyFigure;
   /** The paragraph under the `h1`. */
   lede: string;
   /**

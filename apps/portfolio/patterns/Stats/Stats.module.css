@@ -1,0 +1,59 @@
+@layer dy.react {
+  /*
+   * By default a content-sized, centred row, whose gap narrows below
+   * SpeakingIntro's 65.5rem container, its narrow variant (speaking, Stats).
+   * Stretched, a switcher: equal columns 48px apart, or one column with 32px
+   * between its rows once three of them stop fitting (case-study D8).
+   */
+
+  .stats {
+    --cluster-justify: center;
+    --cluster-space: var(--dy-space-2xl);
+    --switcher-space: var(--dy-space-xl) var(--dy-space-2xl);
+    --switcher-threshold: 48rem;
+
+    @container (width < 65.5rem) {
+      --cluster-space: var(--dy-space-l);
+    }
+  }
+
+  .stat {
+    --stack-space: var(--dy-space-2xs);
+
+    align-items: center;
+    text-align: center;
+  }
+
+  /*
+   * Figma's display/l text style, with Heading's tokens for it, as the
+   * ticket's day (speaking D11, Token gaps 3). TODO: use Typography's display
+   * size once `/spec typography` adds one, and remove this rule.
+   */
+
+  .value {
+    /* Flex, so the arrow centres on the figures without growing the line */
+    align-items: center;
+    color: var(--dy-color-text-strong);
+    display: flex;
+    flex-wrap: wrap;
+    font: var(--dy-font-weight-bold) var(--dy-font-size-display-l) /
+      var(--dy-font-line-height-none) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-tight) * 1em);
+  }
+
+  .arrow {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: var(--dy-space-s);
+  }
+
+  /* Hidden with the clip technique, as Announcer's regions are (media-kit D9) */
+  .visually-hidden {
+    block-size: var(--dy-border-width-default);
+    clip-path: inset(50%);
+    inline-size: var(--dy-border-width-default);
+    overflow: clip;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

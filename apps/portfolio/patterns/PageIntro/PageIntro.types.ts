@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 /** A page's intro heading block (speaking D9). */
 export interface PageIntroContent {
   /** The line above the title, in sentence case: CSS uppercases it (A11Y-15). */
@@ -8,6 +10,17 @@ export interface PageIntroContent {
   title: string;
 }
 
-export interface PageIntroProps {
+/** The eyebrow above the title. */
+interface PageIntroEyebrowProps {
+  breadcrumbs?: never;
   intro: PageIntroContent;
 }
+
+/** Breadcrumbs in the eyebrow's place, on a page below another (case-study D4). */
+interface PageIntroBreadcrumbsProps {
+  /** A `Breadcrumbs`, which says where the page sits. */
+  breadcrumbs: ReactNode;
+  intro: Omit<PageIntroContent, 'eyebrow'> & { eyebrow?: never };
+}
+
+export type PageIntroProps = PageIntroBreadcrumbsProps | PageIntroEyebrowProps;

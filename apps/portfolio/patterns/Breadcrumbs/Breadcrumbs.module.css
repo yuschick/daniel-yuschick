@@ -1,0 +1,10 @@
+@layer dy.react {
+  /* Figma's 8px either side of each separator; a long trail wraps */
+  .list {
+    --cluster-space: var(--dy-space-xs);
+  }
+
+  .item {
+    --cluster-space: var(--dy-space-xs);
+  }
+}

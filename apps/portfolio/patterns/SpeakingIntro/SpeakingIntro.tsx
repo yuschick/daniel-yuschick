@@ -3,7 +3,7 @@ import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { Prose } from '@portfolio-patterns/Prose';
 import { ServiceList } from '@portfolio-patterns/ServiceList';
-import { SpeakingStats } from '@portfolio-patterns/SpeakingStats';
+import { Stats } from '@portfolio-patterns/Stats';
 import { cx } from '@portfolio-utils/cx';
 
 import { ArrowRightIcon } from '@dy/icons/react';
@@ -34,7 +34,7 @@ export const SpeakingIntro = function SpeakingIntro({
               <Prose paragraphs={intro.pitch} />
             </div>
             <div className={styles.stats}>
-              <SpeakingStats stats={stats} />
+              <Stats stats={stats} />
             </div>
             {/* One call to action under the intro, as Work's (D20) */}
             <div className={styles.invite}>

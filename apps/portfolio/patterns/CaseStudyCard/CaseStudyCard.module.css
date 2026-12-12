@@ -20,7 +20,11 @@
     }
   }
 
+  /* Figma's divider above the content: the card's, not the disclosure's (work D6, amended) */
   .more {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
     margin-block-start: auto;
+    padding-block-start: var(--dy-space-m);
   }
 }
