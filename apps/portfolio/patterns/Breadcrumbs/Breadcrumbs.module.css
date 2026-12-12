@@ -4,6 +4,12 @@
     --cluster-space: var(--dy-space-xs);
   }
 
+  /*
+   * Every item is a flex row, the last one too, so its text sets the height. In
+   * an inline `<li>` the body's taller line would, and the trail would sit lower
+   * than the eyebrow it stands in for (case-study D4).
+   */
+
   .item {
     --cluster-space: var(--dy-space-xs);
   }

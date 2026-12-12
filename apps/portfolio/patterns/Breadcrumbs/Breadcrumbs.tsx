@@ -43,7 +43,7 @@ export const Breadcrumbs = function Breadcrumbs({
             </Typography>
           </li>
         ))}
-        <li>
+        <li className={cx('cluster', styles.item)}>
           <Typography
             aria-current="page"
             as="span"
