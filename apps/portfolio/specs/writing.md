@@ -43,14 +43,19 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
 - **D13 · Only the books in `BOOK_SLUGS` show:** The Mines and Digging Up The Dark. The frames draw With The Devil I Rest too, but its file keeps it out until Daniel decides.
 - **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
-- **D15 · Published in.** The logos are Good company's, picked by name from `home.ts`, so a logo hidden there is hidden here. LogRocket was hidden on 2026-12-12 (#255), so it's absent until it returns there.
+- **D15 · Published in** shows all four publications, LogRocket included, though Home's wall hides it (Daniel, 2026-12-12). So every logo lives once in `content/logos.ts`, and each wall picks its own.
 - **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
+- **D17 · Shared page layout (Daniel, 2026-12-12).** Every page but Home is built from the same PageMain, PageLayout, PageIntro and Section, and nothing about their layout is copied into a page. Two copies are removed: the call to action Work, Speaking and Writing each styled is now one `PageAction`, whose width PageLayout decides, and the space above a page's first section is one property, `--page-space-section`, in `base.css`. Neither changes how any page looks.
 
 ## Patterns
 
 ### WritingIntro
 
-`intro: WritingContent['intro']` and `publishedIn: WritingContent['publishedIn']`. The first band in `PageLayout mainSize="fill"`: PageIntro, Prose, the call to action as Work's is (work D9), then the "Published in" label over a small LogoWall.
+`intro: WritingContent['intro']` and `publishedIn: WritingContent['publishedIn']`. The first band in `PageLayout mainSize="fill"`: PageIntro, Prose, the call to action in PageAction (D17), then the "Published in" label over a small LogoWall.
+
+### PageAction
+
+`action: SiteLink`. A page's one call to action: its own width, or the column's full width once the layout stacks or is narrower than the measure (D17).
 
 ### WritingNavigation
 
@@ -82,12 +87,12 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ## Content to confirm
 
-| #   | What                                                                                             | Stand-in                    |
-| :-- | :----------------------------------------------------------------------------------------------- | :-------------------------- |
-| C1  | LogRocket in "Published in" (D15). The frames draw it, and two of the twelve articles ran there. | Hidden                      |
-| C2  | With The Devil I Rest (D13).                                                                     | Hidden                      |
-| C3  | Which Amazon store The Mines links to, open since #251.                                          | amazon.com, the Kindle page |
-| C4  | The lede's "zeroheight", lowercase on the desktop frame and capitalized on the other three.      | zeroheight                  |
+| #   | What                                                                                                | Stand-in   |
+| :-- | :-------------------------------------------------------------------------------------------------- | :--------- |
+| C1  | Retired 2026-12-12: LogRocket shows here (D15).                                                     | -          |
+| C2  | With The Devil I Rest (D13). Daniel decides later (2026-12-12).                                     | Hidden     |
+| C3  | Retired 2026-12-12: The Mines links to amazon.com. No link is chosen by detected location (Daniel). | -          |
+| C4  | The lede's "zeroheight", lowercase on the desktop frame and capitalized on the other three.         | zeroheight |
 
 ## Token gaps
 
@@ -98,7 +103,6 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5). It returns with `/contact`.
 - **The meta line above the publication** when stacked (D10).
-- **LogRocket** is missing from the logos (D15).
 - **Books:** "Published in" shows there too, so the views don't jump (D8). Titles are display/m at every width, where the mobile frame draws display/s.
 
 ## Done when

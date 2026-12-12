@@ -1,12 +1,11 @@
-import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { LogoWall } from '@portfolio-patterns/LogoWall';
+import { PageAction } from '@portfolio-patterns/PageAction';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
 
-import { ArrowRightIcon } from '@dy/icons/react';
-import { Anchor, Typography } from '@dy/react';
+import { Typography } from '@dy/react';
 
 import styles from './WritingIntro.module.css';
 import type { WritingIntroProps } from './WritingIntro.types';
@@ -25,19 +24,7 @@ export const WritingIntro = function WritingIntro({
     <PageLayout mainSize="fill">
       <PageIntro intro={intro}>
         <Prose paragraphs={body} />
-        {/* Its own width at the measure, the column's full width below it (work D9) */}
-        <div className={styles.cta}>
-          <Anchor
-            as={Link}
-            href={cta.href}
-            iconTrailing={linkIcon({ href: cta.href, icon: ArrowRightIcon })}
-            intent="brand"
-            size="l"
-            variant="filled"
-          >
-            {cta.label}
-          </Anchor>
-        </div>
+        <PageAction action={cta} />
         <div className={cx('stack', styles['published-in'])}>
           <Typography
             casing="uppercase"

@@ -1,13 +1,10 @@
-import { Link, linkIcon } from '@portfolio-patterns/Link';
+import { PageAction } from '@portfolio-patterns/PageAction';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Prose } from '@portfolio-patterns/Prose';
 import { ServiceList } from '@portfolio-patterns/ServiceList';
 import { Stats } from '@portfolio-patterns/Stats';
-
-import { ArrowRightIcon } from '@dy/icons/react';
-import { Anchor } from '@dy/react';
 
 import styles from './SpeakingIntro.module.css';
 import type { SpeakingIntroProps } from './SpeakingIntro.types';
@@ -44,22 +41,7 @@ export const SpeakingIntro = function SpeakingIntro({
       <div className={styles.stats}>
         <Stats stats={stats} />
       </div>
-      {/* One call to action under the intro, as Work's (D20) */}
-      <div className={styles.invite}>
-        <Anchor
-          as={Link}
-          href={invite.href}
-          iconTrailing={linkIcon({
-            href: invite.href,
-            icon: ArrowRightIcon,
-          })}
-          intent="brand"
-          size="l"
-          variant="filled"
-        >
-          {invite.label}
-        </Anchor>
-      </div>
+      <PageAction action={invite} />
     </PageLayout>
   );
 };

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { ARTICLE_SLUGS, articles } from './articles';
-import { sections } from './home';
 import {
   ARTICLES_PAGE_COUNT,
   ARTICLES_PER_PAGE,
@@ -45,11 +44,13 @@ describe('writing', () => {
     expect(hrefs).not.toContain('/writing/page');
   });
 
-  it('only shows logos Good company shows, and some (D15)', () => {
-    expect(writing.publishedIn.logos.length).toBeGreaterThan(0);
+  it('shows the logo of every publication an article ran in (D15)', () => {
+    const names = writing.publishedIn.logos.map(({ name }) => name);
 
-    for (const logo of writing.publishedIn.logos) {
-      expect(sections['good-company'].logos).toContain(logo);
+    for (const { publication } of articles) {
+      if (publication) {
+        expect(names).toContain(publication.name);
+      }
     }
   });
 });

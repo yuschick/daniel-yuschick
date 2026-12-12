@@ -2,9 +2,10 @@ import type { BrandLogo } from '@portfolio-patterns/LogoWall/LogoWall.types';
 import type { PageIntroContent } from '@portfolio-patterns/PageIntro/PageIntro.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
-import { type ArticleEntry, articles, type PublicationName } from './articles';
+import { type ArticleEntry, articles } from './articles';
 import type { BookDetailsOptions } from './books';
-import { type HomeSection, sections } from './home';
+import type { HomeSection } from './home';
+import { logos } from './logos';
 import { CONTACT_HREF, type SiteLink } from './site';
 
 /** Everything Writing's two views share, and each view's header (writing D1). */
@@ -21,17 +22,6 @@ export interface WritingContent {
   navigation: { articles: SiteLink; books: SiteLink };
   publishedIn: { label: string; logos: BrandLogo[] };
 }
-
-/** The publications "Published in" shows, in Figma's order. */
-const PUBLISHED_IN = [
-  'Smashing Magazine',
-  'zeroheight',
-  'LogRocket',
-  'CSS-Tricks',
-] as const satisfies readonly PublicationName[];
-
-const { logos: goodCompanyLogos }: { logos: BrandLogo[] } =
-  sections['good-company'];
 
 /** Writing's copy, exactly as typed in Figma, apostrophes included. */
 export const writing = {
@@ -72,10 +62,13 @@ export const writing = {
   },
   publishedIn: {
     label: 'Published in',
-    // Good company's own logos, so one hidden there is hidden here (D15)
-    logos: PUBLISHED_IN.flatMap((publication) =>
-      goodCompanyLogos.filter(({ name }) => name === publication),
-    ),
+    // In Figma's order (D15)
+    logos: [
+      logos.smashingMagazine,
+      logos.zeroheight,
+      logos.logRocket,
+      logos.cssTricks,
+    ],
   },
 } satisfies WritingContent;
 

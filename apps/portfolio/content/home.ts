@@ -1,17 +1,4 @@
 import headshot from '@portfolio-assets/daniel-yuschick--official.jpg';
-import axeConLogo from '@portfolio-assets/logos/axe-con.png';
-import codebarLogo from '@portfolio-assets/logos/codebar.svg';
-import convergeLogo from '@portfolio-assets/logos/converge.svg';
-import cssTricksLogo from '@portfolio-assets/logos/css-tricks.svg';
-import hiveHelsinkiLogo from '@portfolio-assets/logos/hive-helsinki.svg';
-import intoDesignSystemsLogo from '@portfolio-assets/logos/into-design-systems.png';
-// import logRocketLogo from '@portfolio-assets/logos/logrocket.svg';
-import ndcConferencesLogo from '@portfolio-assets/logos/ndc-conferences.png';
-import opPohjolaLogo from '@portfolio-assets/logos/op-pohjola.svg';
-import postiLogo from '@portfolio-assets/logos/posti.svg';
-import smashingMagazineLogo from '@portfolio-assets/logos/smashing-magazine.svg';
-import tediLogo from '@portfolio-assets/logos/tedi.svg';
-import zeroheightLogo from '@portfolio-assets/logos/zeroheight.svg';
 import defensiveCssCover from '@portfolio-assets/plugins/defensive-css.png';
 import logicalCssCover from '@portfolio-assets/plugins/logical-css.png';
 import type { Article } from '@portfolio-patterns/ArticleCard/ArticleCard.types';
@@ -37,6 +24,7 @@ import {
   getUpcoming,
   withTalk,
 } from './events';
+import { logos } from './logos';
 import { CONTACT_HREF, INTRO_CALL_HREF } from './site';
 
 /**
@@ -158,20 +146,20 @@ export const sections = {
       "The teams I've built with, the stages I've spoken on, and the pages I've written for.",
     hasDivider: true,
     id: 'good-company',
+    // LogRocket is left out here on purpose (#255)
     logos: [
-      { name: 'axe-con', src: axeConLogo },
-      { name: 'codebar', src: codebarLogo },
-      { name: 'Converge', src: convergeLogo },
-      { name: 'CSS-Tricks', src: cssTricksLogo },
-      { name: 'Hive Helsinki', src: hiveHelsinkiLogo },
-      { name: 'Into Design Systems', src: intoDesignSystemsLogo },
-      // { name: 'LogRocket', src: logRocketLogo },
-      { name: 'NDC Conferences', src: ndcConferencesLogo },
-      { name: 'OP Pohjola', src: opPohjolaLogo },
-      { name: 'Posti', src: postiLogo },
-      { name: 'Smashing Magazine', src: smashingMagazineLogo },
-      { name: 'TEDI', src: tediLogo },
-      { name: 'zeroheight', src: zeroheightLogo },
+      logos.axeCon,
+      logos.codebar,
+      logos.converge,
+      logos.cssTricks,
+      logos.hiveHelsinki,
+      logos.intoDesignSystems,
+      logos.ndcConferences,
+      logos.opPohjola,
+      logos.posti,
+      logos.smashingMagazine,
+      logos.tedi,
+      logos.zeroheight,
     ],
     title: 'Good company',
   },

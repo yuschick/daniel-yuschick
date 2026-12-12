@@ -59,6 +59,8 @@ export type {
 } from './Materials';
 export { MediaKitIntro } from './MediaKitIntro';
 export type { MediaKitIntroProps, MediaKitSection } from './MediaKitIntro';
+export { PageAction } from './PageAction';
+export type { PageActionProps } from './PageAction';
 export { PageAside } from './PageAside';
 export type { PageAsideProps } from './PageAside';
 export { PageIntro } from './PageIntro';
