@@ -46,7 +46,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D15 · Published in** shows all four publications, LogRocket included, though Home's wall hides it (Daniel, 2026-12-12). So every logo lives once in `content/logos.ts`, and each wall picks its own.
 - **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
 - **D17 · Shared page layout (Daniel, 2026-12-12).** Every page but Home is built from the same PageMain, PageLayout, PageIntro and Section, and nothing about their layout is copied into a page. Two copies are removed: the call to action Work, Speaking and Writing each styled is now one `PageAction`, whose width PageLayout decides, and the space above a page's first section is one property, `--page-space-section`, in `base.css`. Neither changes how any page looks.
-- **D18 · Articles have tags (Daniel, 2026-12-12).** Each article's file lists at least one of five high-level tags: accessibility, CSS, design systems, HTML and React. The row and the twin show them. The section's description is built from them, "12 articles on accessibility, CSS, design systems, HTML and React", each tag once and always in that order. The row shows them as Badges (Daniel, 2026-12-12). They're static, not links, until there's a page to filter.
+- **D18 · Articles have tags (Daniel, 2026-12-12).** Each article's file lists at least one of five high-level tags: accessibility, CSS, design systems, HTML and React. The row and the twin show them. The section's description is built from them, "12 articles on accessibility, CSS, design systems, HTML and React", each tag once and always in that order. The row shows them as Badges (Daniel, 2026-12-12), under the meta column, or after the summary when stacked (Daniel, 2026-12-13). They're static, not links, until there's a page to filter.
 - **D19 · Rules go between items, not under the header (Daniel, 2026-12-12).** The first article and the first book have no rule and no space above it. "Horror fiction" has no description.
 - **D20 · Book covers are flat, and span the card on a phone (Daniel, 2026-12-12).** No shadow, since the shadow isn't settled in the tokens. Stacked, the cover and each store link are as wide as the card's content.
 
@@ -70,7 +70,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ### ArticleRow
 
-`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. The body ends with the tags (D18), then the original's link, inline in its own block so that focusing it moves nothing. Rows have a rule between them (D19) and `--dy-space-xl` block padding.
+`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside text of at most 47.5rem, `--dy-space-2xl` apart. The tags sit under the meta and the original's link under the text, and neither column moves the other (D18). Below that, one column: meta, text, tags, link. The link is inline in its own block, so focusing it moves nothing. Rows have a rule between them (D19) and `--dy-space-xl` block padding.
 
 ### Pagination
 
@@ -112,6 +112,10 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **The meta line above the publication** when stacked (D10).
 - **Books:** "Published in" shows there too, so the views don't jump (D8). Titles are display/m at every width, where the mobile frame draws display/s.
 - **Daniel's review, 2026-12-12:** the tags, the hidden underlines, the missing first rules and books description, the flat covers and the full-width covers and links on mobile (D9, D18 to D20) came after the frames, which don't show them yet.
+
+## For the design system later
+
+- **Anchor's inline form changes size on focus inside a flex or grid layout.** Its block padding, which gives it a 24px target, drops to 0 on focus (anchor D10). In running text that takes no space, but a flex or grid item's padding does, so its container shrinks by 8px. ArticleRow and Home's ArticleCard wrap the link in a block to avoid it. When patterns start moving into `@dy/react`, fix it in Anchor, through its spec, and remove both wrappers (Daniel, 2026-12-13).
 
 ## Done when
 

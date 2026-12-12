@@ -16,8 +16,8 @@ import type { ArticleRowProps } from './ArticleRow.types';
  * title, which links to the article here, and its original (writing D9). It
  * renders its own `<li>`, so the list announces the count.
  *
- * The meta column moves above the rest once the row's container is too
- * narrow for both (D10).
+ * The tags sit under the meta column, or after the summary once the row's
+ * container is too narrow for both columns (D10, D18).
  */
 export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
   const { date, href, publication, slug, summary, tags, title } = article;
@@ -38,7 +38,7 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             {readingTime(article)}
           </Typography>
         </div>
-        <div className={cx('stack', styles.body)}>
+        <div className={cx('stack', styles.text)}>
           {publication && (
             <Typography
               casing="uppercase"
@@ -56,36 +56,36 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             </Heading>
           </Link>
           <Typography size="m">{summary}</Typography>
-          <ul
-            aria-label={writingLabels.topics}
-            className={cx('cluster', styles.tags)}
-            role="list"
-          >
-            {tagLabels({ tags }).map((tag) => (
-              <li key={tag}>
-                <Badge>{tag}</Badge>
-              </li>
-            ))}
-          </ul>
-          {/* In a block, so the link is inline and its padding, which focus removes, takes no space */}
-          {publication && (
-            <div>
-              <Anchor
-                aria-label={linkName({
-                  context: title,
-                  label: `${labels.readOn} ${publication.name}`,
-                })}
-                as={Link}
-                href={publication.href}
-                iconTrailing={linkIcon({ href: publication.href })}
-                intent="subtle"
-                variant="inline"
-              >
-                {`${labels.readOn} ${publication.name}`}
-              </Anchor>
-            </div>
-          )}
         </div>
+        <ul
+          aria-label={writingLabels.topics}
+          className={cx('cluster', styles.tags)}
+          role="list"
+        >
+          {tagLabels({ tags }).map((tag) => (
+            <li key={tag}>
+              <Badge>{tag}</Badge>
+            </li>
+          ))}
+        </ul>
+        {/* In a block, so the link is inline and its padding, which focus removes, takes no space */}
+        {publication && (
+          <div className={styles.original}>
+            <Anchor
+              aria-label={linkName({
+                context: title,
+                label: `${labels.readOn} ${publication.name}`,
+              })}
+              as={Link}
+              href={publication.href}
+              iconTrailing={linkIcon({ href: publication.href })}
+              intent="subtle"
+              variant="inline"
+            >
+              {`${labels.readOn} ${publication.name}`}
+            </Anchor>
+          </div>
+        )}
       </article>
     </li>
   );
