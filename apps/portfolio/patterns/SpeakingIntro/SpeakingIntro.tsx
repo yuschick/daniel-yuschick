@@ -36,7 +36,7 @@ export const SpeakingIntro = function SpeakingIntro({
         </PageAside>
       }
       asideSize="m"
-      mainSize="prose"
+      mainSize="fill"
     >
       <PageIntro intro={intro}>
         <Prose paragraphs={intro.pitch} />

@@ -1,6 +1,7 @@
 @layer dy.react {
+  /* Centred under the text, at its measure, in the wider column (D10) */
   .stats {
-    align-self: center;
+    max-inline-size: var(--dy-size-prose-inline-max);
   }
 
   /*

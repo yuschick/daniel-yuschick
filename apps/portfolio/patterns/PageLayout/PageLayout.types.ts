@@ -4,10 +4,10 @@ interface PageLayoutBaseProps {
   /** The main column's blocks, in page order: PageIntro, then the rest. */
   children: ReactNode;
   /**
-   * The main column's width: `prose` is the reading measure, centred in the
-   * content column with its aside, and `fill` is the rest of the row, from
-   * the content column's start, for a page whose cards or images are wider
-   * than its text.
+   * Where the main column sits (case-study D13). `fill`, for a page with
+   * content below its intro that spans the content column, starts the column
+   * at that content's edge and takes the rest of the row. `prose`, for a page
+   * that ends with its prose, is the reading measure, centred with its aside.
    */
   mainSize: 'fill' | 'prose';
 }
