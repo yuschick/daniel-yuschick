@@ -35,6 +35,11 @@
         var(--dy-color-border-subtle);
     }
 
+    /* A band that leads into the section already gave it its gap (writing D8) */
+    [data-leads-section] + & {
+      --section-space-padding-block-start: var(--dy-space-layout-section-block);
+    }
+
     /*
      * Where two sections meet with no fill or divider between them, their
      * padding reads as one gap, so the second starts with less: the same gap

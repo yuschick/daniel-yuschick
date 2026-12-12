@@ -20,6 +20,7 @@ export const SectionHeader = function SectionHeader({
   action,
   description,
   id,
+  isFocusTarget = false,
   isInverse = false,
   title,
 }: SectionHeaderProps) {
@@ -27,7 +28,13 @@ export const SectionHeader = function SectionHeader({
     <div className={styles['section-header']}>
       <div className={styles.row}>
         <div className={cx('stack', styles.title)}>
-          <Heading as="h2" id={id} intent="strong" size="m">
+          <Heading
+            as="h2"
+            id={id}
+            intent="strong"
+            size="m"
+            tabIndex={isFocusTarget ? -1 : undefined}
+          >
             {title}
           </Heading>
           <span aria-hidden="true" className={styles.accent} />

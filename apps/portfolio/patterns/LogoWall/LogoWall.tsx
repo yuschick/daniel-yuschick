@@ -9,9 +9,15 @@ import type { LogoWallProps } from './LogoWall.types';
  * is a named image whose single-colour file is a mask over a token fill, so
  * one asset serves light, dark and forced colours (home-sections, LogoWall).
  */
-export const LogoWall = function LogoWall({ logos }: LogoWallProps) {
+export const LogoWall = function LogoWall({
+  logos,
+  size = 'm',
+}: LogoWallProps) {
   return (
-    <ul className={cx('cluster', styles['logo-wall'])} role="list">
+    <ul
+      className={cx('cluster', styles['logo-wall'], styles[`size-${size}`])}
+      role="list"
+    >
       {logos.map((logo) => {
         // The file and its aspect ratio come from the import, so the size can't drift from the asset.
         const logoStyle: CSSProperties & Record<`--${string}`, string> = {

@@ -1,0 +1,82 @@
+@layer dy.react {
+  /* The container the row responds to (home-shell D4) */
+  .article-row {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    container-type: inline-size;
+    padding-block: var(--dy-space-xl);
+  }
+
+  /* Figma's 160px meta column beside the body, or one column below 40rem */
+  .row {
+    --article-row-flex-direction: row;
+    --article-row-space-gap: var(--dy-space-2xl);
+
+    display: flex;
+    flex-flow: var(--article-row-flex-direction) nowrap;
+    gap: var(--article-row-space-gap);
+
+    @container (width < 40rem) {
+      --article-row-flex-direction: column;
+      --article-row-space-gap: var(--dy-space-s);
+    }
+  }
+
+  /* Two lines in the column; one line with a separator above the body */
+  .meta {
+    --article-row-flex-direction-meta: column;
+    --article-row-flex-meta: 0 0 10rem;
+    --article-row-space-gap-meta: var(--dy-space-2xs);
+
+    display: flex;
+    flex: var(--article-row-flex-meta);
+    flex-flow: var(--article-row-flex-direction-meta) wrap;
+    gap: var(--article-row-space-gap-meta);
+
+    @container (width < 40rem) {
+      --article-row-flex-direction-meta: row;
+      --article-row-flex-meta: none;
+      --article-row-space-gap-meta: var(--dy-space-s);
+    }
+  }
+
+  .separator {
+    --article-row-display-separator: none;
+
+    display: var(--article-row-display-separator);
+
+    @container (width < 40rem) {
+      --article-row-display-separator: inline;
+    }
+  }
+
+  /* The links keep their text's width rather than the stack's stretch */
+  .body {
+    --stack-space: var(--dy-space-s);
+
+    align-items: start;
+    max-inline-size: 47.5rem;
+    min-inline-size: 0;
+  }
+
+  /* Next's Link, not an Anchor, so its focus ring is its own (A11Y-07) */
+  .title {
+    --article-row-color-underline: var(--dy-color-text-strong);
+
+    border-radius: var(--dy-border-radius-rounded-focus);
+    color: var(--dy-color-text-strong);
+    outline-offset: var(--dy-space-2xs);
+    text-decoration: underline var(--article-row-color-underline);
+    text-underline-offset: 0.15em;
+
+    @media (hover: hover) {
+      &:hover {
+        --article-row-color-underline: var(--dy-color-border-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+}
