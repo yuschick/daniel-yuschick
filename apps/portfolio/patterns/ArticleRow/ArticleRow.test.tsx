@@ -1,5 +1,5 @@
 import { type ArticleEntry, getArticle } from '@portfolio-content/articles';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { ArticleRow } from './ArticleRow';
@@ -30,6 +30,16 @@ describe('ArticleRow', () => {
         })
         .getAttribute('href'),
     ).toBe(article.publication?.href);
+  });
+
+  it('lists its tags in their fixed order (writing D18)', () => {
+    render(<ArticleRow article={{ ...article, tags: ['html', 'css'] }} />);
+
+    expect(
+      within(screen.getByRole('list', { name: 'Topics' }))
+        .getAllByRole('listitem')
+        .map(({ textContent }) => textContent),
+    ).toEqual(['CSS', 'HTML']);
   });
 
   it('shows no publication for an article first published here', () => {

@@ -37,15 +37,18 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D6 · Six articles a page, newest first,** as the frames show: two pages of the twelve.
 - **D7 · Paging lands on the list.** Pagination links end in `#articles`, the section's `h2`, so nobody scrolls past the intro again. Next scrolls to a fragment but leaves focus alone, and the clicked link is gone, so the hub's layout moves focus to the fragment's target, an `h2` with `tabIndex={-1}`. Each page's title says which it is: "Writing, page 2".
 - **D8 · One layout for both views.** PageMain, the intro and the sub-navigation are a shared Next layout in a route group, `app/writing/(hub)`, which the article pages won't inherit. Switching views replaces only the section below the sub-navigation, so the clicked link keeps focus and the page doesn't jump.
-- **D9 · The article's title is its link.** One link per destination, with no separate "Read article" (Figma). The `h3` sits inside the link, because Heading's `children` is a string (heading D4). It's underlined at rest. "Read on {publication}" repeats, so its name adds the title (home-sections D5). An article first published here has no publication, and shows neither the eyebrow nor that link.
+- **D9 · The article's title is its link.** One link per destination, with no separate "Read article" (Figma). The `h3` sits inside the link, because Heading's `children` is a string (heading D4). Its underline shows on hover only: at rest it's transparent, so it still shows in forced colors (Daniel, 2026-12-12). "Read on {publication}" repeats, so its name adds the title (home-sections D5). An article first published here has no publication, and shows neither the eyebrow nor that link.
 - **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, where the mobile frame draws it below, because one DOM order can't match both (A11Y-06).
 - **D11 · Article links 404 until the article pages exist,** as Work's did (work D3). They must ship before launch.
 - **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
-- **D13 · Only the books in `BOOK_SLUGS` show:** The Mines and Digging Up The Dark. The frames draw With The Devil I Rest too, but its file keeps it out until Daniel decides.
+- **D13 · All three books show,** With The Devil I Rest included (Daniel, 2026-12-12), in `BOOK_SLUGS`' order: published first, then by how far along they are.
 - **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
 - **D15 · Published in** shows all four publications, LogRocket included, though Home's wall hides it (Daniel, 2026-12-12). So every logo lives once in `content/logos.ts`, and each wall picks its own.
 - **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
 - **D17 · Shared page layout (Daniel, 2026-12-12).** Every page but Home is built from the same PageMain, PageLayout, PageIntro and Section, and nothing about their layout is copied into a page. Two copies are removed: the call to action Work, Speaking and Writing each styled is now one `PageAction`, whose width PageLayout decides, and the space above a page's first section is one property, `--page-space-section`, in `base.css`. Neither changes how any page looks.
+- **D18 · Articles have tags (Daniel, 2026-12-12).** Each article's file lists at least one of five high-level tags: accessibility, CSS, design systems, HTML and React. The row and the twin show them. The section's description is built from them, "12 articles on accessibility, CSS, design systems, HTML and React", each tag once and always in that order. The tags are plain text, not links, until there's a page to filter.
+- **D19 · Rules go between items, not under the header (Daniel, 2026-12-12).** The first article and the first book have no rule and no space above it. "Horror fiction" has no description.
+- **D20 · Book covers are flat, and span the card on a phone (Daniel, 2026-12-12).** No shadow, since the shadow isn't settled in the tokens. Stacked, the cover and each store link are as wide as the card's content.
 
 ## Patterns
 
@@ -67,7 +70,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ### ArticleRow
 
-`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. Each row has a rule above it and `--dy-space-xl` block padding.
+`article: ArticleEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 40rem container, a 10rem meta column beside a body of at most 47.5rem, `--dy-space-2xl` apart. Below that, one column. The body ends with the tags (D18), then the original's link. Rows have a rule between them (D19) and `--dy-space-xl` block padding.
 
 ### Pagination
 
@@ -75,7 +78,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ### BookFeature
 
-`book: BookEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 44rem container, a 20rem cover beside details of at most 40rem, open, under a rule. Below that, a raised card with a 10rem cover above the details. The facts are a `<dl>`: published, pages and formats for a published book, status and genre for the rest.
+`book: BookEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 32rem container, a cover of at most 20rem or 35% beside details of at most 40rem, open, with a rule between books. Below that, a raised card with the cover above the details (D20). The facts are a `<dl>`: published, pages and formats for a published book, status and genre for the rest.
 
 ### LogoWall (changed)
 
@@ -90,13 +93,13 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 | #   | What                                                                                                | Stand-in   |
 | :-- | :-------------------------------------------------------------------------------------------------- | :--------- |
 | C1  | Retired 2026-12-12: LogRocket shows here (D15).                                                     | -          |
-| C2  | With The Devil I Rest (D13). Daniel decides later (2026-12-12).                                     | Hidden     |
+| C2  | Retired 2026-12-12: With The Devil I Rest shows (D13).                                              | -          |
 | C3  | Retired 2026-12-12: The Mines links to amazon.com. No link is chosen by detected location (Daniel). | -          |
 | C4  | The lede's "zeroheight", lowercase on the desktop frame and capitalized on the other three.         | zeroheight |
 
 ## Token gaps
 
-1. **Raw lengths.** The containers' thresholds (30rem, 37.5rem, 40rem, 44rem) and the columns (10rem, 20rem, 40rem, 47.5rem) are content-driven (home-shell D4).
+1. **Raw lengths.** The containers' thresholds (30rem, 32rem, 37.5rem, 40rem) and the columns (10rem, 20rem, 35%, 40rem, 47.5rem) are content-driven (home-shell D4).
 2. **The placeholder's dash.** CSS can't set a dashed border's pattern, so it's the browser's, not Figma's 6px.
 
 ## Accepted differences
@@ -104,6 +107,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5). It returns with `/contact`.
 - **The meta line above the publication** when stacked (D10).
 - **Books:** "Published in" shows there too, so the views don't jump (D8). Titles are display/m at every width, where the mobile frame draws display/s.
+- **Daniel's review, 2026-12-12:** the tags, the hidden underlines, the missing first rules and books description, the flat covers and the full-width covers and links on mobile (D9, D18 to D20) came after the frames, which don't show them yet.
 
 ## Done when
 

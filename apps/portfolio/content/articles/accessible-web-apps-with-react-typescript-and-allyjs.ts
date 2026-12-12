@@ -1728,5 +1728,6 @@ import Key from 'ally.js/when/key';`,
   },
   slug: 'accessible-web-apps-with-react-typescript-and-allyjs',
   summary: 'Accessibility tooling in a React and TypeScript app.',
+  tags: ['accessibility', 'react'],
   title: 'Accessible Web Apps with React, TypeScript, and AllyJS',
 } satisfies ArticleContent;

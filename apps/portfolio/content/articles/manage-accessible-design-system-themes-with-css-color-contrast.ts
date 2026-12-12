@@ -1563,5 +1563,6 @@ color: var(--article-color, var(--fallback-color));`,
   slug: 'manage-accessible-design-system-themes-with-css-color-contrast',
   summary:
     'Using color-contrast() to keep design system themes and handoff colors sufficiently contrasting.',
+  tags: ['accessibility', 'css', 'design-systems'],
   title: 'Manage Accessible Design System Themes With CSS Color-Contrast()',
 } satisfies ArticleContent;

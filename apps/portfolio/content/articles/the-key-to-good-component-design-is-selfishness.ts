@@ -3096,5 +3096,6 @@ export function CloseButton({ onClick, ...props }: ButtonProps) {
   slug: 'the-key-to-good-component-design-is-selfishness',
   summary:
     'Components break when they take responsibility for their content. “Selfish” components, with APIs limited to their own behavior, stay flexible.',
+  tags: ['design-systems', 'react'],
   title: 'The Key To Good Component Design Is Selfishness',
 } satisfies ArticleContent;

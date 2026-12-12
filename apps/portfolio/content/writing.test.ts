@@ -15,9 +15,9 @@ const pages = Array.from(
 );
 
 describe('writing', () => {
-  it('counts the articles in its description (D1)', () => {
-    expect(writing.articles.description).toContain(
-      `${String(articles.length)} articles`,
+  it('counts the articles and names their tags in its description (D18)', () => {
+    expect(writing.articles.description).toBe(
+      '12 articles on accessibility, CSS, design systems, HTML and React',
     );
   });
 

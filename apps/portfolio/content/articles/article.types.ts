@@ -18,6 +18,10 @@ export type ArticleSlug =
   | 'switching-it-up-with-htmls-latest-control'
   | 'the-key-to-good-component-design-is-selfishness';
 
+/** What an article is about, at a high level. `tags.ts` words each one. */
+export type ArticleTag =
+  'accessibility' | 'css' | 'design-systems' | 'html' | 'react';
+
 /** The publications an article first ran in. */
 export type PublicationName =
   'CSS-Tricks' | 'LogRocket' | 'Smashing Magazine' | 'zeroheight';
@@ -126,6 +130,8 @@ export interface ArticleContent {
   slug: ArticleSlug;
   /** One or two sentences, for the card, the row and the page's description. */
   summary: string;
+  /** What it's about, at least one (writing D18). */
+  tags: ArticleTag[];
   title: string;
 }
 

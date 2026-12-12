@@ -10,22 +10,23 @@
   }
 
   /*
-   * Open, under a rule, with the cover beside the details. Below 44rem it's a
-   * raised card with a smaller cover on top (Figma's `feature` and `stacked`).
+   * Open, under a rule, with the cover beside the details. Below 32rem it's a
+   * raised card, whose cover and links span it (writing D20).
    */
 
   .book {
+    --book-feature-align-items: start;
     --book-feature-border-radius: 0;
     --book-feature-border-width-block-start: var(--dy-border-width-default);
     --book-feature-color-border: var(--dy-color-border-subtle);
     --book-feature-color-surface: transparent;
     --book-feature-flex-direction: row;
-    --book-feature-size-cover: 20rem;
+    --book-feature-size-cover: min(20rem, 35%);
     --book-feature-space-details: var(--dy-space-l);
     --book-feature-space-gap: var(--dy-space-2xl);
     --book-feature-space-padding: var(--dy-space-2xl) 0 0;
 
-    align-items: start;
+    align-items: var(--book-feature-align-items);
     background-color: var(--book-feature-color-surface);
     border-block-start: var(--book-feature-border-width-block-start) solid
       var(--book-feature-color-border);
@@ -35,12 +36,22 @@
     gap: var(--book-feature-space-gap);
     padding: var(--book-feature-space-padding);
 
-    @container (width < 44rem) {
+    /* The rules separate books, so none sits under the
+       section's header (writing D19). :where() lets the card below win. */
+
+    :where(.book-feature:first-child) & {
+      --book-feature-border-width-block-start: 0;
+      --book-feature-space-padding: 0;
+    }
+
+    @container (width < 32rem) {
+      --book-feature-align-items: stretch;
       --book-feature-border-radius: var(--dy-border-radius-rounded-container);
+      --book-feature-border-width-block-start: var(--dy-border-width-default);
       --book-feature-color-border: transparent;
       --book-feature-color-surface: var(--dy-color-surface-raised);
       --book-feature-flex-direction: column;
-      --book-feature-size-cover: 10rem;
+      --book-feature-size-cover: 100%;
       --book-feature-space-details: var(--dy-space-m);
       --book-feature-space-gap: var(--dy-space-l);
       --book-feature-space-padding: var(--dy-space-l);
@@ -51,7 +62,6 @@
     aspect-ratio: 2 / 3;
     block-size: auto;
     border-radius: var(--dy-border-radius-rounded);
-    box-shadow: var(--dy-elevation-high);
     flex: none;
     inline-size: var(--book-feature-size-cover);
     object-fit: cover;
@@ -88,6 +98,14 @@
   }
 
   .links {
+    --book-feature-flex-direction-links: row;
     --cluster-space: var(--dy-space-s);
+
+    flex-direction: var(--book-feature-flex-direction-links);
+
+    @container (width < 32rem) {
+      --book-feature-flex-direction-links: column;
+      --cluster-align: stretch;
+    }
   }
 }

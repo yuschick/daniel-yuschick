@@ -514,5 +514,6 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
   slug: 'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
   summary:
     'Flexbox and Grid offer incredible potential for responsive design, and this little CSS function does the same.',
+  tags: ['css'],
   title: 'Fluid Typography with CSS Clamp() Is My New Favorite Thing',
 } satisfies ArticleContent;

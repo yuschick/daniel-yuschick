@@ -1,10 +1,20 @@
 @layer dy.react {
   /* The container the row responds to (home-shell D4) */
   .article-row {
-    border-block-start: var(--dy-border-width-default) solid
+    --article-row-border-block-start: var(--dy-border-width-default) solid
       var(--dy-color-border-subtle);
+    --article-row-space-padding-block-start: var(--dy-space-xl);
+
+    border-block-start: var(--article-row-border-block-start);
     container-type: inline-size;
-    padding-block: var(--dy-space-xl);
+    padding-block: var(--article-row-space-padding-block-start)
+      var(--dy-space-xl);
+
+    /* The rules separate rows, so none sits under the section's header (writing D19) */
+    &:first-child {
+      --article-row-border-block-start: none;
+      --article-row-space-padding-block-start: 0;
+    }
   }
 
   /* Figma's 160px meta column beside the body, or one column below 40rem */
@@ -59,9 +69,25 @@
     min-inline-size: 0;
   }
 
-  /* Next's Link, not an Anchor, so its focus ring is its own (A11Y-07) */
+  .tags {
+    --cluster-space: var(--dy-space-2xs) var(--dy-space-xs);
+  }
+
+  /* A separator no screen reader reads: the list already announces its items */
+  .tag + .tag::before {
+    color: var(--dy-color-text-subtle);
+    content: '·' / '';
+    margin-inline-end: var(--dy-space-xs);
+  }
+
+  /*
+   * Next's Link, not an Anchor, so its focus ring is its own (A11Y-07). Its
+   * underline shows on hover. At rest it's transparent rather than absent, so
+   * forced colors, which replace its color, still show a link (writing D9).
+   */
+
   .title {
-    --article-row-color-underline: var(--dy-color-text-strong);
+    --article-row-color-underline: transparent;
 
     border-radius: var(--dy-border-radius-rounded-focus);
     color: var(--dy-color-text-strong);

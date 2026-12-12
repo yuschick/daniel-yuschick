@@ -1,4 +1,4 @@
-import { articles } from '@portfolio-content/articles';
+import { articles, tagLabels } from '@portfolio-content/articles';
 import {
   bookEyebrow,
   bookFacts,
@@ -55,7 +55,7 @@ export function renderWriting(): string {
     ...introBlocks(),
     ...sectionBlocks({
       content: articles.flatMap((article) => {
-        const { date, href, publication, summary, title } = article;
+        const { date, href, publication, summary, tags, title } = article;
 
         return [
           `### ${link({ href, label: title })}`,
@@ -67,6 +67,9 @@ export function renderWriting(): string {
             ].join(' · '),
           }),
           paragraph({ text: summary }),
+          paragraph({
+            text: `${writingLabels.topics}: ${tagLabels({ tags }).join(', ')}`,
+          }),
           linkList({
             links: publication
               ? [

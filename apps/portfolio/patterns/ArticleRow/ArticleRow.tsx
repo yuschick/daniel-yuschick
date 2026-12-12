@@ -1,5 +1,6 @@
+import { tagLabels } from '@portfolio-content/articles';
 import { labels } from '@portfolio-content/home';
-import { readingTime } from '@portfolio-content/writing';
+import { readingTime, writingLabels } from '@portfolio-content/writing';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -18,7 +19,7 @@ import type { ArticleRowProps } from './ArticleRow.types';
  * narrow for both (D10).
  */
 export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
-  const { date, href, publication, slug, summary, title } = article;
+  const { date, href, publication, slug, summary, tags, title } = article;
 
   return (
     <li className={styles['article-row']}>
@@ -54,6 +55,19 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             </Heading>
           </Link>
           <Typography size="m">{summary}</Typography>
+          <ul
+            aria-label={writingLabels.topics}
+            className={cx('cluster', styles.tags)}
+            role="list"
+          >
+            {tagLabels({ tags }).map((tag) => (
+              <li className={styles.tag} key={tag}>
+                <Typography as="span" intent="subtle" size="s">
+                  {tag}
+                </Typography>
+              </li>
+            ))}
+          </ul>
           {publication && (
             <Anchor
               aria-label={linkName({

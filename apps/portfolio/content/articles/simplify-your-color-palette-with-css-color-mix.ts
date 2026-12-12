@@ -1477,5 +1477,6 @@ background: var(--background-color, var(--fallback-color));`,
   },
   slug: 'simplify-your-color-palette-with-css-color-mix',
   summary: 'Using color-mix() to streamline palettes and state colors.',
+  tags: ['css'],
   title: 'Simplify Your Color Palette With CSS Color-Mix()',
 } satisfies ArticleContent;

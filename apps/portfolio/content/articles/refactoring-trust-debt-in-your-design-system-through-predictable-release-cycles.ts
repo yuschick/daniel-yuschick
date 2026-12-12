@@ -645,6 +645,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
     slug: 'refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles',
     summary:
       'How slowing down and making releases predictable rebuilt trust in a legacy design system on v89.',
+    tags: ['design-systems'],
     title:
       'Refactoring trust debt in your design system through predictable release cycles',
   } satisfies ArticleContent;

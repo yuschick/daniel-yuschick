@@ -9,8 +9,8 @@ import { Anchor, Heading, Typography } from '@dy/react';
 import styles from './BookFeature.module.css';
 import type { BookFeatureProps } from './BookFeature.types';
 
-/** The cover's width: BookFeature.module.css' 20rem, or 10rem once it stacks. */
-const COVER_SIZES = '(min-width: 48rem) 20rem, 10rem';
+/** The cover's width: 20rem at most beside the details, or the card's on a phone. */
+const COVER_SIZES = '(min-width: 36rem) 20rem, 85vw';
 
 /**
  * One book: its cover beside everything there is to know about it yet

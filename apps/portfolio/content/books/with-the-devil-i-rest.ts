@@ -2,8 +2,7 @@ import type { BookContent } from './book.types';
 
 /**
  * With The Devil I Rest: its developmental edit is paused. The synopsis is
- * the old site's (`src/books/with-the-devil-i-rest.md`, 0ab96aa). It's out
- * of `BOOK_SLUGS` until Daniel decides to show it.
+ * the old site's (`src/books/with-the-devil-i-rest.md`, 0ab96aa).
  */
 export const withTheDevilIRest = {
   facts: {

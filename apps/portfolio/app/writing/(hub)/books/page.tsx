@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   // The page's Markdown twin (writing D16)
   alternates: { types: { 'text/markdown': '/writing/books.md' } },
-  description: writing.books.description,
+  description: writing.intro.lede,
   title: markdownPages['writing/books'].title,
 };
 

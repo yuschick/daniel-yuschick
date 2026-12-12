@@ -2,7 +2,7 @@ import type { BrandLogo } from '@portfolio-patterns/LogoWall/LogoWall.types';
 import type { PageIntroContent } from '@portfolio-patterns/PageIntro/PageIntro.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
-import { type ArticleEntry, articles } from './articles';
+import { type ArticleEntry, articles, describeArticles } from './articles';
 import type { BookDetailsOptions } from './books';
 import type { HomeSection } from './home';
 import { logos } from './logos';
@@ -26,13 +26,11 @@ export interface WritingContent {
 /** Writing's copy, exactly as typed in Figma, apostrophes included. */
 export const writing = {
   articles: {
-    description: `${String(articles.length)} articles on accessibility, CSS and design systems, newest first.`,
+    description: describeArticles({ articles }),
     id: 'articles',
     title: 'Articles',
   },
   books: {
-    description:
-      'Real-world tales of horror, rooted in dark tourism: real places, real lore and the nightmares buried in them.',
     id: 'horror-fiction',
     title: 'Horror fiction',
   },
@@ -82,6 +80,8 @@ export const writingLabels = {
   older: 'Older',
   /** The pagination landmark's name. */
   pagination: 'Articles pages',
+  /** The name of an article's list of tags. */
+  topics: 'Topics',
 } satisfies Record<string, string>;
 
 /** The articles on one page of the archive (D6). */

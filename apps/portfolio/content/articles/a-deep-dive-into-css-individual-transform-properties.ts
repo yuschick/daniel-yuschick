@@ -1272,5 +1272,6 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
   slug: 'a-deep-dive-into-css-individual-transform-properties',
   summary:
     'The individual rotate, scale and translate properties versus the legacy transform functions.',
+  tags: ['css'],
   title: 'A deep dive into CSS individual transform properties',
 } satisfies ArticleContent;
