@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { BookSlug } from './book.types';
 import { BOOK_SLUGS, books, getBook, getBooks } from './books';
-
-/** Every book with a file, shown or not. */
-const ALL_SLUGS: readonly BookSlug[] = [...BOOK_SLUGS, 'with-the-devil-i-rest'];
 
 describe('books', () => {
   it("keeps each file's slug and links its page by it", () => {
-    for (const slug of ALL_SLUGS) {
+    for (const slug of BOOK_SLUGS) {
       const book = getBook({ slug });
 
       expect(book.slug).toBe(slug);
@@ -20,6 +16,7 @@ describe('books', () => {
     expect(books.map(({ slug }) => slug)).toEqual([
       'the-mines',
       'digging-up-the-dark',
+      'with-the-devil-i-rest',
     ]);
   });
 

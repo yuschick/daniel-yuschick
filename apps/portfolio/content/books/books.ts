@@ -15,11 +15,12 @@ const booksBySlug = {
 
 /**
  * The books the site shows, in Writing's order: published first, then by how
- * far along they are. With The Devil I Rest has a file but isn't shown yet.
+ * far along they are.
  */
 export const BOOK_SLUGS = [
   'the-mines',
   'digging-up-the-dark',
+  'with-the-devil-i-rest',
 ] as const satisfies readonly BookSlug[];
 
 export interface GetBookOptions {

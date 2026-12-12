@@ -20,6 +20,7 @@ export const Section = function Section({
   description,
   hasDivider = false,
   id,
+  isFocusTarget,
   title,
 }: SectionProps) {
   return (
@@ -42,6 +43,7 @@ export const Section = function Section({
           action={action}
           description={description}
           id={id}
+          isFocusTarget={isFocusTarget}
           isInverse={background === 'brand'}
           title={title}
         />

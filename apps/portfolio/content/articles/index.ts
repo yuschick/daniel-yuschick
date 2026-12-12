@@ -21,7 +21,10 @@ export type {
   ArticleListItem,
   ArticlePublication,
   ArticleSlug,
+  ArticleTag,
   ArticleText,
   CodeLanguage,
   PublicationName,
 } from './article.types';
+export { describeArticles, tagLabels } from './tags';
+export type { DescribeArticlesOptions, TagLabelsOptions } from './tags';

@@ -11,6 +11,7 @@ import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { renderSpeaking } from './speaking';
 import { renderWork } from './work';
+import { renderWriting, renderWritingBooks } from './writing';
 
 /** A case study's registry slug: its path without the leading slash. */
 type CaseStudyPageSlug = `work/case-studies/${CaseStudySlug}`;
@@ -61,6 +62,12 @@ export const markdownPages = {
   },
   work: { path: '/work', render: renderWork, title: 'Work' },
   ...caseStudyPages,
+  writing: { path: '/writing', render: renderWriting, title: 'Writing' },
+  'writing/books': {
+    path: '/writing/books',
+    render: renderWritingBooks,
+    title: 'Books',
+  },
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

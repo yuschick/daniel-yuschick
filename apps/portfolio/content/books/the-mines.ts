@@ -8,7 +8,7 @@ import type { BookContent } from './book.types';
  */
 export const theMines = {
   cover: {
-    alt: 'The cover of The Mines by Daniel Yuschick.',
+    alt: 'The cover of The Mines by Daniel Yuschick: looking down a broken wooden staircase into a dark, abandoned house, with rubble on the floor below.',
     src: cover,
   },
   facts: {
@@ -20,7 +20,7 @@ export const theMines = {
   },
   hook: 'But if dreams can come true, what about nightmares?',
   links: {
-    // The Kindle edition's ASIN; which Amazon store to link is still open
+    // The Kindle edition. Always amazon.com, never by detected region (Daniel, 2026-12-12)
     amazon: 'https://www.amazon.com/dp/B07RRQ3F58',
     goodreads: 'https://www.goodreads.com/book/show/45729739-the-mines',
   },

@@ -1,0 +1,13 @@
+@layer dy.react {
+  /*
+   * The gap above is every first section's, its padding after the intro's
+   * (home-shell D13). The section below starts closer: Section reads
+   * `data-leads-section`.
+   */
+
+  .bar {
+    border-block-end: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    margin-block-start: var(--page-space-section);
+  }
+}

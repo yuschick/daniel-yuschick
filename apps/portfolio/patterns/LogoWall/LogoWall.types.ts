@@ -9,4 +9,10 @@ export interface BrandLogo {
 
 export interface LogoWallProps {
   logos: BrandLogo[];
+  /**
+   * `m` is a section's centred wall. `s` is a quieter row under an intro,
+   * from the content's edge (writing, LogoWall).
+   * @default 'm'
+   */
+  size?: 'm' | 's';
 }

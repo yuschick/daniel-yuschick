@@ -16,6 +16,8 @@
    */
 
   .layout {
+    /* How PageAction fills the column: its own width, or all of it (writing D17) */
+    --page-layout-display-action: block;
     --page-layout-flex-aside: 0 0 auto;
     --page-layout-flex-direction: row;
     --page-layout-flex-main: 1 1 0;
@@ -28,6 +30,11 @@
     justify-content: center;
     margin-inline: auto;
     max-inline-size: var(--page-layout-size-inline-max);
+
+    /* Narrower than the reading measure (home-shell D4) */
+    @container (width < 37.5rem) {
+      --page-layout-display-action: grid;
+    }
   }
 
   .main {
@@ -68,6 +75,7 @@
     --page-layout-flex-aside: 0 0 20rem;
 
     @container (width < 61rem) {
+      --page-layout-display-action: grid;
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
@@ -80,6 +88,7 @@
     --page-layout-flex-aside: 0 0 25rem;
 
     @container (width < 65.5rem) {
+      --page-layout-display-action: grid;
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;

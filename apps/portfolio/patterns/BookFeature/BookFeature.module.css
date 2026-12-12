@@ -1,0 +1,111 @@
+@layer dy.react {
+  /* The container the book responds to (home-shell D4) */
+  .book-feature {
+    container-type: inline-size;
+
+    /* The space between books, under the rule or between cards */
+    & + & {
+      margin-block-start: var(--dy-space-2xl);
+    }
+  }
+
+  /*
+   * Open, under a rule, with the cover beside the details. Below 32rem it's a
+   * raised card, whose cover and links span it (writing D20).
+   */
+
+  .book {
+    --book-feature-align-items: start;
+    --book-feature-border-radius: 0;
+    --book-feature-border-width-block-start: var(--dy-border-width-default);
+    --book-feature-color-border: var(--dy-color-border-subtle);
+    --book-feature-color-surface: transparent;
+    --book-feature-flex-direction: row;
+    --book-feature-size-cover: min(20rem, 35%);
+    --book-feature-space-details: var(--dy-space-l);
+    --book-feature-space-gap: var(--dy-space-2xl);
+    --book-feature-space-padding: var(--dy-space-2xl) 0 0;
+
+    align-items: var(--book-feature-align-items);
+    background-color: var(--book-feature-color-surface);
+    border-block-start: var(--book-feature-border-width-block-start) solid
+      var(--book-feature-color-border);
+    border-radius: var(--book-feature-border-radius);
+    display: flex;
+    flex-flow: var(--book-feature-flex-direction) nowrap;
+    gap: var(--book-feature-space-gap);
+    padding: var(--book-feature-space-padding);
+
+    /* The rules separate books, so none sits under the
+       section's header (writing D19). :where() lets the card below win. */
+
+    :where(.book-feature:first-child) & {
+      --book-feature-border-width-block-start: 0;
+      --book-feature-space-padding: 0;
+    }
+
+    @container (width < 32rem) {
+      --book-feature-align-items: stretch;
+      --book-feature-border-radius: var(--dy-border-radius-rounded-container);
+      --book-feature-border-width-block-start: var(--dy-border-width-default);
+      --book-feature-color-border: transparent;
+      --book-feature-color-surface: var(--dy-color-surface-raised);
+      --book-feature-flex-direction: column;
+      --book-feature-size-cover: 100%;
+      --book-feature-space-details: var(--dy-space-m);
+      --book-feature-space-gap: var(--dy-space-l);
+      --book-feature-space-padding: var(--dy-space-l);
+    }
+  }
+
+  .cover {
+    aspect-ratio: 2 / 3;
+    block-size: auto;
+    border-radius: var(--dy-border-radius-rounded);
+    flex: none;
+    inline-size: var(--book-feature-size-cover);
+    object-fit: cover;
+  }
+
+  .placeholder {
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) dashed var(--dy-color-border-default);
+    display: grid;
+    padding: var(--dy-space-s);
+    place-items: center;
+    text-align: center;
+  }
+
+  .details {
+    --stack-space: var(--book-feature-space-details);
+
+    max-inline-size: 40rem;
+    min-inline-size: 0;
+  }
+
+  .header {
+    --stack-space: var(--dy-space-xs);
+  }
+
+  /* One blank line between paragraphs, as Prose's */
+  .synopsis {
+    --stack-space: var(--dy-space-l);
+  }
+
+  .facts {
+    --cluster-align: start;
+    --cluster-space: var(--dy-space-s) var(--dy-space-l);
+  }
+
+  .links {
+    --book-feature-flex-direction-links: row;
+    --cluster-space: var(--dy-space-s);
+
+    flex-direction: var(--book-feature-flex-direction-links);
+
+    @container (width < 32rem) {
+      --book-feature-flex-direction-links: column;
+      --cluster-align: stretch;
+    }
+  }
+}

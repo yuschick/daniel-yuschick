@@ -1189,5 +1189,6 @@ export const keysToAnAccessibilityMindset = {
   slug: 'keys-to-an-accessibility-mindset',
   summary:
     'Accessibility as a mindset, not a checklist: POUR plus three keys, communicative markup, functional markup and more than color for state.',
+  tags: ['accessibility', 'html'],
   title: 'Keys To An Accessibility Mindset',
 } satisfies ArticleContent;

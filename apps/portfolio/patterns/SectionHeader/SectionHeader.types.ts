@@ -18,6 +18,8 @@ export interface SectionHeaderProps {
   description?: string;
   /** The `h2`'s id, which the section's `aria-labelledby` points at (D16). */
   id: string;
+  /** Lets a fragment or a script focus the `h2`, for a link that lands on it (writing D7). */
+  isFocusTarget?: boolean;
   /** The inverse appearance, for a header on a brand fill (PROP-03). */
   isInverse?: boolean;
   /** The `h2`'s text. */

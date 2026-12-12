@@ -765,5 +765,6 @@ export const fiveAccessibilityQuickWinsYouCanImplementToday = {
   slug: '5-accessibility-quick-wins-you-can-implement-today',
   summary:
     'Practical accessibility improvements for teams daunted by AA and AAA goals.',
+  tags: ['accessibility', 'css', 'html'],
   title: '5 Accessibility Quick Wins You Can Implement Today',
 } satisfies ArticleContent;

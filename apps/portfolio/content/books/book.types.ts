@@ -6,7 +6,7 @@ export type BookSlug =
 
 /**
  * Where a book stands. The page words it: "Published", "In developmental
- * edit", "Developmental edit paused".
+ * edit", "Paused — Developmental edit".
  */
 export type BookStatus =
   'developmental-edit' | 'developmental-edit-paused' | 'published';

@@ -2,14 +2,11 @@
   .section {
     /*
      * One block rhythm for every section, title space included, the same at
-     * both ends (home-shell D13). No one token equals it, so it's a calc() of
-     * two.
+     * both ends (home-shell D13).
      */
     --section-border-block-start: none;
     --section-color-surface: transparent;
-    --section-space-padding-block: calc(
-      var(--dy-space-layout-section-block) + var(--dy-space-2xl)
-    );
+    --section-space-padding-block: var(--page-space-section);
     --section-space-padding-block-start: var(--section-space-padding-block);
 
     background-color: var(--section-color-surface);
@@ -33,6 +30,11 @@
     &[data-has-divider='true'] {
       --section-border-block-start: var(--dy-border-width-default) solid
         var(--dy-color-border-subtle);
+    }
+
+    /* A band that leads into the section already gave it its gap (writing D8) */
+    [data-leads-section] + & {
+      --section-space-padding-block-start: var(--dy-space-layout-section-block);
     }
 
     /*

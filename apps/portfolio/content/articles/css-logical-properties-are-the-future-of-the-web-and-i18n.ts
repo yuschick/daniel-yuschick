@@ -1508,5 +1508,6 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
   slug: 'css-logical-properties-are-the-future-of-the-web-and-i18n',
   summary:
     'The CSS box model is predicated on physical properties like left, right and top. I never thought it would change, but with CSS Logical Properties, it has.',
+  tags: ['css'],
   title: 'CSS Logical Properties Are the Future of the Web & I18N',
 } satisfies ArticleContent;

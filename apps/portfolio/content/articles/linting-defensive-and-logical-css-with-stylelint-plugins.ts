@@ -2267,5 +2267,6 @@ a {
   slug: 'linting-defensive-and-logical-css-with-stylelint-plugins',
   summary:
     'Enforcing defensive and logical CSS with Stylelint, including a real-world team rollout.',
+  tags: ['css'],
   title: 'Linting defensive and logical CSS with Stylelint plugins',
 } satisfies ArticleContent;

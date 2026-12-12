@@ -1,0 +1,7 @@
+@layer dy.react {
+  .published-in {
+    --stack-space: var(--dy-space-s);
+
+    padding-block-start: var(--dy-space-m);
+  }
+}

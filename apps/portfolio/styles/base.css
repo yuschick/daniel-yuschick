@@ -17,6 +17,15 @@
       var(--dy-size-component-m) + 2 * var(--dy-space-m) + var(--dy-space-2xs)
     );
 
+    /*
+     * The space inside a section's edges, and so above the first section
+     * after a page's intro: one rhythm for every page (home-shell D13). No
+     * one token equals it.
+     */
+    --page-space-section: calc(
+      var(--dy-space-layout-section-block) + var(--dy-space-2xl)
+    );
+
     color-scheme: dark;
     /* A focused or linked-to element never hides under the header (2.4.11) */
     scroll-padding-block-start: var(--site-header-space-scroll-offset);

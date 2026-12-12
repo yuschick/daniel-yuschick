@@ -1,0 +1,120 @@
+@layer dy.react {
+  /* The container the row responds to (home-shell D4) */
+  .article-row {
+    --article-row-border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    --article-row-space-padding-block-start: var(--dy-space-xl);
+
+    border-block-start: var(--article-row-border-block-start);
+    container-type: inline-size;
+    padding-block: var(--article-row-space-padding-block-start)
+      var(--dy-space-xl);
+
+    /* The rules separate rows, so none sits under the section's header (writing D19) */
+    &:first-child {
+      --article-row-border-block-start: none;
+      --article-row-space-padding-block-start: 0;
+    }
+  }
+
+  /*
+   * Figma's 160px meta column beside the text, or one column below 40rem. The
+   * tags sit under the meta and the original's link under the text, so neither
+   * column's height may move the other. The text spans two rows: the first
+   * stays as tall as the meta, because its maximum is 0, and the second takes
+   * the rest. The last row takes whatever the tags need beyond the text.
+   */
+
+  .row {
+    --article-row-grid-template: 'meta text' minmax(min-content, 0) 'tags text'
+      auto 'tags original' 1fr / 10rem minmax(0, 1fr);
+
+    display: grid;
+    gap: var(--dy-space-s) var(--dy-space-2xl);
+    grid-template: var(--article-row-grid-template);
+
+    @container (width < 40rem) {
+      --article-row-grid-template: 'meta' auto 'text' auto 'tags' auto
+        'original' auto / minmax(0, 1fr);
+    }
+  }
+
+  /* Two lines in the column; one line with a separator above the body */
+  .meta {
+    --article-row-flex-direction-meta: column;
+    --article-row-space-gap-meta: var(--dy-space-2xs);
+
+    display: flex;
+    flex-flow: var(--article-row-flex-direction-meta) wrap;
+    gap: var(--article-row-space-gap-meta);
+    grid-area: meta;
+
+    @container (width < 40rem) {
+      --article-row-flex-direction-meta: row;
+      --article-row-space-gap-meta: var(--dy-space-s);
+    }
+  }
+
+  .separator {
+    --article-row-display-separator: none;
+
+    display: var(--article-row-display-separator);
+
+    @container (width < 40rem) {
+      --article-row-display-separator: inline;
+    }
+  }
+
+  /* The title keeps its text's width rather than the stack's stretch */
+  .text {
+    --stack-space: var(--dy-space-s);
+
+    align-items: start;
+    grid-area: text;
+    max-inline-size: 47.5rem;
+  }
+
+  /* Under the meta, the extra space keeps the tags a group of their own */
+  .tags {
+    --article-row-space-margin-tags: var(--dy-space-m);
+    --cluster-space: var(--dy-space-xs);
+
+    align-self: start;
+    grid-area: tags;
+    margin-block-start: var(--article-row-space-margin-tags);
+
+    @container (width < 40rem) {
+      --article-row-space-margin-tags: 0;
+    }
+  }
+
+  .original {
+    grid-area: original;
+  }
+
+  /*
+   * Next's Link, not an Anchor, so its focus ring is its own (A11Y-07). Its
+   * underline shows on hover. At rest it's transparent rather than absent, so
+   * forced colors, which replace its color, still show a link (writing D9).
+   */
+
+  .title {
+    --article-row-color-underline: transparent;
+
+    border-radius: var(--dy-border-radius-rounded-focus);
+    color: var(--dy-color-text-strong);
+    outline-offset: var(--dy-space-2xs);
+    text-decoration: underline var(--article-row-color-underline);
+    text-underline-offset: 0.15em;
+
+    @media (hover: hover) {
+      &:hover {
+        --article-row-color-underline: var(--dy-color-border-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+}

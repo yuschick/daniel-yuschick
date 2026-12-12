@@ -72,8 +72,12 @@ describe('markdownPages', () => {
   });
 
   it('lists each slug with its segments and twin path', () => {
-    // The case studies follow, checked above
-    expect(markdownPageEntries.slice(0, -caseStudies.length)).toEqual([
+    // The case studies are checked above
+    expect(
+      markdownPageEntries.filter(
+        ({ path }) => !path.startsWith('/work/case-studies/'),
+      ),
+    ).toEqual([
       expect.objectContaining({
         markdownPath: '/index.md',
         path: '/',
@@ -109,6 +113,18 @@ describe('markdownPages', () => {
         path: '/work',
         segments: ['work'],
         slug: 'work',
+      }),
+      expect.objectContaining({
+        markdownPath: '/writing.md',
+        path: '/writing',
+        segments: ['writing'],
+        slug: 'writing',
+      }),
+      expect.objectContaining({
+        markdownPath: '/writing/books.md',
+        path: '/writing/books',
+        segments: ['writing', 'books'],
+        slug: 'writing/books',
       }),
     ]);
   });
