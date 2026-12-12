@@ -37,11 +37,7 @@ export type {
   MaterialsProps,
 } from './Materials';
 export { MediaKitIntro } from './MediaKitIntro';
-export type {
-  MediaKitIntroProps,
-  MediaKitSection,
-  ProfileItem,
-} from './MediaKitIntro';
+export type { MediaKitIntroProps, MediaKitSection } from './MediaKitIntro';
 export { PageAside } from './PageAside';
 export type { PageAsideProps } from './PageAside';
 export { PageIntro } from './PageIntro';
@@ -53,6 +49,8 @@ export type { PageProseProps } from './PageProse';
 export { PastEvents } from './PastEvents';
 export type { PastEventsProps } from './PastEvents';
 export { PluginCard } from './PluginCard';
+export { Profiles } from './Profiles';
+export type { ProfileItem, ProfilesContent, ProfilesProps } from './Profiles';
 export { Prose } from './Prose';
 export type { ProseParagraph, ProseProps, ProseSegment } from './Prose';
 export { RecentEvents } from './RecentEvents';

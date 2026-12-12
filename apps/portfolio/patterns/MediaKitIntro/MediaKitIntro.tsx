@@ -1,13 +1,11 @@
 import { BioCard } from '@portfolio-patterns/BioCard';
 import { HeadshotCard } from '@portfolio-patterns/HeadshotCard';
-import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { LogoMarkCard } from '@portfolio-patterns/LogoMarkCard';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
+import { Profiles } from '@portfolio-patterns/Profiles';
 import { SectionHeader } from '@portfolio-patterns/SectionHeader';
 import { cx } from '@portfolio-utils/cx';
-
-import { Anchor, Typography } from '@dy/react';
 
 import styles from './MediaKitIntro.module.css';
 import type { MediaKitIntroProps } from './MediaKitIntro.types';
@@ -89,30 +87,7 @@ export const MediaKitIntro = function MediaKitIntro({
             size="s"
             title={profiles.title}
           >
-            <dl className={cx('stack', styles.details)}>
-              {profiles.items.map(({ href, term, value }) => (
-                <div className={cx('stack', styles.detail)} key={term}>
-                  <Typography as="dt" intent="subtle" size="m" weight="strong">
-                    {term}
-                  </Typography>
-                  <Typography as="dd" size="m">
-                    {href === undefined ? (
-                      value
-                    ) : (
-                      <Anchor
-                        as={Link}
-                        href={href}
-                        iconTrailing={linkIcon({ href })}
-                        intent="strong"
-                        variant="inline"
-                      >
-                        {value}
-                      </Anchor>
-                    )}
-                  </Typography>
-                </div>
-              ))}
-            </dl>
+            <Profiles items={profiles.items} />
           </PageAside>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import type { MaterialsContent } from '@portfolio-patterns/Materials/Materials.types';
+import type { ProfilesContent } from '@portfolio-patterns/Profiles/Profiles.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
 import { DownloadIcon, NewspaperIcon } from '@dy/icons/react';
 
 import { getCaseStudy } from './case-studies';
+import { profiles } from './profiles';
 
 const opPohjola = getCaseStudy({ slug: 'op-pohjola' });
 const posti = getCaseStudy({ slug: 'posti' });
@@ -16,6 +18,8 @@ export interface AboutContent {
   /** The introduction under the title, in display/s (about D11). */
   lede: string;
   materials: MaterialsContent;
+  /** Media kit's, shared, so the two can't drift (D17). */
+  profiles: ProfilesContent;
   /** The page's `h1`, in sentence case: Heading uppercases it (A11Y-15). */
   title: string;
 }
@@ -184,5 +188,6 @@ export const about = {
     ],
     title: 'Materials',
   },
+  profiles,
   title: "Hey y'all",
 } satisfies AboutContent;

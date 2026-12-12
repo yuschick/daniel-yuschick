@@ -11,10 +11,11 @@ const markdown = renderAbout();
 const headings = markdown.split('\n').filter((line) => line.startsWith('#'));
 
 describe('renderAbout', () => {
-  it('has the page outline: the title as h1, Materials as h2', () => {
+  it('has the page outline: the title as h1, then Materials and Pronouns and profiles as h2s', () => {
     expect(headings).toEqual([
       `# ${escapeMarkdown(about.title)}`,
       `## ${escapeMarkdown(about.materials.title)}`,
+      `## ${escapeMarkdown(about.profiles.title)}`,
     ]);
   });
 
@@ -22,12 +23,13 @@ describe('renderAbout', () => {
     expect(markdown.startsWith("# Hey y'all\n")).toBe(true);
   });
 
-  it('holds the eyebrow, the lede and the Materials description as paragraphs', () => {
+  it("holds the eyebrow, the lede and both asides' descriptions as paragraphs", () => {
     const blocks = markdown.split('\n\n');
 
     expect(blocks).toContain(escapeMarkdown(about.eyebrow));
     expect(blocks).toContain(escapeMarkdown(about.lede));
     expect(blocks).toContain(escapeMarkdown(about.materials.description));
+    expect(blocks).toContain(escapeMarkdown(about.profiles.description));
   });
 
   it('holds one paragraph per bio entry, in order', () => {
@@ -62,6 +64,21 @@ describe('renderAbout', () => {
     for (const item of about.materials.items) {
       expect(markdown).toContain(
         `- [${escapeMarkdown(item.label)}](${absoluteUrl({ href: item.href })})`,
+      );
+    }
+  });
+
+  it('lists every profile after Materials, each link absolute', () => {
+    expect(markdown).toContain(`- ${escapeMarkdown('Pronouns')}: `);
+    expect(markdown.indexOf('## Pronouns and profiles')).toBeGreaterThan(
+      markdown.indexOf('## Materials'),
+    );
+
+    for (const { href, value } of about.profiles.items) {
+      expect(markdown).toContain(
+        href === undefined
+          ? escapeMarkdown(value)
+          : `[${escapeMarkdown(value)}](${absoluteUrl({ href })})`,
       );
     }
   });

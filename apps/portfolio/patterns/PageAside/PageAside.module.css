@@ -20,6 +20,7 @@
     --page-aside-position: var(--page-aside-position-row);
     --page-aside-position-row: static;
     --page-aside-size-inline: auto;
+    --page-aside-space-margin-block-start-follow: 0;
     --page-aside-space-margin-inline: 0;
     --page-aside-space-padding-block-end: var(--page-aside-space-padding-row);
     --page-aside-space-padding-block-start: var(--page-aside-space-padding-row);
@@ -62,6 +63,19 @@
   }
 
   /*
+   * Consecutive asides read as one column (about D17). In the row they
+   * touch, so their inline-start rules run as one. Stacked, a later aside
+   * takes no block-start rule and sits 2xl, the layouts' gap, below the one
+   * before it; each size's stacked query sets that space.
+   */
+
+  .page-aside + .page-aside {
+    --page-aside-border-width-block-start: 0;
+
+    margin-block-start: var(--page-aside-space-margin-block-start-follow);
+  }
+
+  /*
    * Each size's row width and the container width below which it stacks:
    * the measure, the gap and the aside stop fitting there (37.5rem + 3rem +
    * the width; about Token gaps 1, speaking Token gaps 1). The values are
@@ -79,6 +93,7 @@
       --page-aside-flex: none;
       --page-aside-position: static;
       --page-aside-size-inline: 100%;
+      --page-aside-space-margin-block-start-follow: var(--dy-space-2xl);
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);
@@ -96,6 +111,7 @@
       --page-aside-flex: none;
       --page-aside-position: static;
       --page-aside-size-inline: 100%;
+      --page-aside-space-margin-block-start-follow: var(--dy-space-2xl);
       --page-aside-space-margin-inline: auto;
       --page-aside-space-padding-block-end: 0;
       --page-aside-space-padding-block-start: var(--dy-space-xl);

@@ -84,7 +84,7 @@ describe('getRecent', () => {
   it('returns fewer than count when the history is shorter', () => {
     expect(
       getRecent({ count: 10, now: new Date('2023-09-30T00:00:00Z') }),
-    ).toHaveLength(2);
+    ).toHaveLength(5);
   });
 });
 
@@ -164,7 +164,7 @@ describe('groupPastByYear', () => {
 describe('getSpeakingStats', () => {
   it('counts the past appearances, events and countries (speaking D2)', () => {
     expect(getSpeakingStats({ now: STATS_DAY })).toEqual({
-      appearances: 43,
+      appearances: 46,
       countries: 11,
       events: 25,
       since: 2023,
@@ -174,7 +174,7 @@ describe('getSpeakingStats', () => {
   it('leaves out an appearance on today’s UTC day', () => {
     expect(
       getSpeakingStats({ now: new Date('2023-09-29T23:00:00Z') }).appearances,
-    ).toBe(1);
+    ).toBe(4);
   });
 
   it('counts the MC as an appearance', () => {
@@ -185,10 +185,13 @@ describe('getSpeakingStats', () => {
   });
 
   it('adds no country for a virtual or remote appearance', () => {
-    // RenderCon Nairobi (remote) and StackConf Berlin (DE) are the first two
-    expect(
-      getSpeakingStats({ now: new Date('2023-09-30T00:00:00Z') }),
-    ).toMatchObject({ appearances: 2, countries: 1, events: 2 });
+    // RenderCon Nairobi (remote), on 2023-09-29
+    const before = getSpeakingStats({ now: new Date('2023-09-29T00:00:00Z') });
+    const after = getSpeakingStats({ now: new Date('2023-09-30T00:00:00Z') });
+
+    expect(after.appearances - before.appearances).toBe(1);
+    expect(after.events - before.events).toBe(1);
+    expect(after.countries).toBe(before.countries);
   });
 
   it('counts every edition of a series once', () => {

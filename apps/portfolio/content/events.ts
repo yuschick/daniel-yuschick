@@ -589,6 +589,39 @@ export const appearances: Appearance[] = [
     talkId: 'keys-to-an-accessibility-mindset',
     videoHref: 'https://youtu.be/lMXObX6WgCw',
   },
+  {
+    date: '2023-05-31',
+    event: {
+      country: 'FI',
+      location: 'Turku, FI',
+      name: 'Turku ❤️ Frontend',
+    },
+    format: 'Talk',
+    id: 'turku-frontend-2023-05',
+    talkId: 'keys-to-an-accessibility-mindset',
+  },
+  {
+    date: '2023-05-04',
+    event: {
+      country: 'FI',
+      location: 'Tampere, FI',
+      name: 'TampereJS',
+    },
+    format: 'Talk',
+    id: 'tamperejs-2023-05',
+    talkId: 'keys-to-an-accessibility-mindset',
+  },
+  {
+    date: '2023-03-28',
+    event: {
+      country: 'FI',
+      location: 'Helsinki, FI',
+      name: 'HelsinkiJS',
+    },
+    format: 'Talk',
+    id: 'helsinkijs-2023-03',
+    talkId: 'keys-to-an-accessibility-mindset',
+  },
 ];
 
 /** An appearance with its talk, as the event patterns render it. */

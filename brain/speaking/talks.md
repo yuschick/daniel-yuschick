@@ -2,7 +2,7 @@
 
 Daniel's talk catalog, grouped by talk rather than by date, because titles evolve as a talk is refined. Use this to avoid repeating a pitch, to find past material on a topic, and as reference for new proposals. Title style is described in [self/voice.md](../self/voice.md#titles).
 
-> **Status:** the full event list from Daniel's speaking page (September 2023 onward). Abstracts are still needed for most talks. Several talks grew out of articles; see [writing/articles.md](../writing/articles.md).
+> **Status:** the full event list from Daniel's speaking page (September 2023 onward), plus three earlier 2023 meetup talks from his Meetabit profile (HelsinkiJS, TampereJS, Turku ❤️ Frontend). Abstracts are still needed for most talks. Several talks grew out of articles; see [writing/articles.md](../writing/articles.md).
 
 ## The Shopping Dead (ARIA live regions)
 
@@ -106,6 +106,9 @@ Based on the Smashing Magazine article _Keys To An Accessibility Mindset_ (2023)
 | 22.03.2024 | Michigan Technology Conference | Pontiac, MI, US |
 | 29.09.2023 | RenderCon Nairobi              | Remote          |
 | 13.09.2023 | StackConf Berlin               | Berlin, DE      |
+| 31.05.2023 | Turku ❤️ Frontend              | Turku, FI       |
+| 04.05.2023 | TampereJS                      | Tampere, FI     |
+| 28.03.2023 | HelsinkiJS                     | Helsinki, FI    |
 
 ## Design system handoff
 

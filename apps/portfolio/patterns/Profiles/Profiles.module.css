@@ -1,0 +1,15 @@
+@layer dy.react {
+  /*
+   * Figma's "Details (dl)": 16px between rows, each a term over its value
+   * (4px), with no block padding: PageAside's l is the space under the
+   * header (speaking D19).
+   */
+
+  .profiles {
+    --stack-space: var(--dy-space-m);
+  }
+
+  .row {
+    --stack-space: var(--dy-space-2xs);
+  }
+}

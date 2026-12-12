@@ -10,9 +10,9 @@
   }
 
   /*
-   * The main column at the reading measure and Materials at Figma's 320px,
+   * The main column at the reading measure and the asides at Figma's 320px,
    * centred in the content column. Below 61rem, where the measure, the gap
-   * and Materials stop fitting (37.5rem + 3rem + 20rem), they stack, and the
+   * and the asides stop fitting (37.5rem + 3rem + 20rem), they stack, and the
    * layout keeps the measure, centred.
    */
 
@@ -46,6 +46,26 @@
 
     @container (width < 61rem) {
       --about-intro-flex-main: none;
+    }
+  }
+
+  /*
+   * The aside column, Materials then Pronouns and profiles (about D17), at
+   * PageAside s's 20rem, hugging its content in the row and spanning the
+   * column when stacked. PageAside spaces consecutive asides itself
+   * (speaking D19, amended).
+   */
+
+  .asides {
+    --about-intro-align-self-asides: start;
+    --about-intro-flex-asides: 0 0 20rem;
+
+    align-self: var(--about-intro-align-self-asides);
+    flex: var(--about-intro-flex-asides);
+
+    @container (width < 61rem) {
+      --about-intro-align-self-asides: stretch;
+      --about-intro-flex-asides: none;
     }
   }
 }
