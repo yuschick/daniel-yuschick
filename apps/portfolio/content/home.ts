@@ -5,7 +5,7 @@ import convergeLogo from '@portfolio-assets/logos/converge.svg';
 import cssTricksLogo from '@portfolio-assets/logos/css-tricks.svg';
 import hiveHelsinkiLogo from '@portfolio-assets/logos/hive-helsinki.svg';
 import intoDesignSystemsLogo from '@portfolio-assets/logos/into-design-systems.png';
-import logRocketLogo from '@portfolio-assets/logos/logrocket.svg';
+// import logRocketLogo from '@portfolio-assets/logos/logrocket.svg';
 import ndcConferencesLogo from '@portfolio-assets/logos/ndc-conferences.png';
 import opPohjolaLogo from '@portfolio-assets/logos/op-pohjola.svg';
 import postiLogo from '@portfolio-assets/logos/posti.svg';
@@ -165,7 +165,7 @@ export const sections = {
       { name: 'CSS-Tricks', src: cssTricksLogo },
       { name: 'Hive Helsinki', src: hiveHelsinkiLogo },
       { name: 'Into Design Systems', src: intoDesignSystemsLogo },
-      { name: 'LogRocket', src: logRocketLogo },
+      // { name: 'LogRocket', src: logRocketLogo },
       { name: 'NDC Conferences', src: ndcConferencesLogo },
       { name: 'OP Pohjola', src: opPohjolaLogo },
       { name: 'Posti', src: postiLogo },
