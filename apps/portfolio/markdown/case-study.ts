@@ -74,7 +74,7 @@ export function renderCaseStudy({ caseStudy }: RenderCaseStudyOptions): string {
 
     heading({ level: 2, text: caseStudyPage.atAGlance.title }),
     pointList([
-      `${terms.team}: ${atAGlance.team}`,
+      `${terms.teamSize}: ${atAGlance.teamSize}`,
       `${terms.timeline}: ${atAGlance.timeline}`,
       `${terms.platforms}: ${atAGlance.platforms.join(', ')}`,
       `${terms.technologies}: ${atAGlance.technologies.join(', ')}`,

@@ -11,7 +11,7 @@ export const caseStudyPage = {
     id: 'at-a-glance',
     terms: {
       platforms: 'Platforms',
-      team: 'Team',
+      teamSize: 'Team size',
       technologies: 'Technologies',
       timeline: 'Timeline',
     },

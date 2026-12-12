@@ -15,7 +15,7 @@ export interface CaseStudy {
 export interface CaseStudyCardProps {
   caseStudy: CaseStudy;
   /**
-   * More content after the outcomes, such as Work's "Key points" disclosure.
+   * More content after the outcomes, such as Work's "TL;DR" disclosure.
    * It's pinned to the content's end, so it lines up across a row of cards
    * (work D7). Left out, the card is as Home has it.
    */

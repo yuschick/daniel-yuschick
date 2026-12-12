@@ -34,7 +34,7 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 - **D8 · Outcomes.** A brand Section with the results' description and `Stats`, SpeakingStats renamed as Figma renamed it. `isStretched` gives equal columns that stack below 48rem, and `isInverse` gives labels that hold their contrast on the brand fill. A stat's `from` draws "1 → 3", read as "1 to 3". A case study with no `results`, such as the portfolio, has no band.
 - **D9 · More case studies.** `getOtherCaseStudies({ slug, limit })` returns the ones after the current one in Work's order, wrapping to the start, up to 2. With three case studies that's both others. With more, the section stays one row, each page links to a different pair, and every case study is linked equally often. It isn't random: the result is the same on every build, so the pages stay static. `limit` is the one value to change for three. The cards are Work's, through the shared `CaseStudyList`. The description mentions "the one you’re reading", this site, only when its card is shown.
 - **D10 · The Markdown twin.** Each case study has `/work/case-studies/<slug>.md`, registered from `caseStudies` in `markdown/pages.ts`, so a new file gets its twin and its `/llms.txt` line with no other change. It follows the page's order and headings, with every key point, and images and outcomes only when the page has them.
-- **D11 · Key points.** The page's own Disclosure sits under the lede with no divider, so the divider moved from Disclosure to CaseStudyCard (work D6, amended).
+- **D11 · Key points.** The page's own Disclosure sits under the lede with no divider, so the divider moved from Disclosure to CaseStudyCard (work D6, amended). **The label is "TL;DR"** (Daniel, 2026-12-12), "Key points" before: it's closer to his voice and says the panel stands in for the page. It's one label, `labels.keyPoints`, on the page, on every card and in the Markdown twins, since the points are the same everywhere. The points are concise, about a line each, but keep enough context to show the impact (Daniel, 2026-12-12).
 - **D12 · Bullets.** Every bulleted list is the existing `BulletList`: a `<ul>` with one class and no client code, so there's no second solution to keep in step.
 - **D13 · One page layout.** Every page but Home puts its first band in `PageLayout` (Daniel, 2026-12-12). It owns the block padding, the query container, the columns, the stacking and the `--dy-space-2xl` between blocks, which About, Speaking, Media kit, Work and Accessibility each had a copy of. `asideSize` is PageAside's 20rem or 25rem and the container width it stacks below. `mainSize` follows one rule (Daniel, 2026-12-12): a page with content below its intro that spans the content column is `fill`, so its intro starts at that content's edge (Work, Media kit, Speaking, case studies), and a page that ends with its prose is `prose`, the measure centred with its aside (About, Accessibility). Stacked, the layout doesn't wrap: a wrapping column measured the stacked aside at its narrowest and reserved too much height. PageIntro holds the reading measure itself and takes what introduces the page further, such as its Prose, as `children` at its own `--dy-space-xl`.
 
@@ -78,12 +78,12 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 
 ## Content to confirm
 
-| #   | What                                                                                            | Stand-in       |
-| :-- | :---------------------------------------------------------------------------------------------- | :------------- |
-| C1  | Posti's and OP Pohjola's team and timeline.                                                     | "TBC", visible |
-| C2  | OP Pohjola's and the portfolio's page copy, drafted without a Figma frame.                      | Their files'   |
-| C3  | The portfolio's `h1` is its organization, "Daniel Yuschick", as its card's title is (work D12). | As the card    |
-| C4  | Every image.                                                                                    | None (D5)      |
+| #   | What                                                                                                          | Stand-in       |
+| :-- | :------------------------------------------------------------------------------------------------------------ | :------------- |
+| C1  | OP Pohjola's team size and timeline.                                                                          | "TBC", visible |
+| C2  | OP Pohjola's and the portfolio's page copy, drafted without a Figma frame.                                    | Their files'   |
+| C3  | The portfolio's `h1` is its organization, "Daniel Yuschick", as its card's title is (work D12).               | As the card    |
+| C4  | OP Pohjola's and the portfolio's heroes, and every figure. Posti's hero is Figma 569:29795, exported as sRGB. | None (D5)      |
 
 ## Token gaps
 

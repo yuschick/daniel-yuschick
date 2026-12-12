@@ -43,7 +43,7 @@ export const CaseStudyBody = function CaseStudyBody({
         >
           <DescriptionList
             items={[
-              { description: atAGlance.team, term: terms.team },
+              { description: atAGlance.teamSize, term: terms.teamSize },
               { description: atAGlance.timeline, term: terms.timeline },
               {
                 description: atAGlance.platforms.join(', '),

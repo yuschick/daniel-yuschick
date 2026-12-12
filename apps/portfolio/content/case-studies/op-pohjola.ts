@@ -41,7 +41,7 @@ export const opPohjola = {
     ],
     atAGlance: {
       platforms: ['Web', 'Android', 'iOS'],
-      team: 'TBC',
+      teamSize: '10-14',
       technologies: [
         'Figma',
         'TypeScript',

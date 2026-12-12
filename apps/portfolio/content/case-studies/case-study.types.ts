@@ -32,7 +32,8 @@ export interface CaseStudyPage {
   /** The quick facts of the "At a glance" aside. */
   atAGlance: {
     platforms: string[];
-    team: string;
+    /** A count, such as "2–3", with a short qualifier where one helps. */
+    teamSize: string;
     technologies: string[];
     timeline: string;
   };
@@ -70,7 +71,7 @@ export interface CaseStudyContent extends Omit<CaseStudy, 'href'> {
   /**
    * The synopsis of the whole case study: the challenge, the role, the
    * approach, the process and the outcome. Work's cards and the page's own
-   * "Key points" disclosure both show them.
+   * "TL;DR" disclosure both show them.
    */
   keyPoints: string[];
   page: CaseStudyPage;

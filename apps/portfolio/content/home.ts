@@ -77,7 +77,7 @@ export interface HomeSections {
  */
 export const labels = {
   /** The summary of a case study's key points disclosure (work D7). */
-  keyPoints: 'Key points',
+  keyPoints: 'TL;DR',
   readArticle: 'Read article',
   /** Followed by the publication's name: "Read on zeroheight". */
   readOn: 'Read on',

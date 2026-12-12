@@ -41,7 +41,7 @@ export const portfolio = {
     ],
     atAGlance: {
       platforms: ['Web'],
-      team: 'Daniel, with AI agents',
+      teamSize: '1, plus AI agents',
       technologies: [
         'Next.js',
         'React',

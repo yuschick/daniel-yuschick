@@ -68,7 +68,7 @@ describe('CaseStudyCard', () => {
     expect(more.closest('[data-has-more-content="true"]')).not.toBeNull();
   });
 
-  it('names each "Key points" summary on Work by its organization (D6, D7)', () => {
+  it('names each "TL;DR" summary on Work by its organization (D6, D7)', () => {
     renderWorkCards();
 
     // No jest-dom matchers in the app's setup, so the attribute is read directly
@@ -77,7 +77,7 @@ describe('CaseStudyCard', () => {
       .map((label) => label.closest('summary')?.getAttribute('aria-label'));
 
     expect(names).toEqual(
-      workCaseStudies.map(({ organization }) => `Key points: ${organization}`),
+      workCaseStudies.map(({ organization }) => `TL;DR: ${organization}`),
     );
   });
 
