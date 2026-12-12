@@ -29,13 +29,17 @@ export interface GetCaseStudyOptions {
 }
 
 /**
- * One case study, with its page's `href`, which comes from its slug alone.
+ * One case study, with its page's `href`, which comes from its slug alone, and
+ * its card's `cover`, which is its page's hero.
  *
  * @returns The case study.
  */
 export function getCaseStudy({ slug }: GetCaseStudyOptions): CaseStudyEntry {
+  const caseStudy: CaseStudyContent = caseStudiesBySlug[slug];
+
   return {
-    ...caseStudiesBySlug[slug],
+    ...caseStudy,
+    cover: caseStudy.page.hero?.src,
     href: `/work/case-studies/${slug}`,
   };
 }

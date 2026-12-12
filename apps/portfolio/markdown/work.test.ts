@@ -50,9 +50,13 @@ describe('renderWork', () => {
     for (const caseStudy of caseStudies.caseStudies) {
       expect(blocks).toContain(escapeMarkdown(caseStudy.role));
       expect(blocks).toContain(escapeMarkdown(caseStudy.summary));
-      expect(blocks).toContain(
-        escapeMarkdown(outcomesLine({ outcomes: caseStudy.outcomes })),
-      );
+
+      if (caseStudy.outcomes.length > 0) {
+        expect(blocks).toContain(
+          escapeMarkdown(outcomesLine({ outcomes: caseStudy.outcomes })),
+        );
+      }
+
       expect(blocks).toContain(
         caseStudy.keyPoints
           .map((point) => `- ${escapeMarkdown(point)}`)

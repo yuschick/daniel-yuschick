@@ -64,10 +64,11 @@ export interface CaseStudyPage {
 /**
  * One case study: the single source for its card on Home and Work, its links
  * from About, its Markdown twins and its own page. The card's fields come
- * from CaseStudyCard's `CaseStudy`, apart from `href`, which the registry
- * derives from the slug, so no file can link anywhere else.
+ * from CaseStudyCard's `CaseStudy`, apart from `href` and `cover`, which the
+ * registry derives from the slug and the page's hero, so no file can link
+ * anywhere else or show a different image.
  */
-export interface CaseStudyContent extends Omit<CaseStudy, 'href'> {
+export interface CaseStudyContent extends Omit<CaseStudy, 'cover' | 'href'> {
   /**
    * The synopsis of the whole case study: the challenge, the role, the
    * approach, the process and the outcome. Work's cards and the page's own
@@ -78,7 +79,8 @@ export interface CaseStudyContent extends Omit<CaseStudy, 'href'> {
   slug: CaseStudySlug;
 }
 
-/** A case study with its page's `href`, as the registry gives it. */
+/** A case study with its card's `cover` and its page's `href`, as the registry gives it. */
 export interface CaseStudyEntry extends CaseStudyContent {
+  cover?: CaseStudy['cover'];
   href: `/work/case-studies/${CaseStudySlug}`;
 }

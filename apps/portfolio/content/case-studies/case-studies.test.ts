@@ -19,6 +19,12 @@ describe('case studies', () => {
     }
   });
 
+  it("gives each card its page's hero as the cover", () => {
+    for (const { cover, page } of caseStudies) {
+      expect(cover).toBe(page.hero?.src);
+    }
+  });
+
   it("lists every case study once, in Work's order", () => {
     expect(caseStudies.map(({ slug }) => slug)).toEqual([
       'posti',

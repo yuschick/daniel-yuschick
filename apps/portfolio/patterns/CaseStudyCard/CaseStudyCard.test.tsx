@@ -32,14 +32,13 @@ function renderWorkCards() {
 }
 
 describe('CaseStudyCard', () => {
-  it("renders Home's cards as before: no more content, no marker (D7)", () => {
+  it("renders Home's cards as before: no more content (D7)", () => {
     for (const caseStudy of homeCaseStudies) {
       const { container, unmount } = render(
         <CaseStudyCard caseStudy={caseStudy} />,
       );
 
       expect(container.querySelector('details')).toBeNull();
-      expect(container.querySelector('[data-has-more-content]')).toBeNull();
       unmount();
     }
   });
@@ -51,21 +50,54 @@ describe('CaseStudyCard', () => {
       throw new Error('Home has no case study.');
     }
 
+    const outcomePhrases = ['2 major versions', '24 sprint releases'];
+
     render(
-      <CaseStudyCard caseStudy={caseStudy}>
+      <CaseStudyCard caseStudy={{ ...caseStudy, outcomes: outcomePhrases }}>
         <p>More content</p>
       </CaseStudyCard>,
     );
 
     const outcomes = screen.getByText(
-      outcomesLine({ outcomes: caseStudy.outcomes }),
+      outcomesLine({ outcomes: outcomePhrases }),
     );
     const more = screen.getByText('More content');
 
     expect(
       outcomes.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(more.closest('[data-has-more-content="true"]')).not.toBeNull();
+  });
+
+  it('shows its cover as decoration, and no media without one', () => {
+    const [caseStudy] = homeCaseStudies;
+
+    if (!caseStudy) {
+      throw new Error('Home has no case study.');
+    }
+
+    const { container, rerender } = render(
+      <CaseStudyCard caseStudy={caseStudy} />,
+    );
+
+    expect(container.querySelector('img')?.getAttribute('alt')).toBe('');
+
+    rerender(<CaseStudyCard caseStudy={{ ...caseStudy, cover: undefined }} />);
+
+    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('renders no empty line without outcomes', () => {
+    const [caseStudy] = homeCaseStudies;
+
+    if (!caseStudy) {
+      throw new Error('Home has no case study.');
+    }
+
+    const { container } = render(
+      <CaseStudyCard caseStudy={{ ...caseStudy, outcomes: [] }} />,
+    );
+
+    expect(container.querySelector('p:empty')).toBeNull();
   });
 
   it('names each "TL;DR" summary on Work by its organization (D6, D7)', () => {
