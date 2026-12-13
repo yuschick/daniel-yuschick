@@ -1729,6 +1729,12 @@ import Key from 'ally.js/when/key';`,
     },
   ],
   date: '2017-11-16',
+  keyPoints: [
+    'An accessible dialog keeps focus inside it and the page behind it inert.',
+    'Ally.js has a module for each part, from disabling the page to the Escape key.',
+    'Opening a dialog moves focus into it, and closing it returns focus to its trigger.',
+    'Every handler is disengaged when the component unmounts.',
+  ],
   publication: {
     href: 'https://css-tricks.com/accessible-web-apps-react-typescript-allyjs/',
     name: 'CSS-Tricks',

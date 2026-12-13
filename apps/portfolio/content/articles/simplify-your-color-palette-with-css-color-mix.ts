@@ -1459,6 +1459,12 @@ background: var(--background-color, var(--fallback-color));`,
     },
   ],
   date: '2022-06-08',
+  keyPoints: [
+    'The color-mix() function blends two colors, in the color space you choose.',
+    'The color space matters: the same two colors mix differently in each.',
+    'Hover and active colors can come from one theme color, for a smaller palette.',
+    'Transparent colors mix too, and the result averages their opacity.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2022/06/simplify-color-palette-css-color-mix/',
     name: 'Smashing Magazine',

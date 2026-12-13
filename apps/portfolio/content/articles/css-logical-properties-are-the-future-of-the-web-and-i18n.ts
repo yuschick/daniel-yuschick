@@ -1535,6 +1535,12 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
     },
   ],
   date: '2020-12-14',
+  keyPoints: [
+    'Physical properties follow the screen, and logical ones follow the content.',
+    'The direction and writing-mode properties decide where inline and block point.',
+    'One set of styles then works for every language, left to right or right to left.',
+    'Check browser support first, as not every property has a logical equivalent.',
+  ],
   slug: 'css-logical-properties-are-the-future-of-the-web-and-i18n',
   summary:
     'The CSS box model is predicated on physical properties like left, right and top. I never thought it would change, but with CSS Logical Properties, it has.',

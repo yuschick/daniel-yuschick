@@ -1165,6 +1165,12 @@ export const keysToAnAccessibilityMindset = {
     },
   ],
   date: '2023-02-20',
+  keyPoints: [
+    'Accessibility isn’t all or nothing. Every improvement counts.',
+    'Markup has to communicate as clearly as the visual design does.',
+    'Choose an element for what it does, not for how it looks.',
+    'Never rely on color alone to show a state.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2023/02/keys-accessibility-mindset/',
     name: 'Smashing Magazine',

@@ -1265,6 +1265,12 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
     },
   ],
   date: '2022-09-09',
+  keyPoints: [
+    'The rotate, scale and translate properties each change without redeclaring the rest.',
+    'They always apply in the same order: translate, then rotate, then scale.',
+    'They perform just as well as the transform property.',
+    'Where they aren’t supported, @supports can fall back to transform.',
+  ],
   publication: {
     href: 'https://blog.logrocket.com/deep-dive-css-individual-transform-properties/',
     name: 'LogRocket',

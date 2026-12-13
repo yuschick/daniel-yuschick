@@ -118,7 +118,9 @@ describe('ArticleIntro', () => {
   });
 
   it('shows only what the article has, and one set of tools (article D4, D24)', () => {
-    renderIntro(short);
+    const withoutKeyPoints = { ...short };
+    delete withoutKeyPoints.keyPoints;
+    renderIntro(withoutKeyPoints);
 
     expect(screen.queryByText('TL;DR')).toBeNull();
     expect(screen.queryByText('On this page')).toBeNull();

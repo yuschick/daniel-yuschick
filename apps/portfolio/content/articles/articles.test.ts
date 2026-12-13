@@ -55,6 +55,15 @@ describe('articles', () => {
     }
   });
 
+  it('sums up every article in three or four short points (article C1)', () => {
+    for (const { keyPoints = [] } of articles) {
+      expect([3, 4]).toContain(new Set(keyPoints).size);
+      expect(Math.max(...keyPoints.map(({ length }) => length))).toBeLessThan(
+        90,
+      );
+    }
+  });
+
   it("links every publication's original over HTTPS", () => {
     for (const { publication } of articles) {
       if (publication) {

@@ -1025,6 +1025,12 @@ if (checkForSwitchSupport()) {
     },
   ],
   date: '2024-05-24',
+  keyPoints: [
+    'The switch attribute turns a native checkbox into a switch.',
+    'The ::thumb and ::track pseudo-elements style it, without rebuilding the control.',
+    'A switch is only ever on or off, while a checkbox can also be indeterminate.',
+    'At the time of writing only Safari has it, so it isn’t ready for production.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2024/05/switching-it-up-html-latest-control/',
     name: 'Smashing Magazine',

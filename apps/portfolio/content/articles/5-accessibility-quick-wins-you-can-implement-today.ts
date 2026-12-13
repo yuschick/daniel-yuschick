@@ -758,6 +758,12 @@ export const fiveAccessibilityQuickWinsYouCanImplementToday = {
     },
   ],
   date: '2022-02-23',
+  keyPoints: [
+    'Small attributes, such as lang and aria-current, go a long way.',
+    'Motion should respect prefers-reduced-motion.',
+    'Sorted tables and partly loaded lists need ARIA to describe their state.',
+    'Accessibility isn’t all or nothing, so start with one quick win.',
+  ],
   publication: {
     href: 'https://css-tricks.com/5-accessibility-quick-wins-you-can-implement-today/',
     name: 'CSS-Tricks',

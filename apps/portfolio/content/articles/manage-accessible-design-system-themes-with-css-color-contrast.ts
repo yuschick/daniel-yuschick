@@ -1536,6 +1536,12 @@ color: var(--article-color, var(--fallback-color));`,
     },
   ],
   date: '2022-05-26',
+  keyPoints: [
+    'The color-contrast() function picks the color that contrasts most with a background.',
+    'With a target, such as AA, it picks the first color that meets it.',
+    'The highest contrast in a list isn’t always an accessible one.',
+    'It was still experimental at the time of writing, so check browser support.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2022/05/accessible-design-system-themes-css-color-contrast/',
     name: 'Smashing Magazine',
