@@ -8,7 +8,6 @@ import type { ReactNode } from 'react';
 import { FEED_TITLE } from '../content/feed';
 import { RSS_HREF, site } from '../content/site';
 import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
-import { monoFont } from '../styles/monoFont';
 
 /*
  * The icons and share image are file conventions in this folder (favicon.ico,
@@ -28,7 +27,7 @@ export default function RootLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     // Next turns smooth scrolling off during a route change when it has this
-    <html className={monoFont.variable} data-scroll-behavior="smooth" lang="en">
+    <html data-scroll-behavior="smooth" lang="en">
       <body>
         {/* React moves it to the head. It isn't in `metadata`, because a page's own `alternates` would replace it */}
         <link

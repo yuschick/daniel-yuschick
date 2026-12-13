@@ -8,7 +8,7 @@ The DY Design System's global CSS: the styles that apply to a whole page rather 
 import '@dy/css/global.css';
 ```
 
-`global.css` imports the reset, the Inclusive Sans faces from [`@dy/fonts`](../fonts/README.md) and the token CSS from [`@dy/tokens`](../tokens/README.md). Vite and Next.js inline `@import`s, so the browser gets one stylesheet. Import it once, at the app's root (Storybook's `preview.ts`, or the root `layout.tsx` in Next.js), before any component.
+`global.css` imports the reset, the font faces from [`@dy/fonts`](../fonts/README.md) and the token CSS from [`@dy/tokens`](../tokens/README.md). Vite and Next.js inline `@import`s, so the browser gets one stylesheet. Import it once, at the app's root (Storybook's `preview.ts`, or the root `layout.tsx` in Next.js), before any component.
 
 | Export         | Contains                                                       |
 | :------------- | :------------------------------------------------------------- |

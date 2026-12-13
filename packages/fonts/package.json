@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "exports": {
+    "./atkinson-hyperlegible-mono.css": "./assets/atkinson-hyperlegible-mono.css",
     "./inclusive-sans.css": "./assets/inclusive-sans.css",
     "./assets/*": "./assets/*"
   },
