@@ -43,12 +43,12 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 - **D9 · The contents sit in the aside, or in a disclosure.** In the row it's a PageAside titled "On this page". Stacked, it's a closed Disclosure under the TL;DR, as drawn. Both are in the HTML and CSS shows one, so the other is out of the accessibility tree too, as in SiteHeader (home-shell D14).
 - **D10 · The aside scrolls away, then a bar takes over.** The blocks need the aside's column, so it isn't sticky (Daniel, 2026-12-13). Once it's out of view, a bar under the header names the current section and opens the same list, at every width, until the article ends. It's hidden, and out of the tab order, until then.
 - **D11 · The bar's list is `@dy/react`'s Popover.** It brings the top layer, Escape, light dismiss, focus return and a list that scrolls inside the viewport. Choosing a section closes it. On a phone it fills the width less the gutter, as the site menu does (popover D4).
-- **D12 · Nothing hides under the bar (2.4.11).** On a page with the bar, `scroll-padding-block-start` clears the header and the bar, so headings and focused elements stay visible.
+- **D12 · Nothing hides under the bar (2.4.11).** On a page with the bar, `scroll-padding-block-start` clears the header and the bar, so headings and focused elements stay visible. The bar's own button sits in that space, so its `scroll-margin` keeps focus from scrolling the page (3.2.1).
 
 ### Reading
 
 - **D13 · Headings.** The title is the `h1`, and the file's headings keep their levels: `h2` in `s`, `h3` in `xs`, `h4` in `2xs`. Each gets a stable `id` from its text, and a repeated heading gets a number. The contents list has the `h2`s only.
-- **D14 · The current section** is the last `h2` above the upper third of the viewport. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors.
+- **D14 · The current section** is the last `h2` above the upper third of the viewport, or above where a linked heading lands when that's lower, as on a short or zoomed screen. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors.
 - **D15 · Highlighting is `shiki`, at build time (Daniel, 2026-12-13).** No highlighter JavaScript reaches the browser. It's behind one function, `highlightCode`, which turns code into lines of text and role, so replacing it changes one file. Our CSS colors each role from existing text tokens, as the frames do. The code's text is never altered.
 - **D16 · Code is text.** `pre` and `code`, with `translate="no"` and ligatures off. Long lines scroll inside the block. The five code screenshots in the logical properties article become code (1.4.5). The annotated syntax diagrams stay images, with alt text that says everything they show.
 - **D17 · A scrolling block is focusable only when it scrolls.** Code and tables share ScrollRegion, which adds `tabindex="0"`, `role="region"` and a name only while its content overflows, so a short block adds no tab stop.
@@ -76,7 +76,11 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### ArticleBody
 
-`article: ArticleEntry`. An `<article>` named by the `h1`, holding ContentsBar and every block in order (D6). `--dy-space-l` separates blocks, with `--dy-space-2xl` before an `h2`.
+`article: ArticleEntry` and `leadsSection: boolean`, which tells the next Section it starts with less space when no talk band sits between them. ContentsBar, and an `<article>` named by its title, holding every block in order (D6). ArticleBlock renders each one. `--dy-space-l` separates blocks, with `--dy-space-2xl` before an `h2`.
+
+### RichText and RichList
+
+`text: ArticleText`, and `list: ArticleList`. An article's running text and its lists: Prose's segments, plus inline code and strong text, and lists that nest or are numbered.
 
 ### TableOfContents
 
@@ -141,7 +145,7 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Token gaps
 
-1. **A monospace family.** There's no Figma variable, so the app self-hosts Atkinson Hyperlegible Mono (OFL) behind one property in `base.css`, `--portfolio-font-family-mono` (Daniel, 2026-12-13). A variable, `/sync-tokens` and `@dy/fonts` replace it.
+1. **A monospace family.** There's no Figma variable, so the app self-hosts Atkinson Hyperlegible Mono (OFL) behind one property, `--portfolio-font-family-mono`, set in `styles/monoFont.ts`. Only pages with code download it (Daniel, 2026-12-13). A variable, `/sync-tokens` and `@dy/fonts` replace it.
 2. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors.
 3. **A display size between 32px and 72px** for long titles. The longest has 80 characters. The `h1` is `l` on every article for now.
 4. **Raw lengths.** The containers' thresholds, the quote's and the photo's angle (18.2deg, the hero's) and the indicator's width are content-driven (home-shell D4).
@@ -150,6 +154,8 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5).
+- **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
+- **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
 - **On a phone the bar's list fills the width less the gutter,** instead of Figma's 337px, because it's the shared Popover (D11).
 
 ## Done when
