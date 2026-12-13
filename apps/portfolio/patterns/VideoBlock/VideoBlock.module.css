@@ -1,0 +1,18 @@
+@layer dy.react {
+  .video-block {
+    --stack-space: var(--dy-space-s);
+  }
+
+  .video {
+    background-color: var(--dy-color-surface-sunken);
+    block-size: auto;
+    border-radius: var(--dy-border-radius-rounded-container);
+    inline-size: 100%;
+  }
+
+  .caption {
+    --stack-space: var(--dy-space-2xs);
+
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+}

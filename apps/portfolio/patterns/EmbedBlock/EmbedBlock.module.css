@@ -1,0 +1,57 @@
+@layer dy.react {
+  /* The container the actions respond to (home-shell D4) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  .card {
+    --stack-space: var(--dy-space-l);
+
+    background-color: var(--dy-color-surface-raised);
+    /* Keeps the card's edge in forced colors (CSS-08) */
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-rounded-container);
+    padding: var(--dy-space-l);
+  }
+
+  .text {
+    --stack-space: var(--dy-space-2xs);
+  }
+
+  /* In a row, or stacked with a full-width button on a phone, as drawn */
+  .actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-m) var(--dy-space-l);
+
+    @container (width < 30rem) {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+
+  .loaded {
+    --stack-space: var(--dy-space-s);
+  }
+
+  .iframe {
+    border: none;
+    border-radius: var(--dy-border-radius-rounded-container);
+    inline-size: 100%;
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+      outline-offset: var(--dy-space-2xs);
+    }
+  }
+
+  /* Tall enough for the demos' controls and their result */
+  .provider-codepen {
+    block-size: 32rem;
+  }
+
+  .provider-vimeo {
+    aspect-ratio: 16 / 9;
+  }
+}
