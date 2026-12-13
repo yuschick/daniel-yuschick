@@ -9,6 +9,7 @@ import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
 import { renderArticle } from './article';
 import { renderCaseStudy } from './case-study';
+import { renderContact } from './contact';
 import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { renderSpeaking } from './speaking';
@@ -87,6 +88,7 @@ export const markdownPages = {
     title: 'Books',
   },
   ...articlePages,
+  contact: { path: '/contact', render: renderContact, title: 'Contact' },
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

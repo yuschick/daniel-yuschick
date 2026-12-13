@@ -7,7 +7,7 @@ import { prose } from './prose';
 /**
  * Renders Accessibility's Markdown twin from the same content as the page:
  * the title, the eyebrow and the lede, then one paragraph per body entry,
- * with links absolute and the `mailto:` as it is (accessibility D9).
+ * with links absolute (accessibility D9).
  *
  * @returns The Markdown document.
  */

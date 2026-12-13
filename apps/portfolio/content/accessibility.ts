@@ -1,7 +1,7 @@
 import type { PageIntroContent } from '@portfolio-patterns/PageIntro/PageIntro.types';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
-import { CONTACT_HREF } from './site';
+import { contactHref } from './contact-subjects';
 
 /** Everything Accessibility shows, which the page and its Markdown twin both read (D1). */
 export interface AccessibilityContent extends PageIntroContent {
@@ -11,7 +11,7 @@ export interface AccessibilityContent extends PageIntroContent {
 /**
  * Accessibility's copy, exactly as typed in Figma (accessibility, Content).
  * Each segment carries its own spaces and punctuation. "email me" is
- * `CONTACT_HREF`, as every other contact ask uses it (D3).
+ * the Contact page with its subject chosen (D3, contact D8).
  */
 export const accessibility = {
   body: [
@@ -38,7 +38,11 @@ export const accessibility = {
         kind: 'text',
         text: "Still, web accessibility isn't all or nothing, and it's never really done. I'm one person, tools only catch so much and I'll miss things. If something here gets in your way, whether it's a control you can't reach, text that's hard to read or a screen reader reading nonsense, please ",
       },
-      { href: CONTACT_HREF, kind: 'link', label: 'email me' },
+      {
+        href: contactHref({ subject: 'accessibility' }),
+        kind: 'link',
+        label: 'email me',
+      },
       {
         kind: 'text',
         text: ". Tell me what happened and what you were using, and I'll get it fixed.",

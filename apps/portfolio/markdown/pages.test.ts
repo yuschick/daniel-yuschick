@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
+import { renderContact } from './contact';
 import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
 import { getMarkdownPage, markdownPageEntries, markdownPages } from './pages';
@@ -56,6 +57,14 @@ describe('markdownPages', () => {
       path: '/work',
       render: renderWork,
       title: 'Work',
+    });
+  });
+
+  it('registers Contact as contact → /contact (contact D20)', () => {
+    expect(markdownPages.contact).toEqual({
+      path: '/contact',
+      render: renderContact,
+      title: 'Contact',
     });
   });
 
@@ -141,6 +150,12 @@ describe('markdownPages', () => {
         path: '/writing/books',
         segments: ['writing', 'books'],
         slug: 'writing/books',
+      }),
+      expect.objectContaining({
+        markdownPath: '/contact.md',
+        path: '/contact',
+        segments: ['contact'],
+        slug: 'contact',
       }),
     ]);
   });

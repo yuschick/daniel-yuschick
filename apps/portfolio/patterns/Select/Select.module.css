@@ -1,0 +1,95 @@
+@layer dy.react {
+  .select {
+    appearance: none;
+    grid-area: 1 / 1;
+    text-overflow: ellipsis;
+
+    /*
+     * The styled picker, where the browser has it. Everywhere else the
+     * browser or the phone draws its own (A11Y-02, CSS-13).
+     */
+    @supports (appearance: base-select) {
+      appearance: base-select;
+
+      &::picker(select) {
+        appearance: base-select;
+        background-color: var(--dy-color-surface-raised);
+        border: var(--dy-border-width-default) solid
+          var(--dy-color-border-default);
+        border-radius: var(--dy-border-radius-rounded-container);
+        box-shadow: var(--dy-elevation-high);
+        color: var(--dy-color-text-default);
+        margin-block: var(--dy-space-2xs);
+        padding: var(--dy-space-xs);
+      }
+
+      /* The chevron is already there */
+      &::picker-icon {
+        display: none;
+      }
+    }
+  }
+
+  /* One cell, so the chevron sits over the control's end */
+  .frame {
+    display: grid;
+
+    /*
+     * Room for the chevron: its inset, itself and the space before it. Two
+     * classes, so it beats the padding Field's shared class sets, whichever
+     * module loads first.
+     */
+
+    & > .select {
+      padding-inline-end: calc(
+        var(--dy-space-m) + var(--dy-size-icon-m) + var(--dy-space-xs)
+      );
+    }
+  }
+
+  .chevron {
+    color: var(--dy-color-text-default);
+    display: flex;
+    flex-wrap: nowrap;
+    grid-area: 1 / 1;
+    margin-inline-end: var(--dy-space-m);
+    place-self: center end;
+    pointer-events: none;
+  }
+
+  /* Only the styled picker uses these */
+  .option {
+    @supports (appearance: base-select) {
+      --select-color-surface-option: transparent;
+      --select-font-weight-option: var(--dy-font-weight-regular);
+
+      background-color: var(--select-color-surface-option);
+      border-radius: var(--dy-border-radius-rounded);
+      font-weight: var(--select-font-weight-option);
+      min-block-size: var(--dy-size-component-m);
+      padding: var(--dy-space-xs) var(--dy-space-s);
+
+      @media (hover: hover) {
+        &:hover {
+          --select-color-surface-option: var(
+            --dy-color-surface-action-subtle-hover
+          );
+        }
+      }
+
+      /* The ring sits inside the option, since the picker would clip it */
+      &:focus-visible {
+        --select-color-surface-option: var(
+          --dy-color-surface-action-subtle-hover
+        );
+
+        outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+        outline-offset: calc(-1 * var(--dy-border-width-focus));
+      }
+
+      &:checked {
+        --select-font-weight-option: var(--dy-font-weight-semi-bold);
+      }
+    }
+  }
+}

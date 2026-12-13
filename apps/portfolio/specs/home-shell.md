@@ -148,7 +148,7 @@ The banner: Logo, primary navigation and the "Let's talk" call to action. It's s
 - **Collapse:** an `@container` query on the inner wrapper switches between the wide and narrow content. The wide actions and the full lockup are `display: none` below the threshold. The menu and the mark lockup are `display: none` above it. The hidden copy is left out of the accessibility tree, so a screen reader only ever finds one primary nav.
   - The threshold is `46rem` of container, a viewport of about 50rem. The wide row needs a 45.17rem container (measured in the build), which is wider than the container at Popover's 48rem panel fill (`popover/D4`, about 43.9rem). So between a 48rem and a 50rem viewport, the menu shows but its panel opens anchored at `bottom-end` instead of filling. It works, and Daniel accepted it at the build (2026-12-07) rather than change Popover's D4. Classic scrollbars widen that band by their width.
 - **Routes (`site.navigation`):** Work `/work`, Speaking `/speaking`, Writing `/writing` and About `/about`, from Figma's Navigation annotation. On Home none is current. Those pages don't exist yet, so these links 404 until they're built.
-- **CTA (`site.cta`):** "Let's talk" → `mailto:daniel.yuschick@gmail.com` until a Contact page exists, then `/contact`, from Figma's annotation on the CTA. The href lives in `site.ts` (D15), so the switch is a one-line content change.
+- **CTA (`site.cta`):** "Let's talk" → `/contact`, from Figma's annotation on the CTA. The href is `CONTACT_HREF` in `site.ts` (D15), which the footer's "Contact" uses too (contact D8).
 
 ### SiteFooter
 

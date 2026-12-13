@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { accessibility } from './accessibility';
-import { CONTACT_HREF } from './site';
+import { contactHref } from './contact-subjects';
 
 const links = accessibility.body
   .flat()
@@ -15,7 +15,11 @@ describe('accessibility', () => {
         kind: 'link',
         label: 'open on GitHub',
       },
-      { href: CONTACT_HREF, kind: 'link', label: 'email me' },
+      {
+        href: contactHref({ subject: 'accessibility' }),
+        kind: 'link',
+        label: 'email me',
+      },
     ]);
   });
 

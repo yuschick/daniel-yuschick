@@ -4,9 +4,10 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 
 import { type ArticleEntry, articles, describeArticles } from './articles';
 import type { BookDetailsOptions } from './books';
+import { contactHref } from './contact-subjects';
 import type { HomeSection } from './home';
 import { logos } from './logos';
-import { CONTACT_HREF, type SiteLink } from './site';
+import type { SiteLink } from './site';
 
 /** Everything Writing's two views share, and each view's header (writing D1). */
 export interface WritingContent {
@@ -49,7 +50,10 @@ export const writing = {
         },
       ],
     ],
-    cta: { href: CONTACT_HREF, label: 'Commission an article' },
+    cta: {
+      href: contactHref({ subject: 'writing' }),
+      label: 'Commission an article',
+    },
     eyebrow: 'Writing',
     lede: 'I write about accessibility, CSS and design systems, here and for publications like Smashing Magazine and zeroheight. After hours, I write my own blend of horror fiction.',
     title: 'Words of systems and fiction',

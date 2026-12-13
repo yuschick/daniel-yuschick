@@ -109,8 +109,7 @@ describe('renderHome', () => {
     }
   });
 
-  it('keeps mailto: links as they are and never links a placeholder', () => {
-    expect(markdown).toContain('](mailto:');
+  it('never links a placeholder', () => {
     expect(markdown).not.toContain(`](${PLACEHOLDER_HREF})`);
     expect(markdown).not.toContain(
       `](${absoluteUrl({ href: PLACEHOLDER_HREF })})`,
