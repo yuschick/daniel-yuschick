@@ -36,14 +36,25 @@
 
   /* Next's Link, not an Anchor, so its focus ring is its own (A11Y-07) */
   .link {
+    --table-of-contents-border-radius-start: var(
+      --dy-border-radius-rounded-focus
+    );
     --table-of-contents-color-surface: transparent;
 
     background-color: var(--table-of-contents-color-surface);
-    border-radius: var(--dy-border-radius-rounded-focus);
+    border-end-end-radius: var(--dy-border-radius-rounded-focus);
+    border-end-start-radius: var(--table-of-contents-border-radius-start);
+    border-start-end-radius: var(--dy-border-radius-rounded-focus);
+    border-start-start-radius: var(--table-of-contents-border-radius-start);
     display: block;
     outline-offset: calc(-1 * var(--dy-border-width-focus));
     padding: var(--dy-space-2xs) var(--dy-space-m);
     text-decoration: none;
+
+    /* Square where it meets the indicator, as a Navigation.Item is */
+    &[aria-current='true'] {
+      --table-of-contents-border-radius-start: 0;
+    }
 
     @media (hover: hover) {
       &:hover {
