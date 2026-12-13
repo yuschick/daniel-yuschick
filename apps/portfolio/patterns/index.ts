@@ -76,6 +76,7 @@ export type { FigureContent, FigureProps } from './Figure';
 export { HeadshotCard } from './HeadshotCard';
 export type { HeadshotCardProps, HeadshotItem } from './HeadshotCard';
 export { Hero } from './Hero';
+export { HomeLink } from './HomeLink';
 export { ItemList } from './ItemList';
 export { isCurrentPage, isOtherSite, Link, linkIcon } from './Link';
 export { LogoMarkCard } from './LogoMarkCard';
