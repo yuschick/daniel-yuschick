@@ -103,8 +103,8 @@ The page's introduction and its `h1`. It isn't a Section: it has no `h2`, no hea
   4. **Availability:** an `AvailabilityStatus`.
   5. **Lede:** `Typography size="l"`, "I turn design intent into accessible, AI-ready design systems that teams actually want to use."
   6. **Actions:** a `cluster` with `--cluster-space: var(--dy-space-m)`, which in the column (below the `48rem` container) becomes a column whose actions span the full width, as in Figma's 390 frame (`--cluster-align: stretch`, `flex-direction: column`; Daniel, 2026-12-08), holding `hero.actions`, a `[HeroAction, HeroAction]` tuple where `HeroAction` is the shell's `SiteLink`. The Hero, not the content, sets each one's appearance by position:
-     - "Let's talk": `Anchor variant="filled" intent="brand" size="m"` to `CONTACT_HREF`, the header CTA's destination, so one label has one destination (C1). Its icon is `linkIcon({ href, icon: ArrowRightIcon })` (D5): none while `CONTACT_HREF` is a `mailto:`, and the arrow once it's `/contact`.
-     - "Book me to speak": `Anchor variant="outlined" intent="strong" size="m"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}`, to `CONTACT_HREF` (C1; Speaking's invite band and its `#invite` target were replaced by a CTA under the intro, speaking D20, Daniel 2026-12-11).
+     - "Let's talk": `Anchor variant="filled" intent="brand" size="m"` to `CONTACT_HREF`, the header CTA's destination, so one label has one destination (C1). Its icon is `linkIcon({ href, icon: ArrowRightIcon })` (D5): the arrow, since `CONTACT_HREF` is `/contact` (contact D8).
+     - "Book me to speak": `Anchor variant="outlined" intent="strong" size="m"` with `iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}`, to `contactHref({ subject: 'speaking' })` (contact D8, amending C1; Speaking's invite band and its `#invite` target were replaced by a CTA under the intro, speaking D20, Daniel 2026-12-11).
 - **Headshot:** `next/image` from `assets/daniel-yuschick--official.*`, `alt="Daniel Yuschick headshot, smiling at the camera with a rhubarb wallpaper in the background."`, eager and high priority (D6), with `--dy-border-radius-rounded-container`. It keeps its intrinsic aspect ratio (`inline-size: 100%`, `block-size: auto`) inside a wrapper whose `max-inline-size` is `23.125rem`, Figma's 370px.
 
 ### AvailabilityStatus
@@ -222,9 +222,9 @@ One way to get in touch.
 - **Anatomy:** a `Card` with no media: `Card.Title` holds a `stack` (`--stack-space: var(--dy-space-s)`) of an `Icon` (`size="m"`, decorative, A11Y-08) and `Heading as="h3" size="s" intent="strong"`; `Card.Content` holds `Typography size="m"`; `Card.Actions` holds a `cluster` of the actions, inside a wrapper with `container-type: inline-size`: below a `20rem` container, where Figma's 276px card stacks them, the cluster becomes a column whose actions span the card's full width (Daniel, 2026-12-08). The first is `Anchor variant="filled" intent="brand" size="s"`, and a second is `variant="outlined" intent="strong" size="s"`, as in Figma. Its height follows D3's rule for Card lists.
 - **List (Let's work together):** `ItemList minItemSize="medium"`.
 - **Items:**
-  - Design systems work (`LaptopIcon`): "Email me" → `CONTACT_HREF`; "Book an intro call" → `https://cal.com/daniel-yuschick-frzuw9/30min`.
-  - Speaking (`MicIcon`): "Invite me to speak" → `CONTACT_HREF`.
-  - Writing (`PencilIcon`): "Pitch an article" → `CONTACT_HREF`.
+  - Design systems work (`LaptopIcon`): "Email me" → `contactHref({ subject: 'work' })` (contact D8, D9); "Book an intro call" → `https://cal.com/daniel-yuschick-frzuw9/30min`.
+  - Speaking (`MicIcon`): "Invite me to speak" → `contactHref({ subject: 'speaking' })` (contact D8).
+  - Writing (`PencilIcon`): "Pitch an article" → `contactHref({ subject: 'writing' })` (contact D8).
 
 ### The page
 

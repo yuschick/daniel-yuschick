@@ -3,6 +3,7 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import type { Service } from '@portfolio-patterns/ServiceItem/ServiceItem.types';
 import type { Stat } from '@portfolio-patterns/Stats/Stats.types';
 
+import { contactHref } from './contact-subjects';
 import {
   type AppearanceWithTalk,
   type AppearanceYear,
@@ -13,7 +14,7 @@ import {
   withTalk,
 } from './events';
 import type { HomeSection } from './home';
-import { CONTACT_HREF, type SiteLink } from './site';
+import type { SiteLink } from './site';
 
 /** Everything Speaking shows, which the page and its Markdown twin both read (speaking D1). */
 export interface SpeakingPageContent {
@@ -66,8 +67,8 @@ export const speaking = {
     title: 'Stories from the stage',
   },
   invite: {
-    // `/contact` in Figma, "the eventual /contact page": CONTACT_HREF holds that switch (C1)
-    href: CONTACT_HREF,
+    // The Contact page with its subject chosen (C1, contact D8)
+    href: contactHref({ subject: 'speaking' }),
     label: 'Invite me to speak',
   },
   pastEvents: {

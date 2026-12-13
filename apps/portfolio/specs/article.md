@@ -163,7 +163,6 @@ The frames were aligned with the build on 2026-12-13: the sticky aside, the 912p
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
-- **The call to action has no arrow** while it opens a `mailto:` (home-sections D5).
 - **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
 - **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
 

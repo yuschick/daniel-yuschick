@@ -1,5 +1,5 @@
 import { accessibility } from '@portfolio-content/accessibility';
-import { CONTACT_HREF } from '@portfolio-content/site';
+import { contactHref } from '@portfolio-content/contact-subjects';
 import { describe, expect, it } from 'vitest';
 
 import { renderAccessibility } from './accessibility';
@@ -55,8 +55,10 @@ describe('renderAccessibility', () => {
     }
   });
 
-  it('keeps the mailto: link as it is', () => {
-    expect(markdown).toContain(`[email me](${CONTACT_HREF})`);
+  it('links the Contact page with its subject (contact D8)', () => {
+    expect(markdown).toContain(
+      `[email me](${absoluteUrl({ href: contactHref({ subject: 'accessibility' }) })})`,
+    );
   });
 
   it('ends with one newline', () => {

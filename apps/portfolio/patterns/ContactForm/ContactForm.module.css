@@ -1,0 +1,22 @@
+@layer dy.react {
+  .contact-form {
+    --stack-space: var(--dy-space-l);
+  }
+
+  .fields {
+    --contact-form-opacity-fields: 1;
+    --stack-space: var(--dy-space-l);
+
+    opacity: var(--contact-form-opacity-fields);
+
+    /* Figma's 60%, which has no token (contact, Token gaps 1) */
+    &[inert] {
+      --contact-form-opacity-fields: 0.6;
+    }
+  }
+
+  /* PageLayout decides when its column is narrow, so every page agrees */
+  .action {
+    display: var(--page-layout-display-action, block);
+  }
+}

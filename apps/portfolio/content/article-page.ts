@@ -1,5 +1,5 @@
 import type { ArticleEntry } from './articles';
-import { CONTACT_HREF, site } from './site';
+import { site } from './site';
 import { writing } from './writing';
 
 /**
@@ -9,7 +9,7 @@ import { writing } from './writing';
  */
 export const articlePage = {
   commission: {
-    action: { href: CONTACT_HREF, kind: 'ask', label: writing.intro.cta.label },
+    action: { ...writing.intro.cta, kind: 'ask' },
     description:
       'Pitch an idea. If it’s something we both care about, let’s talk it through and shape it into an article together.',
     id: 'commission',

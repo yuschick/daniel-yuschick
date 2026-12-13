@@ -14,6 +14,7 @@ import { LaptopIcon, MicIcon, PencilIcon } from '@dy/icons/react';
 
 import { type ArticleEntry, getArticles } from './articles';
 import { getCaseStudies } from './case-studies';
+import { contactHref } from './contact-subjects';
 import {
   type Appearance,
   type AppearanceWithTalk,
@@ -127,8 +128,8 @@ const stats = getSpeakingStats({ now: BUILD_DATE });
 export const hero = {
   actions: [
     { href: CONTACT_HREF, label: "Let's talk" },
-    // Speaking's invite band became a CTA to the same contact route (speaking D20)
-    { href: CONTACT_HREF, label: 'Book me to speak' },
+    // The Contact page with its subject chosen, as every ask below (contact D8)
+    { href: contactHref({ subject: 'speaking' }), label: 'Book me to speak' },
   ],
   availability: 'Open to design systems roles · Helsinki / remote',
   eyebrow: 'Design systems lead / architect / engineer',
@@ -146,7 +147,7 @@ export const sections = {
       "The teams I've built with, the stages I've spoken on, and the pages I've written for.",
     hasDivider: true,
     id: 'good-company',
-    // LogRocket is left out here on purpose (#255)
+    // LogRocket is left out here on purpose (PR 255)
     logos: [
       logos.axeCon,
       logos.codebar,
@@ -199,7 +200,11 @@ export const sections = {
     title: "Systems I've led",
   },
   speaking: {
-    action: { href: CONTACT_HREF, kind: 'ask', label: 'Invite me to speak' },
+    action: {
+      href: contactHref({ subject: 'speaking' }),
+      kind: 'ask',
+      label: 'Invite me to speak',
+    },
     background: 'brand',
     description: `${String(stats.appearances)} talks at ${String(stats.events)} events in ${String(stats.countries)} countries since ${String(stats.since)}, on accessibility and design systems.`,
     id: 'speaking',
@@ -238,7 +243,7 @@ export const sections = {
   },
   'latest-writing': {
     action: {
-      href: CONTACT_HREF,
+      href: contactHref({ subject: 'writing' }),
       kind: 'ask',
       label: 'Commission an article',
     },
@@ -258,7 +263,7 @@ export const sections = {
     routes: [
       {
         actions: [
-          { href: CONTACT_HREF, label: 'Email me' },
+          { href: contactHref({ subject: 'work' }), label: 'Email me' },
           { href: INTRO_CALL_HREF, label: 'Book an intro call' },
         ],
         description: 'Tell me about your team, the system and your timeline.',
@@ -266,13 +271,23 @@ export const sections = {
         title: 'Design systems work',
       },
       {
-        actions: [{ href: CONTACT_HREF, label: 'Invite me to speak' }],
+        actions: [
+          {
+            href: contactHref({ subject: 'speaking' }),
+            label: 'Invite me to speak',
+          },
+        ],
         description: 'Share the event, date, audience and travel details.',
         icon: MicIcon,
         title: 'Speaking',
       },
       {
-        actions: [{ href: CONTACT_HREF, label: 'Pitch an article' }],
+        actions: [
+          {
+            href: contactHref({ subject: 'writing' }),
+            label: 'Pitch an article',
+          },
+        ],
         description: 'Pitch the publication, topic and deadline.',
         icon: PencilIcon,
         title: 'Writing',

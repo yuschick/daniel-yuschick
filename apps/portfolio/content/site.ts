@@ -26,10 +26,13 @@ export interface SiteContent {
 }
 
 /**
- * Where every "contact" ask goes. Until a Contact page exists it's email,
- * per the CTA's Figma annotation; then `/contact`, a one-line change.
+ * Where every "contact" ask goes: the Contact page's form. A link that knows
+ * its subject uses `contactHref` from `contact-subjects.ts` (contact D8).
  */
-export const CONTACT_HREF = 'mailto:daniel.yuschick@gmail.com';
+export const CONTACT_HREF = '/contact';
+
+/** Daniel's inbox: where the form sends, and the way out when it fails (contact D8). */
+export const CONTACT_EMAIL = 'daniel.yuschick@gmail.com';
 
 /** Where every "Book an intro call" goes: Daniel's Cal.com booking page (work D9). */
 export const INTRO_CALL_HREF = 'https://cal.com/daniel-yuschick-frzuw9/30min';
@@ -44,7 +47,7 @@ export const site = {
   footer: {
     links: [
       { label: 'Media kit', href: '/media-kit' },
-      { label: 'Contact', href: '/contact' },
+      { label: 'Contact', href: CONTACT_HREF },
       { label: 'Accessibility', href: '/accessibility' },
       { label: 'RSS', href: RSS_HREF },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielyuschick' },
