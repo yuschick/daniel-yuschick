@@ -16,6 +16,7 @@ const NAME = 'Daniel Yuschick';
  */
 export function getLogoProps({
   htmlAttributes,
+  isAnimated,
   lockup,
   size,
 }: GetLogoPropsOptions): GetLogoPropsReturn {
@@ -50,7 +51,8 @@ export function getLogoProps({
     svgProps: {
       ...svgAccessibilityProps,
       className: styles.mark,
+      'data-animated': isAnimated ? 'true' : undefined,
       viewBox: '0 0 119 194',
-    } satisfies React.ComponentPropsWithoutRef<'svg'>,
+    } satisfies GetLogoPropsReturn['svgProps'],
   };
 }

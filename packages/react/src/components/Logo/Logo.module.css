@@ -9,9 +9,66 @@
     vertical-align: middle;
 
     & .mark {
+      --logo-clip-path-mark: none;
+      --logo-overflow-mark: hidden;
+
       block-size: var(--logo-size-block);
+      clip-path: var(--logo-clip-path-mark);
       flex-shrink: 0;
       inline-size: auto;
+      overflow: var(--logo-overflow-mark);
+
+      /*
+       * Room for the strokes to slide past the mark's sides, 37.5 of its 119
+       * units, while its top and bottom edges hide the waiting copies (D17)
+       */
+
+      &[data-animated='true'] {
+        --logo-clip-path-mark: inset(0 -31.5%);
+        --logo-overflow-mark: visible;
+      }
+
+      /*
+       * Three travels in one go, so nothing stops between cycles. The ramps run
+       * at half speed, so three cycles of travel take 3.65 of time (D18)
+       */
+
+      &[data-animated='true'] > g {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: logo-slide calc(var(--dy-motion-duration-slow) * 3.65)
+            calc(
+              var(--dy-motion-duration-slow) * 0.08 * var(--logo-stroke-index)
+            );
+        }
+      }
+
+      /* One travel down the strokes' slant, or up it, in viewBox units (D17). */
+      & > g:nth-of-type(odd) {
+        --logo-travel-block: 194px;
+        --logo-travel-inline: -63.94px;
+      }
+
+      & > g:nth-of-type(even) {
+        --logo-travel-block: -194px;
+        --logo-travel-inline: 63.94px;
+      }
+
+      /* The order the strokes start in: down, down, up, up (D18). */
+      & > g:nth-of-type(1) {
+        --logo-stroke-index: 0;
+      }
+
+      & > g:nth-of-type(2) {
+        --logo-stroke-index: 2;
+      }
+
+      & > g:nth-of-type(3) {
+        --logo-stroke-index: 1;
+      }
+
+      & > g:nth-of-type(4) {
+        --logo-stroke-index: 3;
+      }
     }
 
     /* The name, in the full lockup. */
@@ -43,6 +100,42 @@
     &.size-s {
       --logo-font-size: var(--dy-font-size-wordmark-m);
       --logo-size-block: var(--dy-size-component-s);
+    }
+  }
+
+  /*
+   * Up to speed, even through the middle, then settling. The two curves are
+   * exact quadratics, raw because the easing tokens would change speed where
+   * they meet the linear part, which shows as a hitch (D17)
+   */
+
+  @keyframes logo-slide {
+    from {
+      animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+      transform: translate(0, 0);
+    }
+
+    8.219% {
+      animation-timing-function: linear;
+      transform: translate(
+        calc(var(--logo-travel-inline) * 0.15),
+        calc(var(--logo-travel-block) * 0.15)
+      );
+    }
+
+    72.603% {
+      animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+      transform: translate(
+        calc(var(--logo-travel-inline) * 2.5),
+        calc(var(--logo-travel-block) * 2.5)
+      );
+    }
+
+    to {
+      transform: translate(
+        calc(var(--logo-travel-inline) * 3),
+        calc(var(--logo-travel-block) * 3)
+      );
     }
   }
 }
