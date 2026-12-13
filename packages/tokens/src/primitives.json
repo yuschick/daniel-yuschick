@@ -954,6 +954,13 @@
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:107:461" }
           }
+        },
+        "mono": {
+          "$type": "fontFamily",
+          "$value": "Atkinson Hyperlegible Mono",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:590:74820" }
+          }
         }
       },
       "letter-spacing": {
