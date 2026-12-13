@@ -1,3 +1,5 @@
+'use client';
+
 import { usePathname } from 'next/navigation';
 
 import type { NavigationItemAsProps } from '@dy/react';
