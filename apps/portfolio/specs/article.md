@@ -59,7 +59,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### After the article
 
-- **D22 · The talk band** promotes the newest past recording of `relatedTalk` in `events.ts`. One on-stage photo serves every talk (Daniel, 2026-12-13). It's decorative, with an empty alt, and hosted here, so the band makes no request to YouTube.
+- **D22 · The talk band** promotes the newest past recording of `relatedTalk` in `events.ts`. One on-stage photo serves every talk (Daniel, 2026-12-13). It's decorative, with an empty alt, and hosted here, so the band makes no request to YouTube. It's cropped from its block end, where Daniel stands, which keeps the speaker in view on a wide screen (Daniel, 2026-12-13). It stays an `<img>` with `object-position`, not a CSS background, for its sizes, AVIF and lazy loading (home-sections D6).
 - **D23 · Newer and Older** follow the archive's order. Each is one link, the button look and the title together, so its name says which article opens. The newest article has no Newer and the oldest no Older, and the other keeps its side.
 - **D24 · Tools.** "Copy link" is a CopyButton of this page's URL, and "View as Markdown" a link to the twin. They follow the contents list, in the aside and under the disclosure. With no contents list they follow the TL;DR.
 - **D25 · The twin** is in `/llms.txt` through the registry, as every page's is. It names the original, gives code its fence and language, gives a video its description and link, and renders a demo as its link.
@@ -116,7 +116,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### TalkFeature
 
-`appearance: Appearance` and `talk: Talk`. The brand Section "Made it this far?": the talk's title, its event and date, "Watch on YouTube", and the photo cut to the hero's angle and bleeding off the edge (D22). Below a 48rem container the photo is a straight block under the action.
+`appearance: Appearance` and `talk: Talk`. The brand Section "Made it this far?": the talk's title, its event and date, "Watch on YouTube", and the photo cut to the hero's angle and bleeding off the edge (D22). The photo and the Section share one row of a page grid, so neither is positioned or has a `z-index`. Below a 54rem container, the band's full width, the photo is a straight block under the action.
 
 ### ArticlePager
 
@@ -151,6 +151,8 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Accepted differences
 
+- **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller. Code text is larger there too (Daniel, 2026-12-13).
+- **Shared patterns' spacing:** the code header is 48px tall, not 44px, with a wider gap by Copy's icon. The space in the talk band, its description's color, the space under the pager and the footer are Section's and the site shell's, as on every page (Daniel, 2026-12-13).
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
