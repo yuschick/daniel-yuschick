@@ -21,7 +21,6 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 | Desktop (1440)                                                                                  | 572:43491                                                                     |
 | Mobile (390)                                                                                    | 572:43687                                                                     |
 | CodeBlock, VideoBlock, EmbedBlock, Quote, ArticleMeta, TableOfContents, ArticlePager, DataTable | 572:37787, "Patterns — Article", with their descriptions                      |
-| The sticky contents bar                                                                         | 574:48652, option 1                                                           |
 | Behavior                                                                                        | 572:45379, "Implementation notes"                                             |
 | Daniel's approval                                                                               | 2026-12-13, the design, and on the same day the highlighter and the mono font |
 
@@ -32,23 +31,23 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 - **D1 · Content.** The page and its Markdown twin both render the article's file, so they can't differ. The page's fixed copy, such as the talk band's heading, is `content/article-page.ts`, and the embeds' is `content/embeds.ts`, a file of its own because EmbedBlock runs in the browser. The twin reads both.
 - **D2 · Routes.** `/writing/[slug]` is static, with `dynamicParams = false`, so an unknown slug is a 404. `page` and `books` are Writing's (writing D2), and a static segment wins over this one. Writing's D11 is resolved: its article links work.
 - **D3 · One canonical URL.** `rel="canonical"` points to the publication when the article first ran in one, and to this page otherwise. `BlogPosting` structured data gives the title, author and date, the same canonical URL as `mainEntityOfPage`, and this page's own address as `url`.
-- **D4 · An article shows only what it has.** Without a publication there's no "Read on" link. Without `keyPoints` there's no TL;DR, without a recording no talk band, and with fewer than three `h2`s no contents list and no bar (case-study D5).
+- **D4 · An article shows only what it has.** Without a publication there's no "Read on" link. Without `keyPoints` there's no TL;DR, without a recording no talk band, and with fewer than three `h2`s no contents list, and so no aside (case-study D5).
 - **D5 · New fields.** `keyPoints` is the TL;DR. A `quote` takes an `attribution`, a `video` a `description` and a `poster`, and a `table` a `label`. The last three are required, because each is what makes its block accessible.
 
 ### Layout
 
-- **D6 · Text keeps the reading measure, blocks span the page.** Running text, headings and lists are at most `--dy-size-prose-inline-max`. Images, code, quotes, tables, videos and demos span the 1280px content column (Daniel, 2026-12-13). An image narrower than 1000px keeps its own width, because enlarging a screenshot that much blurs its text. A video does the same, by its poster's width, for the same reason.
+- **D6 · Text keeps the reading measure, blocks span the column.** Running text, headings and lists are at most `--dy-size-prose-inline-max`. Images, code, quotes, tables, videos and demos span the article's column: the page less the aside and the gap, 912px at 1440 (Daniel, 2026-12-13). An article without an aside keeps the same column, so every article's blocks are one width. None of the twelve articles' code lines is wider than that. An image narrower than 1000px keeps its own width, because enlarging a screenshot blurs its text. A video does the same, by its poster's width, for the same reason.
 - **D7 · The title is wider than the lede.** PageIntro gets `titleSize`: `fill` lets the `h1` use the whole main column, and `prose`, the default, keeps every other page as it is.
-- **D8 · Stacked, everything shares one centered column.** Below PageAside's 61rem the intro is centered at the measure (speaking D19), so the body is too. Otherwise its text would start further left than the title.
-- **D9 · The contents sit in the aside, or in a disclosure.** In the row it's a PageAside titled "On this page". Stacked, it's a closed Disclosure under the TL;DR, as drawn. Both are in the HTML and CSS shows one, so the other is out of the accessibility tree too, as in SiteHeader (home-shell D14). The aside never moves the article (Daniel, 2026-12-13): PageLayout's `isAsideOverflowing` keeps it from sizing the row, so a list longer than the intro runs down beside the first paragraphs. A full-width block that high would meet it, which no article has, with its TL;DR open or closed.
-- **D10 · The aside scrolls away, then a bar takes over.** The blocks need the aside's column, so it isn't sticky (Daniel, 2026-12-13). Once it's out of view, including where a long one runs down beside the article (D9), a bar under the header names the current section and opens the same list, at every width, until the article ends. It's hidden, and out of the tab order, until then. It slides out from behind the header, and back with a fade, only when motion is welcome (Daniel, 2026-12-13).
-- **D11 · The bar's list is `@dy/react`'s Popover.** It brings the top layer, Escape, light dismiss, focus return and a list that scrolls inside the viewport. Choosing a section closes it and scrolls the page there, or jumps under reduced motion (Daniel, 2026-12-13). The smooth scrolling is only on pages with a bar, and `data-scroll-behavior` on `<html>` has Next turn it off between pages. On a phone it fills the width less the gutter, as the site menu does (popover D4).
-- **D12 · Nothing hides under the bar (2.4.11).** On a page with the bar, `scroll-padding-block-start` clears the header and the bar, so headings and focused elements stay visible. The bar's own button sits in that space, so its `scroll-margin` keeps focus from scrolling the page (3.2.1).
+- **D8 · Stacked, everything shares one centered column.** Below PageAside's 61rem, PageLayout centers the intro and the article at the measure (speaking D19).
+- **D9 · The contents are in the aside, or nowhere.** It's a PageAside titled "On this page", in a column of its own beside both the intro and the article, so it never covers or moves the article. PageLayout's `body` holds the article. The aside comes before the article in the HTML, so a keyboard reaches it first. Where it no longer fits, below 61rem, it's removed instead of becoming a second disclosure next to the TL;DR (Daniel, 2026-12-13). Nothing is lost but the shortcut: every heading it links to is still in the article.
+- **D10 · The aside is sticky,** in view under the header until the end of the article's column (Daniel, 2026-12-13). On a screen too short for it, it scrolls by itself. It replaces a bar that appeared under the header: the bar needed scroll-driven animations, which not every browser has, and it couldn't hide while it held keyboard focus or an open list.
+- **D11 · Choosing a section** scrolls the page there, or jumps under reduced motion (Daniel, 2026-12-13). The smooth scrolling is only on pages with a contents list, and `data-scroll-behavior` on `<html>` has Next turn it off between pages.
+- **D12 · Nothing hides under the header (2.4.11).** The site's `scroll-padding-block-start` keeps headings and focused elements clear of it, here as on every page.
 
 ### Reading
 
 - **D13 · Headings.** The title is the `h1`, and the file's headings keep their levels: `h2` in `s`, `h3` in `xs`, `h4` in `2xs`. Each gets a stable `id` from its text, and a repeated heading gets a number. The contents list has the `h2`s only.
-- **D14 · The current section** is the last `h2` above the upper third of the viewport, or above where a linked heading lands when that's lower, as on a short or zoomed screen. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors.
+- **D14 · The current section** is the last `h2` above the upper third of the viewport, or above where a linked heading lands when that's lower, as on a short or zoomed screen. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors. The current link's start corners are square where it meets the bar, as Navigation.Item's are (Daniel, 2026-12-13).
 - **D15 · Highlighting is `shiki`, at build time (Daniel, 2026-12-13).** No highlighter JavaScript reaches the browser. It's behind one function, `highlightCode`, which turns code into lines of text and role, so replacing it changes one file. Our CSS colors each role from existing text tokens, as the frames do. The code's text is never altered.
 - **D16 · Code is text.** `pre` and `code`, with `translate="no"` and ligatures off. Long lines scroll inside the block. The five code screenshots in the logical properties article become code (1.4.5). The annotated syntax diagrams stay images, with alt text that says everything they show.
 - **D17 · A scrolling block is focusable only when it scrolls.** Code and tables share ScrollRegion, which adds `tabindex="0"`, `role="region"` and a name only while its content overflows, so a short block adds no tab stop.
@@ -59,16 +58,20 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### After the article
 
-- **D22 · The talk band** promotes the newest past recording of `relatedTalk` in `events.ts`. One on-stage photo serves every talk (Daniel, 2026-12-13). It's decorative, with an empty alt, and hosted here, so the band makes no request to YouTube. It's cropped from its block end, where Daniel stands, which keeps the speaker in view on a wide screen (Daniel, 2026-12-13). It stays an `<img>` with `object-position`, not a CSS background, for its sizes, AVIF and lazy loading (home-sections D6).
+- **D22 · The talk band** promotes the newest past recording of `relatedTalk` in `events.ts`. One on-stage photo serves every talk (Daniel, 2026-12-13). It's decorative, with an empty alt, and hosted here, so the band makes no request to YouTube. It's cropped from its block end, where Daniel stands, which keeps the speaker in view on a wide screen (Daniel, 2026-12-13). It stays an `<img>` with `object-position`, not a CSS background, for its sizes, AVIF and lazy loading (home-sections D6). It sits at the end of the article's column, beside the aside, with rounded corners, so it never grows past 912px (Daniel, 2026-12-13).
 - **D23 · Newer and Older** follow the archive's order. Each is one link, the button look and the title together, so its name says which article opens. The newest article has no Newer and the oldest no Older, and the other keeps its side.
-- **D24 · Tools.** "Copy link" is a CopyButton of this page's URL, and "View as Markdown" a link to the twin. They follow the contents list, in the aside and under the disclosure. With no contents list they follow the TL;DR.
+- **D24 · Tools.** "Copy link" is a CopyButton of this page's URL, and "View as Markdown" a link to the twin. They follow the contents list in the aside. Where there's no aside, they follow the TL;DR. Both sets are in the HTML and CSS shows one, so the other is out of the accessibility tree too, as in SiteHeader (home-shell D14).
 - **D25 · The twin** is in `/llms.txt` through the registry, as every page's is. It names the original, gives code its fence and language, gives a video its description and link, and renders a demo as its link.
 
 ## Patterns
 
+### ArticleLayout
+
+`article: ArticleEntry` and `children?: ReactNode`, what follows the article in its column, such as its talk. The intro and the article in a PageLayout, beside the sticky aside with the contents and the tools (D9, D10, D24).
+
 ### ArticleIntro
 
-`article: ArticleEntry`. The first band: PageIntro with Breadcrumbs to Writing, ArticleMeta, the TL;DR in a Disclosure, closed on load as every TL;DR on the site is (Daniel, 2026-12-13), and the contents and tools, in the aside or under the TL;DR (D9, D24).
+`article: ArticleEntry` and `children?: ReactNode`, what follows the TL;DR. PageIntro with Breadcrumbs to Writing, ArticleMeta, and the TL;DR in a Disclosure, closed on load as every TL;DR on the site is (Daniel, 2026-12-13).
 
 ### ArticleMeta
 
@@ -76,7 +79,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### ArticleBody
 
-`article: ArticleEntry` and `leadsSection: boolean`, which tells the next Section it starts with less space when no talk band sits between them. ContentsBar, and an `<article>` named by its title, holding every block in order (D6). ArticleBlock renders each one. `--dy-space-l` separates blocks, with `--dy-space-2xl` before an `h2` and an extra `--dy-space-m` before an `h3`, as drawn.
+`article: ArticleEntry` and `children?: ReactNode`. An `<article>` named by its title, holding every block in order (D6), then what follows it. ArticleBlock renders each block. `--dy-space-l` separates them, with `--dy-space-2xl` before an `h2` and an extra `--dy-space-m` before an `h3`, as drawn.
 
 ### RichText and RichList
 
@@ -84,11 +87,11 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### TableOfContents
 
-`currentId?: string`, `items: ContentsItem[]` and `onSelect?: () => void`. An `<ol>` of fragment links with the sliding indicator (D14). It works as plain links without JavaScript.
+`currentId?: string` and `items: ContentsItem[]`. An `<ol>` of fragment links with the sliding indicator (D14). It works as plain links without JavaScript.
 
-### Contents and ContentsBar
+### Contents
 
-`items: ContentsItem[]`, and ContentsBar's `label: string`. The client islands that track the current section with `useCurrentSection`: the list in the aside or the disclosure, and the sticky bar with its Popover (D10, D11).
+`items: ContentsItem[]`. The client island that marks the current section in the aside's list, with `useCurrentSection` (D14).
 
 ### CodeBlock
 
@@ -116,7 +119,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### TalkFeature
 
-`appearance: Appearance` and `talk: Talk`. The brand Section "Made it this far?": the talk's title, its event and date, "Watch on YouTube", and the photo cut to the hero's angle and bleeding off the edge (D22). The photo and the Section share one row of a page grid, so neither is positioned or has a `z-index`. Below a 54rem container, the band's full width, the photo is a straight block under the action.
+`appearance: Appearance` and `talk: Talk`. The brand Section "Made it this far?": the talk's title, its event and date, "Watch on YouTube", and the photo cut to the hero's angle and bleeding off the panel's edge (D22). The photo and the Section share one row of a page grid, so neither is positioned or has a `z-index`. Below a 48rem container the photo is a straight block under the action.
 
 ### ArticlePager
 
@@ -125,6 +128,8 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 ### Changed
 
 - **PageIntro:** `titleSize?: 'fill' | 'prose'` (D7).
+- **PageLayout:** `body?: ReactNode`, what the page goes on with beside its aside, and `leadsSection?: boolean`, which tells the next Section to start with less space (D9, home-shell D13).
+- **PageAside:** with `isSticky`, one taller than the screen scrolls by itself (D10).
 - **Breadcrumbs:** `current` is optional. An article's title is right below it, so only "Writing" shows, as drawn.
 - **CopyButton:** `variant?: 'ghost' | 'outlined'`, with `outlined` the default.
 
@@ -159,14 +164,14 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5).
 - **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
 - **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
-- **On a phone the bar's list fills the width less the gutter,** instead of Figma's 337px, because it's the shared Popover (D11).
+- **The contents don't follow the frames.** They draw full-width blocks, a full-bleed talk band, and on a phone a contents disclosure and a bar. The build has the sticky aside, the narrower column, the talk in that column, and no contents on a phone (D6, D9, D10, D22; Daniel, 2026-12-13).
 
 ## Done when
 
 - All twelve articles render at `/writing/<slug>` at 390 and 1440, the sample as its frames draw it within Accepted differences. An unknown slug is a 404.
 - Every title link on Home and Writing opens its article.
-- The contents mark the current section while scrolling. The bar shows only after the aside has left the view and before the article ends, and its list works with a keyboard, closing on Escape and on choosing a section.
-- A heading reached through the contents, and any focused element, is visible below the header and the bar.
+- The contents mark the current section while scrolling, stay in view beside the article without covering it, and are gone where the aside doesn't fit.
+- A heading reached through the contents, and any focused element, is visible below the header.
 - No highlighter code is in the browser's JavaScript, and nothing is requested from CodePen, Vimeo or YouTube before it's asked for.
 - Every code block's text is exactly the file's. No article has placeholder text, such as "TBC".
 - Without JavaScript the article, its code, the contents and every link still work.
