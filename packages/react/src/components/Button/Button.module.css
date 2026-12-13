@@ -44,6 +44,60 @@
       overflow-wrap: anywhere;
     }
 
+    & .pending-indicator {
+      block-size: var(--button-size-pending-indicator);
+      flex-shrink: 0;
+      inline-size: var(--button-size-pending-indicator);
+      /* Hides the strokes' copies until they slide in (D72). */
+      overflow: clip;
+    }
+
+    & .pending-indicator > g {
+      --button-duration-pending: calc(var(--dy-motion-duration-slow) * 3);
+
+      /* Nothing moves by default: the strokes dim in turn (D74). The name is
+         literal in each animation, because CSS Modules doesn't scope a name
+         held in a custom property. */
+      animation: pending-dim var(--button-duration-pending) linear
+        calc(var(--button-duration-pending) * 0.15 * var(--button-stroke-index))
+        infinite;
+
+      /* The slide replaces the dim, then rests as the whole mark (D72). */
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pending-slide var(--button-duration-pending)
+          var(--dy-motion-easing-standard)
+          calc(
+            var(--button-duration-pending) * 0.06 * var(--button-stroke-index)
+          )
+          infinite;
+      }
+    }
+
+    /* One travel down the strokes' slant, and one up, in viewBox units (D72). */
+    & .pending-indicator > g:nth-of-type(-n + 2) {
+      --button-transform-pending: translate(-63.94px, 194px);
+    }
+
+    & .pending-indicator > g:nth-of-type(n + 3) {
+      --button-transform-pending: translate(63.94px, -194px);
+    }
+
+    & .pending-indicator > g:nth-of-type(1) {
+      --button-stroke-index: 0;
+    }
+
+    & .pending-indicator > g:nth-of-type(2) {
+      --button-stroke-index: 1;
+    }
+
+    & .pending-indicator > g:nth-of-type(3) {
+      --button-stroke-index: 2;
+    }
+
+    & .pending-indicator > g:nth-of-type(4) {
+      --button-stroke-index: 3;
+    }
+
     &.intent-brand {
       --button-color-border-intent-active: var(--dy-color-border-primary);
       --button-color-border-intent-default: var(--dy-color-border-primary);
@@ -135,18 +189,21 @@
     &.size-l {
       --button-font-size: var(--dy-font-size-body-l);
       --button-size-block-min: var(--dy-size-component-l);
+      --button-size-pending-indicator: var(--dy-size-icon-l);
       --button-space-padding-inline: var(--dy-space-l);
     }
 
     &.size-m {
       --button-font-size: var(--dy-font-size-body-m);
       --button-size-block-min: var(--dy-size-component-m);
+      --button-size-pending-indicator: var(--dy-size-icon-l);
       --button-space-padding-inline: var(--dy-space-m);
     }
 
     &.size-s {
       --button-font-size: var(--dy-font-size-body-s);
       --button-size-block-min: var(--dy-size-component-s);
+      --button-size-pending-indicator: var(--dy-size-icon-s);
       --button-space-padding-inline: var(--dy-space-s);
     }
 
@@ -167,7 +224,8 @@
       --button-color-text: var(--button-color-text-active);
     }
 
-    &[aria-disabled='true'] {
+    /* A pending button is aria-disabled too, but keeps its resting look (D68). */
+    &[aria-disabled='true']:not([data-pending='true']) {
       --button-color-border: var(--button-color-border-disabled);
       --button-color-surface: var(--button-color-surface-disabled);
       --button-color-text: var(--dy-color-text-disabled);
@@ -178,6 +236,29 @@
         --button-color-surface: Canvas;
         --button-color-text: GrayText;
       }
+    }
+  }
+
+  @keyframes pending-dim {
+    0%,
+    55%,
+    100% {
+      opacity: 1;
+    }
+
+    27% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes pending-slide {
+    from {
+      transform: translate(0, 0);
+    }
+
+    66%,
+    to {
+      transform: var(--button-transform-pending);
     }
   }
 }

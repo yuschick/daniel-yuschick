@@ -16,7 +16,8 @@ import {
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/button/button.facts.json';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent } from 'storybook/test';
+import { useState } from 'react';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { ArrowRightIcon, DownloadIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
@@ -39,6 +40,15 @@ const BUTTON_VARIANTS = [
   'outlined',
   'ghost',
 ] as const satisfies readonly NonNullable<ButtonProps['variant']>[];
+
+// Every stroke draws in the button's text color (D71).
+const STROKE_LAYER = {
+  fields: { fill: 'fill' },
+  // width and height: Figma's strokes are the Logo's mark scaled to the icon
+  // size, so they need no tokens (D71).
+  ignored: ['height', 'width'],
+  state: 'pending',
+};
 
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
@@ -78,16 +88,37 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       part: 'root',
       state: 'focus',
     },
+    'root/0:PendingIndicator': {
+      fields: { fill: 'background-color' },
+      // width and height: the icon size tokens that equal Figma's 16 and 24
+      // (D71), checked by the PendingSizes story.
+      ignored: ['height', 'width'],
+      none: { fill: 'transparent' },
+      part: 'svg',
+      state: 'pending',
+    },
+    'root/0:PendingIndicator/0:Stroke 1': {
+      ...STROKE_LAYER,
+      part: 'svg > g:nth-of-type(1) > path',
+    },
+    'root/0:PendingIndicator/1:Stroke 2': {
+      ...STROKE_LAYER,
+      part: 'svg > g:nth-of-type(2) > path',
+    },
+    'root/0:PendingIndicator/2:Stroke 3': {
+      ...STROKE_LAYER,
+      part: 'svg > g:nth-of-type(3) > path',
+    },
+    'root/0:PendingIndicator/3:Stroke 4': {
+      ...STROKE_LAYER,
+      part: 'svg > g:nth-of-type(4) > path',
+    },
   },
 });
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
-  // TODO: remove with the rebuild on implement/button. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: 'Button',
     onClick: fn(),
@@ -131,10 +162,17 @@ const meta: Meta<typeof Button> = {
         'Makes the button inoperable while it stays focusable and announced. Takes precedence over `disabled` and `aria-disabled`.',
       type: 'boolean',
     }),
+    isPending: createArgType({
+      control: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Shows that the action is in progress. An indicator leads the label in place of any icon, and the button is inoperable while it stays focusable and announced. `isDisabled={false}` doesn’t make a pending button operable.',
+      type: 'boolean',
+    }),
     onClick: createArgType({
       category: 'HTML Attributes',
       description:
-        'Called on click, and on Enter and Space, unless the button is disabled.',
+        'Called on click, and on Enter and Space, unless the button is disabled or pending.',
       type: 'React.MouseEventHandler<HTMLButtonElement>',
     }),
     ref: createArgType({
@@ -178,6 +216,15 @@ import { Button } from '@dy/react';
 <Button iconLeading={DownloadIcon} onClick={handleDownload}>
   Download
 </Button>;
+\`\`\`
+
+Set \`isPending\` while the action is in progress, and change the label to say so. The button looks busy rather than unavailable, ignores every press, and keeps its focus. It doesn't announce anything itself, so announce the result in a live region outside the button that's already on the page before its text changes.
+
+\`\`\`tsx
+<Button isPending={isSending} type="submit">
+  {isSending ? 'Sending…' : 'Send message'}
+</Button>
+<p role="status">{isSent ? 'Message sent.' : ''}</p>
 \`\`\``,
       },
     },
@@ -199,6 +246,8 @@ export const Default: Story = {
     await expect(button.tagName).toBe('BUTTON');
     await expect(button).toHaveAttribute('type', 'button');
     await expect(button).not.toHaveAttribute('aria-disabled');
+    await expect(button).not.toHaveAttribute('aria-busy');
+    await expect(button).not.toHaveAttribute('data-pending');
     await expect(button.children).toHaveLength(1);
     await expect(button.firstElementChild?.tagName).toBe('SPAN');
     await expect(button.firstElementChild).toHaveTextContent('Button');
@@ -639,12 +688,12 @@ export const IconStates: Story = {
 };
 
 /**
- * While disabled, a press never reaches the consumer's click capture, double
- * click, or pointer and mouse down and up handlers, but focus on click stays
- * native, and move and enter handlers still fire, so a tooltip can explain why
- * the button is unavailable. An enabled button calls every handler once.
+ * While disabled or pending, a press never reaches the consumer's click capture,
+ * double click, or pointer and mouse down and up handlers, but focus on click
+ * stays native, and move and enter handlers still fire, so a tooltip can explain
+ * why the button can't be used. An enabled button calls every handler once.
  */
-export const DisabledPointerHandlers: Story = {
+export const InoperablePointerHandlers: Story = {
   args: {
     onClickCapture: fn(),
     onDoubleClick: fn(),
@@ -660,6 +709,9 @@ export const DisabledPointerHandlers: Story = {
       <Button {...args} isDisabled>
         Disabled
       </Button>
+      <Button {...args} isPending>
+        Pending
+      </Button>
       <Button {...args}>Enabled</Button>
     </div>
   ),
@@ -672,21 +724,26 @@ export const DisabledPointerHandlers: Story = {
       args.onPointerUp,
     ];
 
-    await step('A disabled press skips the guarded handlers', async () => {
-      const button = canvas.getByRole('button', { name: 'Disabled' });
-      await userEvent.hover(button);
-      await userEvent.click(button);
-      await userEvent.dblClick(button);
+    for (const name of ['Disabled', 'Pending']) {
+      await step(`A ${name} press skips the guarded handlers`, async () => {
+        const button = canvas.getByRole('button', { name });
+        await userEvent.hover(button);
+        await userEvent.click(button);
+        await userEvent.dblClick(button);
 
-      await expect(button).toHaveFocus();
-      for (const handler of pressHandlers) {
-        await expect(handler).not.toHaveBeenCalled();
-      }
-      await expect(args.onDoubleClick).not.toHaveBeenCalled();
-      await expect(args.onPointerEnter).toHaveBeenCalled();
-      await expect(args.onMouseMove).toHaveBeenCalled();
-      await expect(args.onClick).not.toHaveBeenCalled();
-    });
+        await expect(button).toHaveFocus();
+        for (const handler of pressHandlers) {
+          await expect(handler).not.toHaveBeenCalled();
+        }
+        await expect(args.onDoubleClick).not.toHaveBeenCalled();
+        for (const handler of [args.onPointerEnter, args.onMouseMove]) {
+          await expect(handler).toHaveBeenLastCalledWith(
+            expect.objectContaining({ target: button }),
+          );
+        }
+        await expect(args.onClick).not.toHaveBeenCalled();
+      });
+    }
 
     await step('An enabled press calls each once', async () => {
       const button = canvas.getByRole('button', { name: 'Enabled' });
@@ -832,6 +889,436 @@ export const DisabledResolution: Story = {
   },
 };
 
+/** Reads a pending button's indicator and label, and its four strokes in order. */
+function readPendingButtonParts(button: HTMLElement) {
+  const indicator = button.querySelector('svg');
+  const label = button.querySelector('span');
+  if (!indicator || !label) {
+    throw new Error('Expected a pending indicator and a label.');
+  }
+  const strokes = [...indicator.querySelectorAll('g')];
+  return { indicator, label, strokes };
+}
+
+/**
+ * `isPending` shows that the action is in progress. The indicator comes before
+ * the label and is hidden from assistive technology, so the label alone names
+ * the button, which is announced as busy and disabled. Tab still reaches it, but
+ * Enter, Space, a pointer, and Enter in a field of its form all do nothing. It
+ * keeps the cursor of an operable button, because it's busy, not unavailable.
+ */
+export const Pending: Story = {
+  args: { children: 'Sending…', isPending: true },
+  render: (args) => (
+    <form data-testid="form">
+      <label>
+        Name <input name="name" />
+      </label>
+      <Button {...args} type="submit" />
+    </form>
+  ),
+  play: async ({ args, canvas, step }) => {
+    const button = canvas.getByRole('button', { name: 'Sending…' });
+    const form = canvas.getByTestId('form');
+    const handleSubmit = fn((event: Event) => {
+      event.preventDefault();
+    });
+    // React's handler runs at its root, so only a listener above it can tell
+    // whether the click stopped propagating.
+    const handleDocumentClick = fn();
+
+    await step('It is announced as busy and disabled', async () => {
+      await expect(button).toHaveAttribute('aria-busy', 'true');
+      await expect(button).toHaveAttribute('aria-disabled', 'true');
+      await expect(button).toHaveAttribute('data-pending', 'true');
+      await expect(button).not.toHaveAttribute('disabled');
+    });
+
+    await step('A decorative indicator leads the label', async () => {
+      const { indicator, label, strokes } = readPendingButtonParts(button);
+
+      await expect([...button.children]).toEqual([indicator, label]);
+      await expect(indicator).toHaveAttribute('aria-hidden', 'true');
+      await expect(indicator).not.toHaveAttribute('aria-label');
+      await expect(strokes).toHaveLength(4);
+      for (const stroke of strokes) {
+        await expect(stroke.querySelectorAll('path')).toHaveLength(2);
+      }
+    });
+
+    await step('It keeps the default cursor', async () => {
+      await expect(readStyle({ cssProperty: 'cursor', element: button })).toBe(
+        'default',
+      );
+    });
+
+    form.addEventListener('submit', handleSubmit);
+    document.addEventListener('click', handleDocumentClick);
+    try {
+      await step('Tab reaches it', async () => {
+        canvas.getByRole('textbox', { name: 'Name' }).focus();
+        await userEvent.tab();
+        await expect(button).toHaveFocus();
+      });
+
+      await step('Enter, Space and a pointer do nothing', async () => {
+        await userEvent.keyboard('{Enter}');
+        await userEvent.keyboard(' ');
+        await userEvent.click(button);
+        await expect(args.onClick).not.toHaveBeenCalled();
+        await expect(handleSubmit).not.toHaveBeenCalled();
+        await expect(handleDocumentClick).not.toHaveBeenCalled();
+        await expect(button).toHaveFocus();
+      });
+
+      const commands = getBrowserCommands();
+      if (commands) {
+        // Only trusted input makes the browser submit a form from a field.
+        await step('Enter in a field does not submit', async () => {
+          canvas.getByRole('textbox', { name: 'Name' }).focus();
+          await commands.pressKey('Enter');
+          await expect(handleSubmit).not.toHaveBeenCalled();
+        });
+      }
+    } finally {
+      form.removeEventListener('submit', handleSubmit);
+      document.removeEventListener('click', handleDocumentClick);
+    }
+  },
+};
+
+/** How long the PendingWithStatus example pretends to send for. */
+const SENDING_MS = 2000;
+
+/**
+ * Pending in use. Pressing the button starts sending: the label changes to say
+ * so, and the button becomes pending but keeps its focus. When the work ends,
+ * the page announces the result in a live region that was already there. The
+ * button itself announces nothing.
+ */
+export const PendingWithStatus: Story = {
+  render: function Render(args) {
+    const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+    const isSending = status === 'sending';
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+      args.onClick?.(event);
+      setStatus('sending');
+      setTimeout(() => {
+        setStatus('sent');
+      }, SENDING_MS);
+    };
+    return (
+      <>
+        <Button {...args} isPending={isSending} onClick={handleClick}>
+          {isSending ? 'Sending…' : 'Send message'}
+        </Button>
+        <p role="status">{status === 'sent' ? 'Message sent.' : ''}</p>
+      </>
+    );
+  },
+  play: async ({ canvas, step }) => {
+    const button = canvas.getByRole('button', { name: 'Send message' });
+    const status = canvas.getByRole('status');
+    await expect(status).toBeEmptyDOMElement();
+    await expect(button).not.toContainElement(status);
+
+    await step('Pressing it starts pending and keeps focus', async () => {
+      await userEvent.tab();
+      await userEvent.keyboard('{Enter}');
+
+      await expect(button).toHaveAccessibleName('Sending…');
+      await expect(button).toHaveAttribute('aria-busy', 'true');
+      await expect(button).toHaveFocus();
+    });
+
+    await step('The page announces the result', async () => {
+      await waitFor(() => expect(status).toHaveTextContent('Message sent.'), {
+        timeout: SENDING_MS * 3,
+      });
+      await expect(button).toHaveAccessibleName('Send message');
+      await expect(button).not.toHaveAttribute('aria-busy');
+      await expect(button).not.toHaveAttribute('aria-disabled');
+      await expect(button).toHaveFocus();
+    });
+  },
+};
+
+/**
+ * The pending indicator takes the place of either icon, and always leads the
+ * label, so a button with a trailing icon shows it first too.
+ */
+export const PendingReplacesIcon: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
+      <Button iconLeading={DownloadIcon} isPending>
+        Leading
+      </Button>
+      <Button iconTrailing={ArrowRightIcon} isPending>
+        Trailing
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const name of ['Leading', 'Trailing']) {
+      const button = canvas.getByRole('button', { name });
+      const { indicator, label } = readPendingButtonParts(button);
+
+      await expect([...button.children]).toEqual([indicator, label]);
+      await expect(
+        label.getBoundingClientRect().left -
+          indicator.getBoundingClientRect().right,
+      ).toBeCloseTo(
+        Number.parseFloat(
+          readStyle({ cssProperty: 'column-gap', element: button }),
+        ),
+        0,
+      );
+    }
+  },
+};
+
+/**
+ * The indicator is the size of the icon it replaces: `s` on Button `s`, and `l`
+ * on `m` and `l`. Beside a long label that wraps, it keeps that size.
+ */
+export const PendingSizes: Story = {
+  args: { isPending: true },
+  render: (args) => (
+    <div
+      data-testid="container"
+      style={{
+        display: 'grid',
+        gap: 'var(--dy-space-s)',
+        inlineSize: '10rem',
+        justifyItems: 'start',
+      }}
+    >
+      {BUTTON_SIZES.map((size) => (
+        <Button key={size} {...args} size={size}>
+          {size}
+        </Button>
+      ))}
+      <Button {...args}>
+        A label that is long enough to wrap onto more lines
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement, step }) => {
+    const expectIndicatorSize = async ({
+      button,
+      token,
+    }: {
+      button: HTMLElement;
+      token: string;
+    }) => {
+      const { indicator } = readPendingButtonParts(button);
+      const expected = measureToken({ container: canvasElement, token });
+      const { height, width } = indicator.getBoundingClientRect();
+
+      await expect(expected).toBeGreaterThan(0);
+      await expect(width).toBe(expected);
+      await expect(height).toBe(expected);
+    };
+    const SIZE_TOKENS = {
+      l: '--dy-size-icon-l',
+      m: '--dy-size-icon-l',
+      s: '--dy-size-icon-s',
+    } satisfies Record<(typeof BUTTON_SIZES)[number], string>;
+
+    for (const size of BUTTON_SIZES) {
+      await step(`Button ${size}`, async () => {
+        await expectIndicatorSize({
+          button: canvas.getByRole('button', { name: size }),
+          token: SIZE_TOKENS[size],
+        });
+      });
+    }
+
+    await step('Beside a wrapped label', async () => {
+      const button = canvas.getByRole('button', { name: /long enough/ });
+      const { label } = readPendingButtonParts(button);
+
+      await expect(label.offsetHeight).toBeGreaterThan(
+        measureToken({ container: canvasElement, token: SIZE_TOKENS.m }),
+      );
+      await expectIndicatorSize({ button, token: SIZE_TOKENS.m });
+      await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+    });
+  },
+};
+
+/**
+ * A pending button looks like an operable one at rest, and doesn't react to
+ * hover or press. That look wins when the button is disabled too. In
+ * forced-colors mode it also matches the operable button, with no `GrayText`,
+ * and the indicator follows its text.
+ */
+export const PendingStates: Story = {
+  args: { variant: 'outlined' },
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
+      <Button {...args}>Operable</Button>
+      <Button {...args} data-pending-state="pending" isPending>
+        Pending
+      </Button>
+      <Button {...args} data-pending-state="both" isDisabled isPending>
+        Disabled and pending
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas, step }) => {
+    const commands = getBrowserCommands();
+    if (!commands) {
+      return;
+    }
+    const readLook = (element: Element) =>
+      [
+        'background-color',
+        'border-block-start-color',
+        'color',
+        'cursor',
+        'opacity',
+      ].map((cssProperty) => readStyle({ cssProperty, element }));
+    const operable = canvas.getByRole('button', { name: 'Operable' });
+    const PENDING_BUTTONS = [
+      { name: 'Pending', selector: '[data-pending-state="pending"]' },
+      { name: 'Disabled and pending', selector: '[data-pending-state="both"]' },
+    ];
+
+    await commands.emulateMedia({ reducedMotion: 'reduce' });
+    try {
+      for (const { name, selector } of PENDING_BUTTONS) {
+        const button = canvas.getByRole('button', { name });
+
+        await step(`${name} matches the operable button`, async () => {
+          await expect(readLook(button)).toEqual(readLook(operable));
+        });
+
+        for (const pseudoState of ['hover', 'active']) {
+          await step(`${name} ignores ${pseudoState}`, async () => {
+            await commands.forcePseudoState(selector, [pseudoState]);
+            await expect(readLook(button)).toEqual(readLook(operable));
+            await commands.forcePseudoState(selector, []);
+          });
+        }
+      }
+
+      await commands.emulateMedia({ forcedColors: 'active' });
+      for (const { name } of PENDING_BUTTONS) {
+        await step(`${name} matches it in forced colors`, async () => {
+          const button = canvas.getByRole('button', { name });
+          const { strokes } = readPendingButtonParts(button);
+          const path = strokes[0]?.querySelector('path');
+          if (!path) {
+            throw new Error('Expected the first stroke to render.');
+          }
+
+          await expect(readLook(button)).toEqual(readLook(operable));
+          await expect(readStyle({ cssProperty: 'fill', element: path })).toBe(
+            readStyle({ cssProperty: 'color', element: button }),
+          );
+        });
+      }
+    } finally {
+      for (const { selector } of PENDING_BUTTONS) {
+        await commands.forcePseudoState(selector, []);
+      }
+      await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
+    }
+  },
+};
+
+/** One stroke's animation, paused so a story can read any point of its loop. */
+function readStrokeAnimation(stroke: Element) {
+  const [animation, ...others] = stroke.getAnimations();
+  if (!animation?.effect || others.length > 0) {
+    throw new Error('Expected exactly one animation on the stroke.');
+  }
+  animation.pause();
+  const timing = animation.effect.getTiming();
+  return {
+    timing,
+    /** Reads the style at a share of the first loop, after the stroke's delay. */
+    readAt: (cssProperty: string, progress: number) => {
+      animation.currentTime =
+        (timing.delay ?? 0) + progress * Number(timing.duration);
+      return readStyle({ cssProperty, element: stroke });
+    },
+  };
+}
+
+/**
+ * The indicator loops for as long as the button is pending, every three times
+ * the `slow` duration. With no motion preference, the first two strokes slide
+ * down their slant and the last two slide up, each a moment after the one
+ * before, with a copy arriving where each began, then they rest as the whole
+ * mark. With reduced motion nothing moves: the strokes dim and return in turn.
+ */
+export const PendingMotion: Story = {
+  args: { isPending: true },
+  play: async ({ canvas, step }) => {
+    const commands = getBrowserCommands();
+    if (!commands) {
+      return;
+    }
+    const button = canvas.getByRole('button', { name: 'Button' });
+    const { indicator, strokes } = readPendingButtonParts(button);
+    const LOOP_MS = 1650;
+    const REST = 'matrix(1, 0, 0, 1, 0, 0)';
+    const TRAVEL_DOWN = 'matrix(1, 0, 0, 1, -63.94, 194)';
+    const TRAVEL_UP = 'matrix(1, 0, 0, 1, 63.94, -194)';
+
+    try {
+      await step('Strokes slide with no preference', async () => {
+        await commands.emulateMedia({ reducedMotion: 'no-preference' });
+        await expect(
+          readStyle({ cssProperty: 'overflow-x', element: indicator }),
+        ).not.toBe('visible');
+
+        for (const [index, stroke] of strokes.entries()) {
+          const { readAt, timing } = readStrokeAnimation(stroke);
+          const travel = index < 2 ? TRAVEL_DOWN : TRAVEL_UP;
+          const copy = stroke.querySelectorAll('path')[1];
+
+          await expect(timing.duration).toBeCloseTo(LOOP_MS, 0);
+          await expect(timing.delay).toBeCloseTo(LOOP_MS * 0.06 * index, 0);
+          await expect(timing.iterations).toBe(Infinity);
+          await expect(readAt('transform', 0)).toBe(REST);
+          await expect([REST, travel]).not.toContain(readAt('transform', 0.3));
+          await expect(readAt('transform', 0.66)).toBe(travel);
+          await expect(readAt('transform', 0.9)).toBe(travel);
+          await expect(readAt('opacity', 0.3)).toBe('1');
+          // The copy waits one travel behind, so it lands where the stroke began.
+          await expect(copy).toHaveAttribute(
+            'transform',
+            index < 2 ? 'translate(63.94 -194)' : 'translate(-63.94 194)',
+          );
+        }
+      });
+
+      await step('Strokes only dim with reduced motion', async () => {
+        await commands.emulateMedia({ reducedMotion: 'reduce' });
+
+        for (const [index, stroke] of strokes.entries()) {
+          const { readAt, timing } = readStrokeAnimation(stroke);
+
+          await expect(timing.duration).toBeCloseTo(LOOP_MS, 0);
+          await expect(timing.delay).toBeCloseTo(LOOP_MS * 0.15 * index, 0);
+          await expect(timing.iterations).toBe(Infinity);
+          await expect(readAt('opacity', 0)).toBe('1');
+          await expect(Number(readAt('opacity', 0.27))).toBeCloseTo(0.35, 2);
+          await expect(Number(readAt('opacity', 0.41))).toBeCloseTo(0.675, 2);
+          await expect(readAt('opacity', 0.55)).toBe('1');
+          await expect(readAt('opacity', 0.9)).toBe('1');
+          await expect(readAt('transform', 0.27)).toBe('none');
+        }
+      });
+    } finally {
+      await commands.emulateMedia({ reducedMotion: null });
+    }
+  },
+};
+
 /**
  * A consumer can override `type` and pass other native attributes, which merge
  * with what the button computes, here `aria-disabled`.
@@ -869,7 +1356,7 @@ export const ForwardedRef: Story = {
 
 /**
  * Keyboard focus adds the outline, offset from the border edge, and changes no
- * other color. It shows on a disabled button too, and focus on neither button
+ * other color. It shows on disabled and pending buttons too, and none of them
  * uses `box-shadow`.
  */
 export const FocusRing: Story = {
@@ -879,10 +1366,13 @@ export const FocusRing: Story = {
       <Button {...args} isDisabled>
         Disabled
       </Button>
+      <Button {...args} isPending>
+        Pending
+      </Button>
     </div>
   ),
   play: async ({ canvas, step }) => {
-    for (const name of ['Enabled', 'Disabled']) {
+    for (const name of ['Enabled', 'Disabled', 'Pending']) {
       await step(`${name} shows the ring`, async () => {
         const button = canvas.getByRole('button', { name });
         const readButtonStyle = (cssProperty: string) =>
@@ -1119,6 +1609,7 @@ export const Conformance: Story = {
               options: BUTTON_INTENTS,
             })}
             isDisabled={axes.state === 'disabled'}
+            isPending={axes.state === 'pending'}
             size={getConformanceAxis({
               axes,
               name: 'size',

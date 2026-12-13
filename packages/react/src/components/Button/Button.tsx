@@ -2,6 +2,7 @@
 
 import { Icon } from '../Icon';
 import type { ButtonProps } from './Button.types';
+import { PendingIndicator } from './PendingIndicator';
 import { useButton } from './useButton';
 
 export const Button = function Button({
@@ -17,6 +18,7 @@ export const Button = function Button({
   isDisabled,
   disabled,
   'aria-disabled': ariaDisabled,
+  isPending = false,
   onClick,
   onClickCapture,
   onDoubleClick,
@@ -26,23 +28,25 @@ export const Button = function Button({
   onPointerUp,
   ...htmlAttributes
 }: ButtonProps) {
-  const { buttonProps, iconProps, labelProps } = useButton({
-    ariaDisabled,
-    buttonRef: externalRef,
-    disabled,
-    htmlAttributes,
-    intent,
-    isDisabled,
-    onClick,
-    onClickCapture,
-    onDoubleClick,
-    onMouseDown,
-    onMouseUp,
-    onPointerDown,
-    onPointerUp,
-    size,
-    variant,
-  });
+  const { buttonProps, iconProps, labelProps, pendingIndicatorProps } =
+    useButton({
+      ariaDisabled,
+      buttonRef: externalRef,
+      disabled,
+      htmlAttributes,
+      intent,
+      isDisabled,
+      isPending,
+      onClick,
+      onClickCapture,
+      onDoubleClick,
+      onMouseDown,
+      onMouseUp,
+      onPointerDown,
+      onPointerUp,
+      size,
+      variant,
+    });
 
   return (
     /*
@@ -56,9 +60,14 @@ export const Button = function Button({
       type={buttonProps.type}
       {...buttonProps}
     >
-      {iconLeading ? <Icon icon={iconLeading} {...iconProps} /> : null}
+      {isPending ? <PendingIndicator {...pendingIndicatorProps} /> : null}
+      {iconLeading && !isPending ? (
+        <Icon icon={iconLeading} {...iconProps} />
+      ) : null}
       <span {...labelProps}>{children}</span>
-      {iconTrailing ? <Icon icon={iconTrailing} {...iconProps} /> : null}
+      {iconTrailing && !isPending ? (
+        <Icon icon={iconTrailing} {...iconProps} />
+      ) : null}
     </button>
   );
 };
