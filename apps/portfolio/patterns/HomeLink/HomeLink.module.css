@@ -1,0 +1,34 @@
+@layer dy.react {
+  /* Next's Link, not an Anchor, so its focus ring is its own (D1, A11Y-07). */
+  .home-link {
+    border-radius: var(--dy-border-radius-rounded-focus);
+    color: inherit;
+    display: inline-flex;
+    /* One lockup shows at a time, so nothing wraps. */
+    flex-wrap: wrap;
+    outline-offset: var(--dy-space-2xs);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+
+  /*
+   * The lockups switch where SiteHeader's row collapses, measured on the same
+   * container, so the two widths must match (SiteHeader, Collapse). Raw,
+   * because @container can't read custom properties.
+   */
+
+  .full-lockup {
+    @container (width < 46rem) {
+      display: none;
+    }
+  }
+
+  .mark-lockup {
+    @container (width >= 46rem) {
+      display: none;
+    }
+  }
+}

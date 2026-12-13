@@ -24,25 +24,6 @@
     min-block-size: var(--dy-size-component-m);
   }
 
-  /* Next's Link, not an Anchor, so its focus ring is its own (D1, A11Y-07). */
-  .home {
-    border-radius: var(--dy-border-radius-rounded-focus);
-    color: inherit;
-    display: inline-flex;
-    /* One lockup shows at a time, so nothing wraps. */
-    flex-wrap: wrap;
-    outline-offset: var(--dy-space-2xs);
-    text-decoration: none;
-
-    &:focus-visible {
-      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
-    }
-  }
-
-  .actions {
-    --cluster-space: var(--dy-space-xl);
-  }
-
   /*
    * The collapse (SiteHeader, Collapse): the wide row needs a 45.17rem
    * container (measured), so it collapses below 46rem, a viewport of about
@@ -50,16 +31,17 @@
    * menu's panel opens anchored at the trigger instead of filling (Daniel,
    * 2026-12-07). Raw, because @container can't read custom properties.
    * display: none also leaves the hidden copy out of the accessibility tree.
+   * HomeLink switches its lockups at the same width.
    */
 
-  .actions,
-  .full-lockup {
+  .actions {
+    --cluster-space: var(--dy-space-xl);
+
     @container (width < 46rem) {
       display: none;
     }
   }
 
-  .mark-lockup,
   .menu {
     @container (width >= 46rem) {
       display: none;
