@@ -8,8 +8,6 @@ export interface DisclosureProps {
    * the summary is then named "{summary}: {context}" (work D6).
    */
   context?: string;
-  /** Whether it starts open, such as an article's TL;DR (article, Changed). */
-  defaultIsOpen?: boolean;
   /** The summary's visible label, the disclosure's one control. */
   summary: string;
 }

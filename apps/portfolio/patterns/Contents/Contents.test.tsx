@@ -1,56 +1,14 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Contents } from './Contents';
 import { ContentsBar } from './ContentsBar';
+import { ObserverStub, report } from './observer.mock';
 
 const items = [
   { id: 'one', title: 'One' },
   { id: 'two', title: 'Two' },
 ];
-
-/** jsdom has neither observer, so a stand-in records what it's given. */
-class ObserverStub {
-  static instances: ObserverStub[] = [];
-
-  callback: IntersectionObserverCallback;
-  disconnect = vi.fn();
-  targets: Element[] = [];
-  unobserve = vi.fn();
-
-  constructor(callback: IntersectionObserverCallback) {
-    this.callback = callback;
-    ObserverStub.instances.push(this);
-  }
-
-  observe(target: Element) {
-    this.targets.push(target);
-  }
-}
-
-/** Reports whether an element is above the line its observer draws. */
-function report({
-  id,
-  isIntersecting,
-}: {
-  id: string;
-  isIntersecting: boolean;
-}) {
-  act(() => {
-    for (const { callback, targets } of ObserverStub.instances) {
-      const target = targets.find((element) => element.id === id);
-
-      if (target) {
-        // The hooks read only these fields, and jsdom can't build a real
-        // entry, so partial ones stand in for it and the observer (TS-09)
-        callback(
-          [{ isIntersecting, target } as unknown as IntersectionObserverEntry],
-          {} as unknown as IntersectionObserver,
-        );
-      }
-    }
-  });
-}
 
 const headings = (
   <>

@@ -22,6 +22,6 @@ export interface UseCurrentSectionReturn {
 
 export interface UseIsReadingReturn {
   barRef: RefObject<HTMLDivElement | null>;
-  /** Whether the bar's parent, the article, is what's under the header. */
+  /** Whether the article is what's under the header, with the aside's list scrolled away. */
   isReading: boolean;
 }

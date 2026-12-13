@@ -82,7 +82,9 @@ describe('ArticleBody', () => {
 
     const table = screen.getByRole('table');
 
-    expect(table.getAttribute('aria-label')).not.toBe('');
+    expect(table.getAttribute('aria-label')).toBe(
+      'The Modal’s composable pieces and their roles',
+    );
     expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
     expect(within(table).getAllByRole('rowheader')).toHaveLength(5);
   });
@@ -102,10 +104,10 @@ describe('ArticleIntro', () => {
       </Announcer>,
     );
 
-  it('has the TL;DR open, the original and the contents', () => {
+  it('has the TL;DR closed, the original and the contents', () => {
     renderIntro(selfish);
 
-    expect(screen.getByText('TL;DR').closest('details')?.open).toBe(true);
+    expect(screen.getByText('TL;DR').closest('details')?.open).toBe(false);
     expect(
       screen
         .getByRole('link', { name: 'Read on Smashing Magazine' })

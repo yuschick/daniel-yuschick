@@ -44,7 +44,7 @@ export const ArticleIntro = function ArticleIntro({
       <ArticleMeta article={article} />
       {keyPoints && (
         <div className={styles['key-points']}>
-          <Disclosure defaultIsOpen summary={labels.keyPoints}>
+          <Disclosure summary={labels.keyPoints}>
             <BulletList items={keyPoints} />
           </Disclosure>
         </div>
@@ -61,7 +61,7 @@ export const ArticleIntro = function ArticleIntro({
     <PageLayout
       aside={
         <>
-          <div className={styles.row}>
+          <div className={styles.row} data-contents-aside="">
             <PageAside id={id} size="s" title={contentsTitle}>
               <Contents items={items} />
               <div className={styles.tools}>{tools}</div>

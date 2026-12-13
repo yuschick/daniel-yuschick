@@ -17,11 +17,10 @@ import type { DisclosureProps } from './Disclosure.types';
 export const Disclosure = function Disclosure({
   children,
   context,
-  defaultIsOpen = false,
   summary,
 }: DisclosureProps) {
   return (
-    <details className={styles.disclosure} open={defaultIsOpen}>
+    <details className={styles.disclosure}>
       <summary
         aria-label={
           context === undefined
