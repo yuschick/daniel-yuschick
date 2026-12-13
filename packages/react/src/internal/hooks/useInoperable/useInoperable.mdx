@@ -4,9 +4,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # useInoperable
 
-The `useInoperable` hook gives an interactive element a disabled state that assistive technology can still perceive. It resolves whether the element is disabled, sets `aria-disabled`, and stops activation while disabled, without the native `disabled` attribute. The element stays in the focus order and the accessibility tree, as A11Y-05 requires.
+The `useInoperable` hook gives an interactive element a disabled state, and optionally a pending one, that assistive technology can still perceive. It resolves whether the element is disabled, sets `aria-disabled`, and stops activation while the element is disabled or pending, without the native `disabled` attribute. The element stays in the focus order and the accessibility tree, as A11Y-05 requires.
 
-Button and IconButton share it, so both stay disabled in exactly the same way. It's internal and isn't exported from `@dy/react`.
+Button and IconButton share it, so both stay disabled in exactly the same way. IconButton has no pending state, so it doesn't pass `isPending`. It's internal and isn't exported from `@dy/react`.
 
 ## Import
 
@@ -44,9 +44,9 @@ return { buttonProps: mergeProps(internalProps, htmlAttributes) };
 
 ## Behavior
 
-### Resolving the state
+### Resolving disabled
 
-The state resolves as `isDisabled ?? disabled ?? aria-disabled`, so the first input that's set wins, even when it's `false`. `aria-disabled` counts as disabled only when it's `true` or `'true'`.
+Disabled resolves as `isDisabled ?? disabled ?? aria-disabled`, so the first input that's set wins, even when it's `false`. `aria-disabled` counts as disabled only when it's `true` or `'true'`.
 
 | `isDisabled` | `disabled` | `aria-disabled` | Disabled |
 | ------------ | ---------- | --------------- | -------- |
@@ -60,15 +60,19 @@ The state resolves as `isDisabled ?? disabled ?? aria-disabled`, so the first in
 
 The native `disabled` attribute is never returned. `disabled` is a native-style input only.
 
+### Pending
+
+`isPending` is for work in progress, such as a form being sent. It makes the element inoperable whatever the disabled inputs resolve to, so `isDisabled={false}` can't make a pending element operable. While it's true, `inoperableProps` also holds `aria-busy="true"` for assistive technology and `data-pending="true"` for styling. The `isDisabled` the hook returns still reports only disabled.
+
 ### Stopping activation
 
-While disabled:
+While the element is disabled or pending:
 
 - `onClick` is wrapped to call `preventDefault` and `stopPropagation` instead of the consumer's handler. A native `<button>` fires `click` for Enter and Space, so this one guard covers the keyboard too.
 - `onClickCapture`, `onDoubleClick`, `onMouseDown`, `onMouseUp`, `onPointerDown` and `onPointerUp` are left out, with no wrapper and no `preventDefault`, so focus on click stays native.
-- Every other handler is untouched, because it never passes through the hook. Hover, focus and context menu handlers keep working, so tooltips still work on a disabled element.
+- Every other handler is untouched, because it never passes through the hook. Hover, focus and context menu handlers keep working, so tooltips still work on an inoperable element.
 
-While enabled, the six handlers pass through unchanged. `onClick` is always a wrapper, memoized on the consumer's handler and the state.
+Otherwise, the six handlers pass through unchanged. `onClick` is always a wrapper, memoized on the consumer's handler and whether the element is inoperable.
 
 ## Parameters
 
@@ -77,19 +81,20 @@ While enabled, the six handlers pass through unchanged. `onClick` is always a wr
 | `isDisabled`     | `boolean`                               | The documented disabled prop, resolved first      |         |
 | `disabled`       | `boolean`                               | A native-style input, resolved after `isDisabled` |         |
 | `ariaDisabled`   | `React.AriaAttributes['aria-disabled']` | The consumer's `aria-disabled`, resolved last     |         |
-| `onClick`        | `React.MouseEventHandler`               | Called only while enabled                         |         |
-| `onClickCapture` | `React.MouseEventHandler`               | Left out while disabled                           |         |
-| `onDoubleClick`  | `React.MouseEventHandler`               | Left out while disabled                           |         |
-| `onMouseDown`    | `React.MouseEventHandler`               | Left out while disabled                           |         |
-| `onMouseUp`      | `React.MouseEventHandler`               | Left out while disabled                           |         |
-| `onPointerDown`  | `React.PointerEventHandler`             | Left out while disabled                           |         |
-| `onPointerUp`    | `React.PointerEventHandler`             | Left out while disabled                           |         |
+| `isPending`      | `boolean`                               | Makes the element inoperable and marks it busy    | `false` |
+| `onClick`        | `React.MouseEventHandler`               | Called only while operable                        |         |
+| `onClickCapture` | `React.MouseEventHandler`               | Left out while inoperable                         |         |
+| `onDoubleClick`  | `React.MouseEventHandler`               | Left out while inoperable                         |         |
+| `onMouseDown`    | `React.MouseEventHandler`               | Left out while inoperable                         |         |
+| `onMouseUp`      | `React.MouseEventHandler`               | Left out while inoperable                         |         |
+| `onPointerDown`  | `React.PointerEventHandler`             | Left out while inoperable                         |         |
+| `onPointerUp`    | `React.PointerEventHandler`             | Left out while inoperable                         |         |
 
 The hook takes an element type parameter, which defaults to `HTMLButtonElement`.
 
 ## Return Value
 
-| Name              | Type      | Description                                                                              |
-| ----------------- | --------- | ---------------------------------------------------------------------------------------- |
-| `isDisabled`      | `boolean` | Whether the element is disabled                                                          |
-| `inoperableProps` | `object`  | `aria-disabled`, the wrapped `onClick` and the six guarded handlers, for `internalProps` |
+| Name              | Type      | Description                                                                                                           |
+| ----------------- | --------- | --------------------------------------------------------------------------------------------------------------------- |
+| `isDisabled`      | `boolean` | Whether the element is disabled, whatever `isPending` is                                                              |
+| `inoperableProps` | `object`  | `aria-disabled`, `aria-busy`, `data-pending`, the wrapped `onClick` and the six guarded handlers, for `internalProps` |

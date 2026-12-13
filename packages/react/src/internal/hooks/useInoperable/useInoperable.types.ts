@@ -24,6 +24,8 @@ export interface UseInoperableOptions<
   disabled?: boolean;
   /** The documented disabled prop, resolved first. */
   isDisabled?: boolean;
+  /** Makes the element inoperable and marks it busy, whatever the disabled inputs resolve to. */
+  isPending?: boolean;
 }
 
 export interface UseInoperableReturn<
@@ -31,8 +33,10 @@ export interface UseInoperableReturn<
 > {
   /** The props to set on the element, before `mergeProps` runs. */
   inoperableProps: InoperableHandlers<TElement> & {
+    'aria-busy'?: 'true';
     'aria-disabled'?: 'true';
+    'data-pending'?: 'true';
   };
-  /** Whether the element is disabled, resolved from the three inputs. */
+  /** Whether the element is disabled, resolved from the three inputs. Pending doesn't change it. */
   isDisabled: boolean;
 }
