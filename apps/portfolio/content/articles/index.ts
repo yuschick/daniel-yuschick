@@ -1,7 +1,6 @@
-export { getContents, languageLabel, placeBlocks } from './articleBlocks';
+export { getContents, placeBlocks } from './articleBlocks';
 export type {
   ContentsItem,
-  LanguageLabelOptions,
   PlaceBlocksOptions,
   PlacedBlock,
 } from './articleBlocks';
@@ -32,7 +31,6 @@ export type {
   ArticleSlug,
   ArticleTag,
   ArticleText,
-  CodeLanguage,
   PublicationName,
 } from './article.types';
 export { describeArticles, tagLabels } from './tags';

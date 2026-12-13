@@ -1,3 +1,5 @@
+import type { CodeLanguage } from '@portfolio-content/code-languages';
+import type { EmbedProvider } from '@portfolio-content/embeds';
 import type { ProseSegment } from '@portfolio-patterns/Prose/Prose.types';
 import type { StaticImageData } from 'next/image';
 
@@ -47,10 +49,6 @@ export type ArticleInline =
 /** A run of text: its inlines, which carry their own spaces. */
 export type ArticleText = ArticleInline[];
 
-/** The languages a code block can be highlighted as. */
-export type CodeLanguage =
-  'bash' | 'css' | 'html' | 'js' | 'json' | 'jsx' | 'ts' | 'tsx';
-
 /** An image in an article, with its alt text (A11Y-08) and an optional caption. */
 export interface ArticleImage {
   alt: string;
@@ -85,7 +83,7 @@ export type ArticleBlock =
   | {
       href: string;
       kind: 'embed';
-      provider: 'codepen' | 'vimeo';
+      provider: EmbedProvider;
       /** The embed's title, for its `iframe`'s accessible name. */
       title: string;
     }

@@ -1,4 +1,4 @@
-import type { CodeLanguage } from '@portfolio-content/articles';
+import type { CodeLanguage } from '@portfolio-content/code-languages';
 import type { ThemeRegistrationRaw } from 'shiki/core';
 import { createHighlighterCoreSync } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
@@ -12,12 +12,20 @@ import jsx from 'shiki/langs/jsx.mjs';
 import tsx from 'shiki/langs/tsx.mjs';
 import ts from 'shiki/langs/typescript.mjs';
 
+const CODE_ROLES = [
+  'comment',
+  'keyword',
+  'name',
+  'plain',
+  'punctuation',
+  'string',
+] as const;
+
 /**
  * What a run of code is, which CodeBlock's CSS colors from our tokens
  * (article D15). `plain` is everything else.
  */
-export type CodeRole =
-  'comment' | 'keyword' | 'name' | 'plain' | 'punctuation' | 'string';
+export type CodeRole = (typeof CODE_ROLES)[number];
 
 /** A run of code on one line. */
 export interface CodeToken {
@@ -38,8 +46,8 @@ const ROLE_COLORS = {
   string: '#000005',
 } satisfies Record<CodeRole, string>;
 
-const ROLES_BY_COLOR = new Map(
-  Object.entries(ROLE_COLORS).map(([role, color]) => [color, role as CodeRole]),
+const ROLES_BY_COLOR = new Map<string, CodeRole>(
+  CODE_ROLES.map((role) => [ROLE_COLORS[role], role]),
 );
 
 /** The TextMate scopes of each role, matched to the frames' sample. */
@@ -78,7 +86,7 @@ const theme: ThemeRegistrationRaw = {
   bg: '#ffffff',
   fg: ROLE_COLORS.plain,
   name: 'portfolio-roles',
-  settings: (Object.keys(ROLE_SCOPES) as CodeRole[]).map((role) => ({
+  settings: CODE_ROLES.map((role) => ({
     scope: ROLE_SCOPES[role],
     settings: { foreground: ROLE_COLORS[role] },
   })),

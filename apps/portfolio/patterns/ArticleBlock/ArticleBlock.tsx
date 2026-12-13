@@ -1,4 +1,4 @@
-import { languageLabel } from '@portfolio-content/articles';
+import { languageLabel } from '@portfolio-content/code-languages';
 import { CodeBlock } from '@portfolio-patterns/CodeBlock';
 import { DataTable } from '@portfolio-patterns/DataTable';
 import { EmbedBlock } from '@portfolio-patterns/EmbedBlock';

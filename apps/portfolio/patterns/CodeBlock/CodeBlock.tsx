@@ -1,4 +1,4 @@
-import { languageLabel } from '@portfolio-content/articles';
+import { languageLabel } from '@portfolio-content/code-languages';
 import { CopyButton } from '@portfolio-patterns/CopyButton';
 import { ScrollRegion } from '@portfolio-patterns/ScrollRegion';
 import { Fragment } from 'react';

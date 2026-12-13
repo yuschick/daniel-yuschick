@@ -1,4 +1,4 @@
-import type { EmbedProvider } from './EmbedBlock.types';
+import type { EmbedProvider } from '@portfolio-content/embeds';
 
 export interface EmbedUrlOptions {
   href: string;

@@ -1,25 +1,4 @@
-import type { ArticleBlock, CodeLanguage } from './article.types';
-
-/** How each language reads in a code block's header. */
-const LANGUAGE_LABELS = {
-  bash: 'Bash',
-  css: 'CSS',
-  html: 'HTML',
-  js: 'JavaScript',
-  json: 'JSON',
-  jsx: 'JSX',
-  ts: 'TypeScript',
-  tsx: 'TSX',
-} satisfies Record<CodeLanguage, string>;
-
-export interface LanguageLabelOptions {
-  language: CodeLanguage;
-}
-
-/** @returns A language's display name, such as "TSX". */
-export function languageLabel({ language }: LanguageLabelOptions): string {
-  return LANGUAGE_LABELS[language];
-}
+import type { ArticleBlock } from './article.types';
 
 /** A body block with what its page needs to place it. */
 export interface PlacedBlock {

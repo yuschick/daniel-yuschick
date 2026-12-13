@@ -1,5 +1,6 @@
 'use client';
 
+import { embedText } from '@portfolio-content/embeds';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { useEffect, useRef, useState } from 'react';
@@ -7,30 +8,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Anchor, Button, Typography } from '@dy/react';
 
 import styles from './EmbedBlock.module.css';
-import type { EmbedBlockProps, EmbedProvider } from './EmbedBlock.types';
+import type { EmbedBlockProps } from './EmbedBlock.types';
 import { embedUrl } from './embedUrl';
-
-interface ProviderText {
-  eyebrow: string;
-  load: string;
-  note: string;
-  open: string;
-}
-
-const PROVIDER_TEXT = {
-  codepen: {
-    eyebrow: 'CodePen demo',
-    load: 'Load the demo',
-    note: 'Loads from codepen.io only when you ask it to.',
-    open: 'Open on CodePen',
-  },
-  vimeo: {
-    eyebrow: 'Vimeo video',
-    load: 'Load the video',
-    note: 'Loads from vimeo.com only when you ask it to.',
-    open: 'Open on Vimeo',
-  },
-} satisfies Record<EmbedProvider, ProviderText>;
 
 /**
  * A demo hosted on another site. Nothing is requested from there until a
@@ -44,7 +23,7 @@ export const EmbedBlock = function EmbedBlock({
 }: EmbedBlockProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const internalIframeRef = useRef<HTMLIFrameElement>(null);
-  const text = PROVIDER_TEXT[provider];
+  const text = embedText[provider];
 
   // The button it replaces had focus, which would otherwise be lost (A11Y-07)
   useEffect(() => {

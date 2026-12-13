@@ -58,7 +58,7 @@ export type {
   DescriptionListProps,
 } from './DescriptionList';
 export { EmbedBlock } from './EmbedBlock';
-export type { EmbedBlockProps, EmbedProvider } from './EmbedBlock';
+export type { EmbedBlockProps } from './EmbedBlock';
 export { EventRow } from './EventRow';
 export { EventTicket } from './EventTicket';
 export { Figure } from './Figure';

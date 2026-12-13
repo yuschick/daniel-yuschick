@@ -7,6 +7,7 @@ import {
   getAdjacentArticles,
   tagLabels,
 } from '@portfolio-content/articles';
+import { embedText } from '@portfolio-content/embeds';
 import {
   BUILD_DATE,
   getLatestRecording,
@@ -54,9 +55,6 @@ function listMarkdown({
   });
 }
 
-/** Where an embed's link goes, as its block on the page says it. */
-const EMBED_LABELS = { codepen: 'CodePen demo', vimeo: 'Vimeo video' } as const;
-
 /** One block of the body, as Markdown blocks (article D25). */
 function bodyBlocks(block: ArticleBlock): string[] {
   switch (block.kind) {
@@ -66,7 +64,7 @@ function bodyBlocks(block: ArticleBlock): string[] {
       return ['---'];
     case 'embed':
       return [
-        `${EMBED_LABELS[block.provider]}: ${link({ href: block.href, label: block.title })}`,
+        `${embedText[block.provider].eyebrow}: ${link({ href: block.href, label: block.title })}`,
       ];
     case 'heading':
       return [heading({ level: block.level, text: block.text })];

@@ -30,9 +30,9 @@ export const TalkFeature = function TalkFeature({
             <Heading as="h3" intent="strong" size="s">
               {talk.title}
             </Heading>
-            <Typography size="s">
+            <Typography size="m">
               {event.name} ·{' '}
-              <Typography as="time" dateTime={date} size="s">
+              <Typography as="time" dateTime={date} size="m">
                 {formatDate({ iso: date, style: 'numeric' })}
               </Typography>
             </Typography>
