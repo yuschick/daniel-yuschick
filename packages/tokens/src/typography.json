@@ -13,6 +13,17 @@
             }
           }
         },
+        "code": {
+          "$type": "fontFamily",
+          "$value": "{dy.font.family.mono}",
+          "$description": "Code typeface: code blocks and inline code. Monospace. → dy/font/family/mono.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["FONT_FAMILY"],
+              "variableId": "VariableID:590:74821"
+            }
+          }
+        },
         "heading": {
           "$type": "fontFamily",
           "$value": "{dy.font.family.default}",

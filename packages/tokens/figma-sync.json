@@ -23,7 +23,7 @@
     },
     "VariableCollectionId:107:440": {
       "name": "Portfolio Primitives",
-      "fingerprint": "b2097040",
+      "fingerprint": "85c44023",
       "files": ["primitives.json"]
     },
     "VariableCollectionId:114:414": {
@@ -43,7 +43,7 @@
     },
     "VariableCollectionId:114:419": {
       "name": "Portfolio Typography",
-      "fingerprint": "26d46f1d",
+      "fingerprint": "a2eff6f5",
       "files": ["typography.json"]
     }
   }
