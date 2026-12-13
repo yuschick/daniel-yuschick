@@ -1,0 +1,82 @@
+@layer dy.react {
+  /*
+   * The container the scene answers to, as wide as PageMain's band. A size
+   * container isn't a containing block, so a wide scene still covers the
+   * whole band, as Hero's panel does. It's the band's second row, which is
+   * empty when the scene is wide and holds it, at the band's end, when narrow.
+   */
+
+  .rhubarb-patch {
+    align-self: end;
+    container-type: inline-size;
+    grid-column: full;
+    grid-row: 2;
+
+    /* Decoration drops out, as the BrandMark does (CSS-08) */
+    @media (forced-colors: active) {
+      display: none;
+    }
+  }
+
+  /*
+   * The painting's blacks are darker than the page, so it's blended with the
+   * page surface and has no edge. The scene carries that surface itself,
+   * because PageMain isolates the band from the page behind it.
+   */
+
+  .scene {
+    /*
+     * The leaves start 39.2% into the painting. Both values are Figma's 100px
+     * at 1440: the first keeps the leaves 41.5rem from the band's edge as it
+     * narrows, and the second follows the content column as it widens, so
+     * they clear the copy at every width.
+     */
+    --rhubarb-patch-inset-painting: 0 auto 0
+      max(41.5rem - 39.2%, 10.8% - 3.5rem);
+    --rhubarb-patch-position-image: 0% 84%;
+    --rhubarb-patch-size-block-fade: 10.625rem;
+
+    background-color: var(--dy-color-surface-page);
+    inset: 0;
+    isolation: isolate;
+    overflow: clip;
+    position: absolute;
+    z-index: -1;
+
+    /* The painting fades in below the header */
+    &::after {
+      background: linear-gradient(var(--dy-color-surface-page), transparent)
+        no-repeat;
+      block-size: var(--rhubarb-patch-size-block-fade);
+      content: '';
+      inset: 0 0 auto;
+      position: absolute;
+    }
+
+    /* Narrower than this, the leaves have no room beside the copy (D3) */
+    @container (width < 60rem) {
+      --rhubarb-patch-inset-painting: -3.375rem auto -1.875rem 0;
+      --rhubarb-patch-position-image: 74.5% 50%;
+      --rhubarb-patch-size-block-fade: 6.875rem;
+
+      block-size: 25rem;
+      position: relative;
+    }
+  }
+
+  /* As wide as the scene, which clips what its inset pushes past the end */
+  .painting {
+    inline-size: 100%;
+    inset: var(--rhubarb-patch-inset-painting);
+    mix-blend-mode: lighten;
+    position: absolute;
+  }
+
+  .image {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+    object-position: var(--rhubarb-patch-position-image);
+  }
+}
