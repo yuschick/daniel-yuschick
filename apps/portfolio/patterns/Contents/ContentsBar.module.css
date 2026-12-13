@@ -46,13 +46,16 @@
   /*
    * The bar sits in the space base.css keeps clear for it, so on focus the
    * browser would scroll the page, to bring the button out of it. This moves
-   * the button's scroll area below that space instead (3.2.1).
+   * the button's scroll area below that space instead, with
+   * room to spare for the button's fluid size (3.2.1).
    */
 
   .content button {
-    --contents-bar-space-scroll-end: var(--portfolio-size-contents-bar);
+    --contents-bar-space-scroll-end: calc(
+      var(--portfolio-size-contents-bar) + var(--dy-space-m)
+    );
     --contents-bar-space-scroll-start: calc(
-      -1 * var(--portfolio-size-contents-bar)
+      -1 * var(--contents-bar-space-scroll-end)
     );
 
     scroll-margin-block: var(--contents-bar-space-scroll-start)
