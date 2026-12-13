@@ -52,7 +52,7 @@ How Figma values become CSS ([`style-dictionary/config.js`](style-dictionary/con
 | Color       | `oklch(L C H)` at 4/4/2 decimals; the build fails if a value wouldn't round-trip to the exact Figma hex                                                      |
 | Dimension   | `rem` against a 16px base; border widths stay `px`; `0` is unitless                                                                                          |
 | Line height | Unitless ratio (`1.5`), usable with any font size                                                                                                            |
-| Font family | Quoted family plus `system-ui, sans-serif`                                                                                                                   |
+| Font family | Quoted family plus `system-ui, sans-serif`, or `ui-monospace, monospace` for the monospace family                                                            |
 | Duration    | `150ms`                                                                                                                                                      |
 | Easing      | `cubic-bezier(…)`                                                                                                                                            |
 | Shape       | `circle` → `50%` and `pill` → `9999px`, which Figma can't express                                                                                            |

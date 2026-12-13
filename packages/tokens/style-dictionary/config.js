@@ -7,8 +7,18 @@ export const BASE_FONT_SIZE = 16;
 /** Theme and mode emitted on `:root`; others need `data-theme`. */
 export const DEFAULT_THEME = 'rhubarb';
 
-/** Appended to every font family token (CSS-13 / defensive-css). */
+/** Appended to every font family without its own fallbacks (CSS-13 / defensive-css). */
 export const FONT_FALLBACK = ['system-ui', 'sans-serif'];
+
+/**
+ * Fallbacks for families the default stack doesn't suit. Code loses its
+ * alignment in a proportional font, so monospace falls back to monospace.
+ * Keyed by the primitive that names the family, and every token that
+ * references it gets the same stack.
+ */
+export const FONT_FALLBACK_OVERRIDES = new Map([
+  ['dy-font-family-mono', ['ui-monospace', 'monospace']],
+]);
 
 /**
  * CSS meanings Figma can't store: a percentage, and "fully rounded" at any size.

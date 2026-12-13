@@ -2,6 +2,7 @@ import { formatOklch } from './color.js';
 import {
   BASE_FONT_SIZE,
   FONT_FALLBACK,
+  FONT_FALLBACK_OVERRIDES,
   PX_DIMENSION,
   VALUE_OVERRIDES,
 } from './config.js';
@@ -90,16 +91,16 @@ export function toCssNumber({ value }) {
 }
 
 /**
- * @param {{ value: unknown }} options
+ * @param {{ fallback?: string[]; value: unknown }} options
  * @returns {string} The family, quoted if needed, followed by the fallback stack
  */
-export function toCssFontFamily({ value }) {
+export function toCssFontFamily({ fallback = FONT_FALLBACK, value }) {
   const family = String(value);
   if (family.includes(',')) {
     return family;
   }
   const quoted = /^[a-z-]+$/i.test(family) ? family : `"${family}"`;
-  return [quoted, ...FONT_FALLBACK].join(', ');
+  return [quoted, ...fallback].join(', ');
 }
 
 /**
@@ -205,6 +206,10 @@ export const transforms = {
     /** @param {Token} token */
     filter: (token) => token.$type === 'fontFamily',
     /** @param {Token} token */
-    transform: (token) => toCssFontFamily({ value: token.$value }),
+    transform: (token) =>
+      toCssFontFamily({
+        fallback: FONT_FALLBACK_OVERRIDES.get(token.path.join('-')),
+        value: token.$value,
+      }),
   },
 };
