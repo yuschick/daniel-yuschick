@@ -332,6 +332,19 @@ describe('ContactForm', () => {
 
       await settle();
     });
+
+    it('drops the notice on a submit the browser turns away too (D10, D11)', async () => {
+      action.mockResolvedValueOnce({ status: 'failed', values: VALUES });
+      renderForm();
+      fill();
+      await submit();
+      type({ element: getFields().email, value: '' });
+      await submit();
+
+      expect(action).toHaveBeenCalledTimes(1);
+      expect(screen.getByText(errors.email.empty)).toBeDefined();
+      expect(screen.queryByRole('group', { name: failed.title })).toBeNull();
+    });
   });
 
   describe('sent', () => {

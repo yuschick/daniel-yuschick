@@ -68,7 +68,7 @@ As in the other page specs, Figma's `state` and `width` variants document the pa
   - **Default.** Every field is empty, except a subject from the URL.
   - **Invalid.** Every problem shows at its field and focus moves to the first (D11).
   - **Pending.** The Button gets `isPending` and reads "Sending…". The fields' wrapper is `inert` and dimmed, so nothing can be edited mid-send. The Button sits outside the wrapper: it keeps focus and stays announced (A11Y-05). If Enter in a field submitted the form, focus moves to the Button before the wrapper goes inert. A second submit is ignored.
-  - **Failed.** A negative Notice appears between the fields and the Button. Everything typed is still there, focus stays on the Button, and Daniel's email address is the way out. A failure covers an error from the server, a network that drops and a page older than the current deployment: the client catches a rejected action rather than letting it reach an error boundary, which would lose the message. The next submit removes the Notice.
+  - **Failed.** A negative Notice appears between the fields and the Button. Everything typed is still there, focus stays on the Button, and Daniel's email address is the way out. A failure covers an error from the server, a network that drops and a page older than the current deployment: the client catches a rejected action rather than letting it reach an error boundary, which would lose the message. The next submit removes the Notice, also one the browser turns away (D11).
   - **Sent.** A positive Notice replaces the form and takes focus, since the Button that had it is gone.
 - **D11 · Validation: the browser's rules, our words.** The native constraints, `required` and `type="email"`, decide what's valid (A11Y-02, A11Y-11). On submit the browser fires `invalid` on each failing control: the handler prevents its bubble and shows the field's own message, read from `validity`. Once shown, a message updates on every change and goes when the field is valid; nothing is flagged before the first submit. The server checks again and also trims, so a message of only spaces comes back as an error. Server errors show the same way, with the same focus.
 - **D12 · Sending: a Server Action and Resend (Daniel, 2026-12-13).** `app/contact/sendContactMessage.ts` is a thin `'use server'` module over `utils/submitContactMessage.ts`, since the app's tests cover its utilities and not `app/` (`vitest.config.mjs`). It validates, then calls `POST https://api.resend.com/emails` with `fetch`, so there's no new dependency.
@@ -196,6 +196,9 @@ Merging the spec approves these stand-ins. Daniel can change any of them in revi
 
 ## Accepted differences
 
+- **The space between the intro and the form** is PageLayout's 2xl, 48px, as between the blocks of every page, where both frames draw about 32px (Daniel, 2026-12-13).
+- **The intro call's link in the prose has the up-right arrow,** which Figma's hyperlinked text can't draw (about D4).
+- **The asides' titles** are PageAside's own size, larger than drawn, as on About.
 - **The picker's check** is the browser's `::checkmark` glyph, not Lucide's `check`: an `<option>` can't hold an Icon everywhere.
 - **The sent Notice's title** is body/m strong, where Figma draws it body/l strong. The failed one is body/m, and one pattern has one title size.
 

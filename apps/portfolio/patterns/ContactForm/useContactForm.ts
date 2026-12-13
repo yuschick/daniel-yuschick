@@ -166,6 +166,9 @@ export function useContactForm({
       // Stops the browser's own bubble, and the focus move that comes with it
       event.preventDefault();
       checkControl({ control, name });
+      // A submit the browser turns away is still the next submit, so the
+      // failed notice goes (contact D10). checkControl keeps the errors.
+      setClientState(IDLE);
 
       if (control.form?.querySelector(':invalid') === control) {
         control.focus();

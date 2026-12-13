@@ -66,7 +66,7 @@ export const ContactForm = function ContactForm({
         <Textarea {...messageProps} label={labels.message} />
         {/* The honeypot: no one can see, tab to or hear it, so only a bot fills it in (contact D15) */}
         <div hidden>
-          <input autoComplete="off" name="website" tabIndex={-1} type="text" />
+          <input autoComplete="off" name="website" type="text" />
         </div>
       </div>
       {status === 'failed' && (
