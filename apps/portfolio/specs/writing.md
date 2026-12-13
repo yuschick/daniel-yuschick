@@ -14,7 +14,7 @@ Daniel's writing in one hub with two views: a paged archive of every article at 
 
 It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the shared PageMain, PageIntro, PageLayout, Prose, Section and LogoWall of [`speaking.md`](speaking.md), [`case-study.md`](case-study.md) and [`home-sections.md`](home-sections.md). Their decisions apply here unchanged unless this spec says otherwise.
 
-The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) aren't part of this spec. The article pages also need a CodeBlock, through its own `/spec`.
+The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) aren't part of this spec. [`article.md`](article.md) is the article pages'.
 
 ## Sources
 
@@ -39,7 +39,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D8 · One layout for both views.** PageMain, the intro and the sub-navigation are a shared Next layout in a route group, `app/writing/(hub)`, which the article pages won't inherit. Switching views replaces only the section below the sub-navigation, so the clicked link keeps focus and the page doesn't jump.
 - **D9 · The article's title is its link.** One link per destination, with no separate "Read article" (Figma). The `h3` sits inside the link, because Heading's `children` is a string (heading D4). Its underline shows on hover only: at rest it's transparent, so it still shows in forced colors (Daniel, 2026-12-12). "Read on {publication}" repeats, so its name adds the title (home-sections D5). An article first published here has no publication, and shows neither the eyebrow nor that link.
 - **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, because one DOM order can't match both (A11Y-06).
-- **D11 · Article links 404 until the article pages exist,** as Work's did (work D3). They must ship before launch.
+- **D11 · Article links open the article pages** that [`article.md`](article.md) specifies. Until they were built, the links were 404s, as Work's were (work D3).
 - **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
 - **D13 · All three books show,** With The Devil I Rest included (Daniel, 2026-12-12), in `BOOK_SLUGS`' order: published first, then by how far along they are.
 - **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
