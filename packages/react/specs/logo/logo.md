@@ -23,13 +23,13 @@ There are no other elements, and no padding or margin: the reset zeroes both, an
 
 ## API
 
-| Prop              | Type                                                                                                                                                                                       | Values      | Default | Figma  | Source       |
-| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------- | :------ | :----- | :----------- |
-| lockup            | `Lockup`                                                                                                                                                                                   | mark, full  | mark    | lockup | figma, D6    |
-| size              | `Extract<Size, 's' \| 'm' \| 'l'>`                                                                                                                                                         | s, m, l     | m       | size   | figma, D2    |
-| isAnimated        | `boolean`                                                                                                                                                                                  | true, false | false   | -      | D16          |
-| ref               | `React.Ref<HTMLSpanElement>`                                                                                                                                                               | -           | -       | -      | TS-01, RX-01 |
-| ...htmlAttributes | `SanitizedHTMLAttributes<React.HTMLAttributes<HTMLSpanElement>, 'aria-hidden' \| 'aria-label' \| 'aria-labelledby' \| 'children' \| 'role' \| 'tabIndex'>`, without `className` or `style` | -           | -       | -      | TS-01, D8    |
+| Prop              | Type                                                                                                                                                                                       | Values     | Default | Figma  | Source       |
+| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- | :------ | :----- | :----------- |
+| lockup            | `Lockup`                                                                                                                                                                                   | mark, full | mark    | lockup | figma, D6    |
+| size              | `Extract<Size, 's' \| 'm' \| 'l'>`                                                                                                                                                         | s, m, l    | m       | size   | figma, D2    |
+| isAnimated        | `boolean`                                                                                                                                                                                  | -          | false   | -      | PROP-05, D16 |
+| ref               | `React.Ref<HTMLSpanElement>`                                                                                                                                                               | -          | -       | -      | TS-01, RX-01 |
+| ...htmlAttributes | `SanitizedHTMLAttributes<React.HTMLAttributes<HTMLSpanElement>, 'aria-hidden' \| 'aria-label' \| 'aria-labelledby' \| 'children' \| 'role' \| 'tabIndex'>`, without `className` or `style` | -          | -       | -      | TS-01, D8    |
 
 `LogoProps` extends `SanitizedHTMLAttributes<React.HTMLAttributes<HTMLSpanElement>>` with `role`, `aria-label`, `aria-labelledby`, `aria-hidden`, `tabIndex` and `children` omitted (D8), as the `...htmlAttributes` row states.
 

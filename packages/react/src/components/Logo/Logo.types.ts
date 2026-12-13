@@ -19,6 +19,11 @@ export interface LogoProps extends SanitizedHTMLAttributes<
   | 'role'
   | 'tabIndex'
 > {
+  /**
+   * Plays the mark's animation once, then rests. Change the Logo's `key` to
+   * replay it. Nothing plays under reduced motion.
+   */
+  isAnimated?: boolean;
   /** The composition of the Logo: the initials alone, or the initials and the name. */
   lockup?: Lockup;
   ref?: React.Ref<HTMLSpanElement>;
@@ -26,10 +31,11 @@ export interface LogoProps extends SanitizedHTMLAttributes<
   size?: Extract<Size, 's' | 'm' | 'l'>;
 }
 
-type LogoOwnProps = 'lockup' | 'ref' | 'size';
+type LogoOwnProps = 'isAnimated' | 'lockup' | 'ref' | 'size';
 
 export interface GetLogoPropsOptions {
   htmlAttributes: Omit<LogoProps, LogoOwnProps>;
+  isAnimated: NonNullable<LogoProps['isAnimated']>;
   lockup: NonNullable<LogoProps['lockup']>;
   size: NonNullable<LogoProps['size']>;
 }
@@ -37,5 +43,7 @@ export interface GetLogoPropsOptions {
 export interface GetLogoPropsReturn {
   // The ref stays in the component: a plain function that's handed one could read it during render.
   rootProps: React.ComponentPropsWithoutRef<'span'>;
-  svgProps: React.ComponentPropsWithoutRef<'svg'>;
+  svgProps: React.ComponentPropsWithoutRef<'svg'> & {
+    'data-animated'?: 'true';
+  };
 }

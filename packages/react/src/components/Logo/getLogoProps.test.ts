@@ -6,6 +6,7 @@ import type { GetLogoPropsOptions } from './Logo.types';
 function renderLogoProps(options: Partial<GetLogoPropsOptions> = {}) {
   return getLogoProps({
     htmlAttributes: {},
+    isAnimated: false,
     lockup: 'mark',
     size: 'm',
     ...options,
@@ -36,6 +37,28 @@ describe('getLogoProps', () => {
       expect(svgProps.viewBox).toBe('0 0 119 194');
       expect(svgProps).not.toHaveProperty('width');
       expect(svgProps).not.toHaveProperty('height');
+    });
+  });
+
+  describe('animating the mark', () => {
+    it('marks the svg, not the root, while animated', () => {
+      const { rootProps, svgProps } = renderLogoProps({ isAnimated: true });
+
+      expect(svgProps).toHaveProperty('data-animated', 'true');
+      expect(rootProps).not.toHaveProperty('data-animated');
+    });
+
+    it('leaves the attribute unset at rest', () => {
+      const { svgProps } = renderLogoProps();
+
+      expect(svgProps).toHaveProperty('data-animated', undefined);
+    });
+
+    it('keeps the name while animated', () => {
+      const { svgProps } = renderLogoProps({ isAnimated: true });
+
+      expect(svgProps.role).toBe('img');
+      expect(svgProps['aria-label']).toBe('Daniel Yuschick');
     });
   });
 

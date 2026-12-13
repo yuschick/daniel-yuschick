@@ -14,6 +14,7 @@ import {
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/logo/logo.facts.json';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
 
 import { Logo } from './Logo';
@@ -38,6 +39,65 @@ const LOGO_SURFACES = {
 };
 
 const NAME = 'Daniel Yuschick';
+
+// The animation D17 and D18 define. A cycle is the `slow` duration.
+const CYCLE_MS = 550;
+
+// The strokes in Figma's order: down (1) or up (-1) the slant, and their turn.
+const STROKE_MOTION = [
+  { direction: 1, turn: 0 },
+  { direction: -1, turn: 2 },
+  { direction: 1, turn: 1 },
+  { direction: -1, turn: 3 },
+];
+
+// How far a stroke has slid, in travels, after a number of cycles: up to speed,
+// even through the middle with no pause between cycles, then settling.
+const MOTION_SAMPLES = [
+  { cycles: 0, travel: 0 },
+  { cycles: 0.15, travel: 0.0375 },
+  { cycles: 0.3, travel: 0.15 },
+  { cycles: 1, travel: 0.85 },
+  { cycles: 1.15, travel: 1 },
+  { cycles: 2.15, travel: 2 },
+  { cycles: 2.65, travel: 2.5 },
+  { cycles: 3.15, travel: 2.875 },
+  { cycles: 3.649, travel: 3 },
+];
+
+/** The mark inside a Logo's root, its four strokes, and what animates in it. */
+function readMark(root: Element) {
+  const mark = root.querySelector('svg');
+  if (!mark) {
+    throw new Error('Expected the mark to render.');
+  }
+  return {
+    animations: mark.getAnimations({ subtree: true }),
+    mark,
+    strokes: [...mark.querySelectorAll('g')],
+  };
+}
+
+/** A stroke's one animation, paused so a story can read any point of it. */
+function readStrokeAnimation(stroke: Element) {
+  const [animation, ...others] = stroke.getAnimations();
+  if (!animation?.effect || others.length > 0) {
+    throw new Error('Expected exactly one animation on the stroke.');
+  }
+  animation.pause();
+  const timing = animation.effect.getTiming();
+  return {
+    /** The stroke's offset, in `viewBox` units, after a number of cycles. */
+    readOffset: (cycles: number) => {
+      animation.currentTime = (timing.delay ?? 0) + cycles * CYCLE_MS;
+      const { m41, m42 } = new DOMMatrix(
+        readStyle({ cssProperty: 'transform', element: stroke }),
+      );
+      return { horizontal: m41, vertical: m42 };
+    },
+    timing,
+  };
+}
 
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
@@ -96,11 +156,14 @@ const CONFORMANCE_CASES = deriveConformanceCases({
 const meta: Meta<typeof Logo> = {
   title: 'Components/Logo',
   component: Logo,
-  // TODO: remove with the rebuild on implement/logo. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   argTypes: {
+    isAnimated: createArgType({
+      control: 'boolean',
+      defaultValue: 'false',
+      description:
+        "Plays the mark's animation once, then rests. Change the Logo's `key` to replay it. Nothing plays under reduced motion.",
+      type: 'boolean',
+    }),
     lockup: createArgType({
       defaultValue: 'mark',
       description:
@@ -126,9 +189,9 @@ const meta: Meta<typeof Logo> = {
   parameters: {
     docs: {
       description: {
-        component: `The Daniel Yuschick brand mark, for branded regions such as the page header and footer. It's static and non-interactive. The \`mark\` lockup is the initials alone, exposed as an image named ${NAME}. The \`full\` lockup adds the name as real text, and hides the initials from assistive tech so the name is read once.
+        component: `The Daniel Yuschick brand mark, for branded regions such as the page header and footer. It's non-interactive, and static unless \`isAnimated\` plays its animation. The \`mark\` lockup is the initials alone, exposed as an image named ${NAME}. The \`full\` lockup adds the name as real text, and hides the initials from assistive tech so the name is read once.
 
-Use at most one \`full\` lockup per page, in the page header, and the \`mark\` lockup everywhere else, including the footer. Logo has no fill, so place it on the page, raised, sunken or overlay surface, where its contrast is verified in every color mode. In narrow layouts, use the \`s\` or \`m\` full lockup. Never swap to the mark lockup responsively: the name never wraps, and it fits at 320px in those sizes.
+Use at most one \`full\` lockup per page, in the page header, and the \`mark\` lockup everywhere else, including the footer. Logo has no fill, so place it on the page, raised, sunken or overlay surface, where its contrast is verified in every color mode. In narrow layouts, use the \`s\` or \`m\` full lockup. Never swap to the mark lockup responsively: the name never wraps, and it fits at 320px in those sizes. The \`l\` full lockup fits 320px too, but overflows it by up to 3px when a reader applies WCAG 1.4.12's text spacing.
 
 To make the Logo a link, wrap it in your own \`<a>\`, which takes its name from the Logo. A link \`aria-label\` should only add purpose, and must start with the visible name (WCAG 2.5.3), for example \`${NAME}, home\`. To hide a duplicate Logo, wrap it in an element with \`aria-hidden\`.
 
@@ -138,6 +201,15 @@ import { Logo } from '@dy/react';
 <a href="/">
   <Logo lockup="full" size="m" />
 </a>;
+\`\`\`
+
+Set \`isAnimated\` to play the mark's animation once, for about two seconds. Leave it true afterwards: turning it false partway through cuts the animation short. To replay it, change the Logo's \`key\`, but never on a timer, because motion that keeps going needs a way to pause it. It's decoration, so nothing is announced, and nothing plays under reduced motion. To show work in progress, use Button's \`isPending\` instead.
+
+\`\`\`tsx
+const [playCount, setPlayCount] = useState(0);
+
+// To play it: setPlayCount((count) => count + 1)
+<Logo isAnimated={playCount > 0} key={playCount} lockup="full" />;
 \`\`\``,
       },
     },
@@ -445,8 +517,8 @@ export const NotFocusable: Story = {
 };
 
 /**
- * Logo is static. Forcing hover, focus and active changes none of its colors, and
- * nothing transitions or animates.
+ * Without `isAnimated`, Logo is static. Forcing hover, focus and active changes
+ * none of its colors, and nothing transitions or animates.
  */
 export const Static: Story = {
   args: { lockup: 'full' },
@@ -456,7 +528,7 @@ export const Static: Story = {
     if (!root) {
       throw new Error('Expected the Logo to render.');
     }
-    const elements = [root, ...root.querySelectorAll('svg, path, span')];
+    const elements = [root, ...root.querySelectorAll('svg, g, path, span')];
     const readColors = () =>
       elements.flatMap((element) => [
         readStyle({ cssProperty: 'color', element }),
@@ -492,6 +564,256 @@ export const Static: Story = {
         await commands.forcePseudoState(SELECTOR, []);
       }
     });
+  },
+};
+
+/**
+ * `isAnimated` plays the mark's animation once, for about two seconds. The
+ * strokes slide along their slant in one continuous motion, three times through,
+ * and settle where they began. The name and the Logo's size don't change.
+ */
+export const Animated: Story = {
+  args: { isAnimated: true },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
+      {LOCKUPS.map((lockup) => (
+        <div key={lockup}>
+          <Logo {...args} data-testid={lockup} lockup={lockup} />
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, step }) => {
+    const commands = getBrowserCommands();
+    if (!commands) {
+      return;
+    }
+
+    try {
+      // Turning motion off measures the Logo at rest, and turning it on starts
+      // every animation again, so none has ended before it's read.
+      await commands.emulateMedia({ reducedMotion: 'reduce' });
+      const readSizes = () =>
+        LOCKUPS.map((lockup) => {
+          const { height, width } = canvas
+            .getByTestId(lockup)
+            .getBoundingClientRect();
+          return { height, width };
+        });
+      const sizesAtRest = readSizes();
+      await commands.emulateMedia({ reducedMotion: 'no-preference' });
+
+      for (const lockup of LOCKUPS) {
+        const { animations, mark, strokes } = readMark(
+          canvas.getByTestId(lockup),
+        );
+        for (const animation of animations) {
+          animation.pause();
+        }
+
+        await step(`${lockup}: four strokes play once, in turn`, async () => {
+          await expect(animations).toHaveLength(4);
+          await expect(strokes).toHaveLength(4);
+
+          for (const [index, stroke] of strokes.entries()) {
+            const { timing } = readStrokeAnimation(stroke);
+
+            await expect(timing.duration).toBeCloseTo(CYCLE_MS * 3.65, 0);
+            await expect(timing.delay).toBeCloseTo(
+              CYCLE_MS * 0.08 * (STROKE_MOTION[index]?.turn ?? 0),
+              0,
+            );
+            await expect(timing.iterations).toBe(1);
+            await expect(timing.fill).toBe('none');
+          }
+        });
+
+        await step(`${lockup}: the motion never pauses or jumps`, async () => {
+          for (const [index, stroke] of strokes.entries()) {
+            const { readOffset } = readStrokeAnimation(stroke);
+            const direction = STROKE_MOTION[index]?.direction ?? 1;
+
+            for (const { cycles, travel } of MOTION_SAMPLES) {
+              const { horizontal, vertical } = readOffset(cycles);
+
+              await expect(horizontal).toBeCloseTo(
+                -63.94 * direction * travel,
+                0,
+              );
+              await expect(vertical).toBeCloseTo(194 * direction * travel, 0);
+            }
+          }
+        });
+
+        await step(`${lockup}: clipped copies trail each stroke`, async () => {
+          for (const [index, stroke] of strokes.entries()) {
+            const [path, ...copies] = stroke.querySelectorAll('path');
+            const direction = STROKE_MOTION[index]?.direction ?? 1;
+            if (!path) {
+              throw new Error('Expected the stroke to hold its path.');
+            }
+            const { left, top } = path.getBoundingClientRect();
+            const unit = mark.getBoundingClientRect().height / 194;
+
+            await expect(copies).toHaveLength(3);
+            for (const [copyIndex, copy] of copies.entries()) {
+              const travels = (copyIndex + 1) * direction;
+              const box = copy.getBoundingClientRect();
+
+              await expect(copy).toHaveAttribute('d', path.getAttribute('d'));
+              await expect(copy).toHaveAttribute('fill', 'currentColor');
+              await expect(box.left - left).toBeCloseTo(
+                63.94 * unit * travels,
+                0,
+              );
+              await expect(box.top - top).toBeCloseTo(-194 * unit * travels, 0);
+            }
+          }
+
+          await expect(
+            readStyle({ cssProperty: 'clip-path', element: mark }),
+          ).toBe('inset(0px -31.5%)');
+          await expect(
+            readStyle({ cssProperty: 'overflow-x', element: mark }),
+          ).toBe('visible');
+        });
+      }
+
+      await step('The name and the size stay the same', async () => {
+        await expect(readSizes()).toEqual(sizesAtRest);
+        await expect(canvas.getByTestId('full').textContent).toBe(NAME);
+        await expect(readMark(canvas.getByTestId('full')).mark).toHaveAttribute(
+          'aria-hidden',
+          'true',
+        );
+        await expect(
+          readMark(canvas.getByTestId('mark')).mark,
+        ).toHaveAccessibleName(NAME);
+      });
+
+      await step('It ends at rest', async () => {
+        const root = canvas.getByTestId('mark');
+        for (const animation of readMark(root).animations) {
+          animation.finish();
+        }
+        const { animations, strokes } = readMark(root);
+
+        await expect(animations).toHaveLength(0);
+        for (const stroke of strokes) {
+          await expect(
+            readStyle({ cssProperty: 'transform', element: stroke }),
+          ).toBe('none');
+        }
+      });
+    } finally {
+      await commands.emulateMedia({ reducedMotion: null });
+    }
+  },
+};
+
+/**
+ * Changing the Logo's `key` replays the animation from the start. Play counts
+ * each press, and the count is both the `key` and what turns on `isAnimated`.
+ */
+export const AnimatedReplay: Story = {
+  args: { lockup: 'full' },
+  render: function Render(args) {
+    const [playCount, setPlayCount] = useState(0);
+
+    const handleClick = () => {
+      setPlayCount((count) => count + 1);
+    };
+
+    return (
+      <div
+        style={{
+          alignItems: 'center',
+          display: 'flex',
+          gap: 'var(--dy-space-m)',
+        }}
+      >
+        <Logo
+          key={playCount}
+          {...args}
+          data-testid="logo"
+          isAnimated={playCount > 0}
+        />
+        <button onClick={handleClick} type="button">
+          Play
+        </button>
+      </div>
+    );
+  },
+  play: async ({ canvas }) => {
+    const commands = getBrowserCommands();
+    if (!commands) {
+      return;
+    }
+    const button = canvas.getByRole('button', { name: 'Play' });
+    const readAnimations = () =>
+      readMark(canvas.getByTestId('logo')).animations;
+
+    await commands.emulateMedia({ reducedMotion: 'no-preference' });
+    try {
+      await expect(readAnimations()).toHaveLength(0);
+
+      for (const press of ['first', 'second']) {
+        await userEvent.click(button);
+        await expect(
+          readAnimations(),
+          `The ${press} press plays the animation`,
+        ).toHaveLength(4);
+
+        // Ends this play, so the next press has to start a new one.
+        for (const animation of readAnimations()) {
+          animation.finish();
+        }
+        await expect(readAnimations()).toHaveLength(0);
+      }
+    } finally {
+      await commands.emulateMedia({ reducedMotion: null });
+    }
+  },
+};
+
+/**
+ * With reduced motion, `isAnimated` plays nothing and shows the resting mark,
+ * with no dim in its place, because the animation is decoration.
+ */
+export const AnimatedReducedMotion: Story = {
+  args: { isAnimated: true },
+  render: (args) => <Logo {...args} data-testid="logo" />,
+  play: async ({ canvas }) => {
+    const commands = getBrowserCommands();
+    if (!commands) {
+      return;
+    }
+
+    await commands.emulateMedia({ reducedMotion: 'reduce' });
+    try {
+      const { animations, mark, strokes } = readMark(
+        canvas.getByTestId('logo'),
+      );
+
+      await expect(mark).toHaveAttribute('data-animated', 'true');
+      await expect(mark).toHaveAccessibleName(NAME);
+      await expect(animations).toHaveLength(0);
+      await expect(strokes).toHaveLength(4);
+      for (const stroke of strokes) {
+        await expect(
+          readStyle({ cssProperty: 'animation-name', element: stroke }),
+        ).toBe('none');
+        await expect(
+          readStyle({ cssProperty: 'opacity', element: stroke }),
+        ).toBe('1');
+      }
+      // The copies wait above and below the mark, where the clip hides them.
+      await expect(readStyle({ cssProperty: 'clip-path', element: mark })).toBe(
+        'inset(0px -31.5%)',
+      );
+    } finally {
+      await commands.emulateMedia({ reducedMotion: null });
+    }
   },
 };
 
@@ -633,8 +955,9 @@ export const TextResize: Story = {
 };
 
 /**
- * At 320px wide, with the WCAG 1.4.12 text-spacing overrides applied, the `s`
- * and `m` full lockups fit on one line without clipping.
+ * At 320px wide, every size of the full lockup fits. With the WCAG 1.4.12
+ * text-spacing overrides applied, `s` and `m` still fit on one line without
+ * clipping, and `l` is the accepted exception (D21).
  */
 export const Reflow: Story = {
   render: (args) => (
@@ -643,7 +966,7 @@ export const Reflow: Story = {
       data-text-spacing="true"
       style={{ display: 'grid', gap: 'var(--dy-space-m)', inlineSize: '320px' }}
     >
-      {REFLOW_SIZES.map((size) => (
+      {LOGO_SIZES.map((size) => (
         <div key={size}>
           <Logo {...args} data-testid={size} lockup="full" size={size} />
         </div>
@@ -652,6 +975,13 @@ export const Reflow: Story = {
   ),
   play: async ({ canvas }) => {
     const container = canvas.getByTestId('container');
+
+    for (const size of LOGO_SIZES) {
+      await expect(
+        canvas.getByTestId(size).getBoundingClientRect().right,
+      ).toBeLessThanOrEqual(container.getBoundingClientRect().right);
+    }
+
     // WCAG 1.4.12's overrides, applied the way a user style sheet would.
     const textSpacing = document.createElement('style');
     textSpacing.textContent = `[data-text-spacing="true"] * {
