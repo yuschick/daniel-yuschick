@@ -13,6 +13,12 @@ export interface PageIntroContent {
 interface PageIntroBaseProps {
   /** What follows the lede at the intro's own spacing, such as Prose. */
   children?: ReactNode;
+  /**
+   * How wide the title runs. `prose`, the default, keeps it at the reading
+   * measure with the rest. `fill` gives it the whole main column, for a long
+   * title, and leaves its children's width to the page (article D7).
+   */
+  titleSize?: 'fill' | 'prose';
 }
 
 /** The eyebrow above the title. */

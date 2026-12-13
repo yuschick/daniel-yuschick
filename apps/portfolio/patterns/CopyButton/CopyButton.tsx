@@ -19,6 +19,7 @@ export const CopyButton = function CopyButton({
   copiedContext,
   label,
   text,
+  variant = 'outlined',
 }: CopyButtonProps) {
   const {
     actionLabelProps,
@@ -39,7 +40,7 @@ export const CopyButton = function CopyButton({
         intent="strong"
         size="s"
         type="button"
-        variant="outlined"
+        variant={variant}
       >
         <span {...labelsProps} className={styles.labels}>
           <span {...actionLabelProps} className={styles.action}>
