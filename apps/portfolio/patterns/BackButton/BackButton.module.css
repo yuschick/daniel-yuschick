@@ -1,0 +1,11 @@
+@layer dy.react {
+  /* A grid, so the button fills the width its parent gives it */
+  .back-button {
+    display: grid;
+
+    /* Hidden from sight, the keyboard and assistive technology, space kept */
+    &[data-pending='true'] {
+      visibility: hidden;
+    }
+  }
+}

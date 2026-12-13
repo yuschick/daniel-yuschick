@@ -1,0 +1,12 @@
+@layer dy.react {
+  .actions {
+    --cluster-space: var(--dy-space-s);
+
+    /* PageLayout's frame: each action spans the column once it's narrower than the measure */
+    @container (width < 37.5rem) {
+      --cluster-align: stretch;
+
+      flex-direction: column;
+    }
+  }
+}
