@@ -23,8 +23,13 @@ export const TalkFeature = function TalkFeature({
   const { description, id, title, watch } = articlePage.talk;
 
   return (
-    <Section background="brand" description={description} id={id} title={title}>
-      <div className={styles.frame}>
+    <div className={cx('page-grid', styles['talk-feature'])}>
+      <Section
+        background="brand"
+        description={description}
+        id={id}
+        title={title}
+      >
         <div className={cx('stack', styles.content)}>
           <div className={cx('stack', styles.talk)}>
             <Heading as="h3" intent="strong" size="s">
@@ -50,15 +55,15 @@ export const TalkFeature = function TalkFeature({
             </Anchor>
           </div>
         </div>
-        <div className={styles.photo}>
-          <Image
-            alt=""
-            className={styles.image}
-            sizes="(width >= 48rem) 50vw, 100vw"
-            src={onStage}
-          />
-        </div>
+      </Section>
+      <div className={styles.photo}>
+        <Image
+          alt=""
+          className={styles.image}
+          sizes="(width >= 54rem) 50vw, 100vw"
+          src={onStage}
+        />
       </div>
-    </Section>
+    </div>
   );
 };
