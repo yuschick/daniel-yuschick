@@ -8,4 +8,5 @@
  */
 @import './reset.css';
 @import '@dy/fonts/inclusive-sans.css';
+@import '@dy/fonts/atkinson-hyperlegible-mono.css';
 @import '@dy/tokens/css/dy.css';

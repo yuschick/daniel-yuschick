@@ -129,9 +129,31 @@ describe('other types', () => {
     );
   });
 
+  it('appends the fallback stack it is given', () => {
+    assert.equal(
+      toCssFontFamily({
+        fallback: ['ui-monospace', 'monospace'],
+        value: 'Atkinson Hyperlegible Mono',
+      }),
+      '"Atkinson Hyperlegible Mono", ui-monospace, monospace',
+    );
+  });
+
   it('does not append the fallback stack twice', () => {
     const once = toCssFontFamily({ value: 'Inclusive Sans' });
     assert.equal(toCssFontFamily({ value: once }), once);
+  });
+});
+
+describe('dy/font-family', () => {
+  it('gives the monospace primitive monospace fallbacks', () => {
+    assert.equal(
+      transforms['dy/font-family'].transform({
+        $value: 'Atkinson Hyperlegible Mono',
+        path: ['dy', 'font', 'family', 'mono'],
+      }),
+      '"Atkinson Hyperlegible Mono", ui-monospace, monospace',
+    );
   });
 });
 

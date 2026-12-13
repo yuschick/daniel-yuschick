@@ -8,7 +8,7 @@ The DY Design System's global CSS: the styles that apply to a whole page rather 
 import '@dy/css/global.css';
 ```
 
-`global.css` imports the reset, the Inclusive Sans faces from [`@dy/fonts`](../fonts/README.md) and the token CSS from [`@dy/tokens`](../tokens/README.md). Vite and Next.js inline `@import`s, so the browser gets one stylesheet. Import it once, at the app's root (Storybook's `preview.ts`, or the root `layout.tsx` in Next.js), before any component.
+`global.css` imports the reset, the font faces from [`@dy/fonts`](../fonts/README.md) and the token CSS from [`@dy/tokens`](../tokens/README.md). Vite and Next.js inline `@import`s, so the browser gets one stylesheet. Import it once, at the app's root (Storybook's `preview.ts`, or the root `layout.tsx` in Next.js), before any component.
 
 | Export         | Contains                                                       |
 | :------------- | :------------------------------------------------------------- |
@@ -49,7 +49,7 @@ Each layer beats the ones before it, whatever the specificity, and unlayered CSS
 ## What the reset does, and why
 
 1. **`box-sizing: border-box`, no margin or padding**, on every element and pseudo-element. Spacing comes only from tokens a component sets on purpose. This includes padding, so native controls, fieldsets, dialogs and lists start at zero and get their spacing from their component.
-2. **No iOS text inflation.** `text-size-adjust: none` stops Safari enlarging text in landscape. Pinch-zoom still works.
+2. **No iOS text inflation.** `text-size-adjust: none` stops Safari enlarging text in wide blocks, such as long lines of code, which made some look bigger than others. Pinch-zoom still works. Only the `-webkit-` version works on iOS, and Next.js's compiler removes it unless the app's `browserslist` names `ios_saf`.
 3. **Keyword sizes can transition.** `interpolate-size: allow-keywords` lets `block-size` animate to `auto`, only when the user allows motion (CSS-03).
 4. **Body type from tokens.** `font` uses `--dy-font-weight-regular`, `--dy-font-size-body-m`, `--dy-font-line-height-default` and `--dy-font-family-body`, so every element inherits the system's font.
 5. **Font smoothing** on macOS.

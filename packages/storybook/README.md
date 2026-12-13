@@ -22,9 +22,9 @@ Stories are read from source, not from a package's `dist`, so two things have to
 
 ## Global CSS and fonts
 
-Inclusive Sans comes from `@dy/fonts`, and reaches Storybook's two apps in two ways:
+The fonts come from `@dy/fonts`. Inclusive Sans reaches Storybook's two apps in two ways:
 
-- **Stories and docs pages** (the preview iframe): `preview.ts` imports `@dy/css/global.css`, which imports `@dy/fonts/inclusive-sans.css`, and Vite bundles the font files.
+- **Stories and docs pages** (the preview iframe): `preview.ts` imports `@dy/css/global.css`, which imports both families' CSS, Atkinson Hyperlegible Mono included, and Vite bundles the font files.
 - **Storybook's own UI** (the manager): it's a prebuilt app that can't import CSS, so `main.ts` serves the package's `assets/` folder at `/dy-fonts` through `staticDirs`, and `managerHead` links its CSS and preloads the roman font.
 
 `preview.ts` loads everything through one import, `@dy/css/global.css`: the reset, the fonts and the token CSS. The reset applies `--dy-font-family-body` to `body`. Without it, the font is declared but nothing uses it. The reset sits in `@layer dy.reset`, so Storybook's own unlayered docs styles still beat it. `preview.css` is unlayered for now, and can move into `@layer dy.base` once there are base styles to share with the apps.

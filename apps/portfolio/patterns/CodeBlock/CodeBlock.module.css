@@ -18,11 +18,10 @@
       var(--dy-space-m);
   }
 
-  /* The app's own monospace family until Figma has a variable (Token gaps 1) */
   .code {
     color: var(--dy-color-text-default);
     font: var(--dy-font-weight-regular) var(--dy-font-size-body-s) /
-      var(--dy-font-line-height-default) var(--portfolio-font-family-mono);
+      var(--dy-font-line-height-default) var(--dy-font-family-code);
     font-variant-ligatures: none;
     inline-size: max-content;
     min-inline-size: 100%;
@@ -35,7 +34,7 @@
     }
   }
 
-  /* Existing text colors stand in for syntax roles (Token gaps 2) */
+  /* Existing text colors stand in for syntax roles (Token gaps 1) */
   .role-comment {
     color: var(--dy-color-text-subtle);
     font-style: italic;

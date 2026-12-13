@@ -1,0 +1,37 @@
+/*
+ * Atkinson Hyperlegible Mono, self-hosted, for code. The family name must
+ * match the value of `--dy-font-family-code` in @dy/tokens exactly.
+ *
+ * One variable font per style covers every weight token. The `font-weight`
+ * range is the font's own `wght` axis (200–800), read from the files.
+ *
+ * The files are subset to Latin (see the package README). `unicode-range`
+ * tells the browser which characters they cover, so anything outside it
+ * renders in the fallback stack instead.
+ */
+
+@font-face {
+  font-display: swap;
+  font-family: 'Atkinson Hyperlegible Mono';
+  font-style: normal;
+  font-weight: 200 800;
+  src: url('./AtkinsonHyperlegibleMono-Latin-VariableFont_wght.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Atkinson Hyperlegible Mono';
+  font-style: italic;
+  font-weight: 200 800;
+  src: url('./AtkinsonHyperlegibleMono-Italic-Latin-VariableFont_wght.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
