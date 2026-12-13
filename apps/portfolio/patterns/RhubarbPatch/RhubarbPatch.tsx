@@ -1,4 +1,4 @@
-import rhubarbPatch from '@portfolio-assets/rhubarb-patch.png';
+import rhubarbPatch from '@portfolio-assets/rhubarb-patch.jpg';
 import Image from 'next/image';
 
 import styles from './RhubarbPatch.module.css';

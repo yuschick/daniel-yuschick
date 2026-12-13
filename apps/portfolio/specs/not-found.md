@@ -21,7 +21,7 @@ Daniel chose this direction, as a still image, from several animated ones in Fig
 | Page not found (1440) | 580:64092  |
 | Page not found (390)  | 580:64263  |
 
-The painting was generated with AI for this page. It's 1536 × 864, and `assets/rhubarb-patch.png` is the source file.
+The painting was generated with AI for this page. It came out at 1536 × 864, which looked soft on a wide screen, so it was upscaled with Real-ESRGAN. `assets/rhubarb-patch.jpg` is the result, 3840 × 2160.
 
 ## Decisions
 
@@ -31,6 +31,7 @@ The painting was generated with AI for this page. It's 1536 × 864, and `assets/
   - **Decoration:** it's `aria-hidden` with an empty `alt`, because the lede already says what it shows (A11Y-04). It's a still image, so it has no motion to opt out of. It drops out in forced colors, as the BrandMark does (CSS-08).
   - **Blending:** its blacks are darker than `--dy-color-surface-page`, so it's blended with `lighten` over that surface and has no visible edge. A gradient of the same surface fades it in below the header.
   - **Wide:** it fills the band behind the copy, down to the footer. Its inset keeps the leaves clear of the copy at every width, so text never sits on the painting (A11Y-08).
+  - **Sharpness:** it spans the window, so `deviceSizes` gains 2560 and 3840 (home-sections D6). A 1x screen up to 3840px, or a 2x one up to 1920px, gets a pixel for each of its own.
   - **Narrow:** below 60rem of the band's width the leaves have no room beside the copy, so the painting becomes a 25rem row below it. 60rem comes from the content: the copy's measure plus enough painting to read as one.
 - **D4 · Two ways out.** "Go home" is a link to `/`, the brand action. "Go back" is a button, because it acts on the tab's history and has no address (A11Y-03).
   - **Only when it works:** someone who opened the address in a new tab has nowhere to go back to, so they get no button. The Navigation API's `canGoBack` answers exactly; without it, `history.length > 1` is the closest guess.
