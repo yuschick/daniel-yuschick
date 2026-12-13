@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   appearances,
   eventLabels,
+  getLatestRecording,
   getRecent,
   getSpeakingStats,
   getUpcoming,
@@ -58,6 +59,23 @@ describe('getUpcoming', () => {
   it('returns undefined once every appearance has passed', () => {
     expect(
       getUpcoming({ now: new Date('2027-01-30T00:00:00Z') }),
+    ).toBeUndefined();
+  });
+});
+
+describe('getLatestRecording', () => {
+  it("returns a talk's newest past recording (article D22)", () => {
+    expect(
+      getLatestRecording({
+        now: new Date('2026-12-13T12:00:00Z'),
+        talkId: 'building-better-components',
+      })?.event.name,
+    ).toBe('NDC Copenhagen');
+  });
+
+  it('returns none for a talk without one', () => {
+    expect(
+      getLatestRecording({ now: STATS_DAY, talkId: 'conference-mc' }),
     ).toBeUndefined();
   });
 });

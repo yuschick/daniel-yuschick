@@ -712,6 +712,31 @@ export function getRecent({ count, now }: GetRecentOptions): Appearance[] {
   return listPast({ now }).slice(0, count);
 }
 
+export interface GetLatestRecordingOptions {
+  /** The build date. */
+  now: Date;
+  talkId: TalkId;
+}
+
+/** An appearance with a recording. */
+export type RecordedAppearance = Appearance & { videoHref: string };
+
+/**
+ * A talk's newest recording, for an article about the same thing (article
+ * D22).
+ *
+ * @returns The appearance, or `undefined` when none was recorded.
+ */
+export function getLatestRecording({
+  now,
+  talkId,
+}: GetLatestRecordingOptions): RecordedAppearance | undefined {
+  return listPast({ now }).find(
+    (appearance): appearance is RecordedAppearance =>
+      appearance.talkId === talkId && appearance.videoHref !== undefined,
+  );
+}
+
 export interface GroupPastByYearOptions {
   /** The build date. */
   now: Date;
