@@ -1239,7 +1239,13 @@ function readStrokeAnimation(stroke: Element) {
   return {
     timing,
     /** Reads the style at a share of the first loop, after the stroke's delay. */
-    readAt: (cssProperty: string, progress: number) => {
+    readAt: ({
+      cssProperty,
+      progress,
+    }: {
+      cssProperty: string;
+      progress: number;
+    }) => {
       animation.currentTime =
         (timing.delay ?? 0) + progress * Number(timing.duration);
       return readStyle({ cssProperty, element: stroke });
@@ -1283,11 +1289,21 @@ export const PendingMotion: Story = {
           await expect(timing.duration).toBeCloseTo(LOOP_MS, 0);
           await expect(timing.delay).toBeCloseTo(LOOP_MS * 0.06 * index, 0);
           await expect(timing.iterations).toBe(Infinity);
-          await expect(readAt('transform', 0)).toBe(REST);
-          await expect([REST, travel]).not.toContain(readAt('transform', 0.3));
-          await expect(readAt('transform', 0.66)).toBe(travel);
-          await expect(readAt('transform', 0.9)).toBe(travel);
-          await expect(readAt('opacity', 0.3)).toBe('1');
+          await expect(readAt({ cssProperty: 'transform', progress: 0 })).toBe(
+            REST,
+          );
+          await expect([REST, travel]).not.toContain(
+            readAt({ cssProperty: 'transform', progress: 0.3 }),
+          );
+          await expect(
+            readAt({ cssProperty: 'transform', progress: 0.66 }),
+          ).toBe(travel);
+          await expect(
+            readAt({ cssProperty: 'transform', progress: 0.9 }),
+          ).toBe(travel);
+          await expect(readAt({ cssProperty: 'opacity', progress: 0.3 })).toBe(
+            '1',
+          );
           // The copy waits one travel behind, so it lands where the stroke began.
           await expect(copy).toHaveAttribute(
             'transform',
@@ -1305,12 +1321,24 @@ export const PendingMotion: Story = {
           await expect(timing.duration).toBeCloseTo(LOOP_MS, 0);
           await expect(timing.delay).toBeCloseTo(LOOP_MS * 0.15 * index, 0);
           await expect(timing.iterations).toBe(Infinity);
-          await expect(readAt('opacity', 0)).toBe('1');
-          await expect(Number(readAt('opacity', 0.27))).toBeCloseTo(0.35, 2);
-          await expect(Number(readAt('opacity', 0.41))).toBeCloseTo(0.675, 2);
-          await expect(readAt('opacity', 0.55)).toBe('1');
-          await expect(readAt('opacity', 0.9)).toBe('1');
-          await expect(readAt('transform', 0.27)).toBe('none');
+          await expect(readAt({ cssProperty: 'opacity', progress: 0 })).toBe(
+            '1',
+          );
+          await expect(
+            Number(readAt({ cssProperty: 'opacity', progress: 0.27 })),
+          ).toBeCloseTo(0.35, 2);
+          await expect(
+            Number(readAt({ cssProperty: 'opacity', progress: 0.41 })),
+          ).toBeCloseTo(0.675, 2);
+          await expect(readAt({ cssProperty: 'opacity', progress: 0.55 })).toBe(
+            '1',
+          );
+          await expect(readAt({ cssProperty: 'opacity', progress: 0.9 })).toBe(
+            '1',
+          );
+          await expect(
+            readAt({ cssProperty: 'transform', progress: 0.27 }),
+          ).toBe('none');
         }
       });
     } finally {
