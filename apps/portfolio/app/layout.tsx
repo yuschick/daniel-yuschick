@@ -5,7 +5,8 @@ import '../styles/compositions.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { site } from '../content/site';
+import { FEED_TITLE } from '../content/feed';
+import { RSS_HREF, site } from '../content/site';
 import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
 import { monoFont } from '../styles/monoFont';
 
@@ -29,6 +30,13 @@ export default function RootLayout({
     // Next turns smooth scrolling off during a route change when it has this
     <html className={monoFont.variable} data-scroll-behavior="smooth" lang="en">
       <body>
+        {/* React moves it to the head. It isn't in `metadata`, because a page's own `alternates` would replace it */}
+        <link
+          href={RSS_HREF}
+          rel="alternate"
+          title={FEED_TITLE}
+          type="application/rss+xml"
+        />
         {/* The site's two live regions come first (media-kit D9) */}
         <Announcer>
           <SkipLink />

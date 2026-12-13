@@ -34,6 +34,9 @@ export const CONTACT_HREF = 'mailto:daniel.yuschick@gmail.com';
 /** Where every "Book an intro call" goes: Daniel's Cal.com booking page (work D9). */
 export const INTRO_CALL_HREF = 'https://cal.com/daniel-yuschick-frzuw9/30min';
 
+/** The articles' RSS feed, which the footer and every page's head link to. */
+export const RSS_HREF = '/rss.xml';
+
 export const site = {
   cta: { label: "Let's talk", href: CONTACT_HREF },
   description:
@@ -43,7 +46,7 @@ export const site = {
       { label: 'Media kit', href: '/media-kit' },
       { label: 'Contact', href: '/contact' },
       { label: 'Accessibility', href: '/accessibility' },
-      { label: 'RSS', href: '/rss.xml' },
+      { label: 'RSS', href: RSS_HREF },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielyuschick' },
       { label: 'GitHub', href: 'https://github.com/yuschick' },
     ],
