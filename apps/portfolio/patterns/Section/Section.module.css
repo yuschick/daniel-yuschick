@@ -6,13 +6,19 @@
      */
     --section-border-block-start: none;
     --section-color-surface: transparent;
+    --section-isolation: auto;
+    --section-overflow: visible;
+    --section-position: static;
     --section-space-padding-block: var(--page-space-section);
     --section-space-padding-block-start: var(--section-space-padding-block);
 
     background-color: var(--section-color-surface);
     border-block-start: var(--section-border-block-start);
+    isolation: var(--section-isolation);
+    overflow: var(--section-overflow);
     padding-block: var(--section-space-padding-block-start)
       var(--section-space-padding-block);
+    position: var(--section-position);
 
     /* The fill and the divider reach the viewport edges (D6) */
     &.background-brand {
@@ -22,9 +28,9 @@
        * It places the BrandMark's decoration and paints it below the content
        * without a competing z-index (home-sections D11, BrandMark's Placement).
        */
-      isolation: isolate;
-      overflow: clip;
-      position: relative;
+      --section-isolation: isolate;
+      --section-overflow: clip;
+      --section-position: relative;
     }
 
     &[data-has-divider='true'] {

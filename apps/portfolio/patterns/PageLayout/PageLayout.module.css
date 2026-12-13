@@ -6,9 +6,13 @@
 
   /* The container the layout, PageAside and the page's own content answer to */
   .frame {
+    --page-layout-position: static;
     --page-layout-size-block-aside: auto;
+    --page-layout-z-index: auto;
 
     container-type: inline-size;
+    position: var(--page-layout-position);
+    z-index: var(--page-layout-z-index);
 
     /*
      * In the row the aside takes no height, so a long one runs down beside the
@@ -17,10 +21,9 @@
      */
 
     &[data-aside-overflowing='true'] {
+      --page-layout-position: relative;
       --page-layout-size-block-aside: 0;
-
-      position: relative;
-      z-index: 1;
+      --page-layout-z-index: 1;
     }
   }
 

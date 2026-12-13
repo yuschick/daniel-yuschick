@@ -13,7 +13,6 @@
   .quote {
     --quote-flex-direction: row;
     --quote-font-size: var(--dy-font-size-display-m);
-    --quote-grid-template: 'panel text' auto / 25rem minmax(0, 1fr);
     --quote-space-padding: var(--dy-space-2xl) var(--dy-space-2xl)
       var(--dy-space-2xl) 0;
 
@@ -21,13 +20,15 @@
     border: var(--dy-border-width-default) solid transparent;
     border-radius: var(--dy-border-radius-rounded-container);
     display: grid;
-    grid-template: var(--quote-grid-template);
+    /* A literal per layout, since a custom property hides area names from CSS Modules (CSS-07) */
+    grid-template: 'panel text' auto / 25rem minmax(0, 1fr);
     overflow: clip;
 
     @container (width < 48rem) {
       --quote-font-size: var(--dy-font-size-display-s);
-      --quote-grid-template: 'panel' 4.5rem 'text' auto / minmax(0, 1fr);
       --quote-space-padding: var(--dy-space-l);
+
+      grid-template: 'panel' 4.5rem 'text' auto / minmax(0, 1fr);
     }
   }
 
