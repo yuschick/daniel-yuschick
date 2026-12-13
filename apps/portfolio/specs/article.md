@@ -156,6 +156,8 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Accepted differences
 
+The frames were aligned with the build on 2026-12-13: the sticky aside, the 912px column, the talk panel, and no contents on a phone.
+
 - **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller. Code text is larger there too (Daniel, 2026-12-13).
 - **Shared patterns' spacing:** the code header is 48px tall, not 44px, with a wider gap by Copy's icon. The space in the talk band, its description's color, the space under the pager and the footer are Section's and the site shell's, as on every page (Daniel, 2026-12-13).
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
@@ -164,7 +166,6 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5).
 - **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
 - **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
-- **The contents don't follow the frames.** They draw full-width blocks, a full-bleed talk band, and on a phone a contents disclosure and a bar. The build has the sticky aside, the narrower column, the talk in that column, and no contents on a phone (D6, D9, D10, D22; Daniel, 2026-12-13).
 
 ## Done when
 
