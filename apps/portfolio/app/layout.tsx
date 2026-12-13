@@ -2,6 +2,7 @@ import '@dy/css/global.css';
 import '../styles/base.css';
 import '../styles/compositions.css';
 
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
@@ -46,6 +47,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </Announcer>
+        <Analytics />
       </body>
     </html>
   );
