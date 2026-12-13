@@ -1,6 +1,6 @@
 import type { Size } from '@package-types/common';
 
-import type { ButtonProps } from './Button.types';
+import type { ButtonProps, PendingIndicatorProps } from './Button.types';
 
 /** The props Button destructures, so none reach `htmlAttributes` (D15, D57). */
 type ButtonOwnProps =
@@ -11,6 +11,7 @@ type ButtonOwnProps =
   | 'iconTrailing'
   | 'intent'
   | 'isDisabled'
+  | 'isPending'
   | 'onClick'
   | 'onClickCapture'
   | 'onDoubleClick'
@@ -29,6 +30,7 @@ export interface UseButtonOptions {
   htmlAttributes: Omit<ButtonProps, ButtonOwnProps>;
   intent: NonNullable<ButtonProps['intent']>;
   isDisabled?: ButtonProps['isDisabled'];
+  isPending?: ButtonProps['isPending'];
   onClick?: ButtonProps['onClick'];
   onClickCapture?: ButtonProps['onClickCapture'];
   onDoubleClick?: ButtonProps['onDoubleClick'];
@@ -45,4 +47,6 @@ export interface UseButtonReturn {
   /** The Icon's size, resolved from the button's (D38). */
   iconProps: { size: Size };
   labelProps: React.ComponentPropsWithoutRef<'span'>;
+  /** The pending indicator's class. The button's size class sets its size (D75). */
+  pendingIndicatorProps: PendingIndicatorProps;
 }

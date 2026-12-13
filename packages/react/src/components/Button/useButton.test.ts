@@ -74,6 +74,18 @@ const DISABLED_CASES: {
   },
 ];
 
+const INOPERABLE_CASES: {
+  name: string;
+  options: Partial<UseButtonOptions>;
+}[] = [
+  { name: 'disabled', options: { isDisabled: true } },
+  { name: 'pending', options: { isPending: true } },
+  {
+    name: 'pending with isDisabled false',
+    options: { isDisabled: false, isPending: true },
+  },
+];
+
 describe('useButton', () => {
   describe('resolving disabled', () => {
     it.each(DISABLED_CASES)(
@@ -92,6 +104,57 @@ describe('useButton', () => {
     });
   });
 
+  describe('resolving pending', () => {
+    it.each([
+      { name: 'pending alone', options: {} },
+      { name: 'isDisabled false', options: { isDisabled: false } },
+      { name: 'isDisabled true', options: { isDisabled: true } },
+    ] satisfies { name: string; options: Partial<UseButtonOptions> }[])(
+      'is inoperable and busy with $name',
+      ({ options }) => {
+        const { buttonProps } = renderUseButton({
+          ...options,
+          isPending: true,
+        });
+
+        expect(buttonProps).toMatchObject({
+          'aria-busy': 'true',
+          'aria-disabled': 'true',
+          'data-pending': 'true',
+        });
+        expect(buttonProps).not.toHaveProperty('disabled');
+      },
+    );
+
+    it.each([
+      { name: 'operable', options: {} },
+      { name: 'only disabled', options: { isDisabled: true } },
+    ] satisfies { name: string; options: Partial<UseButtonOptions> }[])(
+      'sets no pending attributes when $name',
+      ({ options }) => {
+        const { buttonProps } = renderUseButton(options);
+
+        expect(buttonProps).toMatchObject({
+          'aria-busy': undefined,
+          'data-pending': undefined,
+        });
+      },
+    );
+
+    it.each([true, false])(
+      "keeps the consumer's own attributes when isPending is %s",
+      (isPending) => {
+        const htmlAttributes = {
+          'aria-busy': !isPending,
+          'data-pending': 'consumer',
+        };
+        const { buttonProps } = renderUseButton({ htmlAttributes, isPending });
+
+        expect(buttonProps).toMatchObject(htmlAttributes);
+      },
+    );
+  });
+
   describe('handling a click', () => {
     it('calls the consumer when enabled', () => {
       const onClick = vi.fn();
@@ -105,17 +168,20 @@ describe('useButton', () => {
       expect(stopPropagation).not.toHaveBeenCalled();
     });
 
-    it('stops the event before the consumer when disabled', () => {
-      const onClick = vi.fn();
-      const { event, preventDefault, stopPropagation } = createClickEvent();
-      const { buttonProps } = renderUseButton({ isDisabled: true, onClick });
+    it.each(INOPERABLE_CASES)(
+      'stops the event before the consumer when $name',
+      ({ options }) => {
+        const onClick = vi.fn();
+        const { event, preventDefault, stopPropagation } = createClickEvent();
+        const { buttonProps } = renderUseButton({ ...options, onClick });
 
-      buttonProps.onClick?.(event);
+        buttonProps.onClick?.(event);
 
-      expect(onClick).not.toHaveBeenCalled();
-      expect(preventDefault).toHaveBeenCalledOnce();
-      expect(stopPropagation).toHaveBeenCalledOnce();
-    });
+        expect(onClick).not.toHaveBeenCalled();
+        expect(preventDefault).toHaveBeenCalledOnce();
+        expect(stopPropagation).toHaveBeenCalledOnce();
+      },
+    );
 
     it('handles a click with no consumer', () => {
       const { event } = createClickEvent();
@@ -178,49 +244,54 @@ describe('useButton', () => {
       },
     );
 
-    it.each(GUARDED_HANDLERS)('leaves %s out when disabled', (handlerName) => {
-      const handler = vi.fn();
-      const { buttonProps } = renderUseButton({
-        isDisabled: true,
-        [handlerName]: handler,
-      });
+    describe.each(INOPERABLE_CASES)('when $name', ({ options }) => {
+      it.each(GUARDED_HANDLERS)('leaves %s out', (handlerName) => {
+        const handler = vi.fn();
+        const { buttonProps } = renderUseButton({
+          ...options,
+          [handlerName]: handler,
+        });
 
-      expect(buttonProps[handlerName]).toBeUndefined();
-      expect(handler).not.toHaveBeenCalled();
+        expect(buttonProps[handlerName]).toBeUndefined();
+        expect(handler).not.toHaveBeenCalled();
+      });
     });
 
-    it('still passes every other handler when disabled', () => {
-      const onAuxClick = vi.fn();
-      const onContextMenu = vi.fn();
-      const onMouseEnter = vi.fn();
-      const onMouseMove = vi.fn();
-      const onPointerCancel = vi.fn();
-      const onPointerEnter = vi.fn();
-      const onPointerLeave = vi.fn();
-      const onTouchStart = vi.fn();
-      const { buttonProps } = renderUseButton({
-        htmlAttributes: {
-          onAuxClick,
-          onContextMenu,
-          onMouseEnter,
-          onMouseMove,
-          onPointerCancel,
-          onPointerEnter,
-          onPointerLeave,
-          onTouchStart,
-        },
-        isDisabled: true,
-      });
+    it.each(INOPERABLE_CASES)(
+      'still passes every other handler when $name',
+      ({ options }) => {
+        const onAuxClick = vi.fn();
+        const onContextMenu = vi.fn();
+        const onMouseEnter = vi.fn();
+        const onMouseMove = vi.fn();
+        const onPointerCancel = vi.fn();
+        const onPointerEnter = vi.fn();
+        const onPointerLeave = vi.fn();
+        const onTouchStart = vi.fn();
+        const { buttonProps } = renderUseButton({
+          htmlAttributes: {
+            onAuxClick,
+            onContextMenu,
+            onMouseEnter,
+            onMouseMove,
+            onPointerCancel,
+            onPointerEnter,
+            onPointerLeave,
+            onTouchStart,
+          },
+          ...options,
+        });
 
-      expect(buttonProps.onAuxClick).toBe(onAuxClick);
-      expect(buttonProps.onContextMenu).toBe(onContextMenu);
-      expect(buttonProps.onMouseEnter).toBe(onMouseEnter);
-      expect(buttonProps.onMouseMove).toBe(onMouseMove);
-      expect(buttonProps.onPointerCancel).toBe(onPointerCancel);
-      expect(buttonProps.onPointerEnter).toBe(onPointerEnter);
-      expect(buttonProps.onPointerLeave).toBe(onPointerLeave);
-      expect(buttonProps.onTouchStart).toBe(onTouchStart);
-    });
+        expect(buttonProps.onAuxClick).toBe(onAuxClick);
+        expect(buttonProps.onContextMenu).toBe(onContextMenu);
+        expect(buttonProps.onMouseEnter).toBe(onMouseEnter);
+        expect(buttonProps.onMouseMove).toBe(onMouseMove);
+        expect(buttonProps.onPointerCancel).toBe(onPointerCancel);
+        expect(buttonProps.onPointerEnter).toBe(onPointerEnter);
+        expect(buttonProps.onPointerLeave).toBe(onPointerLeave);
+        expect(buttonProps.onTouchStart).toBe(onTouchStart);
+      },
+    );
   });
 
   describe('resolving the icon size', () => {
@@ -290,6 +361,13 @@ describe('useButton', () => {
       const { labelProps } = renderUseButton();
 
       expect(labelProps.className).toContain('label');
+    });
+
+    it('resolves the pending indicator class and nothing else', () => {
+      const { pendingIndicatorProps } = renderUseButton({ isPending: true });
+
+      expect(Object.keys(pendingIndicatorProps)).toEqual(['className']);
+      expect(pendingIndicatorProps.className).toContain('pending-indicator');
     });
   });
 });

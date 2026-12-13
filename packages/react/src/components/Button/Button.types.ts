@@ -13,6 +13,8 @@ interface ButtonBaseProps extends WithChildren<
   intent?: Extract<Intent, 'brand' | 'strong' | 'subtle'>;
   /** Makes the button inoperable while it stays focusable and announced. */
   isDisabled?: boolean;
+  /** Shows that the action is in progress, and makes the button inoperable while it stays focusable and announced. */
+  isPending?: boolean;
   ref?: React.Ref<HTMLButtonElement>;
   /** The scale of the button's dimensions. */
   size?: Extract<Size, 's' | 'm' | 'l'>;
@@ -36,3 +38,9 @@ interface ButtonTrailingIconProps extends ButtonBaseProps {
 
 /** A button has at most one icon, so setting both icon props fails type-checking (TS-08, D37). */
 export type ButtonProps = ButtonLeadingIconProps | ButtonTrailingIconProps;
+
+/** Internal: Button's own indicator takes only the class `useButton` resolves (D70, D75). */
+export type PendingIndicatorProps = Pick<
+  React.ComponentPropsWithoutRef<'svg'>,
+  'className'
+>;

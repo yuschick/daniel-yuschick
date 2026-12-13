@@ -22,7 +22,7 @@ const ICON_SIZES = {
  * (RX-09), which isn't exported from `index.ts`.
  *
  * @param options - The resolved props and the consumer's remaining attributes.
- * @returns The finished props for the `<button>`, its label `<span>` and its Icon.
+ * @returns The finished props for the `<button>`, its label `<span>`, its Icon and its pending indicator.
  */
 export function useButton({
   ariaDisabled,
@@ -31,6 +31,7 @@ export function useButton({
   htmlAttributes,
   intent,
   isDisabled,
+  isPending,
   onClick,
   onClickCapture,
   onDoubleClick,
@@ -42,12 +43,14 @@ export function useButton({
   variant,
 }: UseButtonOptions): UseButtonReturn {
   // Resolves disabled, guards the click (which also covers Enter and Space,
-  // D28) and leaves out the other activation-derived handlers while disabled,
-  // so focus on click stays native and tooltips still work (D57, D64).
+  // D28) and leaves out the other activation-derived handlers while disabled or
+  // pending, so focus on click stays native and tooltips still work (D57, D64,
+  // D67). While pending it also marks the button busy (D75).
   const { inoperableProps } = useInoperable({
     ariaDisabled,
     disabled,
     isDisabled,
+    isPending,
     onClick,
     onClickCapture,
     onDoubleClick,
@@ -73,5 +76,6 @@ export function useButton({
     buttonProps: mergeProps(internalProps, htmlAttributes),
     iconProps: { size: ICON_SIZES[size] },
     labelProps: { className: styles.label },
+    pendingIndicatorProps: { className: styles['pending-indicator'] },
   };
 }
