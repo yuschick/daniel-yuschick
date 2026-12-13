@@ -1,0 +1,30 @@
+@layer dy.react {
+  .key-points {
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+
+  /* PageLayout's and PageAside's own threshold, where the aside stacks */
+  .row {
+    @container (width < 61rem) {
+      display: none;
+    }
+  }
+
+  /* As close to the TL;DR as the intro's own blocks, not the layout's gap */
+  .stacked {
+    --stack-space: var(--dy-space-xl);
+
+    margin-block-start: calc(var(--dy-space-xl) - var(--dy-space-2xl));
+
+    @container (width >= 61rem) {
+      display: none;
+    }
+  }
+
+  .tools {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    padding-block-start: var(--dy-space-l);
+    padding-inline-start: var(--dy-space-m);
+  }
+}

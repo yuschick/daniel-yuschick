@@ -1,3 +1,4 @@
+import { articles } from '@portfolio-content/articles';
 import { caseStudies } from '@portfolio-content/case-studies';
 import { describe, expect, it } from 'vitest';
 
@@ -71,11 +72,26 @@ describe('markdownPages', () => {
     }
   });
 
+  it('registers every article by its path (article D25)', () => {
+    for (const { href, title } of articles) {
+      const page = getMarkdownPage({ segments: href.slice(1).split('/') });
+
+      expect(page).toMatchObject({
+        markdownPath: `${href}.md`,
+        path: href,
+        title,
+      });
+      expect(page?.render()).toMatch(/^# /);
+    }
+  });
+
   it('lists each slug with its segments and twin path', () => {
-    // The case studies are checked above
+    // The case studies and the articles are checked above
     expect(
       markdownPageEntries.filter(
-        ({ path }) => !path.startsWith('/work/case-studies/'),
+        ({ path }) =>
+          !path.startsWith('/work/case-studies/') &&
+          !articles.some(({ href }) => href === path),
       ),
     ).toEqual([
       expect.objectContaining({

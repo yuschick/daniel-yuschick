@@ -1,0 +1,25 @@
+@layer dy.react {
+  /* The intro's band already gives the space above it */
+  .article-body {
+    padding-block-end: var(--dy-space-layout-section-block);
+  }
+
+  /* The contents bar shares the row. The article's blocks answer to this container */
+  .frame {
+    container-type: inline-size;
+    grid-row: 1;
+  }
+
+  .article {
+    --article-body-size-inline-max: none;
+    --stack-space: var(--dy-space-l);
+
+    margin-inline: auto;
+    max-inline-size: var(--article-body-size-inline-max);
+
+    /* Where PageLayout stacks: the intro is centered at the measure, so this is too (D8) */
+    @container (width < 61rem) {
+      --article-body-size-inline-max: var(--dy-size-prose-inline-max);
+    }
+  }
+}

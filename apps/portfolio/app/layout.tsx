@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 
 import { site } from '../content/site';
 import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
+import { monoFont } from '../styles/monoFont';
 
 /*
  * The icons and share image are file conventions in this folder (favicon.ico,
@@ -25,7 +26,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html className={monoFont.variable} lang="en">
       <body>
         {/* The site's two live regions come first (media-kit D9) */}
         <Announcer>

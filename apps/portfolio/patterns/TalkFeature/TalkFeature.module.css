@@ -1,0 +1,71 @@
+@layer dy.react {
+  /*
+   * The container the band responds to (home-shell D4). It isn't a containing
+   * block, so the photo in it still covers the Section's whole band.
+   */
+
+  .frame {
+    container-type: inline-size;
+  }
+
+  /* Clear of the photo's slanted edge */
+  .content {
+    --stack-space: var(--dy-space-l);
+
+    max-inline-size: min(39rem, 54%);
+
+    @container (width < 48rem) {
+      max-inline-size: none;
+    }
+  }
+
+  .talk {
+    --stack-space: var(--dy-space-xs);
+  }
+
+  .action {
+    @container (width < 48rem) {
+      display: grid;
+    }
+  }
+
+  /*
+   * Figma's photo starts at 51.4% of the band and runs off its end. It's a
+   * size container of its own, so the cut can follow the hero's angle at any
+   * height. It sits over the brand mark and under the text.
+   */
+
+  .photo {
+    --talk-feature-clip-path: polygon(
+      calc(tan(18.2deg) * 100cqb) 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+
+    container-type: size;
+    inset: 0 0 0 51.4%;
+    position: absolute;
+    z-index: -1;
+
+    /* Below that, a block across the page, flush with the band's end */
+    @container (width < 48rem) {
+      --talk-feature-clip-path: none;
+
+      block-size: auto;
+      container-type: normal;
+      inset: auto;
+      margin: var(--dy-space-xl) calc(-1 * var(--dy-space-layout-page-inline))
+        calc(-1 * var(--page-space-section));
+      position: static;
+    }
+  }
+
+  .image {
+    block-size: 100%;
+    clip-path: var(--talk-feature-clip-path);
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+}
