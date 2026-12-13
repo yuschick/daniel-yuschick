@@ -64,7 +64,7 @@ describe('WritingNavigation', () => {
 
   it('leaves focus on the clicked link without a fragment (writing D8)', () => {
     vi.mocked(usePathname).mockReturnValue('/writing');
-    const { rerender } = render(navigation);
+    const { rerender } = render(<>{navigation}</>);
     const books = screen.getByRole('link', { name: 'Books' });
     books.focus();
 
@@ -72,5 +72,13 @@ describe('WritingNavigation', () => {
     rerender(<>{navigation}</>);
 
     expect(document.activeElement?.textContent).toBe('Books');
+
+    const articles = screen.getByRole('link', { name: 'Articles' });
+    articles.focus();
+
+    vi.mocked(usePathname).mockReturnValue('/writing');
+    rerender(<>{navigation}</>);
+
+    expect(document.activeElement).toBe(articles);
   });
 });

@@ -1,8 +1,8 @@
 @layer dy.react {
   /*
    * The gap above is every first section's, its padding after the intro's
-   * (home-shell D13). The section below starts closer: Section reads
-   * `data-leads-section`.
+   * (home-shell D13). The section below starts closer: ViewTop leads
+   * it.
    */
 
   .bar {

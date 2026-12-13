@@ -1,0 +1,7 @@
+@layer dy.react {
+  /* Out of the flow, so it takes no grid row. PageMain is what contains it */
+  .view-top {
+    inset-block-start: 0;
+    position: absolute;
+  }
+}

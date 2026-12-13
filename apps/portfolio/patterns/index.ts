@@ -133,6 +133,7 @@ export { UpcomingEvents } from './UpcomingEvents';
 export type { UpcomingEventsProps } from './UpcomingEvents';
 export { VideoBlock } from './VideoBlock';
 export type { VideoBlockProps } from './VideoBlock';
+export { ViewTop } from './ViewTop';
 export { WorkIntro } from './WorkIntro';
 export type { WorkIntroProps } from './WorkIntro';
 export { WritingIntro } from './WritingIntro';
