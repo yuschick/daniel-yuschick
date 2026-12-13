@@ -28,7 +28,11 @@
   }
 
   :root {
-    /* 2. Stop iOS Safari inflating text in landscape. Pinch-zoom still works. */
+    /*
+     * 2. Stop iOS Safari inflating text in wide blocks. Pinch-zoom still works.
+     * Only the prefixed property works there, so an app's browserslist must
+     * name `ios_saf`, or its CSS compiler may remove it.
+     */
     @supports (-webkit-text-size-adjust: none) or (text-size-adjust: none) {
       -webkit-text-size-adjust: none;
       text-size-adjust: none;
