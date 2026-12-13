@@ -108,7 +108,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ## Accepted differences
 
-The frames were aligned with the build on 2026-12-13, Badge included (572:37245).
+The frames were aligned with the build on 2026-12-13: Badge (572:37245), the shared footer's rule and its stacked logo on a phone, the space around the sub-navigation and below the pagination, the phone's type sizes, and the link arrows' stroke, which Icon scales with its size (icon/D5).
 
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5). It returns with `/contact`.
 
