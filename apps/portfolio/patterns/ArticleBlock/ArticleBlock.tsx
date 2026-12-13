@@ -15,13 +15,13 @@ import styles from './ArticleBlock.module.css';
 import type { ArticleBlockProps } from './ArticleBlock.types';
 import { OwnWidth } from './OwnWidth';
 
-/** The content column, or the reading measure once the page stacks (article D8). */
+/** The column beside the contents, or the reading measure once the page stacks (article D8). */
 const IMAGE_SIZES =
-  '(width >= 90rem) 80rem, (width >= 67rem) calc(100vw - 8rem), (width >= 40.5rem) 37.5rem, 100vw';
+  '(width >= 90rem) 57rem, (width >= 67rem) calc(100vw - 31rem), (width >= 40.5rem) 37.5rem, 100vw';
 
 /** Three images side by side, or one to a line. */
 const GROUP_IMAGE_SIZES =
-  '(width >= 90rem) 26rem, (width >= 67rem) 33vw, (width >= 40.5rem) 37.5rem, 100vw';
+  '(width >= 90rem) 18rem, (width >= 67rem) 33vw, (width >= 40.5rem) 37.5rem, 100vw';
 
 /** Each heading level's place on the type scale (article D13). */
 const HEADINGS = {

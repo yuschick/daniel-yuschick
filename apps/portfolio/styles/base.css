@@ -26,22 +26,13 @@
       var(--dy-space-layout-section-block) + var(--dy-space-2xl)
     );
 
-    /* An article's contents bar, which the space below also clears (article D12) */
-    --portfolio-size-contents-bar: 3rem;
-
     color-scheme: dark;
     /* A focused or linked-to element never hides under the header (2.4.11) */
     scroll-padding-block-start: var(--site-header-space-scroll-offset);
 
-    /* Nor under the bar, on a page that has one */
-    &:has([data-contents-bar]) {
-      scroll-padding-block-start: calc(
-        var(--site-header-space-scroll-offset) +
-          var(--portfolio-size-contents-bar)
-      );
-
-      /* Its contents links scroll to their section, when motion is welcome (article D11) */
-      @media (prefers-reduced-motion: no-preference) {
+    /* An article's contents links scroll to their section, when motion is welcome (article D11) */
+    @media (prefers-reduced-motion: no-preference) {
+      &:has([data-contents]) {
         scroll-behavior: smooth;
       }
     }

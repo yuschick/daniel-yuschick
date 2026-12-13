@@ -1,0 +1,15 @@
+@layer dy.react {
+  /* The aside has its own set until PageLayout's threshold, where it goes (article D24) */
+  .tools-stacked {
+    @container (width >= 61rem) {
+      display: none;
+    }
+  }
+
+  .tools-aside {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    padding-block-start: var(--dy-space-l);
+    padding-inline-start: var(--dy-space-m);
+  }
+}

@@ -6,13 +6,13 @@ import { cx } from '@portfolio-utils/cx';
 import { NewspaperIcon } from '@dy/icons/react';
 import { Anchor } from '@dy/react';
 
-import type { ArticleIntroProps } from './ArticleIntro.types';
+import type { ArticleToolsProps } from './ArticleLayout.types';
 import styles from './ArticleTools.module.css';
 
 /** "Copy link" and the page's Markdown twin (article D24). */
 export const ArticleTools = function ArticleTools({
   article,
-}: ArticleIntroProps) {
+}: ArticleToolsProps) {
   return (
     <div className={cx('cluster', styles['article-tools'])}>
       <CopyButton

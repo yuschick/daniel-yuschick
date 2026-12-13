@@ -17,13 +17,13 @@ import { useIndicator } from './useIndicator';
 export const TableOfContents = function TableOfContents({
   currentId,
   items,
-  onSelect,
 }: TableOfContentsProps) {
   const { listRef } = useIndicator({ currentId });
 
   return (
     <ol
       className={cx('stack', styles['table-of-contents'])}
+      data-contents=""
       data-has-current={currentId === undefined ? undefined : 'true'}
       ref={listRef}
       role="list"
@@ -37,7 +37,6 @@ export const TableOfContents = function TableOfContents({
               aria-current={isCurrent ? 'true' : undefined}
               className={styles.link}
               href={`#${id}`}
-              onClick={onSelect}
             >
               <Typography
                 as="span"

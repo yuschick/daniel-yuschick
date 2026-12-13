@@ -20,9 +20,9 @@
     margin: 0;
   }
 
-  /* Up to three to a row where 24rem each fits, as drawn */
+  /* Up to three to a row where 18rem each fits, as drawn */
   .images {
-    --grid-min: 24rem;
+    --grid-min: 18rem;
     --grid-space: var(--dy-space-m);
   }
 }

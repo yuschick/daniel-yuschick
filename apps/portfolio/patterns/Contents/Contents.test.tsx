@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Contents } from './Contents';
-import { ContentsBar } from './ContentsBar';
 import { ObserverStub, report } from './observer.mock';
 
 const items = [
@@ -55,37 +54,5 @@ describe('Contents', () => {
     expect(current()).toEqual(['Two']);
     report({ id: 'two', isIntersecting: false });
     expect(current()).toEqual(['One']);
-  });
-
-  it('shows the bar only while the article is under the header (article D10)', () => {
-    render(
-      <div id="article">
-        {headings}
-        <ContentsBar items={items} label="On this page" />
-      </div>,
-    );
-
-    const bar = document.querySelector('[data-contents-bar]');
-
-    expect(bar?.hasAttribute('data-shown')).toBe(false);
-    report({ id: 'article', isIntersecting: true });
-    expect(bar?.hasAttribute('data-shown')).toBe(true);
-    report({ id: 'article', isIntersecting: false });
-    expect(bar?.hasAttribute('data-shown')).toBe(false);
-  });
-
-  it("names the bar's button with the current section", () => {
-    render(
-      <div id="article">
-        {headings}
-        <ContentsBar items={items} label="On this page" />
-      </div>,
-    );
-
-    expect(screen.getByRole('button', { name: 'On this page' })).toBeDefined();
-    report({ id: 'two', isIntersecting: true });
-    expect(
-      screen.getByRole('button', { name: 'On this page: Two' }),
-    ).toBeDefined();
   });
 });

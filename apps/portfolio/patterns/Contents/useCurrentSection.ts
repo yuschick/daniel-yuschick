@@ -12,7 +12,7 @@ const READING_LINE = 0.34;
 
 /**
  * Where a heading lands when it's linked to, with a pixel to spare: the space
- * CSS keeps clear for the header and the bar, and the heading's own.
+ * CSS keeps clear for the header, and the heading's own.
  */
 function landingLine(heading: HTMLElement): number {
   const padding = getComputedStyle(

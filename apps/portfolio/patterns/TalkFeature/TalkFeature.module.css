@@ -6,8 +6,9 @@
    */
 
   .talk-feature {
+    border-radius: var(--dy-border-radius-rounded-container);
     container-type: inline-size;
-    grid-column: full;
+    overflow: clip;
 
     /* The band, then the photo over its end, or under it once they stack */
     & > * {
@@ -15,7 +16,7 @@
 
       grid-row: var(--talk-feature-grid-row);
 
-      @container (width < 54rem) {
+      @container (width < 48rem) {
         --talk-feature-grid-row: auto;
       }
     }
@@ -27,7 +28,7 @@
 
     max-inline-size: min(39rem, 54%);
 
-    @container (width < 54rem) {
+    @container (width < 48rem) {
       max-inline-size: none;
     }
   }
@@ -37,7 +38,7 @@
   }
 
   .action {
-    @container (width < 54rem) {
+    @container (width < 48rem) {
       display: grid;
     }
   }
@@ -63,7 +64,7 @@
     justify-self: end;
 
     /* Below that, a block under the band, over the end of its padding */
-    @container (width < 54rem) {
+    @container (width < 48rem) {
       --talk-feature-clip-path: inset(0);
       --talk-feature-size-inline-photo: 100%;
 

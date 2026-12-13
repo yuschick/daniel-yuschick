@@ -2,14 +2,15 @@ import {
   type ArticleEntry,
   articles,
   getArticle,
-  getContents,
 } from '@portfolio-content/articles';
 import { Announcer } from '@portfolio-patterns/Announcer';
-import { ArticleIntro } from '@portfolio-patterns/ArticleIntro';
 import { render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ArticleBody } from './ArticleBody';
+
+// Highlighting whole articles is slow while every package's tests run at once
+vi.setConfig({ testTimeout: 20_000 });
 
 class ObserverStub {
   disconnect = vi.fn();
@@ -20,7 +21,7 @@ class ObserverStub {
 function renderBody(article: ArticleEntry) {
   return render(
     <Announcer>
-      <ArticleBody article={article} leadsSection={false} />
+      <ArticleBody article={article} />
     </Announcer>,
   );
 }
@@ -28,10 +29,6 @@ function renderBody(article: ArticleEntry) {
 const selfish = getArticle({
   slug: 'the-key-to-good-component-design-is-selfishness',
 });
-const short = getArticle({
-  slug: 'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
-});
-
 beforeEach(() => {
   vi.stubGlobal('IntersectionObserver', ObserverStub);
   vi.stubGlobal('ResizeObserver', ObserverStub);
@@ -87,50 +84,5 @@ describe('ArticleBody', () => {
     );
     expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
     expect(within(table).getAllByRole('rowheader')).toHaveLength(5);
-  });
-
-  it('has a bar only when it has contents (article D4)', () => {
-    renderBody(short);
-
-    expect(document.querySelector('[data-contents-bar]')).toBeNull();
-  });
-});
-
-describe('ArticleIntro', () => {
-  const renderIntro = (article: ArticleEntry) =>
-    render(
-      <Announcer>
-        <ArticleIntro article={article} />
-      </Announcer>,
-    );
-
-  it('has the TL;DR closed, the original and the contents', () => {
-    renderIntro(selfish);
-
-    expect(screen.getByText('TL;DR').closest('details')?.open).toBe(false);
-    expect(
-      screen
-        .getByRole('link', { name: 'Read on Smashing Magazine' })
-        .getAttribute('href'),
-    ).toBe(selfish.publication?.href);
-    // One list for the aside and one for the disclosure, and CSS shows one (D9)
-    expect(document.querySelectorAll('a[href^="#"]')).toHaveLength(
-      getContents(selfish).length * 2,
-    );
-  });
-
-  it('shows only what the article has, and one set of tools (article D4, D24)', () => {
-    const withoutKeyPoints = { ...short };
-    delete withoutKeyPoints.keyPoints;
-    renderIntro(withoutKeyPoints);
-
-    expect(screen.queryByText('TL;DR')).toBeNull();
-    expect(screen.queryByText('On this page')).toBeNull();
-    expect(screen.queryByRole('link', { name: /^Read on/ })).toBeNull();
-    expect(
-      screen
-        .getAllByRole('link', { name: 'View as Markdown' })
-        .map((link) => link.getAttribute('href')),
-    ).toEqual([`${short.href}.md`]);
   });
 });

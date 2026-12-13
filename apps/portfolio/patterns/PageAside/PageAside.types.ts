@@ -15,8 +15,8 @@ export interface PageAsideProps {
   id: string;
   /**
    * Whether it stays in view below the sticky header while the main column
-   * scrolls, in the row only (about D10). Only for an aside short enough to
-   * fit below the header (speaking D10).
+   * scrolls, in the row only (about D10). One taller than the viewport
+   * scrolls by itself (article D10).
    */
   isSticky?: boolean;
   /**

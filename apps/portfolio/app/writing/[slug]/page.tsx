@@ -15,8 +15,7 @@ import {
   talks,
 } from '@portfolio-content/events';
 import { markdownPages } from '@portfolio-markdown/pages';
-import { ArticleBody } from '@portfolio-patterns/ArticleBody';
-import { ArticleIntro } from '@portfolio-patterns/ArticleIntro';
+import { ArticleLayout } from '@portfolio-patterns/ArticleLayout';
 import { ArticlePager } from '@portfolio-patterns/ArticlePager';
 import { PageMain } from '@portfolio-patterns/PageMain';
 import { Section } from '@portfolio-patterns/Section';
@@ -82,11 +81,11 @@ export default async function Article({ params }: ArticlePageProps) {
         dangerouslySetInnerHTML={{ __html: articleStructuredData({ article }) }}
         type="application/ld+json"
       />
-      <ArticleIntro article={article} />
-      <ArticleBody article={article} leadsSection={recording === undefined} />
-      {recording && (
-        <TalkFeature appearance={recording} talk={talks[recording.talkId]} />
-      )}
+      <ArticleLayout article={article}>
+        {recording && (
+          <TalkFeature appearance={recording} talk={talks[recording.talkId]} />
+        )}
+      </ArticleLayout>
       <Section {...articlePage.commission}>
         <ArticlePager {...getAdjacentArticles({ slug })} />
       </Section>

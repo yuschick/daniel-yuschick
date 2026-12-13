@@ -5,8 +5,6 @@ export interface TableOfContentsProps {
   /** The section being read, if any. */
   currentId?: string;
   items: ContentsItem[];
-  /** Called when a section is chosen, such as to close the list's panel. */
-  onSelect?: () => void;
 }
 
 export interface UseIndicatorOptions {

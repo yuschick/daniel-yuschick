@@ -60,7 +60,7 @@ export const TalkFeature = function TalkFeature({
         <Image
           alt=""
           className={styles.image}
-          sizes="(width >= 54rem) 50vw, 100vw"
+          sizes="(width >= 67rem) 50rem, (width >= 40.5rem) 37.5rem, 100vw"
           src={onStage}
         />
       </div>

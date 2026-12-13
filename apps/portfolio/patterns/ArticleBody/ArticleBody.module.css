@@ -1,25 +1,23 @@
 @layer dy.react {
-  /* The intro's band already gives the space above it */
-  .article-body {
-    padding-block-end: var(--dy-space-layout-section-block);
-  }
+  /*
+   * The container the article's blocks answer to. It's the page less the
+   * contents' aside and the gap, also when there's no aside, so every
+   * article's blocks are the same width (article D6).
+   */
 
-  /* The contents bar shares the row. The article's blocks answer to this container */
   .frame {
+    --article-body-size-inline-aside: 20rem;
+
+    --stack-space: var(--dy-space-layout-section-block);
+
     container-type: inline-size;
-    grid-row: 1;
+    max-inline-size: calc(
+      var(--dy-size-page-inline-max) - var(--article-body-size-inline-aside) -
+        var(--dy-space-2xl)
+    );
   }
 
   .article {
-    --article-body-size-inline-max: none;
     --stack-space: var(--dy-space-l);
-
-    margin-inline: auto;
-    max-inline-size: var(--article-body-size-inline-max);
-
-    /* Where PageLayout stacks: the intro is centered at the measure, so this is too (D8) */
-    @container (width < 61rem) {
-      --article-body-size-inline-max: var(--dy-size-prose-inline-max);
-    }
   }
 }

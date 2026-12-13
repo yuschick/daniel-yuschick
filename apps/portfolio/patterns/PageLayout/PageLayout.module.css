@@ -6,25 +6,7 @@
 
   /* The container the layout, PageAside and the page's own content answer to */
   .frame {
-    --page-layout-position: static;
-    --page-layout-size-block-aside: auto;
-    --page-layout-z-index: auto;
-
     container-type: inline-size;
-    position: var(--page-layout-position);
-    z-index: var(--page-layout-z-index);
-
-    /*
-     * In the row the aside takes no height, so a long one runs down beside the
-     * band below instead of pushing it away (article D9). The frame paints over
-     * that band, so the aside stays clickable there.
-     */
-
-    &[data-aside-overflowing='true'] {
-      --page-layout-position: relative;
-      --page-layout-size-block-aside: 0;
-      --page-layout-z-index: 1;
-    }
   }
 
   /*
@@ -35,14 +17,18 @@
 
   .layout {
     /* How PageAction fills the column: its own width, or all of it (writing D17) */
+    --page-layout-display: flex;
     --page-layout-display-action: block;
+    --page-layout-display-aside: block;
+    --page-layout-display-aside-stacked: block;
     --page-layout-flex-aside: 0 0 auto;
     --page-layout-flex-direction: row;
     --page-layout-flex-main: 1 1 0;
     --page-layout-flex-wrap: wrap;
+    --page-layout-size-inline-aside: auto;
     --page-layout-size-inline-max: none;
 
-    display: flex;
+    display: var(--page-layout-display);
     flex-flow: var(--page-layout-flex-direction) var(--page-layout-flex-wrap);
     gap: var(--dy-space-2xl);
     justify-content: center;
@@ -64,11 +50,11 @@
 
   /*
    * A plain block, so consecutive PageAsides read as one column (about D17).
-   * It's as tall as the row, unless it overflows it, which gives a sticky PageAside its room.
+   * It's as tall as the row, which gives a sticky PageAside its room.
    */
 
   .aside {
-    block-size: var(--page-layout-size-block-aside);
+    display: var(--page-layout-display-aside);
     flex: var(--page-layout-flex-aside);
   }
 
@@ -83,6 +69,35 @@
   }
 
   /*
+   * The aside runs beside both the main column and the body, so a sticky one
+   * follows the reader down the body. It comes before the body in the HTML,
+   * so a keyboard reaches it first. It's only a companion to the body, so it
+   * goes once it no longer fits beside it (article D9).
+   */
+
+  .with-body {
+    --page-layout-display: grid;
+    --page-layout-display-aside-stacked: none;
+
+    grid-template:
+      'main aside' auto
+      'body aside' 1fr
+      / minmax(0, 1fr) var(--page-layout-size-inline-aside);
+
+    & > .main {
+      grid-area: main;
+    }
+
+    & > .aside {
+      grid-area: aside;
+    }
+  }
+
+  .body {
+    grid-area: body;
+  }
+
+  /*
    * PageAside's own widths and thresholds: the measure, the gap and the aside
    * stop fitting there (37.5rem + 3rem + the width). Below it they stack at
    * the measure, centred. The values are the same in both queries; only the
@@ -91,29 +106,33 @@
    */
 
   .aside-size-s {
-    --page-layout-flex-aside: 0 0 20rem;
+    --page-layout-flex-aside: 0 0 var(--page-layout-size-inline-aside);
+    --page-layout-size-inline-aside: 20rem;
 
     @container (width < 61rem) {
+      --page-layout-display: flex;
       --page-layout-display-action: grid;
+      --page-layout-display-aside: var(--page-layout-display-aside-stacked);
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
       --page-layout-flex-wrap: nowrap;
-      --page-layout-size-block-aside: auto;
       --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
     }
   }
 
   .aside-size-m {
-    --page-layout-flex-aside: 0 0 25rem;
+    --page-layout-flex-aside: 0 0 var(--page-layout-size-inline-aside);
+    --page-layout-size-inline-aside: 25rem;
 
     @container (width < 65.5rem) {
+      --page-layout-display: flex;
       --page-layout-display-action: grid;
+      --page-layout-display-aside: var(--page-layout-display-aside-stacked);
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
       --page-layout-flex-wrap: nowrap;
-      --page-layout-size-block-aside: auto;
       --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
     }
   }
