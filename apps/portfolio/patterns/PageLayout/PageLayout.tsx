@@ -15,11 +15,15 @@ export const PageLayout = function PageLayout({
   aside,
   asideSize,
   children,
+  isAsideOverflowing = false,
   mainSize,
 }: PageLayoutProps) {
   return (
     <div className={cx('full-bleed', styles['page-layout'])}>
-      <div className={styles.frame}>
+      <div
+        className={styles.frame}
+        data-aside-overflowing={isAsideOverflowing ? 'true' : undefined}
+      >
         <div
           className={cx(
             styles.layout,

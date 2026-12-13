@@ -18,12 +18,22 @@ interface PageLayoutAsideProps {
   aside: ReactNode;
   /** The `size` of its `PageAside`s, whose width and stacking point it shares. */
   asideSize: 's' | 'm';
+  /**
+   * Keeps the aside from sizing the row (article D9). For a page whose main
+   * content goes on in the band below: a longer aside runs down beside that
+   * band's text instead of pushing it away. The band must leave the aside's
+   * column free for as long as that takes.
+   *
+   * @default false
+   */
+  isAsideOverflowing?: boolean;
 }
 
 /** The main column alone. */
 interface PageLayoutMainOnlyProps {
   aside?: never;
   asideSize?: never;
+  isAsideOverflowing?: never;
 }
 
 export type PageLayoutProps = PageLayoutBaseProps &

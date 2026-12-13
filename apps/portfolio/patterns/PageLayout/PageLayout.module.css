@@ -6,7 +6,22 @@
 
   /* The container the layout, PageAside and the page's own content answer to */
   .frame {
+    --page-layout-size-block-aside: auto;
+
     container-type: inline-size;
+
+    /*
+     * In the row the aside takes no height, so a long one runs down beside the
+     * band below instead of pushing it away (article D9). The frame paints over
+     * that band, so the aside stays clickable there.
+     */
+
+    &[data-aside-overflowing='true'] {
+      --page-layout-size-block-aside: 0;
+
+      position: relative;
+      z-index: 1;
+    }
   }
 
   /*
@@ -46,10 +61,11 @@
 
   /*
    * A plain block, so consecutive PageAsides read as one column (about D17).
-   * It's as tall as the row, which gives a sticky PageAside its room.
+   * It's as tall as the row, unless it overflows it, which gives a sticky PageAside its room.
    */
 
   .aside {
+    block-size: var(--page-layout-size-block-aside);
     flex: var(--page-layout-flex-aside);
   }
 
@@ -80,6 +96,7 @@
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
       --page-layout-flex-wrap: nowrap;
+      --page-layout-size-block-aside: auto;
       --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
     }
   }
@@ -93,6 +110,7 @@
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
       --page-layout-flex-wrap: nowrap;
+      --page-layout-size-block-aside: auto;
       --page-layout-size-inline-max: var(--dy-size-prose-inline-max);
     }
   }

@@ -76,6 +76,7 @@ export const ArticleIntro = function ArticleIntro({
         </>
       }
       asideSize="s"
+      isAsideOverflowing
       mainSize="fill"
     >
       {intro}
