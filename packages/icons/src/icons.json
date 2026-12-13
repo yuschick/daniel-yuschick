@@ -83,6 +83,22 @@
       "nodes": [["path", { "d": "m18 15-6-6-6 6" }]]
     },
     {
+      "name": "circle-alert",
+      "figma": {
+        "id": "580:57117",
+        "key": "7a17772c4887abe0e579a7253a8b987ce0c09b1e"
+      },
+      "description": "Lucide \"circle-alert\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M12 8v4m0 4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10"
+          }
+        ]
+      ]
+    },
+    {
       "name": "copy",
       "figma": {
         "id": "548:47637",
