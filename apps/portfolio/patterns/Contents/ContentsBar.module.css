@@ -6,6 +6,8 @@
    */
 
   .contents-bar {
+    --contents-bar-opacity: 0;
+    --contents-bar-translate: 0 -100%;
     --contents-bar-visibility: hidden;
 
     align-self: start;
@@ -20,7 +22,9 @@
     inset-block-start: calc(
       var(--site-header-space-scroll-offset) - var(--dy-space-2xs)
     );
+    opacity: var(--contents-bar-opacity);
     position: sticky;
+    translate: var(--contents-bar-translate);
     visibility: var(--contents-bar-visibility);
     /* Over the article, and under the header, which is outside main's band */
     z-index: 1;
@@ -28,7 +32,29 @@
     /* Focus keeps it, so it never disappears from under a keyboard */
     &[data-shown='true'],
     &:focus-within {
+      --contents-bar-opacity: 1;
+      --contents-bar-translate: none;
       --contents-bar-visibility: visible;
+    }
+
+    /*
+     * It slides out from behind the header. Scrolling back up, it has already
+     * left the header, so it fades too (article D10).
+     */
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--dy-motion-duration-fast) var(--dy-motion-easing-exit),
+        translate var(--dy-motion-duration-fast) var(--dy-motion-easing-exit),
+        visibility var(--dy-motion-duration-fast) var(--dy-motion-easing-exit);
+
+      &[data-shown='true'],
+      &:focus-within {
+        transition:
+          translate var(--dy-motion-duration-slow)
+            var(--dy-motion-easing-entrance),
+          visibility var(--dy-motion-duration-slow)
+            var(--dy-motion-easing-entrance);
+      }
     }
   }
 

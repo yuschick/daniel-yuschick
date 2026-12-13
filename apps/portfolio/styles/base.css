@@ -39,6 +39,11 @@
         var(--site-header-space-scroll-offset) +
           var(--portfolio-size-contents-bar)
       );
+
+      /* Its contents links scroll to their section, when motion is welcome (article D11) */
+      @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+      }
     }
   }
 

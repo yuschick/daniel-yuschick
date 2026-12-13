@@ -26,7 +26,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html className={monoFont.variable} lang="en">
+    // Next turns smooth scrolling off during a route change when it has this
+    <html className={monoFont.variable} data-scroll-behavior="smooth" lang="en">
       <body>
         {/* The site's two live regions come first (media-kit D9) */}
         <Announcer>
