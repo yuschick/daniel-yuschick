@@ -1,0 +1,40 @@
+@layer dy.react {
+  .data-table {
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded-container);
+    overflow: clip;
+  }
+
+  /* Wide enough to read its sentences, so a phone scrolls it, as drawn */
+  .table {
+    border-collapse: collapse;
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    inline-size: 100%;
+    min-inline-size: 34rem;
+  }
+
+  .column,
+  .name,
+  .cell {
+    padding: var(--dy-space-s) var(--dy-space-m);
+    text-align: start;
+    vertical-align: baseline;
+  }
+
+  .column {
+    background-color: var(--dy-color-surface-sunken);
+    color: var(--dy-color-text-strong);
+    font-weight: var(--dy-font-weight-semi-bold);
+  }
+
+  .name {
+    font-weight: var(--dy-font-weight-regular);
+    white-space: nowrap;
+  }
+
+  .row:nth-child(even) {
+    background-color: var(--dy-color-surface-raised);
+  }
+}

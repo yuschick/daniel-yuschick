@@ -14,7 +14,7 @@ Daniel's writing in one hub with two views: a paged archive of every article at 
 
 It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the shared PageMain, PageIntro, PageLayout, Prose, Section and LogoWall of [`speaking.md`](speaking.md), [`case-study.md`](case-study.md) and [`home-sections.md`](home-sections.md). Their decisions apply here unchanged unless this spec says otherwise.
 
-The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) aren't part of this spec. The article pages also need a CodeBlock, through its own `/spec`.
+The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) aren't part of this spec. [`article.md`](article.md) is the article pages'.
 
 ## Sources
 
@@ -36,10 +36,10 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D5 · Pagination is an app pattern.** It has one consumer, and Figma's note says to promote it when a second appears (Daniel, 2026-12-12). It knows nothing about articles: it takes a page, a count, a name and a function from page to `href`, so promoting it moves a folder. It's links only, so it works without JavaScript.
 - **D6 · Six articles a page, newest first,** as the frames show: two pages of the twelve.
 - **D7 · Paging lands on the list.** Pagination links end in `#articles`, the section's `h2`, so nobody scrolls past the intro again. Next scrolls to a fragment but leaves focus alone, and the clicked link is gone, so the hub's layout moves focus to the fragment's target, an `h2` with `tabIndex={-1}`. Each page's title says which it is: "Writing, page 2".
-- **D8 · One layout for both views.** PageMain, the intro and the sub-navigation are a shared Next layout in a route group, `app/writing/(hub)`, which the article pages won't inherit. Switching views replaces only the section below the sub-navigation, so the clicked link keeps focus and the page doesn't jump.
+- **D8 · One layout for both views.** PageMain, the intro and the sub-navigation are a shared Next layout in a route group, `app/writing/(hub)`, which the article pages won't inherit. Switching views replaces only the section below the sub-navigation, so the clicked link keeps focus and the page doesn't jump: the view links leave the scroll position alone. Any other link to Writing lands at the top of the page. Next scrolls to the part that changed, the section below the sub-navigation, so each view starts with ViewTop, an empty element at the top of PageMain (Daniel, 2026-12-13).
 - **D9 · The article's title is its link.** One link per destination, with no separate "Read article" (Figma). The `h3` sits inside the link, because Heading's `children` is a string (heading D4). Its underline shows on hover only: at rest it's transparent, so it still shows in forced colors (Daniel, 2026-12-12). "Read on {publication}" repeats, so its name adds the title (home-sections D5). An article first published here has no publication, and shows neither the eyebrow nor that link.
-- **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, where the mobile frame draws it below, because one DOM order can't match both (A11Y-06).
-- **D11 · Article links 404 until the article pages exist,** as Work's did (work D3). They must ship before launch.
+- **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, because one DOM order can't match both (A11Y-06).
+- **D11 · Article links open the article pages** that [`article.md`](article.md) specifies. Until they were built, the links were 404s, as Work's were (work D3).
 - **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
 - **D13 · All three books show,** With The Devil I Rest included (Daniel, 2026-12-12), in `BOOK_SLUGS`' order: published first, then by how far along they are.
 - **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
@@ -94,12 +94,12 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ## Content to confirm
 
-| #   | What                                                                                                | Stand-in   |
-| :-- | :-------------------------------------------------------------------------------------------------- | :--------- |
-| C1  | Retired 2026-12-12: LogRocket shows here (D15).                                                     | -          |
-| C2  | Retired 2026-12-12: With The Devil I Rest shows (D13).                                              | -          |
-| C3  | Retired 2026-12-12: The Mines links to amazon.com. No link is chosen by detected location (Daniel). | -          |
-| C4  | The lede's "zeroheight", lowercase on the desktop frame and capitalized on the other three.         | zeroheight |
+| #   | What                                                                                                | Stand-in |
+| :-- | :-------------------------------------------------------------------------------------------------- | :------- |
+| C1  | Retired 2026-12-12: LogRocket shows here (D15).                                                     | -        |
+| C2  | Retired 2026-12-12: With The Devil I Rest shows (D13).                                              | -        |
+| C3  | Retired 2026-12-12: The Mines links to amazon.com. No link is chosen by detected location (Daniel). | -        |
+| C4  | Retired 2026-12-13: the lede's "zeroheight" is lowercase on every frame.                            | -        |
 
 ## Token gaps
 
@@ -108,10 +108,9 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ## Accepted differences
 
+The frames were aligned with the build on 2026-12-13: Badge (572:37245), the shared footer's rule and its stacked logo on a phone, the space around the sub-navigation and below the pagination, the phone's type sizes, and the link arrows' stroke, which Icon scales with its size (icon/D5).
+
 - **The call to action has no arrow** while it opens a `mailto:` (home-sections D5). It returns with `/contact`.
-- **The meta line above the publication** when stacked (D10).
-- **Books:** "Published in" shows there too, so the views don't jump (D8). Titles are display/m at every width, where the mobile frame draws display/s.
-- **Daniel's review, 2026-12-12:** the tags, the hidden underlines, the missing first rules and books description, the flat covers and the full-width covers and links on mobile (D9, D18 to D20) came after the frames, which don't show them yet.
 
 ## For the design system later
 

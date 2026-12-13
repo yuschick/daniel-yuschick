@@ -162,3 +162,23 @@ export const ARTICLE_SLUGS: readonly ArticleSlug[] = [
 
 /** Every article, newest first: Writing's order. */
 export const articles: ArticleEntry[] = getArticles({ slugs: ARTICLE_SLUGS });
+
+export interface AdjacentArticles {
+  /** The next article in time. The newest has none. */
+  newer?: ArticleEntry;
+  /** The one before it. The oldest has none. */
+  older?: ArticleEntry;
+}
+
+/**
+ * The articles either side of one, in the archive's order (article D23).
+ *
+ * @returns Each neighbour that exists.
+ */
+export function getAdjacentArticles({
+  slug,
+}: GetArticleOptions): AdjacentArticles {
+  const index = ARTICLE_SLUGS.indexOf(slug);
+
+  return { newer: articles[index - 1], older: articles[index + 1] };
+}

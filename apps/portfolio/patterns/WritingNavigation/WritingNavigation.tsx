@@ -1,12 +1,12 @@
 'use client';
 
-import { Link } from '@portfolio-patterns/Link';
 import { usePathname } from 'next/navigation';
 
 import { Navigation } from '@dy/react';
 
 import { AncestorLink } from './AncestorLink';
 import { useFragmentFocus } from './useFragmentFocus';
+import { ViewLink } from './ViewLink';
 import styles from './WritingNavigation.module.css';
 import type { WritingNavigationProps } from './WritingNavigation.types';
 
@@ -24,20 +24,14 @@ export const WritingNavigation = function WritingNavigation({
   const pathname = usePathname();
   useFragmentFocus({ pathname });
 
-  const isBooks =
-    pathname === books.href || pathname.startsWith(`${books.href}/`);
-
   return (
-    <div className="full-bleed" data-leads-section="">
+    <div className="full-bleed">
       <div className={styles.bar}>
         <Navigation aria-label={label} currentPath={pathname}>
-          <Navigation.Item
-            as={isBooks ? AncestorLink : Link}
-            href={articles.href}
-          >
+          <Navigation.Item as={AncestorLink} href={articles.href}>
             {articles.label}
           </Navigation.Item>
-          <Navigation.Item as={Link} href={books.href}>
+          <Navigation.Item as={ViewLink} href={books.href}>
             {books.label}
           </Navigation.Item>
         </Navigation>

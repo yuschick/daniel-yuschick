@@ -1,0 +1,115 @@
+@layer dy.react {
+  /* The container the quote responds to (home-shell D4) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  /*
+   * The text's inline start is Figma's 25rem, clear of the panel's 21.25rem.
+   * Below 48rem the panel is a strip above the text instead. The transparent
+   * border shows in forced colors, which drop the fills (CSS-08).
+   */
+
+  .quote {
+    --quote-flex-direction: row;
+    --quote-font-size: var(--dy-font-size-display-m);
+    --quote-space-padding: var(--dy-space-2xl) var(--dy-space-2xl)
+      var(--dy-space-2xl) 0;
+
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: grid;
+    /* A literal per layout, since a custom property hides area names from CSS Modules (CSS-07) */
+    grid-template: 'panel text' auto / 25rem minmax(0, 1fr);
+    overflow: clip;
+
+    @container (width < 48rem) {
+      --quote-font-size: var(--dy-font-size-display-s);
+      --quote-space-padding: var(--dy-space-l);
+
+      grid-template: 'panel' 4.5rem 'text' auto / minmax(0, 1fr);
+    }
+  }
+
+  .decoration {
+    grid-area: panel;
+    position: relative;
+  }
+
+  /*
+   * Skewed by the hero's angle from its block-start edge, which stays at
+   * Figma's width however tall the text is. It overshoots the inline start,
+   * which the quote clips.
+   */
+
+  .panel {
+    --quote-size-panel: 21.25rem;
+
+    background-color: var(--dy-color-surface-brand);
+    inline-size: calc(var(--quote-size-panel) + 100%);
+    inset-block: 0;
+    inset-inline-start: -100%;
+    position: absolute;
+    transform: skewX(-18.2deg);
+    transform-origin: top;
+
+    @container (width < 48rem) {
+      --quote-size-panel: 11.25rem;
+    }
+  }
+
+  /* The brand's slant, doubled, as a quotation mark */
+  .mark {
+    --quote-space-gap-mark: var(--dy-space-m);
+    --quote-inset-mark: 7.125rem;
+    --quote-size-block-mark: 5.25rem;
+    --quote-size-inline-slant: 1.5rem;
+
+    block-size: var(--quote-size-block-mark);
+    column-gap: var(--quote-space-gap-mark);
+    display: flex;
+    flex-wrap: nowrap;
+    inset-block-start: 50%;
+    inset-inline-start: var(--quote-inset-mark);
+    position: absolute;
+    translate: 0 -50%;
+
+    @container (width < 48rem) {
+      --quote-space-gap-mark: var(--dy-space-xs);
+      --quote-inset-mark: 1.875rem;
+      --quote-size-block-mark: 2.125rem;
+      --quote-size-inline-slant: 0.625rem;
+    }
+  }
+
+  .slant {
+    background-color: var(--dy-color-surface-attention-strong);
+    inline-size: var(--quote-size-inline-slant);
+    transform: skewX(-18.2deg);
+  }
+
+  .content {
+    --stack-space: var(--dy-space-m);
+
+    align-self: center;
+    grid-area: text;
+    padding: var(--quote-space-padding);
+  }
+
+  /* Heading's display tokens, as PageIntro's lede, until Typography has the sizes */
+  .text {
+    --stack-space: var(--dy-space-m);
+
+    color: var(--dy-color-text-strong);
+    font: var(--dy-font-weight-bold) var(--quote-font-size) /
+      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
+    letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
+    text-wrap: pretty;
+
+    /* A quotation runs longer than a pulled line (article D19) */
+    &[data-quotation='true'] {
+      --quote-font-size: var(--dy-font-size-display-s);
+    }
+  }
+}

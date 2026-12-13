@@ -5,6 +5,8 @@ interface CopyButtonBaseProps {
   label: string;
   /** The text the button copies. */
   text: string;
+  /** `ghost` where an outline would compete with its container's, such as a code block's header. */
+  variant?: 'ghost' | 'outlined';
 }
 
 /** A label that repeats on the page, named with its context (media-kit D8). */

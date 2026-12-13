@@ -1,0 +1,91 @@
+@layer dy.react {
+  /*
+   * A page grid of its own, so the band and the photo share one row and the
+   * photo is as tall as the band without being taken out of the flow. It's
+   * also the container both respond to (home-shell D4).
+   */
+
+  .talk-feature {
+    border-radius: var(--dy-border-radius-rounded-container);
+    container-type: inline-size;
+    overflow: clip;
+
+    /* The band, then the photo over its end, or under it once they stack */
+    & > * {
+      --talk-feature-grid-row: 1;
+
+      grid-row: var(--talk-feature-grid-row);
+
+      @container (width < 48rem) {
+        --talk-feature-grid-row: auto;
+      }
+    }
+  }
+
+  /* Clear of the photo's slanted edge */
+  .content {
+    --stack-space: var(--dy-space-l);
+
+    max-inline-size: min(39rem, 54%);
+
+    @container (width < 48rem) {
+      max-inline-size: none;
+    }
+  }
+
+  .talk {
+    --stack-space: var(--dy-space-xs);
+  }
+
+  .action {
+    @container (width < 48rem) {
+      display: grid;
+    }
+  }
+
+  /*
+   * Figma's photo starts at 51.4% of the band and runs off its end. It's a
+   * size container of its own, so it takes the band's height rather than
+   * setting it, and the cut can follow the hero's angle at any height.
+   */
+
+  .photo {
+    --talk-feature-clip-path: polygon(
+      calc(tan(18.2deg) * 100cqb) 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+    --talk-feature-size-inline-photo: 48.6%;
+
+    container-type: size;
+    grid-column: full;
+    inline-size: var(--talk-feature-size-inline-photo);
+    justify-self: end;
+
+    /* Below that, a block under the band, over the end of its padding */
+    @container (width < 48rem) {
+      --talk-feature-clip-path: inset(0);
+      --talk-feature-size-inline-photo: 100%;
+
+      container-type: normal;
+      margin-block-start: calc(var(--dy-space-xl) - var(--page-space-section));
+    }
+  }
+
+  /*
+   * A wide screen crops the photo's height, and a narrow one its width. Daniel
+   * stands at its block end, right of center, so the crop starts from there.
+   * The clip path also paints it over the band at every width, without a
+   * z-index, so it's never `none`.
+   */
+
+  .image {
+    block-size: 100%;
+    clip-path: var(--talk-feature-clip-path);
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+    object-position: 65% 100%;
+  }
+}

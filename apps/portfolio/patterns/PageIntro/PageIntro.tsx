@@ -15,9 +15,16 @@ export const PageIntro = function PageIntro({
   breadcrumbs,
   children,
   intro,
+  titleSize = 'prose',
 }: PageIntroProps) {
   return (
-    <div className={cx('stack', styles['page-intro'])}>
+    <div
+      className={cx(
+        'stack',
+        styles['page-intro'],
+        styles[`title-size-${titleSize}`],
+      )}
+    >
       <div className={cx('stack', styles.heading)}>
         {breadcrumbs ?? (
           <Typography

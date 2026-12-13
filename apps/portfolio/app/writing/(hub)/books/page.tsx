@@ -3,6 +3,7 @@ import { writing } from '@portfolio-content/writing';
 import { markdownPages } from '@portfolio-markdown/pages';
 import { BookFeature } from '@portfolio-patterns/BookFeature';
 import { Section } from '@portfolio-patterns/Section';
+import { ViewTop } from '@portfolio-patterns/ViewTop';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -15,12 +16,15 @@ export const metadata: Metadata = {
 /** Writing's books view: every shown book, published first (writing D13). */
 export default function WritingBooks() {
   return (
-    <Section {...writing.books}>
-      <ul role="list">
-        {books.map((book) => (
-          <BookFeature book={book} key={book.slug} />
-        ))}
-      </ul>
-    </Section>
+    <>
+      <ViewTop />
+      <Section {...writing.books}>
+        <ul role="list">
+          {books.map((book) => (
+            <BookFeature book={book} key={book.slug} />
+          ))}
+        </ul>
+      </Section>
+    </>
   );
 }

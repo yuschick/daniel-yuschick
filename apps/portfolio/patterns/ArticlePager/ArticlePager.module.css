@@ -1,0 +1,95 @@
+@layer dy.react {
+  /* The container the pager responds to (home-shell D4) */
+  .frame {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    container-type: inline-size;
+    padding-block-start: var(--dy-space-l);
+  }
+
+  .article-pager {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--dy-space-l);
+    justify-content: space-between;
+
+    @container (width < 40rem) {
+      align-items: start;
+    }
+  }
+
+  /* Each title sits toward the middle, and under its button on a phone */
+  .link {
+    --article-pager-align-items: center;
+    --article-pager-color-border: var(--dy-color-border-default);
+    --article-pager-color-surface: transparent;
+    --article-pager-flex-direction: row;
+    --article-pager-text-align: start;
+
+    align-items: var(--article-pager-align-items);
+    border-radius: var(--dy-border-radius-rounded);
+    display: flex;
+    flex: 0 1 auto;
+    flex-flow: var(--article-pager-flex-direction) nowrap;
+    gap: var(--dy-space-xs) var(--dy-space-m);
+    outline-offset: var(--dy-space-2xs);
+    text-align: var(--article-pager-text-align);
+    text-decoration: none;
+
+    @container (width < 40rem) {
+      --article-pager-align-items: start;
+      --article-pager-flex-direction: column;
+    }
+
+    /* Alone or not, Older keeps the end */
+    &[data-direction='older'] {
+      --article-pager-flex-direction: row-reverse;
+      --article-pager-text-align: end;
+
+      margin-inline-start: auto;
+
+      @container (width < 40rem) {
+        --article-pager-align-items: end;
+        --article-pager-flex-direction: column;
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --article-pager-color-surface: var(
+          --dy-color-surface-action-subtle-hover
+        );
+      }
+    }
+
+    &:active {
+      --article-pager-color-border: var(--dy-color-border-strong);
+      --article-pager-color-surface: var(
+        --dy-color-surface-action-subtle-active
+      );
+    }
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+
+  /* Looks like Pagination's outlined subtle `s` Anchor, inside the one link */
+  .button {
+    align-items: center;
+    background-color: var(--article-pager-color-surface);
+    border: var(--dy-border-width-default) solid
+      var(--article-pager-color-border);
+    border-radius: var(--dy-border-radius-rounded);
+    color: var(--dy-color-text-action-subtle-default);
+    column-gap: var(--dy-space-xs);
+    display: inline-flex;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    min-block-size: var(--dy-size-component-s);
+    padding-inline: var(--dy-space-s);
+  }
+}

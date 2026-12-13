@@ -305,7 +305,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/YzaBMer',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'The order of transform functions changes the result',
     },
     {
       kind: 'paragraph',
@@ -328,7 +328,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/BarMOMM',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'An animation with the transform property',
     },
     {
       kind: 'paragraph',
@@ -500,7 +500,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/XWEOxRa',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'The same animation with individual transform properties',
     },
     {
       code: `@keyframes animate {
@@ -1019,7 +1019,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/NWYozPK',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'An SCSS mixin for transform fallbacks',
     },
     {
       kind: 'heading',
@@ -1265,6 +1265,12 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
     },
   ],
   date: '2022-09-09',
+  keyPoints: [
+    'The rotate, scale and translate properties each change without redeclaring the rest.',
+    'They always apply in the same order: translate, then rotate, then scale.',
+    'They perform just as well as the transform property.',
+    'Where they aren’t supported, @supports can fall back to transform.',
+  ],
   publication: {
     href: 'https://blog.logrocket.com/deep-dive-css-individual-transform-properties/',
     name: 'LogRocket',

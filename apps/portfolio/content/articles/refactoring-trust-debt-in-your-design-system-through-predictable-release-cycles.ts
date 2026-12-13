@@ -1,11 +1,5 @@
 import oneYearReleaseCycleImage from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/one-year-release-cycle.jpg';
 import selfAssessmentIcebreakerImage from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/self-assessment-icebreaker.jpg';
-import trustDebtIllustration22x22Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-2-2x-22.png';
-import trustDebtIllustration32x21Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-3-2x-21.png';
-import trustDebtIllustration42x20Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-4-2x-20.png';
-import trustDebtIllustration42x21Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-4-2x-21.png';
-import trustDebtIllustration52x18Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-5-2x-18.png';
-import trustDebtIllustration62x12Image from '@portfolio-assets/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/trust-debt-illustration-6-2x-12.png';
 
 import type { ArticleContent } from './article.types';
 
@@ -59,13 +53,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
         ],
       },
       {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration22x22Image,
-        },
-        kind: 'image',
-      },
-      {
         kind: 'heading',
         level: 2,
         text: 'Releasing chaos into a void',
@@ -114,13 +101,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
             text: 'I didn’t blame the community for the drift. I understood it. And if we were ever going to stop the bleeding and rebuild those bridges, we needed to shift from frantic, chaotic releases to a more predictable and reliable way of working.',
           },
         ],
-      },
-      {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration32x21Image,
-        },
-        kind: 'image',
       },
       {
         kind: 'heading',
@@ -399,13 +379,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
         ],
       },
       {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration42x20Image,
-        },
-        kind: 'image',
-      },
-      {
         kind: 'heading',
         level: 2,
         text: 'Building a release',
@@ -447,13 +420,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
         ],
       },
       {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration42x21Image,
-        },
-        kind: 'image',
-      },
-      {
         kind: 'heading',
         level: 2,
         text: 'Testing, documenting, and iterating a release',
@@ -484,13 +450,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
             text: 'Once we’d tightened the release candidates, we were ready to release.',
           },
         ],
-      },
-      {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration52x18Image,
-        },
-        kind: 'image',
       },
       {
         kind: 'heading',
@@ -532,13 +491,6 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
             text: 'And once we did, we took a breath, celebrated, and started all over again.',
           },
         ],
-      },
-      {
-        image: {
-          alt: 'TBC',
-          src: trustDebtIllustration62x12Image,
-        },
-        kind: 'image',
       },
       {
         kind: 'heading',
@@ -637,6 +589,12 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
     ],
     date: '2026-10-14',
+    keyPoints: [
+      'A design system’s community comes before its technical and design debt.',
+      'Chaotic releases without changelogs or migration guides build up trust debt.',
+      'Fixes and features ship at the end of every sprint, breaking changes once a year.',
+      'A public roadmap and long deprecations let teams plan for what’s coming.',
+    ],
     publication: {
       href: 'https://zeroheight.com/blog/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles/',
       name: 'zeroheight',

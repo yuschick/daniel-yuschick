@@ -1,0 +1,27 @@
+@layer dy.react {
+  /* The container the row responds to (home-shell D4) */
+  .frame {
+    container-type: inline-size;
+  }
+
+  .article-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-s) var(--dy-space-l);
+
+    /* One group to a line at the reading measure */
+    @container (width < 37.5rem) {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+
+  .facts {
+    --cluster-space: var(--dy-space-s);
+  }
+
+  .tags {
+    --cluster-space: var(--dy-space-xs);
+  }
+}

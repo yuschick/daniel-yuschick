@@ -19,22 +19,6 @@ export const theKeyToGoodComponentDesignIsSelfishness = {
       kind: 'paragraph',
       text: [
         {
-          kind: 'strong',
-          text: 'QUICK SUMMARY ↬',
-        },
-        {
-          kind: 'text',
-          text: ' When translating components from design to development, it’s common to find properties that relate to the content and not to the component itself. This considerate approach to component design creates complicated props, steeper learning curves and eventual technical debt. However, the key to avoiding these pitfalls is selfish, or self-interested, component design.',
-        },
-      ],
-    },
-    {
-      kind: 'divider',
-    },
-    {
-      kind: 'paragraph',
-      text: [
-        {
           kind: 'text',
           text: 'When developing a new feature, what determines whether an existing component will work or not? And when a component doesn’t work, what exactly does that mean?',
         },
@@ -2353,6 +2337,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
         ],
       ],
       kind: 'table',
+      label: 'The Modal’s composable pieces and their roles',
       rows: [
         [
           [
@@ -3088,6 +3073,12 @@ export function CloseButton({ onClick, ...props }: ButtonProps) {
     },
   ],
   date: '2023-01-20',
+  keyPoints: [
+    'Props that describe content make a component harder to learn and easier to break.',
+    'Let the native HTML element drive the component’s API.',
+    'Children style themselves. The component only looks after itself.',
+    'Compose modals and drawers from parts, not conditional props.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2023/01/key-good-component-design-selfishness/',
     name: 'Smashing Magazine',

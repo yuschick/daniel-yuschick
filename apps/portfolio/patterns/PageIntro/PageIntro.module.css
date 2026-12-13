@@ -1,9 +1,15 @@
 @layer dy.react {
   /* Figma's 600px measure, also in a main column wider than it */
   .page-intro {
+    --page-intro-size-inline-max: var(--dy-size-prose-inline-max);
     --stack-space: var(--dy-space-xl);
 
-    max-inline-size: var(--dy-size-prose-inline-max);
+    max-inline-size: var(--page-intro-size-inline-max);
+
+    /* The title fills the column, and the lede below keeps the measure */
+    &.title-size-fill {
+      --page-intro-size-inline-max: none;
+    }
   }
 
   .heading {
@@ -29,5 +35,6 @@
     font: var(--dy-font-weight-bold) var(--dy-font-size-display-s) /
       var(--dy-font-line-height-tight) var(--dy-font-family-heading);
     letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
+    max-inline-size: var(--dy-size-prose-inline-max);
   }
 }

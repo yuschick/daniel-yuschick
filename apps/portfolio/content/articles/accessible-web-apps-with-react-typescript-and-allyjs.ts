@@ -1,4 +1,5 @@
 import codeSetup1Image from '@portfolio-assets/articles/accessible-web-apps-with-react-typescript-and-allyjs/code-setup-1.png';
+import demoProject1PosterImage from '@portfolio-assets/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1-poster.jpg';
 
 import type { ArticleContent } from './article.types';
 
@@ -76,7 +77,10 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
     {
       caption:
         'Demo of accessible dialog window using Ally.js within React and TypeScript',
+      description:
+        'A form asks for a name and a favorite food. “Show dialog” opens a dialog, and focus moves into it, through its field and its buttons, and never back to the form behind it.',
       kind: 'video',
+      poster: demoProject1PosterImage,
       src: '/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1.mp4',
     },
     {
@@ -1647,7 +1651,10 @@ import Key from 'ally.js/when/key';`,
     },
     {
       caption: 'Accessible Web Apps with React, TypeScript & AllyJS Demo',
+      description:
+        'A form asks for a name and a favorite food. “Show dialog” opens a dialog, and focus moves into it, through its field and its buttons, and never back to the form behind it.',
       kind: 'video',
+      poster: demoProject1PosterImage,
       src: '/articles/accessible-web-apps-with-react-typescript-and-allyjs/demo-project-1.mp4',
     },
     {
@@ -1722,6 +1729,12 @@ import Key from 'ally.js/when/key';`,
     },
   ],
   date: '2017-11-16',
+  keyPoints: [
+    'An accessible dialog keeps focus inside it and the page behind it inert.',
+    'Ally.js has a module for each part, from disabling the page to the Escape key.',
+    'Opening a dialog moves focus into it, and closing it returns focus to its trigger.',
+    'Every handler is disengaged when the component unmounts.',
+  ],
   publication: {
     href: 'https://css-tricks.com/accessible-web-apps-react-typescript-allyjs/',
     name: 'CSS-Tricks',

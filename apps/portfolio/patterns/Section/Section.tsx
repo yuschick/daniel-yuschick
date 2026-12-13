@@ -20,7 +20,7 @@ export const Section = function Section({
   description,
   hasDivider = false,
   id,
-  isFocusTarget,
+  isFocusTarget = false,
   title,
 }: SectionProps) {
   return (

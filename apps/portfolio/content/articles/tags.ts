@@ -15,6 +15,7 @@ const TAG_TEXT = {
   react: { inSentence: 'React', label: 'React' },
 } satisfies Record<ArticleTag, TagText>;
 
+// `Object.keys` widens to `string[]`; `satisfies` above makes every key a tag
 const ALL_TAGS = Object.keys(TAG_TEXT) as ArticleTag[];
 
 export interface TagLabelsOptions {

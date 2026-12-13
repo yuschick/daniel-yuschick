@@ -1,4 +1,9 @@
+import colorMixDemo1PosterImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-1-poster.jpg';
 import colorMixDemo2Image from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-2.jpg';
+import colorMixDemo3PosterImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-3-poster.jpg';
+import colorMixDemo4PosterImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-4-poster.jpg';
+import colorMixDemo5PosterImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-5-poster.jpg';
+import colorMixDemo6PosterImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-6-poster.jpg';
 import colorMixDevtoolsSnippetImage from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-devtools-snippet.jpg';
 import colorMixSyntax1Image from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-syntax-1.jpg';
 import colorMixSyntax2Image from '@portfolio-assets/articles/simplify-your-color-palette-with-css-color-mix/color-mix-syntax-2.jpg';
@@ -8,38 +13,6 @@ import type { ArticleContent } from './article.types';
 /** Generated from the old site's `src/articles/simplify-your-color-palette-with-css-color-mix.md` (0ab96aa). */
 export const simplifyYourColorPaletteWithCssColorMix = {
   body: [
-    {
-      kind: 'paragraph',
-      text: [
-        {
-          kind: 'strong',
-          text: 'QUICK SUMMARY ↬',
-        },
-        {
-          kind: 'text',
-          text: ' Defining a color palette and theme can be a lot of work, especially when considering contextual colors for elements’ various states. While CSS ',
-        },
-        {
-          kind: 'code',
-          text: 'color-mix()',
-        },
-        {
-          kind: 'text',
-          text: ' ',
-        },
-        {
-          kind: 'emphasis',
-          text: 'only',
-        },
-        {
-          kind: 'text',
-          text: ' blends two colors together, this little function may be the key to maximizing your colors without maximum effort.',
-        },
-      ],
-    },
-    {
-      kind: 'divider',
-    },
     {
       kind: 'paragraph',
       text: [
@@ -134,7 +107,7 @@ export const simplifyYourColorPaletteWithCssColorMix = {
     },
     {
       image: {
-        alt: 'CSS Color-Mix() required syntax',
+        alt: 'The syntax of color-mix(), annotated: color-mix(in HSL, red 50%, white). Set the resulting color space, HSL. Start with a base color, red. Mix a percentage of the base color, 50%, into a blend color, white.',
         src: colorMixSyntax1Image,
       },
       kind: 'image',
@@ -243,12 +216,15 @@ export const simplifyYourColorPaletteWithCssColorMix = {
       href: 'https://codepen.io/DanielYuschick/pen/rNpQpjJ',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Base Color Percentage Demo',
     },
     {
       caption:
         'Results of color-mix blending two colors with different percentages',
+      description:
+        'A slider changes how much teal is mixed with red. At 0% the result is red, at 100% teal, and in between it passes through magenta, violet and blue.',
       kind: 'video',
+      poster: colorMixDemo1PosterImage,
       src: '/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-1.mp4',
     },
     {
@@ -340,7 +316,7 @@ export const simplifyYourColorPaletteWithCssColorMix = {
       href: 'https://codepen.io/DanielYuschick/pen/BaJGRrr',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Linear Color Wheel Demo',
     },
     {
       image: {
@@ -469,11 +445,14 @@ export const simplifyYourColorPaletteWithCssColorMix = {
       href: 'https://codepen.io/DanielYuschick/pen/XWVygVM',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Color Space Demo',
     },
     {
       caption: 'Using color-mix to toggle the mixture’s color space',
+      description:
+        'A row of color bars, from yellow through red and blue, changes as each color space is chosen. The in-between colors are dull in sRGB and much brighter in HWB.',
       kind: 'video',
+      poster: colorMixDemo3PosterImage,
       src: '/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-3.mp4',
     },
     {
@@ -560,12 +539,15 @@ export const simplifyYourColorPaletteWithCssColorMix = {
       href: 'https://codepen.io/DanielYuschick/pen/OJzaLyx',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Contextual Button Demo',
     },
     {
       caption:
         'Using color-mix to blend theme colors to create contextual shades',
+      description:
+        'Two teal buttons are hovered and pressed in turn. One mixes to a lighter shade and the other to a darker one. A third, inactive button is paler than both.',
       kind: 'video',
+      poster: colorMixDemo4PosterImage,
       src: '/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-4.mp4',
     },
     {
@@ -827,7 +809,7 @@ button {
     },
     {
       image: {
-        alt: 'Optionally define a blend color percentage',
+        alt: 'The syntax of color-mix() with two percentages, annotated: color-mix(in HSL, red 50%, white 50%). It adds a percentage of the blend color, the second 50%.',
         src: colorMixSyntax2Image,
       },
       kind: 'image',
@@ -968,11 +950,14 @@ button {
       href: 'https://codepen.io/DanielYuschick/pen/eYyQwKd',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Blend Color Percentage Demo',
     },
     {
       caption: 'Using color-mix with base and blend percentages',
+      description:
+        'Two sliders set the percentages of teal and pink. With little teal the result is dark red, with little pink it’s green, and with both high it’s a yellow green.',
       kind: 'video',
+      poster: colorMixDemo5PosterImage,
       src: '/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-5.mp4',
     },
     {
@@ -1073,11 +1058,14 @@ button {
       href: 'https://codepen.io/DanielYuschick/pen/JjMwope',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Mix(): Opacities Demo',
     },
     {
       caption: 'The results of using color-mix with transparent colors',
+      description:
+        'Two sliders set the opacity of red and blue. The mixed pink square shows more of the stripes behind it as either color gets more transparent, and none when both are at 100%.',
       kind: 'video',
+      poster: colorMixDemo6PosterImage,
       src: '/articles/simplify-your-color-palette-with-css-color-mix/color-mix-demo-6.mp4',
     },
     {
@@ -1471,6 +1459,12 @@ background: var(--background-color, var(--fallback-color));`,
     },
   ],
   date: '2022-06-08',
+  keyPoints: [
+    'The color-mix() function blends two colors, in the color space you choose.',
+    'The color space matters: the same two colors mix differently in each.',
+    'Hover and active colors can come from one theme color, for a smaller palette.',
+    'Transparent colors mix too, and the result averages their opacity.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2022/06/simplify-color-palette-css-color-mix/',
     name: 'Smashing Magazine',

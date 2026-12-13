@@ -1,0 +1,23 @@
+@layer dy.react {
+  /*
+   * The container the article's blocks answer to. It's the page less the
+   * contents' aside and the gap, also when there's no aside, so every
+   * article's blocks are the same width (article D6).
+   */
+
+  .frame {
+    --article-body-size-inline-aside: 20rem;
+
+    --stack-space: var(--dy-space-layout-section-block);
+
+    container-type: inline-size;
+    max-inline-size: calc(
+      var(--dy-size-page-inline-max) - var(--article-body-size-inline-aside) -
+        var(--dy-space-2xl)
+    );
+  }
+
+  .article {
+    --stack-space: var(--dy-space-l);
+  }
+}

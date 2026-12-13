@@ -1,0 +1,8 @@
+@layer dy.react {
+  /* The ghost buttons' padding hangs outside, so the first icon lines up */
+  .article-tools {
+    --cluster-space: var(--dy-space-2xs) var(--dy-space-xs);
+
+    margin-inline-start: calc(-1 * var(--dy-space-s));
+  }
+}

@@ -317,18 +317,16 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
       text: 'Browser Support (Looking at you, Safari!)',
     },
     {
-      kind: 'quote',
-      paragraphs: [
-        [
-          {
-            kind: 'strong',
-            text: 'Update 21.3.21:',
-          },
-          {
-            kind: 'text',
-            text: ' Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
-          },
-        ],
+      kind: 'paragraph',
+      text: [
+        {
+          kind: 'strong',
+          text: 'Update 21.3.21:',
+        },
+        {
+          kind: 'text',
+          text: ' Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
+        },
       ],
     },
     {
@@ -511,6 +509,12 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
     },
   ],
   date: '2020-05-03',
+  keyPoints: [
+    'The clamp() function takes a minimum, a preferred and a maximum value.',
+    'A viewport unit in the middle makes type scale without a media query.',
+    'Where clamp() isn’t supported, min() and max() together do the same.',
+    'It works for more than type, such as padding, borders and widths.',
+  ],
   slug: 'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
   summary:
     'Flexbox and Grid offer incredible potential for responsive design, and this little CSS function does the same.',

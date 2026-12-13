@@ -1,3 +1,4 @@
+import { articles, type ArticleSlug } from '@portfolio-content/articles';
 import {
   caseStudies,
   type CaseStudySlug,
@@ -6,6 +7,7 @@ import {
 
 import { renderAbout } from './about';
 import { renderAccessibility } from './accessibility';
+import { renderArticle } from './article';
 import { renderCaseStudy } from './case-study';
 import { renderHome } from './home';
 import { renderMediaKit } from './media-kit';
@@ -15,6 +17,9 @@ import { renderWriting, renderWritingBooks } from './writing';
 
 /** A case study's registry slug: its path without the leading slash. */
 type CaseStudyPageSlug = `work/case-studies/${CaseStudySlug}`;
+
+/** An article's registry slug: its path without the leading slash. */
+type ArticlePageSlug = `writing/${ArticleSlug}`;
 
 export interface MarkdownPage {
   /** The HTML page's path, which the twin's canonical link points to. */
@@ -40,6 +45,19 @@ const caseStudyPages = Object.fromEntries(
   ]),
   // `Object.fromEntries` widens its keys to `string`; every slug is in `caseStudies`
 ) as Record<CaseStudyPageSlug, MarkdownPage>;
+
+/** One entry per article, from its own file, as the case studies' (article D25). */
+const articlePages = Object.fromEntries(
+  articles.map((article) => [
+    article.href.slice(1),
+    {
+      path: article.href,
+      render: () => renderArticle({ article }),
+      title: article.title,
+    },
+  ]),
+  // `Object.fromEntries` widens its keys to `string`; every slug is in `articles`
+) as Record<ArticlePageSlug, MarkdownPage>;
 
 /**
  * Every page's Markdown twin, keyed by slug: the HTML path without its
@@ -68,6 +86,7 @@ export const markdownPages = {
     render: renderWritingBooks,
     title: 'Books',
   },
+  ...articlePages,
 } satisfies Record<string, MarkdownPage>;
 
 export interface MarkdownPageEntry extends MarkdownPage {

@@ -29,6 +29,13 @@
     color-scheme: dark;
     /* A focused or linked-to element never hides under the header (2.4.11) */
     scroll-padding-block-start: var(--site-header-space-scroll-offset);
+
+    /* An article's contents links scroll to their section, when motion is welcome (article D11) */
+    @media (prefers-reduced-motion: no-preference) {
+      &:has([data-contents]) {
+        scroll-behavior: smooth;
+      }
+    }
   }
 
   /*

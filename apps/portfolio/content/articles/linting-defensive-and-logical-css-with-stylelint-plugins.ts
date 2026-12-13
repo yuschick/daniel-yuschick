@@ -175,12 +175,13 @@ export const lintingDefensiveAndLogicalCssWithStylelintPlugins = {
       text: 'Introducing our Stylelint demo',
     },
     {
+      attribution: 'Bob Burns',
       kind: 'quote',
       paragraphs: [
         [
           {
             kind: 'text',
-            text: '“Don’t talk about it. Be about it.” ~ Bob Burns',
+            text: '“Don’t talk about it. Be about it.”',
           },
         ],
       ],
@@ -2260,6 +2261,12 @@ a {
     },
   ],
   date: '2023-05-31',
+  keyPoints: [
+    'Defensive CSS keeps an interface intact when its content changes.',
+    'Logical CSS adapts a layout to its language and direction.',
+    'Two Stylelint plugins enforce both, so nobody has to remember every rule.',
+    'Roll them out gradually, with auto-fix off and unsupported properties ignored.',
+  ],
   publication: {
     href: 'https://blog.logrocket.com/linting-defensive-logical-css-stylelint-plugins/',
     name: 'LogRocket',

@@ -1,0 +1,71 @@
+@layer dy.react {
+  /* The indicator's place and size come from useIndicator */
+  .table-of-contents {
+    --stack-space: var(--dy-space-2xs);
+    --table-of-contents-display-indicator: none;
+
+    position: relative;
+
+    &[data-has-current='true'] {
+      --table-of-contents-display-indicator: block;
+    }
+
+    /* A border, not a background, so it stays visible in forced colors */
+    &::before {
+      block-size: var(--table-of-contents-size-indicator, 0);
+      border-inline-start: var(--dy-border-width-strong) solid
+        var(--dy-color-border-attention);
+      content: '';
+      display: var(--table-of-contents-display-indicator);
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      position: absolute;
+      translate: 0 var(--table-of-contents-offset-indicator, 0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition:
+          block-size var(--dy-motion-duration-base)
+            var(--dy-motion-easing-standard),
+          translate var(--dy-motion-duration-base)
+            var(--dy-motion-easing-standard);
+      }
+    }
+  }
+
+  /* Next's Link, not an Anchor, so its focus ring is its own (A11Y-07) */
+  .link {
+    --table-of-contents-border-radius-start: var(
+      --dy-border-radius-rounded-focus
+    );
+    --table-of-contents-color-surface: transparent;
+
+    background-color: var(--table-of-contents-color-surface);
+    border-end-end-radius: var(--dy-border-radius-rounded-focus);
+    border-end-start-radius: var(--table-of-contents-border-radius-start);
+    border-start-end-radius: var(--dy-border-radius-rounded-focus);
+    border-start-start-radius: var(--table-of-contents-border-radius-start);
+    display: block;
+    outline-offset: calc(-1 * var(--dy-border-width-focus));
+    padding: var(--dy-space-2xs) var(--dy-space-m);
+    text-decoration: none;
+
+    /* Square where it meets the indicator, as a Navigation.Item is */
+    &[aria-current='true'] {
+      --table-of-contents-border-radius-start: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --table-of-contents-color-surface: var(
+          --dy-color-surface-action-subtle-hover
+        );
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--dy-border-width-focus) solid var(--dy-color-border-focus);
+    }
+  }
+}

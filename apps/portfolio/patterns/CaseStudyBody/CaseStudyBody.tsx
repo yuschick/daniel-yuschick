@@ -24,7 +24,7 @@ const FIGURE_SIZES =
 /**
  * A case study's first band (case-study D3): the intro with its breadcrumbs
  * and key points, then the role, the challenge and the approach, beside "At a
- * glance", or above it once the layout stacks. The hero and the figures
+ * glance", which follows them once the layout stacks. The hero and the figures
  * render only when the case study has them (D5).
  */
 export const CaseStudyBody = function CaseStudyBody({

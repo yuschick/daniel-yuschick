@@ -17,14 +17,18 @@
 
   .layout {
     /* How PageAction fills the column: its own width, or all of it (writing D17) */
+    --page-layout-display: flex;
     --page-layout-display-action: block;
+    --page-layout-display-aside: block;
+    --page-layout-display-aside-stacked: block;
     --page-layout-flex-aside: 0 0 auto;
     --page-layout-flex-direction: row;
     --page-layout-flex-main: 1 1 0;
     --page-layout-flex-wrap: wrap;
+    --page-layout-size-inline-aside: auto;
     --page-layout-size-inline-max: none;
 
-    display: flex;
+    display: var(--page-layout-display);
     flex-flow: var(--page-layout-flex-direction) var(--page-layout-flex-wrap);
     gap: var(--dy-space-2xl);
     justify-content: center;
@@ -50,6 +54,7 @@
    */
 
   .aside {
+    display: var(--page-layout-display-aside);
     flex: var(--page-layout-flex-aside);
   }
 
@@ -64,6 +69,35 @@
   }
 
   /*
+   * The aside runs beside both the main column and the body, so a sticky one
+   * follows the reader down the body. It comes before the body in the HTML,
+   * so a keyboard reaches it first. It's only a companion to the body, so it
+   * goes once it no longer fits beside it (article D9).
+   */
+
+  .with-body {
+    --page-layout-display: grid;
+    --page-layout-display-aside-stacked: none;
+
+    grid-template:
+      'main aside' auto
+      'body aside' 1fr
+      / minmax(0, 1fr) var(--page-layout-size-inline-aside);
+
+    & > .main {
+      grid-area: main;
+    }
+
+    & > .aside {
+      grid-area: aside;
+    }
+  }
+
+  .body {
+    grid-area: body;
+  }
+
+  /*
    * PageAside's own widths and thresholds: the measure, the gap and the aside
    * stop fitting there (37.5rem + 3rem + the width). Below it they stack at
    * the measure, centred. The values are the same in both queries; only the
@@ -72,10 +106,13 @@
    */
 
   .aside-size-s {
-    --page-layout-flex-aside: 0 0 20rem;
+    --page-layout-flex-aside: 0 0 var(--page-layout-size-inline-aside);
+    --page-layout-size-inline-aside: 20rem;
 
     @container (width < 61rem) {
+      --page-layout-display: flex;
       --page-layout-display-action: grid;
+      --page-layout-display-aside: var(--page-layout-display-aside-stacked);
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;
@@ -85,10 +122,13 @@
   }
 
   .aside-size-m {
-    --page-layout-flex-aside: 0 0 25rem;
+    --page-layout-flex-aside: 0 0 var(--page-layout-size-inline-aside);
+    --page-layout-size-inline-aside: 25rem;
 
     @container (width < 65.5rem) {
+      --page-layout-display: flex;
       --page-layout-display-action: grid;
+      --page-layout-display-aside: var(--page-layout-display-aside-stacked);
       --page-layout-flex-aside: none;
       --page-layout-flex-direction: column;
       --page-layout-flex-main: none;

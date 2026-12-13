@@ -1,0 +1,8 @@
+@layer dy.react {
+  /* At its text's own size, as drawn. A long name breaks rather than overflow */
+  .code {
+    font-family: var(--portfolio-font-family-mono);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+  }
+}

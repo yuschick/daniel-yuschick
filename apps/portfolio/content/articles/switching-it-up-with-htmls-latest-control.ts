@@ -59,10 +59,10 @@ export const switchingItUpWithHtmlsLatestControl = {
       ],
     },
     {
-      code: `<!-- This will render a native checkbox --//>
+      code: `<!-- This will render a native checkbox -->
 <input type="checkbox" />
 
-<!-- Add the \`switch\` attribute to render a switch element --//>
+<!-- Add the \`switch\` attribute to render a switch element -->
 <input type="checkbox" switch />
 <input type="checkbox" checked switch />`,
       kind: 'code',
@@ -771,6 +771,7 @@ if (checkForSwitchSupport()) {
       ],
     },
     {
+      attribution: 'Adrian Roselli',
       kind: 'quote',
       paragraphs: [
         [
@@ -837,12 +838,6 @@ if (checkForSwitchSupport()) {
           {
             kind: 'text',
             text: ' to a checkbox and here we are. Note that it has not been merged into WHATWG HTML, so Apple Safari has chosen to get way ahead of this one.”',
-          },
-        ],
-        [
-          {
-            kind: 'text',
-            text: '— Adrian Roselli',
           },
         ],
       ],
@@ -915,6 +910,7 @@ if (checkForSwitchSupport()) {
       ],
     },
     {
+      attribution: 'Adrian Roselli',
       kind: 'quote',
       paragraphs: [
         [
@@ -929,12 +925,6 @@ if (checkForSwitchSupport()) {
           {
             kind: 'text',
             text: ' role does not allow mixed states. Ensure your switch never gets set to a mixed state; otherwise, well, problems.”',
-          },
-        ],
-        [
-          {
-            kind: 'text',
-            text: '— Adrian Roselli',
           },
         ],
       ],
@@ -1035,6 +1025,12 @@ if (checkForSwitchSupport()) {
     },
   ],
   date: '2024-05-24',
+  keyPoints: [
+    'The switch attribute turns a native checkbox into a switch.',
+    'The ::thumb and ::track pseudo-elements style it, without rebuilding the control.',
+    'A switch is only ever on or off, while a checkbox can also be indeterminate.',
+    'At the time of writing only Safari has it, so it isn’t ready for production.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2024/05/switching-it-up-html-latest-control/',
     name: 'Smashing Magazine',

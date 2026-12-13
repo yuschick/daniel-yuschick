@@ -26,15 +26,19 @@
    */
 
   .row {
-    --article-row-grid-template: 'meta text' minmax(min-content, 0) 'tags text'
-      auto 'tags original' 1fr / 10rem minmax(0, 1fr);
-
     display: grid;
     gap: var(--dy-space-s) var(--dy-space-2xl);
-    grid-template: var(--article-row-grid-template);
+    /* A literal per layout, since a custom property hides area names from CSS Modules (CSS-07) */
+    grid-template:
+      'meta text' minmax(min-content, 0)
+      'tags text' auto
+      'tags original' 1fr / 10rem minmax(0, 1fr);
 
     @container (width < 40rem) {
-      --article-row-grid-template: 'meta' auto 'text' auto 'tags' auto
+      grid-template:
+        'meta' auto
+        'text' auto
+        'tags' auto
         'original' auto / minmax(0, 1fr);
     }
   }

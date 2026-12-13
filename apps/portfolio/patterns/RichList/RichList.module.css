@@ -1,0 +1,15 @@
+@layer dy.react {
+  .rich-list {
+    --stack-space: var(--dy-space-s);
+
+    padding-inline-start: var(--dy-space-l);
+
+    & ::marker {
+      color: var(--dy-color-text-brand);
+    }
+  }
+
+  .nested {
+    padding-block-start: var(--dy-space-s);
+  }
+}

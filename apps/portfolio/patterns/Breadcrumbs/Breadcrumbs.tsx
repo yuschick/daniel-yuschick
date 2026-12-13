@@ -19,7 +19,7 @@ export const Breadcrumbs = function Breadcrumbs({
   return (
     <nav aria-label="Breadcrumb">
       <ol className={cx('cluster', styles.list)} role="list">
-        {ancestors.map(({ href, label }) => (
+        {ancestors.map(({ href, label }, index) => (
           <li className={cx('cluster', styles.item)} key={href}>
             <Typography
               as="span"
@@ -32,29 +32,33 @@ export const Breadcrumbs = function Breadcrumbs({
                 {label}
               </Anchor>
             </Typography>
+            {(current !== undefined || index < ancestors.length - 1) && (
+              <Typography
+                aria-hidden="true"
+                as="span"
+                intent="subtle"
+                size="s"
+                weight="strong"
+              >
+                /
+              </Typography>
+            )}
+          </li>
+        ))}
+        {current !== undefined && (
+          <li className={cx('cluster', styles.item)}>
             <Typography
-              aria-hidden="true"
+              aria-current="page"
               as="span"
-              intent="subtle"
+              casing="uppercase"
+              intent="brand"
               size="s"
               weight="strong"
             >
-              /
+              {current}
             </Typography>
           </li>
-        ))}
-        <li className={cx('cluster', styles.item)}>
-          <Typography
-            aria-current="page"
-            as="span"
-            casing="uppercase"
-            intent="brand"
-            size="s"
-            weight="strong"
-          >
-            {current}
-          </Typography>
-        </li>
+        )}
       </ol>
     </nav>
   );

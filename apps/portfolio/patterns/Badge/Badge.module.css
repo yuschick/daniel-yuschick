@@ -4,7 +4,10 @@
     /* Draws the pill in forced colors, which drop its fill (CSS-08) */
     border: var(--dy-border-width-default) solid transparent;
     border-radius: var(--dy-border-radius-pill);
-    display: inline-block;
-    padding: var(--dy-space-2xs) var(--dy-space-s);
+    /* As tall as its own line of text, not its parent's */
+    display: inline-grid;
+    /* The border is part of the padding, so the pill is Figma's 29px */
+    padding: calc(var(--dy-space-2xs) - var(--dy-border-width-default))
+      calc(var(--dy-space-s) - var(--dy-border-width-default));
   }
 }

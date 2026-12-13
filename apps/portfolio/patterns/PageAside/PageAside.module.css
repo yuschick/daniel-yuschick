@@ -59,6 +59,10 @@
 
     &[data-sticky='true'] {
       --page-aside-position-row: sticky;
+
+      /* On a short screen it scrolls by itself, so its end is in reach (article D10) */
+      max-block-size: calc(100dvb - var(--site-header-space-scroll-offset));
+      overflow-block: auto;
     }
   }
 

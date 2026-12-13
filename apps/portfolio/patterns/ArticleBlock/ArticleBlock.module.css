@@ -1,0 +1,28 @@
+@layer dy.react {
+  .text {
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+
+  /* With the article's own gap, 2xl before a section and a little more before a part of one */
+  .level-2:not(:first-child) {
+    margin-block-start: calc(var(--dy-space-2xl) - var(--dy-space-l));
+  }
+
+  .level-3:not(:first-child) {
+    margin-block-start: var(--dy-space-m);
+  }
+
+  .divider {
+    border: none;
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  /* Up to three to a row where 18rem each fits, as drawn */
+  .images {
+    --grid-min: 18rem;
+    --grid-space: var(--dy-space-m);
+  }
+}

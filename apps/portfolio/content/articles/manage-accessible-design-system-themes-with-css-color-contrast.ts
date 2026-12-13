@@ -1,3 +1,6 @@
+import colorContrastDemo1PosterImage from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-1-poster.jpg';
+import colorContrastDemo2PosterImage from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-2-poster.jpg';
+import colorContrastDemo3PosterImage from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-3-poster.jpg';
 import colorContrastDemo4Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-4.jpeg';
 import colorContrastDevtoolsSnippetImage from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-devtools-snippet.jpg';
 import colorContrastSyntax1Image from '@portfolio-assets/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-syntax-1.jpg';
@@ -8,38 +11,6 @@ import type { ArticleContent } from './article.types';
 /** Generated from the old site's `src/articles/manage-accessible-design-system-themes-with-css-color-contrast.md` (0ab96aa). */
 export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
   body: [
-    {
-      kind: 'paragraph',
-      text: [
-        {
-          kind: 'strong',
-          text: 'QUICK SUMMARY ↬',
-        },
-        {
-          kind: 'text',
-          text: ' Developing accessible products can be challenging, especially when some of the requirements are beyond the scope of development. It’s one thing to enforce ',
-        },
-        {
-          kind: 'code',
-          text: 'alt',
-        },
-        {
-          kind: 'text',
-          text: ' text for images and labels for form fields, but another to define an accessible color palette. From working with design handoffs to supporting custom themes in a design system, the CSS ',
-        },
-        {
-          kind: 'code',
-          text: 'color-contrast()',
-        },
-        {
-          kind: 'text',
-          text: ' function can become a cornerstone for developers in enforcing sufficiently contrasting and accessible UIs.',
-        },
-      ],
-    },
-    {
-      kind: 'divider',
-    },
     {
       kind: 'paragraph',
       text: [
@@ -222,7 +193,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
     },
     {
       image: {
-        alt: 'CSS color-contrast requires a base color and a color list.',
+        alt: 'The syntax of color-contrast(), annotated: color-contrast(#000 vs #FFF, #F00). Based on this color, #000, select the most contrasting color from this list, #FFF and #F00.',
         src: colorContrastSyntax1Image,
       },
       kind: 'image',
@@ -492,12 +463,15 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       href: 'https://codepen.io/DanielYuschick/pen/KKZzeEj',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Contrast(): Text and ::selection Demo',
     },
     {
       caption:
         'Results of using color-contrast() for text and ::selection colors',
+      description:
+        'Text is selected across a light heading, a tan card and a dark card. Each selection has a different background, and the text stays readable on all three.',
       kind: 'video',
+      poster: colorContrastDemo1PosterImage,
       src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-1.mp4',
     },
     {
@@ -726,12 +700,15 @@ button {
       href: 'https://codepen.io/DanielYuschick/pen/WNdrXyG',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Contrast(): Button and :focus Demo',
     },
     {
       caption:
         'Results of color-contrast() on button :hover and :focus pseudo-classes',
+      description:
+        'The pointer moves over an orange button and its background darkens. Then the keyboard moves focus to the button, which shows a light outline that stands out from the dark page.',
       kind: 'video',
+      poster: colorContrastDemo2PosterImage,
       src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-2.mp4',
     },
     {
@@ -784,7 +761,7 @@ button {
     },
     {
       image: {
-        alt: 'Optionally define a target contrast using color-contrast',
+        alt: 'The syntax of color-contrast() with a target, annotated: color-contrast(#000 vs #FFF, #F00 to AA). Based on this color, #000, select the first color from this list, #FFF and #F00, that meets or exceeds the target contrast, AA.',
         src: colorContrastSyntax2Image,
       },
       kind: 'image',
@@ -802,11 +779,14 @@ button {
       href: 'https://codepen.io/DanielYuschick/pen/OJzWPwe',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Contrast(): Target Contrast Demo',
     },
     {
       caption: 'Results of dynamic target contrasts',
+      description:
+        'A menu and a slider change the target contrast of text on a dark panel. As the target rises from AA to AAA and beyond, the panel’s color moves from teal to mint, tan and white.',
       kind: 'video',
+      poster: colorContrastDemo3PosterImage,
       src: '/articles/manage-accessible-design-system-themes-with-css-color-contrast/color-contrast-demo-3.mp4',
     },
     {
@@ -863,7 +843,7 @@ button {
       href: 'https://codepen.io/DanielYuschick/pen/zYpNzYb',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'CSS Color-Contrast(): Low Contrast Demo',
     },
     {
       image: {
@@ -1556,6 +1536,12 @@ color: var(--article-color, var(--fallback-color));`,
     },
   ],
   date: '2022-05-26',
+  keyPoints: [
+    'The color-contrast() function picks the color that contrasts most with a background.',
+    'With a target, such as AA, it picks the first color that meets it.',
+    'The highest contrast in a list isn’t always an accessible one.',
+    'It was still experimental at the time of writing, so check browser support.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2022/05/accessible-design-system-themes-css-color-contrast/',
     name: 'Smashing Magazine',

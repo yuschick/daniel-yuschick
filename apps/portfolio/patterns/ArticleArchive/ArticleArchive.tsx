@@ -8,6 +8,7 @@ import {
 import { ArticleRow } from '@portfolio-patterns/ArticleRow';
 import { Pagination } from '@portfolio-patterns/Pagination';
 import { Section } from '@portfolio-patterns/Section';
+import { ViewTop } from '@portfolio-patterns/ViewTop';
 
 import type { ArticleArchiveProps } from './ArticleArchive.types';
 
@@ -20,20 +21,23 @@ export const ArticleArchive = function ArticleArchive({
   page,
 }: ArticleArchiveProps) {
   return (
-    <Section {...writing.articles} isFocusTarget>
-      <ol role="list">
-        {getArticlesPage({ page }).map((article) => (
-          <ArticleRow article={article} key={article.slug} />
-        ))}
-      </ol>
-      <Pagination
-        currentPage={page}
-        getHref={articlesPageHref}
-        label={writingLabels.pagination}
-        newerLabel={writingLabels.newer}
-        olderLabel={writingLabels.older}
-        pageCount={ARTICLES_PAGE_COUNT}
-      />
-    </Section>
+    <>
+      <ViewTop />
+      <Section {...writing.articles} isFocusTarget>
+        <ol role="list">
+          {getArticlesPage({ page }).map((article) => (
+            <ArticleRow article={article} key={article.slug} />
+          ))}
+        </ol>
+        <Pagination
+          currentPage={page}
+          getHref={articlesPageHref}
+          label={writingLabels.pagination}
+          newerLabel={writingLabels.newer}
+          olderLabel={writingLabels.older}
+          pageCount={ARTICLES_PAGE_COUNT}
+        />
+      </Section>
+    </>
   );
 };

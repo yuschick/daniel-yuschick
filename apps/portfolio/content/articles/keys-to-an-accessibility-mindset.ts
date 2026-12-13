@@ -12,22 +12,6 @@ export const keysToAnAccessibilityMindset = {
       kind: 'paragraph',
       text: [
         {
-          kind: 'strong',
-          text: 'QUICK SUMMARY ↬',
-        },
-        {
-          kind: 'text',
-          text: ' An accessible product can be daunting to build, particularly during development if accessibility isn’t considered from the beginning. At times, it can feel like throwing random aria-attributes at the wall to see what sticks. There’s so much nuance and technical depth to consider, that many find it easier to not consider it at all. However, this article will demonstrate three keys for approaching and developing accessible content, without leaving you lost in the weeds.',
-        },
-      ],
-    },
-    {
-      kind: 'divider',
-    },
-    {
-      kind: 'paragraph',
-      text: [
-        {
           kind: 'text',
           text: 'How many times have you heard this when asking about web accessibility? “It’s something we’d like to do more of, but we don’t have the time or know-how.”',
         },
@@ -870,7 +854,7 @@ export const keysToAnAccessibilityMindset = {
       href: 'https://codepen.io/DanielYuschick/pen/rNrGMaG',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'Link behavior of an anchor, a button and a div',
     },
     {
       kind: 'paragraph',
@@ -1181,6 +1165,12 @@ export const keysToAnAccessibilityMindset = {
     },
   ],
   date: '2023-02-20',
+  keyPoints: [
+    'Accessibility isn’t all or nothing. Every improvement counts.',
+    'Markup has to communicate as clearly as the visual design does.',
+    'Choose an element for what it does, not for how it looks.',
+    'Never rely on color alone to show a state.',
+  ],
   publication: {
     href: 'https://www.smashingmagazine.com/2023/02/keys-accessibility-mindset/',
     name: 'Smashing Magazine',
