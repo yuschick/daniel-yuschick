@@ -78,6 +78,29 @@ const GUARDED_HANDLERS = [
   'onPointerUp',
 ] satisfies readonly InoperableGuardedHandler[];
 
+interface OptionsCase {
+  name: string;
+  options: UseInoperableOptions;
+}
+
+const INOPERABLE_CASES: OptionsCase[] = [
+  { name: 'disabled', options: { isDisabled: true } },
+  { name: 'pending', options: { isPending: true } },
+];
+
+const OPERABLE_CASES: OptionsCase[] = [
+  { name: 'nothing else set', options: {} },
+  { name: 'isDisabled false', options: { isDisabled: false } },
+  { name: 'disabled false', options: { disabled: false } },
+  { name: 'aria-disabled false', options: { ariaDisabled: false } },
+];
+
+const NOT_PENDING_CASES: OptionsCase[] = [
+  { name: 'nothing set', options: {} },
+  { name: 'isPending false', options: { isPending: false } },
+  { name: 'only disabled', options: { isDisabled: true } },
+];
+
 describe('useInoperable', () => {
   describe('resolving disabled', () => {
     it.each(DISABLED_CASES)(
@@ -99,6 +122,45 @@ describe('useInoperable', () => {
     });
   });
 
+  describe('resolving pending', () => {
+    it.each(OPERABLE_CASES)(
+      'is inoperable and busy, but not disabled, with $name',
+      ({ options }) => {
+        const { inoperableProps, isDisabled } = renderUseInoperable({
+          ...options,
+          isPending: true,
+        });
+
+        expect(isDisabled).toBe(false);
+        expect(inoperableProps['aria-disabled']).toBe('true');
+        expect(inoperableProps['aria-busy']).toBe('true');
+        expect(inoperableProps['data-pending']).toBe('true');
+      },
+    );
+
+    it('still reports disabled when both are set', () => {
+      const { inoperableProps, isDisabled } = renderUseInoperable({
+        isDisabled: true,
+        isPending: true,
+      });
+
+      expect(isDisabled).toBe(true);
+      expect(inoperableProps['aria-disabled']).toBe('true');
+      expect(inoperableProps['aria-busy']).toBe('true');
+      expect(inoperableProps['data-pending']).toBe('true');
+    });
+
+    it.each(NOT_PENDING_CASES)(
+      'sets no pending attributes with $name',
+      ({ options }) => {
+        const { inoperableProps } = renderUseInoperable(options);
+
+        expect(inoperableProps['aria-busy']).toBeUndefined();
+        expect(inoperableProps['data-pending']).toBeUndefined();
+      },
+    );
+  });
+
   describe('handling a click', () => {
     it('calls the consumer when enabled', () => {
       const onClick = vi.fn();
@@ -112,20 +174,23 @@ describe('useInoperable', () => {
       expect(stopPropagation).not.toHaveBeenCalled();
     });
 
-    it('stops the event before the consumer when disabled', () => {
-      const onClick = vi.fn();
-      const { event, preventDefault, stopPropagation } = createClickEvent();
-      const { inoperableProps } = renderUseInoperable({
-        isDisabled: true,
-        onClick,
-      });
+    it.each(INOPERABLE_CASES)(
+      'stops the event before the consumer when $name',
+      ({ options }) => {
+        const onClick = vi.fn();
+        const { event, preventDefault, stopPropagation } = createClickEvent();
+        const { inoperableProps } = renderUseInoperable({
+          ...options,
+          onClick,
+        });
 
-      inoperableProps.onClick?.(event);
+        inoperableProps.onClick?.(event);
 
-      expect(onClick).not.toHaveBeenCalled();
-      expect(preventDefault).toHaveBeenCalledOnce();
-      expect(stopPropagation).toHaveBeenCalledOnce();
-    });
+        expect(onClick).not.toHaveBeenCalled();
+        expect(preventDefault).toHaveBeenCalledOnce();
+        expect(stopPropagation).toHaveBeenCalledOnce();
+      },
+    );
 
     it('handles a click with no consumer', () => {
       const { event } = createClickEvent();
@@ -149,18 +214,23 @@ describe('useInoperable', () => {
       expect(result.current.inoperableProps.onClick).toBe(firstHandler);
     });
 
-    it('replaces the click handler when the state changes', () => {
-      const onClick = vi.fn();
-      const { rerender, result } = renderHook(
-        (options: UseInoperableOptions) => useInoperable(options),
-        { initialProps: { isDisabled: false, onClick } },
-      );
-      const enabledHandler = result.current.inoperableProps.onClick;
+    it.each(INOPERABLE_CASES)(
+      'replaces the click handler when it becomes $name',
+      ({ options }) => {
+        const initialProps: UseInoperableOptions = { onClick: vi.fn() };
+        const { rerender, result } = renderHook(
+          (hookOptions: UseInoperableOptions) => useInoperable(hookOptions),
+          { initialProps },
+        );
+        const operableHandler = result.current.inoperableProps.onClick;
 
-      rerender({ isDisabled: true, onClick });
+        rerender({ ...initialProps, ...options });
 
-      expect(result.current.inoperableProps.onClick).not.toBe(enabledHandler);
-    });
+        expect(result.current.inoperableProps.onClick).not.toBe(
+          operableHandler,
+        );
+      },
+    );
   });
 
   describe('guarding activation-derived handlers', () => {
@@ -180,15 +250,17 @@ describe('useInoperable', () => {
       },
     );
 
-    it.each(GUARDED_HANDLERS)('leaves %s out when disabled', (handlerName) => {
-      const handler = vi.fn();
-      const { inoperableProps } = renderUseInoperable({
-        isDisabled: true,
-        [handlerName]: handler,
-      });
+    describe.each(INOPERABLE_CASES)('when $name', ({ options }) => {
+      it.each(GUARDED_HANDLERS)('leaves %s out', (handlerName) => {
+        const handler = vi.fn();
+        const { inoperableProps } = renderUseInoperable({
+          ...options,
+          [handlerName]: handler,
+        });
 
-      expect(inoperableProps[handlerName]).toBeUndefined();
-      expect(handler).not.toHaveBeenCalled();
+        expect(inoperableProps[handlerName]).toBeUndefined();
+        expect(handler).not.toHaveBeenCalled();
+      });
     });
   });
 });
