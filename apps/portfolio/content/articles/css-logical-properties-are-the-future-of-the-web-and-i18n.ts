@@ -1,11 +1,8 @@
 import axisDiagram1Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/axis-diagram-1.jpeg';
 import axisDiagram2Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/axis-diagram-2.jpeg';
-import codeSnippet1Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-1.png';
-import codeSnippet2Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-2.png';
-import codeSnippet4Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-4.png';
-import codeSnippet5Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-5.png';
-import codeSnippet6Image from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/code-snippet-6.png';
+import codepenDemo1PosterImage from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/codepen-demo-1-poster.jpg';
 import logicalBoxModelImage from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/logical-box-model.jpeg';
+import siteDemo1PosterImage from '@portfolio-assets/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/site-demo-1-poster.jpg';
 
 import type { ArticleContent } from './article.types';
 
@@ -766,8 +763,17 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      caption: 'View demo on CodePen: https://codepen.io/Yuschick/pen/qBaRWJY',
+      href: 'https://codepen.io/Yuschick/pen/qBaRWJY',
+      kind: 'embed',
+      provider: 'codepen',
+      title: 'Physical and logical margins',
+    },
+    {
+      caption: 'Physical and logical margins as the writing mode changes',
+      description:
+        'Two cards hold text with an image to its right, one spaced with margin-left and one with margin-inline-start. When the writing mode turns vertical, the images move below the text. Only the logical margin moves with them.',
       kind: 'video',
+      poster: codepenDemo1PosterImage,
       src: '/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/codepen-demo-1.mp4',
     },
     {
@@ -1022,7 +1028,10 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
     },
     {
       caption: 'CSS Logical properties in full effect',
+      description:
+        'Daniel’s old website scrolls by in a horizontal layout. Then its writing mode is changed in DevTools, and the whole page turns to read from right to left, with its spacing intact.',
       kind: 'video',
+      poster: siteDemo1PosterImage,
       src: '/articles/css-logical-properties-are-the-future-of-the-web-and-i18n/site-demo-1.mp4',
     },
     {
@@ -1073,20 +1082,36 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'Using CSS logical properties with @supports queries',
-        src: codeSnippet1Image,
-      },
-      kind: 'image',
-    },
-    {
-      kind: 'paragraph',
-      text: [
-        {
-          kind: 'text',
-          text: '@@IMAGE|./src/assets/articles/logical-css-is-the-future/code-snippet-1.png|Using CSS logical properties with @supports queries|@@',
-        },
-      ],
+      code: `const Headline = styled.h2\`
+  border-bottom: 1px solid var(--colors-core-dark);
+  border-top: 1px solid var(--colors-core-dark);
+  color: var(--colors-core-accent);
+  display: inline-block;
+  font-family: var(--fonts-secondary);
+  font-size: min(max(1.25rem, 2vw), 1.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin: 0 auto;
+  padding: 0.45rem 1rem;
+  text-transform: uppercase;
+
+  @supports (border-block: 1px) {
+    border-block: 1px solid var(--colors-core-dark);
+    border-inline: 0;
+  }
+
+  @supports (padding-block: 1rem) {
+    padding-block: 0.45rem;
+    padding-inline: 1rem;
+  }
+
+  @supports (font-size: clamp(1.25rem, 2vw, 1.5rem)) {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+  }
+\``,
+      kind: 'code',
+      language: 'js',
     },
     {
       kind: 'paragraph',
@@ -1139,11 +1164,21 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'CSS Logical properties gotchas',
-        src: codeSnippet2Image,
-      },
-      kind: 'image',
+      code: `const Item = styled.li\`
+  border-top: 1px solid var(--colors-core-accent);
+  margin: 0 0.5em;
+
+  @supports (margin-block: 1rem) {
+    margin-block: 0;
+    margin-inline: 0.5rem;
+  }
+
+  @supports (border-block: 1px) {
+    border-block-start: 1px solid var(--colors-core-accent);
+  }
+\``,
+      kind: 'code',
+      language: 'js',
     },
     {
       kind: 'paragraph',
@@ -1257,15 +1292,6 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: '@@IMAGE|./src/assets/articles/logical-css-is-the-future/code-snippet-3.png|Using @supports queries with the not keyword|@@',
-        },
-      ],
-    },
-    {
-      kind: 'paragraph',
-      text: [
-        {
-          kind: 'text',
           text: "Is this getting to be a lot of CSS to write? Sure. And again, probably not an ideal approach at this time for professional products with multiple developers having to read this. However, for the use case of my own site, and to experiment with the features, I'm comfortable with it.",
         },
       ],
@@ -1318,11 +1344,11 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'CSS example of shorthand padding values',
-        src: codeSnippet4Image,
-      },
-      kind: 'image',
+      code: `{
+  padding: 1rem 0 1.5rem 0.5rem;
+}`,
+      kind: 'code',
+      language: 'css',
     },
     {
       kind: 'paragraph',
@@ -1343,11 +1369,14 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'CSS padding example with logical properties',
-        src: codeSnippet5Image,
-      },
-      kind: 'image',
+      code: `{
+  padding-block-start: 1rem;
+  padding-block-end: 1.5rem;
+  padding-inline-start: 0.5rem;
+  padding-inline-end: 0;
+}`,
+      kind: 'code',
+      language: 'css',
     },
     {
       kind: 'paragraph',
@@ -1359,11 +1388,12 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       ],
     },
     {
-      image: {
-        alt: 'CSS logical properties with shorthand values',
-        src: codeSnippet6Image,
-      },
-      kind: 'image',
+      code: `{
+  padding-block: 1rem 1.5rem;
+  padding-inline: 0.5rem 0;
+}`,
+      kind: 'code',
+      language: 'css',
     },
     {
       kind: 'paragraph',

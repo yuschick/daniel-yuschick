@@ -175,12 +175,13 @@ export const lintingDefensiveAndLogicalCssWithStylelintPlugins = {
       text: 'Introducing our Stylelint demo',
     },
     {
+      attribution: 'Bob Burns',
       kind: 'quote',
       paragraphs: [
         [
           {
             kind: 'text',
-            text: '“Don’t talk about it. Be about it.” ~ Bob Burns',
+            text: '“Don’t talk about it. Be about it.”',
           },
         ],
       ],

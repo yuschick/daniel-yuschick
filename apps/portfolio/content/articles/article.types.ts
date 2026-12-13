@@ -97,13 +97,27 @@ export type ArticleBlock =
    */
   | { image: ArticleImage | ArticleImage[]; kind: 'image' }
   | { kind: 'paragraph'; text: ArticleText }
-  | { kind: 'quote'; paragraphs: ArticleText[] }
+  | {
+      /**
+       * Who said it. Left out for a line of the article's own, pulled out of
+       * the text, which isn't a quotation (article D19).
+       */
+      attribution?: string;
+      kind: 'quote';
+      paragraphs: ArticleText[];
+    }
   /** A thematic break between parts of an article. */
   | { kind: 'divider' }
   | {
-      /** What the video shows: it has no sound, so no captions track. */
       caption: string;
+      /**
+       * What happens in it, as text. The videos are silent, so this is their
+       * alternative, not captions (1.2.1, article D20).
+       */
+      description: string;
       kind: 'video';
+      /** The still shown until it plays, at the video's own size. */
+      poster: StaticImageData;
       /** A path in `public/`, since a video can't be imported. */
       src: `/articles/${ArticleSlug}/${string}.mp4`;
     }
@@ -111,6 +125,8 @@ export type ArticleBlock =
       /** The header row's cells. */
       head: ArticleText[];
       kind: 'table';
+      /** What the table holds, for its accessible name (article D5). */
+      label: string;
       /** Each body row's cells, in the header's order. */
       rows: ArticleText[][];
     };
@@ -123,6 +139,8 @@ export interface ArticleContent {
   body: ArticleBlock[];
   /** An ISO 8601 date: the day it was first published. */
   date: string;
+  /** The TL;DR: a few plain-text points. Left out, the page shows none (article D4). */
+  keyPoints?: string[];
   /** Where it first ran. Left out for an article first published here. */
   publication?: ArticlePublication;
   /** The talk the article became, or came from. */

@@ -271,7 +271,7 @@ export const fiveAccessibilityQuickWinsYouCanImplementToday = {
       href: 'https://codepen.io/DanielYuschick/pen/zYEgoEp',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'Reduced motion with prefers-reduced-motion',
     },
     {
       code: `@media (prefers-reduced-motion: reduce) {

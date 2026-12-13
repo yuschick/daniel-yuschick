@@ -60,7 +60,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'A worried character in a cap, surrounded by the numbers one, two and three, a refresh icon and a component card.',
           src: trustDebtIllustration22x22Image,
         },
         kind: 'image',
@@ -117,7 +117,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'Two characters, one with glasses and a hard hat, the other at a laptop, thinking over a checklist of done and rejected items.',
           src: trustDebtIllustration32x21Image,
         },
         kind: 'image',
@@ -400,7 +400,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'A character knocked flat beside a broken component and an exclamation mark.',
           src: trustDebtIllustration42x20Image,
         },
         kind: 'image',
@@ -448,7 +448,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'Two hands placing text and an image into a web page, with a speed gauge and a rocket on either side.',
           src: trustDebtIllustration42x21Image,
         },
         kind: 'image',
@@ -487,7 +487,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'A hand presenting a package named baseline-web at version 2.0.1, release candidate 1, with documents, code and a refresh icon around it.',
           src: trustDebtIllustration52x18Image,
         },
         kind: 'image',
@@ -535,7 +535,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: 'TBC',
+          alt: 'A rocket bursting out between a button and a refresh icon.',
           src: trustDebtIllustration62x12Image,
         },
         kind: 'image',

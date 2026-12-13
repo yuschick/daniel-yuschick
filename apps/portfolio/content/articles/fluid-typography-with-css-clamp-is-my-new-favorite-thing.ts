@@ -317,18 +317,16 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
       text: 'Browser Support (Looking at you, Safari!)',
     },
     {
-      kind: 'quote',
-      paragraphs: [
-        [
-          {
-            kind: 'strong',
-            text: 'Update 21.3.21:',
-          },
-          {
-            kind: 'text',
-            text: ' Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
-          },
-        ],
+      kind: 'paragraph',
+      text: [
+        {
+          kind: 'strong',
+          text: 'Update 21.3.21:',
+        },
+        {
+          kind: 'text',
+          text: ' Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
+        },
       ],
     },
     {

@@ -305,7 +305,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/YzaBMer',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'The order of transform functions changes the result',
     },
     {
       kind: 'paragraph',
@@ -328,7 +328,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/BarMOMM',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'An animation with the transform property',
     },
     {
       kind: 'paragraph',
@@ -500,7 +500,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/XWEOxRa',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'The same animation with individual transform properties',
     },
     {
       code: `@keyframes animate {
@@ -1019,7 +1019,7 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       href: 'https://codepen.io/DanielYuschick/pen/NWYozPK',
       kind: 'embed',
       provider: 'codepen',
-      title: 'TBC',
+      title: 'An SCSS mixin for transform fallbacks',
     },
     {
       kind: 'heading',
