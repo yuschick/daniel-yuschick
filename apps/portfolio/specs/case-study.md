@@ -92,6 +92,10 @@ One page per case study, `/work/case-studies/<slug>`: what it was, what Daniel d
 
 ## Accepted differences
 
+- **The TL;DR is closed on load,** where the 390 frame draws it open (Daniel, 2026-12-13).
+- **Outcomes' decoration** is the brand mark every brand Section centers behind its content, as Open source does on Work, where the frames draw other slants (Daniel, 2026-12-13).
+- **"At a glance"** is the shared PageAside with its own title size, as on About and Speaking, larger than drawn (Daniel, 2026-12-13).
+- **Shared patterns** look as they do on the other pages: the cards' title size, the space inside a Section's end, and the footer's rule and stacked mark (accepted in work, speaking and home-shell D13).
 - **The placeholders.** The frames draw dashed image placeholders. The page renders nothing without an image (D5).
 - **Outcomes' description** is `text/strong`, SectionHeader's inverse appearance, where the frame draws `text/subtle`.
 - **The cards' role and outcomes colors** differ from the frame as Work's do (accepted on Work, Daniel, 2026-12-11).
