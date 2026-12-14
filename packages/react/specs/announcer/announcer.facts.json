@@ -1,0 +1,183 @@
+{
+  "hash": "f54bd594",
+  "payload": {
+    "source": { "id": "598:99826", "name": "Announcer", "type": "COMPONENT" },
+    "description": "The system's two live regions, and the useAnnouncer hook that writes to them. Built as Announcer and useAnnouncer in @dy/react. It has no visual design: this drawing only documents what's in the DOM.\nPURPOSE: Tells screen reader users about a change they can't see, such as \"Copied\" or a failed submit, without moving focus. CopyButton and forms depend on it.\nCOMPOSITION: Announcer wraps the app once, at the root. It renders two visually hidden divs before its children, one aria-live=\"polite\" and one aria-live=\"assertive\", both aria-atomic=\"true\" and empty until something is announced.\nPROPS: children only.\nHOOK: useAnnouncer() returns { announce }. announce({ message, politeness, clearAfterMs }): message (string), politeness (polite | assertive; default polite), clearAfterMs (number; default 5000, and 0 keeps the message). It throws outside Announcer, because a silent no-op would hide a missing announcement.\nUSAGE: polite for results and status. assertive only for something that failed and needs attention now. Keep messages to one sentence. Don't announce what focus already reads: when focus moves to a message, announce nothing or only the part focus won't read.\nACCESSIBILITY: Follows A11Y-12: the regions are in the server HTML before anything is announced, since a region added with its message isn't reliably read. Hidden with the clip technique, never display: none. Messages clear so they aren't found later when browsing the page.\nCODE GENERATION NOTES: The regions are refs written to directly, so an announcement never re-renders the app. Announcer is a client component, and its children can still be server components. Announcing the same message twice in a row must be read twice: empty the region first.",
+    "properties": {},
+    "axes": [],
+    "variantCount": 1,
+    "coverage": {
+      "walked": 8,
+      "summarized": 8,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "Announcer",
+        "type": "COMPONENT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "token:dy/space/m" },
+          { "field": "paddingRight", "value": "token:dy/space/m" },
+          { "field": "paddingBottom", "value": "token:dy/space/m" },
+          { "field": "paddingLeft", "value": "token:dy/space/m" },
+          { "field": "itemSpacing", "value": "token:dy/space/s" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          { "field": "fill", "value": "token:dy/color/surface/page" }
+        ]
+      },
+      {
+        "path": "root/0:Note (Figma only)",
+        "name": "Note (Figma only)",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s" }
+        ]
+      },
+      {
+        "path": "root/1:Live region (div aria-live=\"polite\" aria-atomic)",
+        "name": "Live region (div aria-live=\"polite\" aria-atomic)",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/s" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/s" },
+          { "field": "itemSpacing", "value": "token:dy/space/xs" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/border/default" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/default" }
+        ]
+      },
+      {
+        "path": "root/1:Live region (div aria-live=\"polite\" aria-atomic)/0:Politeness",
+        "name": "Politeness",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s-strong" }
+        ]
+      },
+      {
+        "path": "root/1:Live region (div aria-live=\"polite\" aria-atomic)/1:Message",
+        "name": "Message",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/default" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s" }
+        ]
+      },
+      {
+        "path": "root/2:Live region (div aria-live=\"assertive\" aria-atomic)",
+        "name": "Live region (div aria-live=\"assertive\" aria-atomic)",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/s" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/s" },
+          { "field": "itemSpacing", "value": "token:dy/space/xs" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/border/default" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/default" }
+        ]
+      },
+      {
+        "path": "root/2:Live region (div aria-live=\"assertive\" aria-atomic)/0:Politeness",
+        "name": "Politeness",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/subtle" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s-strong" }
+        ]
+      },
+      {
+        "path": "root/2:Live region (div aria-live=\"assertive\" aria-atomic)/1:Message",
+        "name": "Message",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/default" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s" }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
