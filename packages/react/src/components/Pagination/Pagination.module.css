@@ -1,0 +1,88 @@
+@layer dy.react {
+  .pagination {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    /* The row responds to this width, not to the viewport's (D13). */
+    container-type: inline-size;
+    padding-block-start: var(--dy-space-l);
+  }
+
+  .row {
+    align-items: center;
+    display: flex;
+    /* When a line is too short for everything, such as at 400% zoom (D9). */
+    flex-wrap: wrap;
+    gap: var(--dy-space-xs);
+  }
+
+  .slot {
+    display: flex;
+    /* Both slots are equally wide, so the page links stay centered, even when
+       one is empty. Neither gets narrower than its link's longest line (D9). */
+    flex: 1 1 0;
+    /* The link is the only child, so nothing wraps beside it. */
+    flex-wrap: wrap;
+    min-inline-size: fit-content;
+  }
+
+  .next {
+    justify-content: flex-end;
+  }
+
+  .list {
+    --pagination-display-list: flex;
+
+    align-items: center;
+    display: var(--pagination-display-list);
+    flex-wrap: wrap;
+    gap: var(--dy-space-xs);
+    /* Shows only when the links themselves wrap (D9). */
+    justify-content: center;
+
+    /* Raw, because a container query can't read custom properties. Nothing is
+       read twice, because display: none also leaves the accessibility tree. */
+    @container (width < 30rem) {
+      --pagination-display-list: none;
+    }
+  }
+
+  .status {
+    --pagination-display-status: none;
+
+    display: var(--pagination-display-status);
+
+    @container (width < 30rem) {
+      --pagination-display-status: block;
+    }
+  }
+
+  .item {
+    display: flex;
+    flex-shrink: 0;
+    /* The link or the ellipsis is the only child in the flow. */
+    flex-wrap: wrap;
+    /* A number's link inherits this, so "12" can't break in two. */
+    white-space: nowrap;
+  }
+
+  .page {
+    /* The browser replaces the current link's fill, so a bar marks the page
+       instead. The other pages' bars match the background (CSS-08, D16). */
+    @media (forced-colors: active) {
+      --pagination-color-border-page: Canvas;
+
+      border-block-end: var(--dy-border-width-strong) solid
+        var(--pagination-color-border-page);
+
+      &:has(> [aria-current='page']) {
+        --pagination-color-border-page: Highlight;
+      }
+    }
+  }
+
+  .skipped {
+    padding-inline: var(--dy-space-xs);
+    /* Contains the visually hidden text. */
+    position: relative;
+  }
+}

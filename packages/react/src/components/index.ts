@@ -11,6 +11,8 @@ export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
+export { Callout } from './Callout';
+export type { CalloutProps } from './Callout';
 export { Card } from './Card';
 export type {
   CardActionsProps,
@@ -20,6 +22,8 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { CopyButton } from './CopyButton';
+export type { CopyButtonProps } from './CopyButton';
 export { Drawer, useDrawer } from './Drawer';
 export type {
   DrawerMode,
@@ -41,6 +45,8 @@ export type {
   NavigationItemProps,
   NavigationProps,
 } from './Navigation';
+export { Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
 export { Popover, usePopover } from './Popover';
 export type {
   PopoverContentProps,
@@ -53,6 +59,8 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { SkipLink } from './SkipLink';
+export type { SkipLinkProps } from './SkipLink';
 export { Table } from './Table';
 export type {
   TableBodyProps,
