@@ -11,6 +11,8 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
+  readPixels,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type {
@@ -98,23 +100,6 @@ function InPopover({ children }: InPopoverProps) {
       <Popover.Content>{children}</Popover.Content>
     </Popover>
   );
-}
-
-/** Read from the node, not `instanceof`, which fails for an element in another frame. */
-const isHTMLElement = (node: Element | null | undefined): node is HTMLElement =>
-  node?.nodeType === Node.ELEMENT_NODE && 'style' in node;
-
-function readElement({
-  description,
-  node,
-}: {
-  description: string;
-  node: Element | null | undefined;
-}): HTMLElement {
-  if (!isHTMLElement(node)) {
-    throw new Error(`Expected ${description} to be rendered.`);
-  }
-  return node;
 }
 
 /** The shown popover panel in a scope. */
@@ -241,15 +226,6 @@ const readLabel = (item: HTMLElement) =>
     description: 'the label',
     node: item.querySelector(':scope > span'),
   });
-
-/** A rendered length in pixels, such as a gap or a border width. */
-const readPixels = ({
-  cssProperty,
-  element,
-}: {
-  cssProperty: string;
-  element: Element;
-}) => Number.parseFloat(readStyle({ cssProperty, element }));
 
 /** A color token as the browser computes it in a scope. */
 function resolveColor({

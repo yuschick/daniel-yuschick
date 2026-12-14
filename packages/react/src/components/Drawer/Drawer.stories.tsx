@@ -10,6 +10,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
@@ -229,16 +230,8 @@ const CONFORMANCE_CASES = deriveConformanceCases({
 /** Drawer portals out of the story's canvas, so stories query the whole document. */
 const page = () => within(document.body);
 
-/** Read from the node, not `instanceof`, which fails for a drawer in another frame. */
-const isHTMLElement = (node: Element | null | undefined): node is HTMLElement =>
-  node !== null && node !== undefined && 'dataset' in node;
-
-const readRoot = (root: Element | null | undefined) => {
-  if (!isHTMLElement(root)) {
-    throw new Error('Expected the drawer to render.');
-  }
-  return root;
-};
+const readRoot = (root: Element | null | undefined) =>
+  readElement({ description: 'the drawer', node: root });
 
 /** The parts of a rendered drawer, in Anatomy order. */
 function readParts(root: HTMLElement) {

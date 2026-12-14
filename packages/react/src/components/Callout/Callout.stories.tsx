@@ -10,7 +10,12 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
+  readInnerRect,
+  readPixels,
   readStyle,
+  readTextRects,
+  remToPixels,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/callout/callout.facts.json';
@@ -277,45 +282,12 @@ const REJECTS_TAB_INDEXES: Exclude<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The three elements inside a Callout, in order (Anatomy). */
 const readParts = (root: HTMLElement) => ({
-  content: readElement(root.children[2]),
-  icon: readElement(root.children[1]),
-  panel: readElement(root.children[0]),
+  content: readElement({ node: root.children[2] }),
+  icon: readElement({ node: root.children[1] }),
+  panel: readElement({ node: root.children[0] }),
 });
-
-const readPixels = (element: Element, cssProperty: string) =>
-  Number.parseFloat(readStyle({ cssProperty, element }));
-
-/** A length in `rem`, in pixels at the page's current root font size. */
-const toPixels = (rem: number) =>
-  rem * readPixels(document.documentElement, 'font-size');
-
-/** The root's padding box, which its positioned children are placed in. */
-const readInnerRect = (root: HTMLElement) => {
-  const { bottom, left, right, top } = root.getBoundingClientRect();
-  const border = readPixels(root, 'border-block-start-width');
-  return {
-    bottom: bottom - border,
-    left: left + border,
-    right: right - border,
-    top: top + border,
-  };
-};
-
-/** Every line of text in an element, measured by its glyphs' boxes. */
-const readTextRects = (element: HTMLElement) => {
-  const range = document.createRange();
-  range.selectNodeContents(element);
-  return [...range.getClientRects()];
-};
 
 /** Nothing the root clips: each line of text is inside its padding box. */
 const expectTextInside = async (root: HTMLElement) => {
@@ -351,18 +323,23 @@ const expectIconInsidePanel = async (root: HTMLElement) => {
 const expectWideLayout = async (root: HTMLElement) => {
   const { panel } = readParts(root);
 
-  await expect(readPixels(panel, 'block-size')).toBeCloseTo(
-    root.clientHeight,
-    0,
-  );
-  await expect(readPixels(panel, 'inline-size')).toBeCloseTo(toPixels(6.5), 1);
+  await expect(
+    readPixels({ cssProperty: 'block-size', element: panel }),
+  ).toBeCloseTo(root.clientHeight, 0);
+  await expect(
+    readPixels({ cssProperty: 'inline-size', element: panel }),
+  ).toBeCloseTo(remToPixels(6.5), 1);
 };
 
 const expectNarrowLayout = async (root: HTMLElement) => {
   const { panel } = readParts(root);
 
-  await expect(readPixels(panel, 'block-size')).toBeCloseTo(toPixels(3), 1);
-  await expect(readPixels(panel, 'inline-size')).toBeCloseTo(toPixels(7.5), 1);
+  await expect(
+    readPixels({ cssProperty: 'block-size', element: panel }),
+  ).toBeCloseTo(remToPixels(3), 1);
+  await expect(
+    readPixels({ cssProperty: 'inline-size', element: panel }),
+  ).toBeCloseTo(remToPixels(7.5), 1);
 };
 
 const meta = {
@@ -508,10 +485,18 @@ export const Default: Story = {
     await expect(content).toHaveTextContent(INTENT_MESSAGES.notice.title);
 
     const [title, text] = [...content.children];
-    await expect(readPixels(readElement(title), 'margin-block-start')).toBe(0);
-    await expect(readPixels(readElement(text), 'margin-block-start')).toBe(
-      measureToken({ container: canvasElement, token: '--dy-space-2xs' }),
-    );
+    await expect(
+      readPixels({
+        cssProperty: 'margin-block-start',
+        element: readElement({ node: title }),
+      }),
+    ).toBe(0);
+    await expect(
+      readPixels({
+        cssProperty: 'margin-block-start',
+        element: readElement({ node: text }),
+      }),
+    ).toBe(measureToken({ container: canvasElement, token: '--dy-space-2xs' }));
     await expectWideLayout(root);
     await expectIconInsidePanel(root);
   },
@@ -611,12 +596,12 @@ export const ContainerWidths: Story = {
         blockEnd: spaceM,
         blockStart: spaceM,
         iconStart: spaceM,
-        inlineStart: toPixels(6.5) + spaceM,
+        inlineStart: remToPixels(6.5) + spaceM,
         root: wide,
       },
       {
         blockEnd: spaceL,
-        blockStart: toPixels(3) + spaceM,
+        blockStart: remToPixels(3) + spaceM,
         iconStart: measure('--dy-space-xs'),
         inlineStart: spaceL,
         root: narrow,
@@ -637,8 +622,8 @@ export const ContainerWidths: Story = {
       const inner = readInnerRect(root);
       const iconRect = icon.getBoundingClientRect();
       const panelRect = panel.getBoundingClientRect();
-      const first = readElement(content.firstElementChild);
-      const last = readElement(content.lastElementChild);
+      const first = readElement({ node: content.firstElementChild });
+      const last = readElement({ node: content.lastElementChild });
       const firstRect = first.getBoundingClientRect();
 
       // Where the content starts and ends, and the space around it.
@@ -651,7 +636,9 @@ export const ContainerWidths: Story = {
 
       // The panel starts at the border's inner edge, so the two read as one.
       await expect(panelRect.top).toBeCloseTo(inner.top, 1);
-      await expect(readPixels(panel, 'inset-inline-start')).toBe(0);
+      await expect(
+        readPixels({ cssProperty: 'inset-inline-start', element: panel }),
+      ).toBe(0);
 
       await expect(iconRect.left - inner.left).toBeCloseTo(spaceL, 1);
       await expect(iconRect.top - inner.top).toBeCloseTo(iconStart, 1);
@@ -732,13 +719,14 @@ export const RightToLeft: Story = {
       const { content, icon, panel } = readParts(root);
       const inner = readInnerRect(root);
       const panelRect = panel.getBoundingClientRect();
-      const message = readElement(content.firstElementChild);
+      const message = readElement({ node: content.firstElementChild });
       const messageRect = message.getBoundingClientRect();
 
       // The angled edge leans right, so the box's left side is the panel's
       // inline end at its block start, and its inline size away is its start.
       await expect(
-        panelRect.left + readPixels(panel, 'inline-size'),
+        panelRect.left +
+          readPixels({ cssProperty: 'inline-size', element: panel }),
       ).toBeCloseTo(inner.right, 1);
       await expect(icon.getBoundingClientRect().right).toBeLessThan(
         inner.right,
@@ -789,9 +777,11 @@ export const PlainText: Story = {
 
     await expect(
       content.getBoundingClientRect().height -
-        readPixels(content, 'padding-block-start') -
-        readPixels(content, 'padding-block-end'),
-    ).toBeLessThan(readPixels(content, 'line-height') * 1.5);
+        readPixels({ cssProperty: 'padding-block-start', element: content }) -
+        readPixels({ cssProperty: 'padding-block-end', element: content }),
+    ).toBeLessThan(
+      readPixels({ cssProperty: 'line-height', element: content }) * 1.5,
+    );
     await expect(readStyle({ cssProperty: 'color', element: root })).toBe(
       readStyle({
         cssProperty: 'color',
@@ -835,7 +825,8 @@ export const HeadingAndLink: Story = {
     const inner = readInnerRect(root);
     const linkRect = link.getBoundingClientRect();
     const ring =
-      readPixels(link, 'outline-width') + readPixels(link, 'outline-offset');
+      readPixels({ cssProperty: 'outline-width', element: link }) +
+      readPixels({ cssProperty: 'outline-offset', element: link });
 
     await expect(ring).toBeGreaterThan(0);
     await expect(linkRect.left - ring).toBeGreaterThan(inner.left);
@@ -897,15 +888,17 @@ export const MovesFocus: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(root).toHaveFocus();
     await expect(readOutlineStyle()).toBe('solid');
-    await expect(readPixels(root, 'outline-width')).toBe(
+    await expect(
+      readPixels({ cssProperty: 'outline-width', element: root }),
+    ).toBe(
       measureToken({
         container: canvasElement,
         token: '--dy-border-width-focus',
       }),
     );
-    await expect(readPixels(root, 'outline-offset')).toBe(
-      measureToken({ container: canvasElement, token: '--dy-space-2xs' }),
-    );
+    await expect(
+      readPixels({ cssProperty: 'outline-offset', element: root }),
+    ).toBe(measureToken({ container: canvasElement, token: '--dy-space-2xs' }));
 
     const probe = document.createElement('div');
     probe.style.color = 'var(--dy-color-border-focus)';
@@ -1026,7 +1019,7 @@ export const TextResize: Story = {
     const root = canvas.getByTestId('text-resize');
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;
-    const defaultFontSize = toPixels(1);
+    const defaultFontSize = remToPixels(1);
 
     await expectWideLayout(root);
     await expectIconInsidePanel(root);
@@ -1035,7 +1028,7 @@ export const TextResize: Story = {
 
     rootStyle.fontSize = `${String(defaultFontSize * 2)}px`;
     try {
-      await expect(toPixels(1)).toBe(defaultFontSize * 2);
+      await expect(remToPixels(1)).toBe(defaultFontSize * 2);
       await expectNarrowLayout(root);
       await expectIconInsidePanel(root);
       await expectTextInside(root);

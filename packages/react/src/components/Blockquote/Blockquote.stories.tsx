@@ -10,7 +10,12 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
+  readInnerRect,
+  readPixels,
   readStyle,
+  readTextRects,
+  remToPixels,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/blockquote/blockquote.facts.json';
@@ -208,34 +213,15 @@ const REJECTS_ATTRIBUTES: Extract<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The elements inside a Blockquote, in order (Anatomy). */
 const readParts = (root: HTMLElement) => ({
-  mark: readElement(root.children[1]),
-  panel: readElement(root.children[0]),
-  text: readElement(root.children[2]),
+  mark: readElement({ node: root.children[1] }),
+  panel: readElement({ node: root.children[0] }),
+  text: readElement({ node: root.children[2] }),
 });
 
-const readCaption = (root: HTMLElement) => readElement(root.children[3]);
-
-interface ReadPixelsOptions {
-  cssProperty: string;
-  element: Element;
-}
-
-const readPixels = ({ cssProperty, element }: ReadPixelsOptions) =>
-  Number.parseFloat(readStyle({ cssProperty, element }));
-
-/** A length in `rem`, in pixels at the page's current root font size. */
-const toPixels = (rem: number) =>
-  rem *
-  readPixels({ cssProperty: 'font-size', element: document.documentElement });
+const readCaption = (root: HTMLElement) =>
+  readElement({ node: root.children[3] });
 
 interface ReadExpectedStyleOptions {
   container: HTMLElement;
@@ -257,34 +243,12 @@ const readExpectedStyle = ({
   return resolved;
 };
 
-/** The root's padding box, which its positioned children are placed in. */
-const readInnerRect = (root: HTMLElement) => {
-  const { bottom, left, right, top } = root.getBoundingClientRect();
-  const border = readPixels({
-    cssProperty: 'border-block-start-width',
-    element: root,
-  });
-  return {
-    bottom: bottom - border,
-    left: left + border,
-    right: right - border,
-    top: top + border,
-  };
-};
-
-/** Every line of text in an element, measured by its glyphs' boxes. */
-const readTextRects = (element: HTMLElement) => {
-  const range = document.createRange();
-  range.selectNodeContents(element);
-  return [...range.getClientRects()];
-};
-
 /** Nothing the root clips: each line of text is inside its padding box. */
 const expectTextInside = async (root: HTMLElement) => {
   const inner = readInnerRect(root);
 
   for (const element of [...root.children].slice(2)) {
-    const rects = readTextRects(readElement(element));
+    const rects = readTextRects(readElement({ node: element }));
 
     await expect(rects.length).toBeGreaterThan(0);
     for (const rect of rects) {
@@ -304,7 +268,7 @@ const expectWideLayout = async (root: HTMLElement) => {
   ).toBeCloseTo(root.clientHeight, 0);
   await expect(
     readPixels({ cssProperty: 'inline-size', element: panel }),
-  ).toBeCloseTo(toPixels(21.25), 1);
+  ).toBeCloseTo(remToPixels(21.25), 1);
 };
 
 const expectNarrowLayout = async (root: HTMLElement) => {
@@ -312,10 +276,10 @@ const expectNarrowLayout = async (root: HTMLElement) => {
 
   await expect(
     readPixels({ cssProperty: 'block-size', element: panel }),
-  ).toBeCloseTo(toPixels(4.5), 1);
+  ).toBeCloseTo(remToPixels(4.5), 1);
   await expect(
     readPixels({ cssProperty: 'inline-size', element: panel }),
-  ).toBeCloseTo(toPixels(11.25), 1);
+  ).toBeCloseTo(remToPixels(11.25), 1);
 };
 
 const meta = {
@@ -511,25 +475,25 @@ export const ContainerWidths: Story = {
         expectLayout: expectWideLayout,
         inlineEnd: space2xl,
         inlineSize: WIDE_WIDTH,
-        inlineStart: toPixels(25),
-        markBlockSize: toPixels(5.25),
+        inlineStart: remToPixels(25),
+        markBlockSize: remToPixels(5.25),
         markGap: spaceM,
-        markStart: toPixels(6.25),
+        markStart: remToPixels(6.25),
         pulledLineSize: '--dy-font-size-display-m',
-        slantInlineSize: toPixels(1.5),
+        slantInlineSize: remToPixels(1.5),
       },
       {
         blockEnd: spaceL,
-        blockStart: toPixels(4.5) + spaceL,
+        blockStart: remToPixels(4.5) + spaceL,
         expectLayout: expectNarrowLayout,
         inlineEnd: spaceL,
         inlineSize: NARROW_WIDTH,
         inlineStart: spaceL,
-        markBlockSize: toPixels(2.125),
+        markBlockSize: remToPixels(2.125),
         markGap: spaceXs,
         markStart: spaceL,
         pulledLineSize: '--dy-font-size-display-s',
-        slantInlineSize: toPixels(0.625),
+        slantInlineSize: remToPixels(0.625),
       },
     ];
 
@@ -541,7 +505,7 @@ export const ContainerWidths: Story = {
         const markRect = mark.getBoundingClientRect();
         const panelRect = panel.getBoundingClientRect();
         const textRect = text.getBoundingClientRect();
-        const paragraph = readElement(text.firstElementChild);
+        const paragraph = readElement({ node: text.firstElementChild });
         const paragraphRect = paragraph.getBoundingClientRect();
 
         await layout.expectLayout(root);
@@ -630,7 +594,7 @@ export const ContainerWidths: Story = {
         // The space under the last line, and above the attribution.
         if (attribution) {
           const caption = readCaption(root);
-          const label = readElement(caption.firstElementChild);
+          const label = readElement({ node: caption.firstElementChild });
           const captionRect = caption.getBoundingClientRect();
           const labelRect = label.getBoundingClientRect();
 
@@ -823,9 +787,9 @@ export const RightToLeft: Story = {
       const inner = readInnerRect(root);
       const markRect = mark.getBoundingClientRect();
       const panelRect = panel.getBoundingClientRect();
-      const textRect = readElement(
-        text.firstElementChild,
-      ).getBoundingClientRect();
+      const textRect = readElement({
+        node: text.firstElementChild,
+      }).getBoundingClientRect();
 
       // The angled edge leans right, so the box's left side is the panel's
       // inline end at its block start, and its inline size away is its start.
@@ -1005,7 +969,7 @@ export const TextResize: Story = {
     const { text } = readParts(root);
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;
-    const defaultFontSize = toPixels(1);
+    const defaultFontSize = remToPixels(1);
 
     await expectWideLayout(root);
     await expectTextInside(root);
@@ -1013,7 +977,7 @@ export const TextResize: Story = {
 
     rootStyle.fontSize = `${String(defaultFontSize * 2)}px`;
     try {
-      await expect(toPixels(1)).toBe(defaultFontSize * 2);
+      await expect(remToPixels(1)).toBe(defaultFontSize * 2);
       await expectNarrowLayout(root);
       await expectTextInside(root);
       await expect(

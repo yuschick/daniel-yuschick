@@ -10,7 +10,11 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readBorderColor,
+  readElement,
+  readPixels,
   readStyle,
+  readTokenColor,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/field/field.facts.json';
@@ -192,49 +196,15 @@ const REJECTS_ATTRIBUTES: Exclude<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** Field's parts around one control, found from the control. */
 const readParts = (control: HTMLElement) => {
-  const root = readElement(control.parentElement);
+  const root = readElement({ node: control.parentElement });
   return {
     error: root.querySelector<HTMLElement>(`[id="${control.id}-error"]`),
-    header: readElement(root.firstElementChild),
+    header: readElement({ node: root.firstElementChild }),
     root,
   };
 };
-
-const readPixels = ({
-  cssProperty,
-  element,
-}: {
-  cssProperty: string;
-  element: Element;
-}) => Number.parseFloat(readStyle({ cssProperty, element }));
-
-/** The color a token renders as, where the container is. */
-const readTokenColor = ({
-  container,
-  token,
-}: {
-  container: HTMLElement;
-  token: string;
-}) => {
-  const probe = document.createElement('div');
-  probe.style.color = `var(${token})`;
-  container.append(probe);
-  const color = readStyle({ cssProperty: 'color', element: probe });
-  probe.remove();
-  return color;
-};
-
-const readBorderColor = (element: HTMLElement) =>
-  readStyle({ cssProperty: 'border-block-start-color', element });
 
 const meta: Meta<typeof Field> = {
   title: 'Internal/Components/Field',
@@ -347,7 +317,7 @@ export const Optional: Story = {
     const marker = canvas.getByText('(optional)');
 
     await expect(control).not.toBeRequired();
-    const label = readElement(marker.parentElement);
+    const label = readElement({ node: marker.parentElement });
 
     await expect(label.tagName).toBe('LABEL');
     await expect(label.textContent).toBe('Email (optional)');
@@ -393,7 +363,7 @@ export const WithError: Story = {
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
-    const error = readElement(readParts(control).error);
+    const error = readElement({ node: readParts(control).error });
 
     await expect(error.tagName).toBe('P');
     await expect(control).toBeInvalid();
@@ -657,7 +627,7 @@ export const ForcedColors: Story = {
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
-    const error = readElement(readParts(control).error);
+    const error = readElement({ node: readParts(control).error });
     const glyph = error.querySelector('svg > *');
     if (!glyph) {
       throw new Error("There's no glyph.");
@@ -712,7 +682,7 @@ export const Layout: Story = {
     const control = canvas.getByRole('textbox', { name: LABEL });
     const label = canvas.getByText(LABEL);
     const { error, header, root } = readParts(control);
-    const errorPart = readElement(error);
+    const errorPart = readElement({ node: error });
     const container = canvas.getByTestId('container');
 
     for (const { direction, element } of [
@@ -788,11 +758,13 @@ export const LongContent: Story = {
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox');
     const { error, header, root } = readParts(control);
-    const headerParts = [...header.children].map(readElement);
-    const errorPart = readElement(error);
-    const iconSlot = readElement(errorPart.firstElementChild);
-    const icon = readElement(iconSlot.firstElementChild);
-    const errorText = readElement(errorPart.lastElementChild);
+    const headerParts = [...header.children].map((node) =>
+      readElement({ node }),
+    );
+    const errorPart = readElement({ node: error });
+    const iconSlot = readElement({ node: errorPart.firstElementChild });
+    const icon = readElement({ node: iconSlot.firstElementChild });
+    const errorText = readElement({ node: errorPart.lastElementChild });
     const container = canvas.getByTestId('container');
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;

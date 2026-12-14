@@ -1,8 +1,8 @@
 import {
-  checkConformance,
   CONFORMANCE_BOX_FIELDS,
   CONFORMANCE_BOX_NONE,
   CONFORMANCE_TEXT_FIELDS,
+  checkConformance,
   createAdditionalTableGroups,
   createArgType,
   deriveConformanceCases,
@@ -11,6 +11,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
@@ -370,30 +371,23 @@ const REJECTS_ATTRIBUTES: {
   style: true,
 };
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 const readContainer = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[data-container]'));
+  readElement({ node: canvasElement.querySelector('[data-container]') });
 
 /** The row's four children, which the list and the status hide in turn. */
 const readRow = (canvasElement: HTMLElement) => {
-  const nav = readElement(canvasElement.querySelector('nav'));
-  const row = readElement(nav.firstElementChild);
-  const [previousSlot, list, status, nextSlot] = [...row.children].map(
-    readElement,
+  const nav = readElement({ node: canvasElement.querySelector('nav') });
+  const row = readElement({ node: nav.firstElementChild });
+  const [previousSlot, list, status, nextSlot] = [...row.children].map((node) =>
+    readElement({ node }),
   );
   return {
-    list: readElement(list),
+    list: readElement({ node: list }),
     nav,
-    nextSlot: readElement(nextSlot),
-    previousSlot: readElement(previousSlot),
+    nextSlot: readElement({ node: nextSlot }),
+    previousSlot: readElement({ node: previousSlot }),
     row,
-    status: readElement(status),
+    status: readElement({ node: status }),
   };
 };
 
@@ -599,7 +593,7 @@ export const SkippedAtBothEnds: Story = {
       ]),
     );
     const skipped = canvas.getByText('Skipped pages 2 to 4');
-    const item = readElement(skipped.closest('li'));
+    const item = readElement({ node: skipped.closest('li') });
 
     await expect(item.firstElementChild).toHaveTextContent('…');
     await expect(item.firstElementChild).toHaveAttribute('aria-hidden', 'true');
@@ -957,9 +951,9 @@ export const NarrowWithLargeText: Story = {
       await expect(nav.scrollHeight).toBe(nav.clientHeight);
 
       // "Previous" is on one line: its label is no taller than its line height.
-      const label = readElement(
-        previous.querySelector('span:not([aria-hidden])'),
-      );
+      const label = readElement({
+        node: previous.querySelector('span:not([aria-hidden])'),
+      });
       await expect(label.offsetHeight).toBeLessThan(
         2 *
           Number.parseFloat(
@@ -990,15 +984,15 @@ export const ForcedColors: Story = {
     const readBar = (item: Element | null) => ({
       color: readStyle({
         cssProperty: 'border-block-end-color',
-        element: readElement(item),
+        element: readElement({ node: item }),
       }),
       style: readStyle({
         cssProperty: 'border-block-end-style',
-        element: readElement(item),
+        element: readElement({ node: item }),
       }),
       width: readStyle({
         cssProperty: 'border-block-end-width',
-        element: readElement(item),
+        element: readElement({ node: item }),
       }),
     });
     const current = canvas.getByRole('link', { name: 'Page 6' }).closest('li');

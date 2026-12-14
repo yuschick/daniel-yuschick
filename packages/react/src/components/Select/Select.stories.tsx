@@ -10,6 +10,9 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readBorderColor,
+  readElement,
+  readPixels,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
@@ -287,21 +290,6 @@ const REJECTS_UNLABELED_OPTIONS: UnlabeledOptionProps extends SelectProps
   ? false
   : true = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
-const readPixels = ({
-  cssProperty,
-  element,
-}: {
-  cssProperty: string;
-  element: Element;
-}) => Number.parseFloat(readStyle({ cssProperty, element }));
-
 /** What a value, usually a token, computes to for one CSS property. */
 const resolveValue = ({
   container,
@@ -359,9 +347,6 @@ const readOption = ({
 };
 
 const isPickerOpen = (control: HTMLElement) => control.matches(':open');
-
-const readBorderColor = (element: HTMLElement) =>
-  readStyle({ cssProperty: 'border-block-start-color', element });
 
 const meta = {
   title: 'Components/Select',
@@ -513,8 +498,8 @@ export const Default: Story = {
     const control = canvas.getByRole<HTMLSelectElement>('combobox', {
       name: LABEL,
     });
-    const frame = readElement(control.parentElement);
-    const chevron = readElement(control.nextElementSibling);
+    const frame = readElement({ node: control.parentElement });
+    const chevron = readElement({ node: control.nextElementSibling });
     const emptyOption = control.options[0];
     const measure = (token: string) =>
       measureToken({ container: canvasElement, token });
@@ -524,7 +509,9 @@ export const Default: Story = {
     await expect(control).toBeRequired();
     await expect(control).not.toHaveAttribute('aria-describedby');
     await expect(control).not.toHaveAttribute('aria-invalid');
-    await expect(readElement(frame.parentElement).children).toHaveLength(2);
+    await expect(
+      readElement({ node: frame.parentElement }).children,
+    ).toHaveLength(2);
 
     await expect(control).toHaveValue('');
     await expect(control.selectedIndex).toBe(0);
@@ -625,7 +612,9 @@ export const WithError: Story = {
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: LABEL });
-    const error = readElement(control.parentElement?.nextElementSibling);
+    const error = readElement({
+      node: control.parentElement?.nextElementSibling,
+    });
 
     await expect(error.tagName).toBe('P');
     await expect(control).toHaveAttribute('aria-invalid', 'true');
@@ -731,7 +720,9 @@ export const EmptyStrings: Story = {
       await expect(control).not.toHaveAttribute('aria-describedby');
       await expect(control).not.toHaveAttribute('aria-invalid');
       await expect(
-        readElement(control.parentElement?.parentElement).querySelector('p'),
+        readElement({
+          node: control.parentElement?.parentElement,
+        }).querySelector('p'),
       ).toBeNull();
     }
   },
@@ -1048,7 +1039,7 @@ export const ChevronClick: Story = {
   ),
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: 'Day' });
-    const icon = readElement(control.nextElementSibling);
+    const icon = readElement({ node: control.nextElementSibling });
     const { height, left, top, width } = control.getBoundingClientRect();
     const center = { x: left + width / 2, y: top + height / 2 };
     const iconBox = icon.getBoundingClientRect();
@@ -1417,9 +1408,9 @@ export const ForcedColors: Story = {
       await expect(
         readStyle({ cssProperty: 'outline-style', element: control }),
       ).toBe('solid');
-      const chevronShape = readElement(
-        control.nextElementSibling,
-      ).querySelector('svg > *');
+      const chevronShape = readElement({
+        node: control.nextElementSibling,
+      }).querySelector('svg > *');
       if (!chevronShape) {
         throw new Error('Expected the chevron.');
       }
@@ -1428,9 +1419,9 @@ export const ForcedColors: Story = {
       ).toBe(readStyle({ cssProperty: 'color', element: chevronShape }));
       await expect(canvas.getByText(ERROR)).toBeVisible();
       await expect(
-        readElement(control.parentElement?.nextElementSibling).querySelector(
-          'svg',
-        ),
+        readElement({
+          node: control.parentElement?.nextElementSibling,
+        }).querySelector('svg'),
       ).toBeVisible();
 
       await commands.pressKey('Space');
@@ -1481,8 +1472,10 @@ export const NarrowWithTextSpacing: Story = {
   play: async ({ canvas, canvasElement }) => {
     const control = canvas.getByRole<HTMLSelectElement>('combobox');
     const container = canvas.getByTestId('container');
-    const root = readElement(control.parentElement?.parentElement);
-    const texts = [...root.querySelectorAll('label, p')].map(readElement);
+    const root = readElement({ node: control.parentElement?.parentElement });
+    const texts = [...root.querySelectorAll('label, p')].map((node) =>
+      readElement({ node }),
+    );
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;
 

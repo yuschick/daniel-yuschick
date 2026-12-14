@@ -10,6 +10,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
@@ -91,23 +92,6 @@ const renderGlyph = (Icon: IconComponent) =>
 
 const MENU_GLYPH = renderGlyph(MenuIcon);
 const X_GLYPH = renderGlyph(XIcon);
-
-/** Read from the node, not `instanceof`, which fails for an element in another frame. */
-const isHTMLElement = (node: Element | null | undefined): node is HTMLElement =>
-  node !== null && node !== undefined && 'dataset' in node;
-
-function readElement({
-  description,
-  node,
-}: {
-  description: string;
-  node: Element | null | undefined;
-}) {
-  if (!isHTMLElement(node)) {
-    throw new Error(`Expected ${description} to render.`);
-  }
-  return node;
-}
 
 /** The first panel in a scope. */
 const readPanel = (scope: ParentNode) =>
