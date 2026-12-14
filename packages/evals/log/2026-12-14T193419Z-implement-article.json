@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T19:13:41.752Z",
+  "createdAt": "2026-12-14T19:34:19.839Z",
   "source": {
     "kind": "pr",
     "branch": "implement/article",
-    "commit": "1fd189af040fb6d0cc822502026fd0835eec1471",
+    "commit": "7a264e39d139d59189f25b6ca6e2e3498cde399e",
     "isDirty": false
   },
   "ruleset": {
@@ -22,8 +22,8 @@
       "paths": [
         "apps/portfolio"
       ],
-      "files": 586,
-      "lines": 42730,
+      "files": 506,
+      "lines": 39111,
       "conformance": {
         "rate": 1,
         "passed": 22,
@@ -209,24 +209,36 @@
         ]
       },
       "escapeHatches": {
-        "total": 7,
-        "meetingGen01": 7,
+        "total": 5,
+        "meetingGen01": 5,
         "byTool": {
-          "eslint": 6,
+          "eslint": 4,
           "stylelint": 1,
           "typescript": 0
         },
         "byRule": {
+          "@typescript-eslint/no-meaningless-void-operator": 1,
           "@eslint-react/dom-no-dangerously-set-innerhtml": 2,
           "@typescript-eslint/naming-convention": 2,
-          "@eslint-react/no-array-index-key": 3,
           "@eslint-react/dom-no-unsafe-iframe-sandbox": 1,
           "defensive-css/require-named-grid-lines": 1
         },
         "items": [
           {
             "file": "apps/portfolio/app/layout.tsx",
-            "line": 38,
+            "line": 35,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@typescript-eslint/no-meaningless-void-operator"
+            ],
+            "reason": "the reference is the point, and the layout has no image to render; TODO: drop it once Turbopack shares a module that several routes import",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/app/layout.tsx",
+            "line": 49,
             "tool": "eslint",
             "directive": "eslint-disable-next-line",
             "rules": [
@@ -239,7 +251,7 @@
           },
           {
             "file": "apps/portfolio/app/writing/[slug]/page.tsx",
-            "line": 80,
+            "line": 70,
             "tool": "eslint",
             "directive": "eslint-disable-next-line",
             "rules": [
@@ -251,44 +263,8 @@
             "meetsGen01": true
           },
           {
-            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
-            "line": 23,
-            "tool": "eslint",
-            "directive": "eslint-disable-next-line",
-            "rules": [
-              "@eslint-react/no-array-index-key"
-            ],
-            "reason": "a static table's cells are known only by their position; TODO: give each column an id if tables ever reorder",
-            "isTracked": true,
-            "meetsGen01": true
-          },
-          {
-            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
-            "line": 32,
-            "tool": "eslint",
-            "directive": "eslint-disable-next-line",
-            "rules": [
-              "@eslint-react/no-array-index-key"
-            ],
-            "reason": "as the columns above; TODO: the same",
-            "isTracked": true,
-            "meetsGen01": true
-          },
-          {
-            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
-            "line": 38,
-            "tool": "eslint",
-            "directive": "eslint-disable-next-line",
-            "rules": [
-              "@eslint-react/no-array-index-key"
-            ],
-            "reason": "as the columns above; TODO: the same",
-            "isTracked": true,
-            "meetsGen01": true
-          },
-          {
             "file": "apps/portfolio/patterns/EmbedBlock/EmbedBlock.tsx",
-            "line": 58,
+            "line": 60,
             "tool": "eslint",
             "directive": "eslint-disable-next-line",
             "rules": [
@@ -306,32 +282,45 @@
             "rules": [
               "defensive-css/require-named-grid-lines"
             ],
-            "reason": "subgrid inherits the parent's named lines, which the rule doesn't recognise; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css",
+            "reason": "subgrid inherits the parent's named lines, which the rule doesn't recognize; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css",
             "isTracked": true,
             "meetsGen01": true
           }
         ]
       },
       "adoption": {
-        "rate": 0.8604651162790697,
-        "system": 148,
-        "raw": 24,
+        "rate": 0.8985507246376812,
+        "system": 124,
+        "raw": 14,
         "byComponent": {
+          "Announcer": 5,
+          "SkipLink": 1,
+          "Pagination": 1,
+          "CodeBlock": 2,
           "Heading": 17,
-          "Typography": 81,
+          "Typography": 65,
+          "Blockquote": 1,
+          "Table": 6,
           "Card": 32,
-          "Anchor": 39,
-          "Callout": 2,
-          "Icon": 8,
-          "Button": 4,
+          "Anchor": 32,
+          "Breadcrumbs": 5,
+          "CopyButton": 3,
+          "Badge": 2,
+          "Callout": 3,
+          "Icon": 4,
+          "Button": 3,
+          "TextField": 1,
+          "Select": 1,
+          "Textarea": 1,
           "Logo": 3,
+          "Disclosure": 1,
           "IconButton": 2,
           "Popover": 3,
           "Navigation": 5
         },
         "rawByElement": {
-          "p": 12,
-          "nav": 4,
+          "p": 4,
+          "nav": 2,
           "h2": 3,
           "dt": 1,
           "a": 3,
@@ -563,7 +552,7 @@
         "packages/react"
       ],
       "files": 325,
-      "lines": 51700,
+      "lines": 51739,
       "conformance": {
         "rate": 1,
         "passed": 22,
@@ -869,8 +858,8 @@
     "component": "article",
     "runs": 1,
     "startedAt": "2026-12-14T17:45:33.624Z",
-    "prompts": 15,
-    "denials": 2,
+    "prompts": 20,
+    "denials": 4,
     "hookEvents": [
       {
         "at": "2026-12-14T17:46:14.578Z",
@@ -973,6 +962,48 @@
         "decision": "ask",
         "tool": "Bash",
         "reason": "Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?"
+      },
+      {
+        "at": "2026-12-14T19:16:26.935Z",
+        "decision": "ask",
+        "tool": "Bash",
+        "reason": "git rm can discard work. Run it?"
+      },
+      {
+        "at": "2026-12-14T19:17:00.955Z",
+        "decision": "ask",
+        "tool": "Bash",
+        "reason": "Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?"
+      },
+      {
+        "at": "2026-12-14T19:24:42.657Z",
+        "decision": "deny",
+        "tool": "Bash",
+        "reason": "This command can write to a path /implement may not change: specs/article.md. Name only paths inside the build, spelled out. Reading one is fine: use a read-onl"
+      },
+      {
+        "at": "2026-12-14T19:24:46.221Z",
+        "decision": "deny",
+        "tool": "Bash",
+        "reason": "This command can write to a path /implement may not change: apps/portfolio/specs/article.md. Name only paths inside the build, spelled out. Reading one is fine:"
+      },
+      {
+        "at": "2026-12-14T19:24:49.278Z",
+        "decision": "ask",
+        "tool": "Bash",
+        "reason": "Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?"
+      },
+      {
+        "at": "2026-12-14T19:26:34.917Z",
+        "decision": "ask",
+        "tool": "Bash",
+        "reason": "Package manager commands can add or change dependencies, which need approval (AGENTS.md). Run it?"
+      },
+      {
+        "at": "2026-12-14T19:32:37.045Z",
+        "decision": "ask",
+        "tool": "Bash",
+        "reason": "This script names the build’s own records, which no gate checks. Run it?"
       }
     ],
     "gateRuns": [
@@ -1019,6 +1050,39 @@
           "applicable": 22,
           "failing": []
         }
+      },
+      {
+        "at": "2026-12-14T19:19:00.488Z",
+        "passed": true,
+        "failedGates": [],
+        "score": {
+          "rate": 1,
+          "passed": 22,
+          "applicable": 22,
+          "failing": []
+        }
+      },
+      {
+        "at": "2026-12-14T19:25:58.515Z",
+        "passed": true,
+        "failedGates": [],
+        "score": {
+          "rate": 1,
+          "passed": 22,
+          "applicable": 22,
+          "failing": []
+        }
+      },
+      {
+        "at": "2026-12-14T19:28:16.328Z",
+        "passed": true,
+        "failedGates": [],
+        "score": {
+          "rate": 1,
+          "passed": 22,
+          "applicable": 22,
+          "failing": []
+        }
       }
     ],
     "reviewRounds": [
@@ -1030,6 +1094,57 @@
             "section": "Standards: typescript",
             "rules": [
               "TS-03"
+            ]
+          }
+        ]
+      },
+      {
+        "verdict": "PASS",
+        "flagged": []
+      },
+      {
+        "verdict": "FAIL",
+        "flagged": [
+          {
+            "id": "PT10",
+            "section": "Patterns: CodeBlock, ScrollRegion, Table and Blockquote",
+            "rules": []
+          },
+          {
+            "id": "PT11",
+            "section": "Patterns: VideoBlock",
+            "rules": []
+          },
+          {
+            "id": "PT12",
+            "section": "Patterns: EmbedBlock",
+            "rules": []
+          },
+          {
+            "id": "PT13",
+            "section": "Patterns: TalkFeature",
+            "rules": []
+          },
+          {
+            "id": "DW1",
+            "section": "Done when",
+            "rules": []
+          },
+          {
+            "id": "V1",
+            "section": "Visual parity",
+            "rules": []
+          },
+          {
+            "id": "V2",
+            "section": "Visual parity",
+            "rules": []
+          },
+          {
+            "id": "STD31",
+            "section": "Standards: props",
+            "rules": [
+              "PROP-07"
             ]
           }
         ]
