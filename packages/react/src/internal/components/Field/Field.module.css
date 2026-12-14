@@ -1,0 +1,94 @@
+@layer dy.react {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dy-space-xs);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dy-space-2xs);
+  }
+
+  .label {
+    color: var(--dy-color-text-strong);
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-m) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    overflow-wrap: break-word;
+  }
+
+  .marker {
+    color: var(--dy-color-text-subtle);
+    font-weight: var(--dy-font-weight-regular);
+  }
+
+  /*
+   * The look every control shares, given to it through controlProps. A control
+   * that differs sets one of the three properties read with a fallback here, so
+   * it doesn't matter which module loads first (D4).
+   */
+
+  .control {
+    --field-color-border: var(--dy-color-border-default);
+    --field-outline-style: none;
+
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) solid var(--field-color-border);
+    border-radius: var(--dy-border-radius-rounded);
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-m) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    inline-size: 100%;
+    min-block-size: var(--field-size-block-min, var(--dy-size-component-m));
+    outline: var(--dy-border-width-focus) var(--field-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+    padding: var(--field-space-padding-block, var(--dy-space-xs))
+      var(--dy-space-m);
+    padding-inline-end: var(
+      --field-space-padding-inline-end,
+      var(--dy-space-m)
+    );
+    /* Room for the label and a short description when focus scrolls here (D13) */
+    scroll-margin-block-start: calc(3lh + var(--dy-space-xs));
+
+    @media (hover: hover) {
+      &:hover {
+        --field-color-border: var(--dy-color-border-strong);
+      }
+    }
+
+    /* After hover, so an invalid control keeps its border */
+    &[aria-invalid='true'] {
+      --field-color-border: var(--dy-color-border-negative);
+    }
+
+    &:focus-visible {
+      --field-outline-style: solid;
+    }
+  }
+
+  .error {
+    color: var(--dy-color-text-negative);
+    display: flex;
+    flex-wrap: nowrap;
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    gap: var(--dy-space-2xs);
+  }
+
+  /* As tall as the first line, so the icon stays beside it (D8) */
+  .error-icon {
+    align-items: center;
+    block-size: 1lh;
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  .error-text {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+}
