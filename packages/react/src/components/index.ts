@@ -53,6 +53,8 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { Select } from './Select';
+export type { SelectOption, SelectProps } from './Select';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
