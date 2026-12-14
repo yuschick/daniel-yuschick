@@ -56,7 +56,8 @@
           "verdict": "upheld",
           "reason": "page-1 (WebKit) says support first shipped in Safari Technology Preview 122 and 'at that time it was named color-contrast', and that the released function is the 'greatly simplified' contrast-color(). compat.json has css.types.color.color-contrast as null and contrast-color supported from Safari 26, Firefox 146 and Chrome/Edge 147. The Level 5 change list (page-2) puts 'Added the contrast-color() function' under 'Since the Working Draft of 28 June 2022', which is the 2024-02-29 draft, so the after/by window is supported. The article's claims C1, C3 and C12 use the old name. One imprecision: the finding says 'early Safari Technology Previews' and the source names only STP 122."
         }
-      ]
+      ],
+      "changeIds": ["released-as-contrast-color", "summary"]
     },
     {
       "id": "F2",
@@ -102,6 +103,12 @@
           "verdict": "upheld",
           "reason": "page-2 §8 gives the grammar 'contrast-color( <color> )' and says it 'resolves to either white or black, whichever produces maximum color contrast'. Its change list has 'Simplified contrast-color(), per WG resolution' under 'Since the Working Draft of 29 February 2024', so the change landed in the 2025-03-18 draft. That matches after 2024-02-29, by 2025-03-18. The released function takes no candidate list or target, which covers C3, C5, C6, C7 and C16."
         }
+      ],
+      "changeIds": [
+        "released-as-contrast-color",
+        "focus-ring-list",
+        "highest-contrast-list",
+        "tldr-target"
       ]
     },
     {
@@ -149,7 +156,8 @@
           "verdict": "uncertain",
           "reason": "Most of it holds. page-2 lists 'Moved the color-contrast() function to level 6' under 'Since the Working Draft of 28 April 2022', so it first appears in the 2022-06-28 draft. page-3 (Level 6) has the quoted syntax, including 'contrast-color(wheat tbd-bg wcag2(aa), bisque, darkgoldenrod, olive, ...)'. It also says 'defaulting to white or black if none qualify'. The sentence 'The draft's tbd-bg and tbd-fg keywords are placeholders' is not supported. page-3 says only that the keywords 'indicate the role of the base color', and the 'tbd' name is an inference. Drop that sentence or reword it neutrally, for example 'the draft's tbd-fg and tbd-bg keywords name the role of the base color'. The example in the finding is also a shortened form of the quoted one, which is fine."
         }
-      ]
+      ],
+      "changeIds": ["released-as-contrast-color", "lists-and-targets"]
     },
     {
       "id": "F4",
@@ -202,7 +210,8 @@
           "verdict": "upheld",
           "reason": "compat.json has experimental false, standard_track true, isEverywhere true and everywhereSince 2026-04-10. MDN (page-4) says 'Baseline 2026 ... Since April 2026, this feature works across the latest devices and browser versions.' Chrome 147 (page-5), Firefox 146 (page-6) and Safari 26.0 (page-7) each announce support. The article says 'experimental' and 'Unsupported browsers, like Chrome', and this change came after publication, so C1, C10, C11 and C17 are covered."
         }
-      ]
+      ],
+      "changeIds": ["released-as-contrast-color", "detecting-support"]
     },
     {
       "id": "F5",
@@ -240,7 +249,8 @@
           "verdict": "uncertain",
           "reason": "The article's @supports test uses the old name and syntax, and the MDN quote '@supports not (color: contrast-color(red))' supports the corrected condition. The changedOn of 2026-04 is not supported for this change. The detection condition stopped matching because of the rename, which F1 dates to between 2022-06-28 and 2024-02-29, and contrast-color(red) already worked in Safari 26 (2025-09). The MDN source says nothing about when the condition changed. This is also largely the same change as F1, which already lists C12. Merge it into F1, or re-date it with the same window as F1."
         }
-      ]
+      ],
+      "changeIds": ["detecting-support"]
     },
     {
       "id": "F6",
@@ -278,7 +288,8 @@
           "verdict": "upheld",
           "reason": "The article links to css-color-5/#colorcontrast (lines 184 and 1527). page-2 has no such section: the function is now in §8 as contrast-color, and the change list says 'Moved the color-contrast() function to level 6' (2022-06-28 draft). The candidate-list version is in page-3, Level 6. This is minor, and the date window is supported."
         }
-      ]
+      ],
+      "changeIds": ["lists-and-targets", "level-5-link"]
     }
   ],
   "unchanged": [
@@ -415,7 +426,9 @@
       }
     }
   ],
-  "questions": [],
+  "questions": [
+    "The update overtakes the article’s main subject: the released contrast-color() has no color list or target ratio. A new article about contrast-color() in design systems may serve readers better."
+  ],
   "missed": [],
   "rounds": [
     {
