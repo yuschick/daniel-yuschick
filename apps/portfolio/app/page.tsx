@@ -9,12 +9,9 @@ import { PluginCard } from '@portfolio-patterns/PluginCard';
 import { Section } from '@portfolio-patterns/Section';
 import { ServiceList } from '@portfolio-patterns/ServiceList';
 import { SpeakingContent } from '@portfolio-patterns/SpeakingContent';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@portfolio-utils/pageMetadata';
 
-export const metadata: Metadata = {
-  // The page's Markdown twin (home-sections D9)
-  alternates: { types: { 'text/markdown': '/index.md' } },
-};
+export const metadata = pageMetadata({ slug: 'index' });
 
 /**
  * Home: the Hero, then one Section per entry of `sections`, each wrapping its

@@ -1,14 +1,7 @@
-import { writing } from '@portfolio-content/writing';
-import { markdownPages } from '@portfolio-markdown/pages';
 import { ArticleArchive } from '@portfolio-patterns/ArticleArchive';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@portfolio-utils/pageMetadata';
 
-export const metadata: Metadata = {
-  // The page's Markdown twin (writing D16)
-  alternates: { types: { 'text/markdown': '/writing.md' } },
-  description: writing.intro.lede,
-  title: markdownPages.writing.title,
-};
+export const metadata = pageMetadata({ slug: 'writing' });
 
 /** Writing: the newest articles, the archive's first page (writing D2). */
 export default function Writing() {
