@@ -9,6 +9,8 @@ export type {
 } from './Announcer';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
+export { Blockquote } from './Blockquote';
+export type { BlockquoteProps } from './Blockquote';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Card } from './Card';
