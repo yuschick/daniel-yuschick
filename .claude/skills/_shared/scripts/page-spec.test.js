@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 
 import { checkSpecApproval } from './approval.js';
 import { checkPage } from './check-page.js';
-import { checkEvidence } from './check-review.js';
+import { buildRetryNote, checkEvidence } from './check-review.js';
 import {
   buildPageLedger,
   checkPageSpec,
@@ -305,5 +305,57 @@ describe('page review', () => {
       }),
       3,
     );
+  });
+});
+
+describe('citing a route', () => {
+  /** @param {string} evidence */
+  const citedBy = (evidence) => {
+    /** @type {string[]} */
+    const files = [];
+    const errors = checkEvidence({
+      id: 'D2',
+      row: { verdict: 'PASS', evidence },
+      readSource: (file) => {
+        files.push(file);
+        return 'one line';
+      },
+    });
+    return { errors, files };
+  };
+
+  for (const file of [
+    'apps/portfolio/app/writing/[slug]/page.tsx',
+    'apps/portfolio/app/md/[...slug]/route.ts',
+    'app/[[...slug]]/page.tsx',
+    'apps/portfolio/app/writing/(hub)/page/[page]/page.tsx',
+    '/repo/app/[slug]/page.tsx',
+    './app/page.tsx',
+    'page.tsx',
+  ]) {
+    it(`reads ${file} whole`, () => {
+      assert.deepEqual(citedBy(`${file}:1`), { errors: [], files: [file] });
+    });
+  }
+
+  it('leaves out brackets around the citation itself', () => {
+    const { files } = citedBy('(app/page.tsx:1) and [app/b.ts:1](app/b.ts)');
+    assert.deepEqual(files, ['app/page.tsx', 'app/b.ts']);
+  });
+
+  it('still rejects a line or a file that isn’t there', () => {
+    assert.equal(citedBy('app/[slug]/page.tsx:2').errors.length, 1);
+    const errors = checkEvidence({
+      id: 'D2',
+      row: { verdict: 'PASS', evidence: 'app/[slug]/page.tsx:1' },
+      readSource: () => null,
+    });
+    assert.deepEqual(errors, [
+      "D2 cites app/[slug]/page.tsx, which doesn't exist.",
+    ]);
+  });
+
+  it('tells a retry only how the evidence was cited', () => {
+    assert.match(buildRetryNote(['D2 cites x.ts.']), /\n- D2 cites x\.ts\.\n$/);
   });
 });
