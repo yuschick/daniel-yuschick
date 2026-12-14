@@ -124,6 +124,27 @@
       "kind": "support",
       "claim": "The TL;DR says the function is experimental.",
       "compat": ["css.types.color.contrast-color"]
+    },
+    {
+      "id": "C18",
+      "block": "keyPoints",
+      "quote": "The color-contrast() function picks the color that contrasts most with a background.",
+      "kind": "api",
+      "claim": "The TL;DR names the function and says it picks the color with the most contrast."
+    },
+    {
+      "id": "C19",
+      "block": "keyPoints",
+      "quote": "The highest contrast in a list isn’t always an accessible one.",
+      "kind": "behavior",
+      "claim": "The TL;DR says the highest contrast on offer may not be an accessible one."
+    },
+    {
+      "id": "C20",
+      "block": "summary",
+      "quote": "Using color-contrast()",
+      "kind": "api",
+      "claim": "The summary names the function."
     }
   ]
 }
