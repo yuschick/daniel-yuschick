@@ -1,0 +1,56 @@
+@layer dy.react {
+  .frame {
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded-container);
+    /*
+     * As a flex or grid item, the frame would otherwise be as wide as the
+     * table, and the page would scroll instead of the region (D12).
+     */
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .table {
+    border-collapse: collapse;
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    inline-size: 100%;
+    /* Keeps the columns readable on a narrow screen, where it scrolls (D8) */
+    min-inline-size: 34rem;
+  }
+
+  .head {
+    background-color: var(--dy-color-surface-sunken);
+  }
+
+  .row {
+    --table-color-surface-row: transparent;
+
+    background-color: var(--table-color-surface-row);
+  }
+
+  .body {
+    & > .row:nth-child(even) {
+      --table-color-surface-row: var(--dy-color-surface-raised);
+    }
+  }
+
+  .column-header,
+  .row-header,
+  .cell {
+    padding: var(--dy-space-s) var(--dy-space-m);
+    text-align: start;
+    vertical-align: baseline;
+  }
+
+  /* Browsers make every <th> bold, so both headers set their weight. */
+  .column-header {
+    font-weight: var(--dy-font-weight-semi-bold);
+  }
+
+  .row-header {
+    font-weight: var(--dy-font-weight-regular);
+    white-space: nowrap;
+  }
+}
