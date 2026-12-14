@@ -35,4 +35,4 @@ An article is one file in `content/articles/`, and a case study one file in `con
 | `RESEND_API_KEY` | Sending the contact form. Without it, the form shows its failed state               |
 | `CONTACT_FROM`   | Optional: the sending address, once a domain is verified in Resend. An address only |
 
-The contact form also needs a Vercel Firewall rate limit on every `POST`, whatever the path ([`specs/contact.md`](specs/contact.md), D15).
+The contact form also needs a Vercel Firewall rate limit on form posts to any path ([`specs/contact.md`](specs/contact.md), D15).
