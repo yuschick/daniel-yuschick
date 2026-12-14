@@ -53,6 +53,8 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { TextField } from './TextField';
+export type { TextFieldProps, TextFieldType } from './TextField';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
