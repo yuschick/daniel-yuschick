@@ -1,17 +1,17 @@
 import { caseStudyPage } from '@portfolio-content/case-studies';
-import { Breadcrumbs } from '@portfolio-patterns/Breadcrumbs';
 import { BulletList } from '@portfolio-patterns/BulletList';
 import { ContentSection } from '@portfolio-patterns/ContentSection';
 import { DescriptionList } from '@portfolio-patterns/DescriptionList';
 import { Figure } from '@portfolio-patterns/Figure';
 import { KeyPoints } from '@portfolio-patterns/KeyPoints';
+import { Link } from '@portfolio-patterns/Link';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
 
-import { Typography } from '@dy/react';
+import { Breadcrumbs, Typography } from '@dy/react';
 
 import styles from './CaseStudyBody.module.css';
 import type { CaseStudyBodyProps } from './CaseStudyBody.types';
@@ -61,10 +61,12 @@ export const CaseStudyBody = function CaseStudyBody({
     >
       <PageIntro
         breadcrumbs={
-          <Breadcrumbs
-            ancestors={[{ href: '/work', label: 'Work' }]}
-            current={organization}
-          />
+          <Breadcrumbs>
+            <Breadcrumbs.Item as={Link} href="/work">
+              Work
+            </Breadcrumbs.Item>
+            <Breadcrumbs.Item>{organization}</Breadcrumbs.Item>
+          </Breadcrumbs>
         }
         intro={{ lede: page.lede, title: organization }}
       >
