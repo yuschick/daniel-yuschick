@@ -83,6 +83,8 @@ export type {
   TableRowHeaderProps,
   TableRowProps,
 } from './Table';
+export { Textarea } from './Textarea';
+export type { TextareaProps } from './Textarea';
 export { TextField } from './TextField';
 export type { TextFieldProps, TextFieldType } from './TextField';
 export { Typography } from './Typography';
