@@ -39,6 +39,13 @@ describe('toManifestName', () => {
   it('maps Figma variable names to manifest names', () => {
     assert.equal(toManifestName('dy/space/xs'), 'dy-space-xs');
   });
+
+  it('maps the compact end of a fluid token to the token code uses', () => {
+    assert.equal(
+      toManifestName('dy/compact/font/size/body/s'),
+      'dy-font-size-body-s',
+    );
+  });
 });
 
 describe('checkFacts', () => {
@@ -114,6 +121,37 @@ describe('checkFacts', () => {
       manifest,
     });
     assert.match(errors[0], /spacing\/100/);
+  });
+
+  it('accepts a compact variable only when its token is fluid', () => {
+    const checkFontSize = (token) =>
+      checkFacts({
+        facts: buildFacts({
+          summarized: [
+            {
+              path: 'root/0:Label',
+              facts: [{ field: 'fontSize', value: `token:${token}` }],
+            },
+            { path: 'root', facts: [] },
+          ],
+        }),
+        manifest: {
+          tokens: {
+            'dy-font-size-body-s': { fluid: { compact: '1rem', wide: '2rem' } },
+            'dy-font-size-fixed': {},
+          },
+        },
+      }).errors;
+
+    assert.deepEqual(checkFontSize('dy/compact/font/size/body/s'), []);
+    assert.match(
+      checkFontSize('dy/compact/font/size/fixed')[0],
+      /doesn't exist/,
+    );
+    assert.match(
+      checkFontSize('dy/compact/font/size/nope')[0],
+      /doesn't exist/,
+    );
   });
 
   it('checks every paint when a layer has several', () => {

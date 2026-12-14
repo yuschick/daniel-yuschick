@@ -1,0 +1,354 @@
+{
+  "hash": "2e979f13",
+  "payload": {
+    "source": {
+      "id": "598:99932",
+      "name": "Breadcrumbs",
+      "type": "COMPONENT"
+    },
+    "description": "Where a page sits in the site: a trail of links from the top down. Built as Breadcrumbs, with Breadcrumbs.Item, in @dy/react.\nPURPOSE: One step back up the site, and a sense of place. It stands where a page&#39;s eyebrow would, above the title, so it has the eyebrow&#39;s type.\nCOMPOSITION: &lt;Breadcrumbs&gt;&lt;Breadcrumbs.Item href=&quot;/work&quot;&gt;Work&lt;/Breadcrumbs.Item&gt;&lt;Breadcrumbs.Item&gt;Posti&lt;/Breadcrumbs.Item&gt;&lt;/Breadcrumbs&gt;. The gap on either side of a separator is space/xs, and a long trail wraps.\nPROPS: children (Breadcrumbs.Item elements) and aria-label (string, default &quot;Breadcrumb&quot;). Native attributes and ref pass through.\nUSAGE: Two or more levels deep, not on top-level pages. Leave the current page out when the title right below it says the same thing, as on an article.\nACCESSIBILITY: The APG breadcrumb pattern: a nav named &quot;Breadcrumb&quot; holding an ol. Labels are in sentence case in the source, and CSS uppercases them (A11Y-15).\nCODE GENERATION NOTES: Compound, as Navigation is. Breadcrumbs draws nothing but the list: see BreadcrumbsItem.",
+    "properties": {
+      "Items#598:263": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      }
+    },
+    "axes": [],
+    "variantCount": 1,
+    "coverage": {
+      "walked": 8,
+      "summarized": 7,
+      "hidden": 1,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "Breadcrumbs",
+        "type": "COMPONENT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items",
+        "name": "Items",
+        "type": "SLOT",
+        "references": {
+          "slotContentId": "Items#598:263"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:Breadcrumbs.Item (li)",
+        "name": "Breadcrumbs.Item (li)",
+        "type": "INSTANCE",
+        "mainComponent": "current=false, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items/0:Breadcrumbs.Item (li)/1:Link (a)",
+        "name": "Link (a)",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#598:253"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/brand/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":10}"
+          },
+          {
+            "field": "textCase",
+            "value": "raw:UPPER"
+          },
+          {
+            "field": "textDecoration",
+            "value": "raw:UNDERLINE"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong-uppercase"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:Breadcrumbs.Item (li)",
+        "name": "Breadcrumbs.Item (li)",
+        "type": "INSTANCE",
+        "mainComponent": "current=true, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:Breadcrumbs.Item (li)/0:Separator (CSS, no text for assistive tech)",
+        "name": "Separator (CSS, no text for assistive tech)",
+        "type": "TEXT",
+        "references": {
+          "visible": "separator#598:258"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/subtle"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":10}"
+          },
+          {
+            "field": "textCase",
+            "value": "raw:UPPER"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong-uppercase"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Items/1:Breadcrumbs.Item (li)/1:Current page (span aria-current=\"page\")",
+        "name": "Current page (span aria-current=\"page\")",
+        "type": "TEXT",
+        "references": {
+          "characters": "children (current page)#598:300"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/brand"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":10}"
+          },
+          {
+            "field": "textCase",
+            "value": "raw:UPPER"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong-uppercase"
+          }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Items/0:Breadcrumbs.Item (li)/0:Separator (CSS, no text for assistive tech)",
+        "name": "Separator (CSS, no text for assistive tech)",
+        "type": "TEXT",
+        "references": {
+          "visible": "separator#598:258"
+        },
+        "hiddenInVariants": 1
+      }
+    ]
+  }
+}
