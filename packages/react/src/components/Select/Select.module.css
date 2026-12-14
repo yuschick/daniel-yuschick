@@ -1,0 +1,98 @@
+@layer dy.react {
+  /* One cell, so the chevron sits over the control's end (D14) */
+  .frame {
+    display: grid;
+    grid-template-columns: [control-start] minmax(0, 1fr) [control-end];
+  }
+
+  /* Everything else is Field's shared control class, joined to this one (D11) */
+  .select {
+    /* The chevron's inset, the chevron and the gap before it, read by Field (D14) */
+    --field-space-padding-inline-end: calc(
+      var(--dy-space-m) + var(--dy-size-icon-m) + var(--dy-space-xs)
+    );
+
+    appearance: none;
+    grid-area: 1 / 1;
+    /* A native `<select>` shows one line, so a longer value ends in an ellipsis (D17) */
+    overflow: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    /* Everywhere else the browser or the phone draws its own picker (D15, CSS-13) */
+    @supports (appearance: base-select) {
+      appearance: base-select;
+      /* Here a long value wraps, and the control grows with it (D17) */
+      overflow-wrap: anywhere;
+      white-space: normal;
+
+      &::picker(select) {
+        appearance: base-select;
+        background-color: var(--dy-color-surface-raised);
+        border: var(--dy-border-width-default) solid
+          var(--dy-color-border-default);
+        border-radius: var(--dy-border-radius-rounded-container);
+        box-shadow: var(--dy-elevation-high);
+        color: var(--dy-color-text-default);
+        margin-block: var(--dy-space-2xs);
+        padding: var(--dy-space-xs);
+      }
+
+      /* The chevron is already there */
+      &::picker-icon {
+        display: none;
+      }
+    }
+  }
+
+  .chevron {
+    color: var(--dy-color-text-default);
+    display: flex;
+    flex-wrap: nowrap;
+    grid-area: 1 / 1;
+    margin-inline-end: var(--dy-space-m);
+    place-self: center end;
+    /* A click on it reaches the `<select>` */
+    pointer-events: none;
+  }
+
+  .option {
+    /* Only the styled picker uses these (D15) */
+    @supports (appearance: base-select) {
+      --select-color-surface-option: transparent;
+      --select-font-weight-option: var(--dy-font-weight-regular);
+      --select-outline-style-option: none;
+
+      background-color: var(--select-color-surface-option);
+      border-radius: var(--dy-border-radius-rounded);
+      font-weight: var(--select-font-weight-option);
+      gap: var(--dy-space-xs);
+      min-block-size: var(--dy-size-component-m);
+      outline: var(--dy-border-width-focus) var(--select-outline-style-option)
+        var(--dy-color-border-focus);
+      /* Inside the option, because the picker clips */
+      outline-offset: calc(-1 * var(--dy-border-width-focus));
+      padding: var(--dy-space-xs) var(--dy-space-s);
+      white-space: normal;
+
+      @media (hover: hover) {
+        &:hover {
+          --select-color-surface-option: var(
+            --dy-color-surface-action-subtle-hover
+          );
+        }
+      }
+
+      &:checked {
+        --select-font-weight-option: var(--dy-font-weight-semi-bold);
+      }
+
+      &:focus-visible {
+        --select-color-surface-option: var(
+          --dy-color-surface-action-subtle-hover
+        );
+        --select-outline-style-option: solid;
+      }
+    }
+  }
+}

@@ -71,6 +71,8 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { Select } from './Select';
+export type { SelectOption, SelectProps } from './Select';
 export { SkipLink } from './SkipLink';
 export type { SkipLinkProps } from './SkipLink';
 export { Table } from './Table';
