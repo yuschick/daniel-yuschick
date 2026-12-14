@@ -1,0 +1,116 @@
+{
+  "hash": "efd7d5ec",
+  "payload": {
+    "source": { "id": "598:99809", "name": "SkipLink", "type": "COMPONENT" },
+    "description": "A link past the repeated header to the page&#39;s main content (WCAG 2.4.1 Bypass Blocks). Built as SkipLink in @dy/react.\nPURPOSE: Lets keyboard and screen reader users skip the navigation. The first focusable element on every page.\nBEHAVIOR: Visually hidden until it has focus, then fixed at the viewport&#39;s block start and inline start, inset by space/xs and above a sticky header. Drawn here as it looks when focused, since that&#39;s the only time it&#39;s visible. It hides again on blur.\nCOMPOSITION: An Anchor: intent brand, variant filled, size s.\nPROPS: href (default &quot;#main&quot;), children (string, default &quot;Skip to content&quot;) and as, the link element, as on Anchor. No visual props.\nUSAGE: One per page, before everything else in the body, the header included. Its target needs the matching id: &lt;main id=&quot;main&quot;&gt;.\nACCESSIBILITY: Hidden with the clip technique, never with display: none or visibility: hidden, which would take it out of the tab order. Activating it moves focus as well as the scroll position: the browser does that for a fragment link. Give main tabIndex={-1} if a router handles the link instead.\nCODE GENERATION NOTES: A wrapper holds the hiding and the position, and shows on :focus-within. The Anchor inside is unchanged.",
+    "properties": {},
+    "axes": [],
+    "variantCount": 1,
+    "coverage": {
+      "walked": 6,
+      "summarized": 4,
+      "hidden": 2,
+      "insideHidden": 4,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "SkipLink",
+        "type": "COMPONENT",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Anchor (a href=\"#main\")",
+        "name": "Anchor (a href=\"#main\")",
+        "type": "INSTANCE",
+        "mainComponent": "intent=brand, variant=filled, size=s, state=focus",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "minHeight", "value": "token:dy/size/component/s" },
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:CENTER" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/xs" },
+          { "field": "paddingRight", "value": "token:dy/space/s" },
+          { "field": "paddingBottom", "value": "token:dy/space/xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/s" },
+          { "field": "itemSpacing", "value": "token:dy/space/xs" },
+          { "field": "radius", "value": "token:dy/border-radius/rounded" },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/brand/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Anchor (a href=\"#main\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": { "characters": "children#6660:114" },
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "fill", "value": "token:dy/color/text/on-action" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s-strong" }
+        ]
+      },
+      {
+        "path": "root/0:Anchor (a href=\"#main\")/3:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 1,
+        "facts": [
+          { "field": "x", "value": "raw:-4" },
+          { "field": "y", "value": "raw:-4" },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-focus"
+          },
+          { "field": "fill", "value": "none" },
+          { "field": "stroke", "value": "token:dy/color/border/focus" },
+          { "field": "strokeWidth", "value": "token:dy/border-width/focus" }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Anchor (a href=\"#main\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": { "visible": "iconLeading#6660:112" },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/0:Anchor (a href=\"#main\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": { "visible": "iconTrailing#6660:113" },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      }
+    ]
+  }
+}
