@@ -4,5 +4,30 @@
     border-block-start: var(--dy-border-width-strong) solid
       var(--dy-color-border-primary);
     inline-size: 4rem;
+
+    /*
+     * Draws itself from the start as it scrolls up from the viewport's bottom
+     * edge, and is whole by a quarter of the way up. The scroll drives it, so
+     * it has no duration. A rule in view at the top of a page is already past
+     * the range, and without support it's simply whole (CSS-03, CSS-13).
+     */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        animation: accent-rule-draw linear both;
+        animation-range: entry 100% cover 25%;
+        animation-timeline: view();
+        transform-origin: left;
+
+        &:dir(rtl) {
+          transform-origin: right;
+        }
+      }
+    }
+  }
+
+  @keyframes accent-rule-draw {
+    from {
+      transform: scaleX(0);
+    }
   }
 }
