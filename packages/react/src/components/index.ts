@@ -55,6 +55,8 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { SkipLink } from './SkipLink';
+export type { SkipLinkProps } from './SkipLink';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
