@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-14T17:35:40.389Z",
+  "source": {
+    "kind": "pr",
+    "branch": "spec/article",
+    "commit": "9e04fac1d2b38ffed7ddac3e3b3cbbd562562cf2",
+    "isDirty": false
+  },
+  "ruleset": {
+    "hash": "d6f0beeaa82b7376",
+    "tools": {
+      "eslint": "10.12.0",
+      "stylelint": "17.16.0"
+    }
+  },
+  "targets": [
+    {
+      "medium": "code",
+      "name": "portfolio",
+      "workspace": "apps/portfolio",
+      "paths": [
+        "apps/portfolio"
+      ],
+      "files": 572,
+      "lines": 41600,
+      "conformance": {
+        "rate": 0.9090909090909091,
+        "passed": 20,
+        "applicable": 22,
+        "violations": 185,
+        "checks": [
+          {
+            "id": "GEN-01",
+            "title": "Suppression discipline",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "GEN-02",
+            "title": "Descriptive identifiers",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-01",
+            "title": "Rest spread naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-05",
+            "title": "Hook return types",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-06",
+            "title": "No `any`",
+            "applies": true,
+            "violations": 183,
+            "rules": {
+              "@typescript-eslint/no-unsafe-assignment": 163,
+              "@typescript-eslint/no-unsafe-call": 5,
+              "@typescript-eslint/no-unsafe-member-access": 13,
+              "@typescript-eslint/no-unsafe-argument": 2
+            },
+            "files": {
+              "apps/portfolio/app/contact/page.tsx": 1,
+              "apps/portfolio/content/about.ts": 3,
+              "apps/portfolio/content/articles/5-accessibility-quick-wins-you-can-implement-today.ts": 1,
+              "apps/portfolio/content/articles/a-deep-dive-into-css-individual-transform-properties.ts": 1,
+              "apps/portfolio/content/articles/accessible-web-apps-with-react-typescript-and-allyjs.ts": 3,
+              "apps/portfolio/content/articles/css-logical-properties-are-the-future-of-the-web-and-i18n.ts": 5,
+              "apps/portfolio/content/articles/fluid-typography-with-css-clamp-is-my-new-favorite-thing.ts": 2,
+              "apps/portfolio/content/articles/keys-to-an-accessibility-mindset.ts": 5,
+              "apps/portfolio/content/articles/linting-defensive-and-logical-css-with-stylelint-plugins.ts": 8,
+              "apps/portfolio/content/articles/manage-accessible-design-system-themes-with-css-color-contrast.ts": 7,
+              "apps/portfolio/content/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles.ts": 2,
+              "apps/portfolio/content/articles/simplify-your-color-palette-with-css-color-mix.ts": 9,
+              "apps/portfolio/content/articles/switching-it-up-with-htmls-latest-control.ts": 1,
+              "apps/portfolio/content/articles/the-key-to-good-component-design-is-selfishness.ts": 11,
+              "apps/portfolio/content/books/the-mines.ts": 1,
+              "apps/portfolio/content/case-studies/op-pohjola.ts": 1,
+              "apps/portfolio/content/case-studies/portfolio.ts": 1,
+              "apps/portfolio/content/case-studies/posti.ts": 1,
+              "apps/portfolio/content/events.ts": 1,
+              "apps/portfolio/content/home.ts": 6,
+              "apps/portfolio/content/logos.ts": 3,
+              "apps/portfolio/content/media-kit.test.ts": 6,
+              "apps/portfolio/content/media-kit.ts": 4,
+              "apps/portfolio/markdown/home.ts": 2,
+              "apps/portfolio/markdown/media-kit.test.ts": 2,
+              "apps/portfolio/markdown/media-kit.ts": 2,
+              "apps/portfolio/patterns/ArticleCard/ArticleCard.tsx": 4,
+              "apps/portfolio/patterns/ArticleLayout/ArticleTools.tsx": 1,
+              "apps/portfolio/patterns/ArticleMeta/ArticleMeta.tsx": 1,
+              "apps/portfolio/patterns/ArticlePager/ArticlePager.tsx": 2,
+              "apps/portfolio/patterns/ArticleRow/ArticleRow.tsx": 1,
+              "apps/portfolio/patterns/BackButton/BackButton.tsx": 1,
+              "apps/portfolio/patterns/BookFeature/BookFeature.tsx": 2,
+              "apps/portfolio/patterns/CaseStudyCard/CaseStudyCard.tsx": 2,
+              "apps/portfolio/patterns/ContactCall/ContactCall.tsx": 1,
+              "apps/portfolio/patterns/ContactRoute/ContactRoute.tsx": 5,
+              "apps/portfolio/patterns/CopyButton/CopyButton.tsx": 1,
+              "apps/portfolio/patterns/Disclosure/Disclosure.tsx": 1,
+              "apps/portfolio/patterns/EmbedBlock/EmbedBlock.tsx": 1,
+              "apps/portfolio/patterns/EventRow/EventRow.tsx": 2,
+              "apps/portfolio/patterns/EventTicket/EventTicket.tsx": 4,
+              "apps/portfolio/patterns/Field/Field.tsx": 1,
+              "apps/portfolio/patterns/HeadshotCard/HeadshotCard.tsx": 1,
+              "apps/portfolio/patterns/Hero/Hero.tsx": 4,
+              "apps/portfolio/patterns/Link/Link.tsx": 3,
+              "apps/portfolio/patterns/Link/linkIcon.test.ts": 4,
+              "apps/portfolio/patterns/LogoMarkCard/LogoMarkCard.tsx": 1,
+              "apps/portfolio/patterns/Materials/Materials.tsx": 1,
+              "apps/portfolio/patterns/Notice/Notice.tsx": 3,
+              "apps/portfolio/patterns/PageAction/PageAction.tsx": 2,
+              "apps/portfolio/patterns/Pagination/Pagination.tsx": 2,
+              "apps/portfolio/patterns/PluginCard/PluginCard.tsx": 2,
+              "apps/portfolio/patterns/Profiles/Profiles.tsx": 1,
+              "apps/portfolio/patterns/Prose/Prose.tsx": 1,
+              "apps/portfolio/patterns/RecentEvents/RecentEvents.tsx": 2,
+              "apps/portfolio/patterns/RhubarbPatch/RhubarbPatch.tsx": 1,
+              "apps/portfolio/patterns/RichText/RichText.tsx": 1,
+              "apps/portfolio/patterns/SectionHeader/SectionHeader.tsx": 1,
+              "apps/portfolio/patterns/Select/Select.tsx": 1,
+              "apps/portfolio/patterns/SiteFooterLinks/SiteFooterLinks.tsx": 1,
+              "apps/portfolio/patterns/SiteMenu/SiteMenu.tsx": 6,
+              "apps/portfolio/patterns/SiteMenu/useCloseOnNavigation.test.ts": 6,
+              "apps/portfolio/patterns/SiteMenu/useCloseOnNavigation.ts": 2,
+              "apps/portfolio/patterns/SiteMenu/useCloseWhenHidden.test.ts": 9,
+              "apps/portfolio/patterns/SiteMenu/useCloseWhenHidden.ts": 2,
+              "apps/portfolio/patterns/Stats/Stats.tsx": 1,
+              "apps/portfolio/patterns/TalkFeature/TalkFeature.tsx": 2,
+              "apps/portfolio/patterns/ThemeToggle/ThemeIcon.tsx": 1,
+              "apps/portfolio/patterns/WritingNavigation/AncestorLink.tsx": 2,
+              "apps/portfolio/patterns/WritingNavigation/ViewLink.tsx": 1
+            }
+          },
+          {
+            "id": "TS-07",
+            "title": "Unions over enums",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-09",
+            "title": "Casts are the last resort",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-01",
+            "title": "Component definition",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-02",
+            "title": "Ref naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-04",
+            "title": "Named exports only",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-05",
+            "title": "Entry points, no barrels",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-06",
+            "title": "One component per file",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "FS-06",
+            "title": "Aliased imports",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "A11Y",
+            "title": "Accessibility, statically checkable",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-01",
+            "title": "Class naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-02",
+            "title": "Cascade layers",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-07",
+            "title": "Tokens only",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-08",
+            "title": "Forced colors",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-10",
+            "title": "Logical properties",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-14",
+            "title": "Shorthands",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "baseline:eslint",
+            "title": "Other ESLint rules",
+            "applies": true,
+            "violations": 2,
+            "rules": {
+              "@typescript-eslint/no-redundant-type-constituents": 1,
+              "@typescript-eslint/restrict-template-expressions": 1
+            },
+            "files": {
+              "apps/portfolio/patterns/Link/linkIcon.ts": 1,
+              "apps/portfolio/patterns/WritingNavigation/AncestorLink.tsx": 1
+            }
+          },
+          {
+            "id": "baseline:stylelint",
+            "title": "Other Stylelint rules",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          }
+        ]
+      },
+      "escapeHatches": {
+        "total": 7,
+        "meetingGen01": 7,
+        "byTool": {
+          "eslint": 6,
+          "stylelint": 1,
+          "typescript": 0
+        },
+        "byRule": {
+          "@eslint-react/dom-no-dangerously-set-innerhtml": 2,
+          "@typescript-eslint/naming-convention": 2,
+          "@eslint-react/no-array-index-key": 3,
+          "@eslint-react/dom-no-unsafe-iframe-sandbox": 1,
+          "defensive-css/require-named-grid-lines": 1
+        },
+        "items": [
+          {
+            "file": "apps/portfolio/app/layout.tsx",
+            "line": 38,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/dom-no-dangerously-set-innerhtml",
+              "@typescript-eslint/naming-convention"
+            ],
+            "reason": "React escapes a script's children, `__html` is React's name, and the script is a constant with no input; TODO: drop it if React gets a safe way to write an inline script",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/app/writing/[slug]/page.tsx",
+            "line": 80,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/dom-no-dangerously-set-innerhtml",
+              "@typescript-eslint/naming-convention"
+            ],
+            "reason": "JSON-LD has no other form, `__html` is React's name, and articleStructuredData escapes `<`; TODO: drop it if React gets a safe way to write JSON",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
+            "line": 23,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/no-array-index-key"
+            ],
+            "reason": "a static table's cells are known only by their position; TODO: give each column an id if tables ever reorder",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
+            "line": 32,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/no-array-index-key"
+            ],
+            "reason": "as the columns above; TODO: the same",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/patterns/DataTable/DataTable.tsx",
+            "line": 38,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/no-array-index-key"
+            ],
+            "reason": "as the columns above; TODO: the same",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/patterns/EmbedBlock/EmbedBlock.tsx",
+            "line": 58,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@eslint-react/dom-no-unsafe-iframe-sandbox"
+            ],
+            "reason": "both sites need their scripts and their own storage, and neither shares this site's origin, so they can't reach out of the sandbox; TODO: drop allow-same-origin if their embeds stop needing it",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/styles/compositions.css",
+            "line": 134,
+            "tool": "stylelint",
+            "directive": "stylelint-disable-next-line",
+            "rules": [
+              "defensive-css/require-named-grid-lines"
+            ],
+            "reason": "subgrid inherits the parent's named lines, which the rule doesn't recognise; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css",
+            "isTracked": true,
+            "meetsGen01": true
+          }
+        ]
+      },
+      "adoption": {
+        "rate": 0.8554216867469879,
+        "system": 142,
+        "raw": 24,
+        "byComponent": {
+          "Heading": 17,
+          "Typography": 75,
+          "Card": 32,
+          "Anchor": 39,
+          "Icon": 8,
+          "Button": 4,
+          "Logo": 3,
+          "IconButton": 2,
+          "Popover": 3,
+          "Navigation": 5
+        },
+        "rawByElement": {
+          "p": 12,
+          "nav": 4,
+          "h2": 3,
+          "dt": 1,
+          "a": 3,
+          "figcaption": 1
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "medium": "code",
+      "name": "docs",
+      "workspace": "apps/docs",
+      "paths": [
+        "apps/docs"
+      ],
+      "files": 5,
+      "lines": 41,
+      "conformance": {
+        "rate": 1,
+        "passed": 15,
+        "applicable": 15,
+        "violations": 0,
+        "checks": [
+          {
+            "id": "GEN-01",
+            "title": "Suppression discipline",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "GEN-02",
+            "title": "Descriptive identifiers",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-01",
+            "title": "Rest spread naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-05",
+            "title": "Hook return types",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-06",
+            "title": "No `any`",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-07",
+            "title": "Unions over enums",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-09",
+            "title": "Casts are the last resort",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-01",
+            "title": "Component definition",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-02",
+            "title": "Ref naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-04",
+            "title": "Named exports only",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-05",
+            "title": "Entry points, no barrels",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-06",
+            "title": "One component per file",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "FS-06",
+            "title": "Aliased imports",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "A11Y",
+            "title": "Accessibility, statically checkable",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-01",
+            "title": "Class naming",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-02",
+            "title": "Cascade layers",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-07",
+            "title": "Tokens only",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-08",
+            "title": "Forced colors",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-10",
+            "title": "Logical properties",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-14",
+            "title": "Shorthands",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "baseline:eslint",
+            "title": "Other ESLint rules",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "baseline:stylelint",
+            "title": "Other Stylelint rules",
+            "applies": false,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          }
+        ]
+      },
+      "escapeHatches": {
+        "total": 0,
+        "meetingGen01": 0,
+        "byTool": {
+          "eslint": 0,
+          "stylelint": 0,
+          "typescript": 0
+        },
+        "byRule": {},
+        "items": []
+      },
+      "adoption": {
+        "rate": 0,
+        "system": 0,
+        "raw": 1,
+        "byComponent": {},
+        "rawByElement": {
+          "h1": 1
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "medium": "code",
+      "name": "react",
+      "workspace": "packages/react",
+      "paths": [
+        "packages/react"
+      ],
+      "files": 325,
+      "lines": 51700,
+      "conformance": {
+        "rate": 0.9545454545454546,
+        "passed": 21,
+        "applicable": 22,
+        "violations": 58,
+        "checks": [
+          {
+            "id": "GEN-01",
+            "title": "Suppression discipline",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "GEN-02",
+            "title": "Descriptive identifiers",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-01",
+            "title": "Rest spread naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-05",
+            "title": "Hook return types",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-06",
+            "title": "No `any`",
+            "applies": true,
+            "violations": 58,
+            "rules": {
+              "@typescript-eslint/no-unsafe-assignment": 56,
+              "@typescript-eslint/no-unsafe-member-access": 2
+            },
+            "files": {
+              "packages/react/src/components/Anchor/Anchor.stories.tsx": 10,
+              "packages/react/src/components/Anchor/Anchor.tsx": 3,
+              "packages/react/src/components/Anchor/getAnchorProps.test.ts": 1,
+              "packages/react/src/components/Button/Button.stories.tsx": 7,
+              "packages/react/src/components/Button/Button.tsx": 2,
+              "packages/react/src/components/Callout/Callout.stories.tsx": 5,
+              "packages/react/src/components/Callout/Callout.tsx": 2,
+              "packages/react/src/components/Callout/getCalloutProps.ts": 5,
+              "packages/react/src/components/CopyButton/useCopyButton.test.ts": 1,
+              "packages/react/src/components/CopyButton/useCopyButton.ts": 1,
+              "packages/react/src/components/Disclosure/Disclosure.tsx": 1,
+              "packages/react/src/components/Drawer/Drawer.tsx": 1,
+              "packages/react/src/components/Icon/Icon.stories.tsx": 9,
+              "packages/react/src/components/Icon/Icon.tsx": 1,
+              "packages/react/src/components/IconButton/IconButton.stories.tsx": 2,
+              "packages/react/src/components/IconButton/IconButton.tsx": 1,
+              "packages/react/src/components/Pagination/Pagination.tsx": 2,
+              "packages/react/src/components/Popover/Popover.stories.tsx": 2,
+              "packages/react/src/components/Select/Select.tsx": 1,
+              "packages/react/src/internal/components/Field/Field.tsx": 1
+            }
+          },
+          {
+            "id": "TS-07",
+            "title": "Unions over enums",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "TS-09",
+            "title": "Casts are the last resort",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-01",
+            "title": "Component definition",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-02",
+            "title": "Ref naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-04",
+            "title": "Named exports only",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-05",
+            "title": "Entry points, no barrels",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "RX-06",
+            "title": "One component per file",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "FS-06",
+            "title": "Aliased imports",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "A11Y",
+            "title": "Accessibility, statically checkable",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-01",
+            "title": "Class naming",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-02",
+            "title": "Cascade layers",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-07",
+            "title": "Tokens only",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-08",
+            "title": "Forced colors",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-10",
+            "title": "Logical properties",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "CSS-14",
+            "title": "Shorthands",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "baseline:eslint",
+            "title": "Other ESLint rules",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          },
+          {
+            "id": "baseline:stylelint",
+            "title": "Other Stylelint rules",
+            "applies": true,
+            "violations": 0,
+            "rules": {},
+            "files": {}
+          }
+        ]
+      },
+      "escapeHatches": {
+        "total": 8,
+        "meetingGen01": 1,
+        "byTool": {
+          "eslint": 6,
+          "stylelint": 0,
+          "typescript": 2
+        },
+        "byRule": {
+          "eqeqeq": 3,
+          "@typescript-eslint/no-invalid-void-type": 1,
+          "react-hooks/exhaustive-deps": 1,
+          "@eslint-react/exhaustive-deps": 1,
+          "no-console": 1,
+          "@ts-expect-error": 2
+        },
+        "items": [
+          {
+            "file": "packages/react/src/hooks/useMergeRefs/useMergeRefs.ts",
+            "line": 47,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "eqeqeq"
+            ],
+            "reason": "intentional loose check",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/hooks/useMergeRefs/useMergeRefs.ts",
+            "line": 54,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "eqeqeq"
+            ],
+            "reason": "intentional loose check",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/hooks/useMergeRefs/useMergeRefs.ts",
+            "line": 61,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@typescript-eslint/no-invalid-void-type"
+            ],
+            "reason": "intentional void checks for broader support",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/hooks/useMergeRefs/useMergeRefs.ts",
+            "line": 88,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "eqeqeq"
+            ],
+            "reason": "intentional loose check",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/hooks/useMergeRefs/useMergeRefs.ts",
+            "line": 93,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "react-hooks/exhaustive-deps",
+              "@eslint-react/exhaustive-deps"
+            ],
+            "reason": "`refsKey` stands in for `refs`: it changes exactly when a ref's identity does (TODO: drop if the lint can ever verify a variable-length dependency list)",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "packages/react/src/internal/utils/logger/logger.ts",
+            "line": 26,
+            "tool": "eslint",
+            "directive": "eslint-disable",
+            "rules": [
+              "no-console"
+            ],
+            "reason": "console logs are the whole point of a logger :)",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/internal/utils/tests/__mocks__/mockPointerEvent.ts",
+            "line": 6,
+            "tool": "typescript",
+            "directive": "@ts-expect-error",
+            "rules": [],
+            "reason": "Deleting to simulate environments without PointerEvent support",
+            "isTracked": false,
+            "meetsGen01": false
+          },
+          {
+            "file": "packages/react/src/internal/utils/tests/__mocks__/mockPointerEvent.ts",
+            "line": 8,
+            "tool": "typescript",
+            "directive": "@ts-expect-error",
+            "rules": [],
+            "reason": "Deleting to simulate environments without PointerEvent support",
+            "isTracked": false,
+            "meetsGen01": false
+          }
+        ]
+      },
+      "adoption": null,
+      "unparsed": []
+    }
+  ],
+  "build": null,
+  "eval": null
+}
