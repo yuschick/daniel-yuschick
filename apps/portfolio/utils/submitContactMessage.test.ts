@@ -100,6 +100,16 @@ describe('submitContactMessage', () => {
     },
     {
       expected: { email: errors.email.malformed },
+      overrides: { email: 'romero@example.com\r\nBcc: ana@example.com' },
+      problem: 'a line break that could add a header',
+    },
+    {
+      expected: { email: errors.email.malformed },
+      overrides: { email: 'romero\u0000@example.com' },
+      problem: 'a control character',
+    },
+    {
+      expected: { email: errors.email.malformed },
       overrides: { email: `${'a'.repeat(250)}@example.com` },
       problem: 'an address over 254 characters',
     },

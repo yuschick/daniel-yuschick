@@ -78,7 +78,7 @@ As in the other page specs, Figma's `state` and `width` variants document the pa
   - **Environment:** `apps/portfolio/turbo.json` lists both variables in the `build` task's `passThroughEnv`, which `turbo/no-undeclared-env-vars` requires. They're read at request time, so they don't belong in the build's hash. That file is a setting, so the build prompts for it.
 - **D13 · It works without JavaScript.** The form's `action` is the Server Action, through `useActionState`. The browser validates, the page comes back with the result, and after a failure or an error the returned values refill the fields. With JavaScript, `onSubmit` prevents that and calls the same action in a transition, because React resets an uncontrolled form after its `action` runs, which would clear a failed message.
 - **D14 · Announcements go through Announcer.** Figma draws `role="alert"` and `role="status"` on the notices. A live region has to exist before its content does (A11Y-12), so the site's two regions (media-kit D9) announce instead and the Notice has no live role. Failed is assertive: its title and text. Sent is polite and announces only the text, because focus lands on the Notice, which is named by its title, so nothing is read twice.
-- **D15 · Spam: a honeypot and a rate limit, no CAPTCHA,** which shuts people out (Figma's notes). The honeypot is a text input named `website` inside a `hidden` wrapper, so no one sees, tabs to or hears it. If it's filled in, the action returns `sent` and sends nothing. The rate limit is a Vercel Firewall rule, not code (Before launch).
+- **D15 · Spam: a honeypot and a rate limit, no CAPTCHA,** which shuts people out (Figma's notes). The honeypot is a text input named `website` inside a `hidden` wrapper, so no one sees, tabs to or hears it. If it's filled in, the action returns `sent` and sends nothing. The rate limit is a Vercel Firewall rule, not code (Before launch). **Amended (2026-12-14):** it has to match every `POST`, whatever the path. Next runs a Server Action posted to any of the site's paths, `/`, `/about` and even a 404 included, so a rule on `/contact` alone is bypassed by posting somewhere else. Contact's is the site's only `POST`.
 - **D16 · Limits.** The server turns away a message over 10,000 characters and an address over 254. There's no `maxlength` on the message, because it would silently cut a paste.
 
 ### Page
@@ -208,7 +208,7 @@ Daniel's, outside the code:
 
 1. `RESEND_API_KEY` is set for Production in Vercel (done, 2026-12-13). Previews have no key, so there the form shows its failed state.
 2. The Resend account uses `CONTACT_EMAIL`'s address until a domain is verified (D12).
-3. A Vercel Firewall rate limit on `POST /contact` (D15).
+3. A Vercel Firewall rate limit on every `POST`, by IP address and with no path condition (D15).
 4. Later: verify a domain in Resend and set `CONTACT_FROM`.
 
 ## Done when

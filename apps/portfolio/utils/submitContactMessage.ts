@@ -28,8 +28,8 @@ const TIMEOUT_MS = 10_000;
 const EMAIL_LENGTH_MAX = 254;
 const MESSAGE_LENGTH_MAX = 10_000;
 
-/** One address, with none of the characters that could add a second. */
-const EMAIL_PATTERN = /^[^\s"(),:;<>@]+@[^\s"(),:;<>@]+$/;
+/** One address, with no control characters, and none that could add a second. */
+const EMAIL_PATTERN = /^[^\s\p{Cc}"(),:;<>@]+@[^\s\p{Cc}"(),:;<>@]+$/u;
 
 export interface SubmitContactMessageOptions {
   formData: FormData;
