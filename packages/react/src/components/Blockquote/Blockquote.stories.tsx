@@ -177,7 +177,7 @@ const CONFORMANCE_CASES = {
     ...testCase,
     // Figma binds the compact end of a fluid token, and the build joins the two
     // ends into the one token that reaches the CSS (D13).
-    expected: testCase.expected.replace('--dy-compact-', '--dy-'),
+    expected: testCase.expected.replace('-compact-', '-'),
     // The root's padding is on its text, because only the root's children can
     // answer to its width (D3).
     part: Object.values(TEXT_SPACE_FIELDS).includes(testCase.cssProperty)
