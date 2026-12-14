@@ -1,0 +1,114 @@
+@layer dy.react {
+  .callout {
+    --callout-outline-style: none;
+    /* Figma's angle, leaning back toward the inline start (D5) */
+    --callout-transform: skewX(-18.2deg);
+
+    background-color: var(--callout-color-surface);
+    border: var(--dy-border-width-default) solid var(--callout-color-border);
+    border-radius: var(--dy-border-radius-rounded-container);
+    color: var(--dy-color-text-default);
+    /* Its children answer to its width, not the page's (D3) */
+    container-type: inline-size;
+    /* The container ignores its content's width, so a flex item needs one (D4) */
+    inline-size: 100%;
+    outline: var(--dy-border-width-focus) var(--callout-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+    overflow: clip;
+    position: relative;
+
+    &:focus-visible {
+      --callout-outline-style: solid;
+    }
+
+    /* skewX() isn't logical, so the angle is mirrored here (D5) */
+    &:dir(rtl) {
+      --callout-transform: skewX(18.2deg);
+    }
+
+    &.intent-notice {
+      --callout-color-border: var(--dy-color-border-notice);
+      --callout-color-panel: var(--dy-color-surface-notice-strong);
+      --callout-color-surface: var(--dy-color-surface-notice-subtle);
+    }
+
+    &.intent-attention {
+      --callout-color-border: var(--dy-color-border-attention);
+      --callout-color-panel: var(--dy-color-surface-attention-strong);
+      --callout-color-surface: var(--dy-color-surface-attention-subtle);
+    }
+
+    &.intent-positive {
+      --callout-color-border: var(--dy-color-border-positive);
+      --callout-color-panel: var(--dy-color-surface-positive-strong);
+      --callout-color-surface: var(--dy-color-surface-positive-subtle);
+    }
+
+    &.intent-negative {
+      --callout-color-border: var(--dy-color-border-negative);
+      --callout-color-panel: var(--dy-color-surface-negative-strong);
+      --callout-color-surface: var(--dy-color-surface-negative-subtle);
+    }
+  }
+
+  /* Beside the content, or a strip above it when the Callout is narrow (D1) */
+  .panel {
+    --callout-size-block-panel: 100%;
+    --callout-size-inline-panel: 6.5rem;
+
+    background-color: var(--callout-color-panel);
+    block-size: var(--callout-size-block-panel);
+    inline-size: var(--callout-size-inline-panel);
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    position: absolute;
+    transform: var(--callout-transform);
+    transform-origin: top;
+
+    @container (width < 30rem) {
+      --callout-size-block-panel: 3rem;
+      --callout-size-inline-panel: 7.5rem;
+    }
+  }
+
+  /* A sibling of the panel, so it isn't skewed with it (D2) */
+  .icon {
+    --callout-inset-block-start-icon: var(--dy-space-m);
+
+    color: var(--dy-color-text-on-action);
+    /* No line of text around the Icon, so it's exactly as tall as it */
+    display: flex;
+    flex-wrap: nowrap;
+    inset-block-start: var(--callout-inset-block-start-icon);
+    inset-inline-start: var(--dy-space-l);
+    position: absolute;
+
+    @container (width < 30rem) {
+      --callout-inset-block-start-icon: var(--dy-space-xs);
+    }
+  }
+
+  .content {
+    /* The panel's size, then the space after it (D10) */
+    --callout-space-margin-inline-content: calc(6.5rem + var(--dy-space-m))
+      var(--dy-space-l);
+    --callout-space-padding-block-content: var(--dy-space-m);
+
+    /* The inline space is a margin, so four values can stay logical (CSS-14) */
+    margin-inline: var(--callout-space-margin-inline-content);
+    overflow-wrap: break-word;
+    padding-block: var(--callout-space-padding-block-content);
+
+    @container (width < 30rem) {
+      --callout-space-margin-inline-content: var(--dy-space-l);
+      --callout-space-padding-block-content: calc(3rem + var(--dy-space-m))
+        var(--dy-space-l);
+    }
+
+    /* Not a flex gap, which would split text that holds a link (D6) */
+    & > :not(:first-child) {
+      margin-block-start: var(--dy-space-2xs);
+    }
+  }
+}

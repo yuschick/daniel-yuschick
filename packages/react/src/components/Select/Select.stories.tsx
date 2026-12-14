@@ -358,27 +358,6 @@ const readOption = ({
   return option;
 };
 
-/**
- * Moves the real mouse to the page's corner. It stays where a trusted click left
- * it, so it would hover whatever the next story renders there. The key after it
- * makes the keyboard the last input again, which `:focus-visible` depends on.
- */
-const parkMouse = async (
-  commands: NonNullable<ReturnType<typeof getBrowserCommands>>,
-) => {
-  const corner = document.createElement('div');
-  corner.id = 'mouse-corner';
-  corner.style.cssText =
-    'position: fixed; inset: auto 0 0 auto; inline-size: 4px; block-size: 4px;';
-  document.body.append(corner);
-  try {
-    await commands.clickElement(`#${corner.id}`);
-    await commands.pressKey('Escape');
-  } finally {
-    corner.remove();
-  }
-};
-
 const isPickerOpen = (control: HTMLElement) => control.matches(':open');
 
 const readBorderColor = (element: HTMLElement) =>
@@ -1053,11 +1032,10 @@ export const ChevronClick: Story = {
     await commands.clickElement(`#${control.id}`);
     try {
       await waitFor(() => expect(isPickerOpen(control)).toBe(true));
-      await commands.pressKey('Escape');
-      await waitFor(() => expect(isPickerOpen(control)).toBe(false));
     } finally {
-      await parkMouse(commands);
+      await commands.pressKey('Escape');
     }
+    await waitFor(() => expect(isPickerOpen(control)).toBe(false));
   },
 };
 
