@@ -79,6 +79,8 @@ const HIGHLIGHTED_LINES: CodeToken[][] = [
   [{ role: 'punctuation', text: '}' }],
 ];
 
+const COLOR_SCHEMES = ['light', 'dark'] as const;
+
 /** The token each role is drawn with (D2). */
 const ROLE_COLORS = {
   comment: 'var(--dy-color-text-code-comment)',
@@ -444,56 +446,80 @@ export const Default: Story = {
 };
 
 /**
- * Highlighted code that uses every role. Each role but `plain` has a color of
- * its own, plain code has the block's, and only comments are italic.
+ * Highlighted code that uses every role, in light and dark mode. Each role but
+ * `plain` has a color of its own, plain code has the block's, and only comments
+ * are italic. axe checks the contrast of each color in both modes.
  */
 export const Roles: Story = {
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   render: (args) => (
-    <>
-      <CodeBlock {...args} />
-      {CODE_TOKEN_ROLES.map((role) => (
-        <span
-          data-role={role}
-          hidden
-          key={role}
+    <div style={{ display: 'grid' }}>
+      {COLOR_SCHEMES.map((colorScheme) => (
+        <div
+          data-scheme={colorScheme}
+          key={colorScheme}
           style={{
-            color: ROLE_COLORS[role],
+            backgroundColor: 'var(--dy-color-surface-page)',
+            colorScheme,
+            padding: 'var(--dy-space-m)',
           }}
-        />
+        >
+          <CodeBlock {...args} aria-label={`Code in ${colorScheme} mode`} />
+          {CODE_TOKEN_ROLES.map((role) => (
+            <span
+              data-role={role}
+              hidden
+              key={role}
+              style={{ color: ROLE_COLORS[role] }}
+            />
+          ))}
+        </div>
       ))}
-    </>
+    </div>
   ),
-  play: async ({ canvas, canvasElement }) => {
-    const { code } = readParts(canvas.getByRole('figure'));
+  play: async ({ canvasElement }) => {
     const readColor = (element: Element) =>
       readStyle({ cssProperty: 'color', element });
-    const readExpectedColor = (role: string) =>
-      readColor(
-        readElement(canvasElement.querySelector(`[data-role="${role}"]`)),
-      );
-    const tokens = HIGHLIGHTED_LINES.flat();
-    const elements = [...code.children];
-
     // Plain code has no element, so every element is one of the others.
-    const highlighted = tokens.filter(({ role }) => role !== 'plain');
-    await expect(elements.map(({ textContent }) => textContent)).toEqual(
-      highlighted.map(({ text }) => text),
+    const highlighted = HIGHLIGHTED_LINES.flat().filter(
+      ({ role }) => role !== 'plain',
     );
-    await expect(readColor(code)).toBe(readExpectedColor('plain'));
-    await expect(readStyle({ cssProperty: 'font-style', element: code })).toBe(
-      'normal',
-    );
+    const fills = new Set<string>();
 
-    for (const [index, { role }] of highlighted.entries()) {
-      const element = readElement(elements[index]);
-      await expect(element.tagName).toBe('SPAN');
-      await expect(readColor(element)).toBe(readExpectedColor(role));
-      await expect(readColor(element)).not.toBe(readColor(code));
-      await expect(readStyle({ cssProperty: 'font-style', element })).toBe(
-        role === 'comment' ? 'italic' : 'normal',
+    for (const colorScheme of COLOR_SCHEMES) {
+      const scheme = readElement(
+        canvasElement.querySelector(`[data-scheme="${colorScheme}"]`),
       );
+      const figure = readElement(scheme.querySelector('figure'));
+      const { code } = readParts(figure);
+      const elements = [...code.children];
+      const readExpectedColor = (role: CodeTokenRole) =>
+        readColor(readElement(scheme.querySelector(`[data-role="${role}"]`)));
+
+      fills.add(
+        readStyle({ cssProperty: 'background-color', element: figure }),
+      );
+      await expect(elements.map(({ textContent }) => textContent)).toEqual(
+        highlighted.map(({ text }) => text),
+      );
+      await expect(readColor(code)).toBe(readExpectedColor('plain'));
+      await expect(
+        readStyle({ cssProperty: 'font-style', element: code }),
+      ).toBe('normal');
+
+      for (const [index, { role }] of highlighted.entries()) {
+        const element = readElement(elements[index]);
+        await expect(element.tagName).toBe('SPAN');
+        await expect(readColor(element)).toBe(readExpectedColor(role));
+        await expect(readColor(element)).not.toBe(readColor(code));
+        await expect(readStyle({ cssProperty: 'font-style', element })).toBe(
+          role === 'comment' ? 'italic' : 'normal',
+        );
+      }
     }
+
+    // The two modes really differ, so axe measures both.
+    await expect(fills.size).toBe(COLOR_SCHEMES.length);
   },
 };
 
