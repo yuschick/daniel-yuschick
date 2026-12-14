@@ -67,3 +67,7 @@ Before writing anything, the build checks that no primitive or theme-role token 
 - `pnpm build`: generate `dist/`
 - `pnpm test`: converter, diff, color, transforms, verification and an end-to-end build from a miniature Figma export
 - `pnpm lint`
+
+## Figma plugin
+
+[`figma-plugin/`](figma-plugin/README.md) switches selected Figma layers between the dark and light variables, in place of the mode switch the free plan doesn't have.

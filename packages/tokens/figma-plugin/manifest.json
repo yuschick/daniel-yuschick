@@ -1,0 +1,13 @@
+{
+  "name": "DY theme switcher",
+  "id": "dy-theme-switcher",
+  "api": "1.0.0",
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma"],
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Switch selection to light", "command": "light" },
+    { "name": "Switch selection to dark", "command": "dark" }
+  ]
+}
