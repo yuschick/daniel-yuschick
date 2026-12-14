@@ -125,6 +125,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
   - **No flash:** an inline script in `<head>` pins a saved theme before the first paint. A cookie read on the server would stop every page being static. Both glyphs are in the HTML, and `light-dark()` strokes show one, so the icon is right before hydration too. The name is corrected at hydration, when the button starts working.
   - **Without JavaScript** the button is hidden (`@media (scripting: none)`), and the site follows the device.
   - **A part that keeps one theme** takes the same attribute: `base.css` gives it that theme's surface and text color. The 404's content uses it (not-found D3).
+- **D21 · Security headers (2026-12-14).** `next.config.js` sends a Content Security Policy, `Permissions-Policy`, `Referrer-Policy` and `X-Content-Type-Options` with every response, and not `X-Powered-By`. The policy allows only this site, plus CodePen and Vimeo in frames (article D21), and no site may frame this one. Scripts keep `'unsafe-inline'`: a nonce needs a request, and every page but Contact is prerendered. An embed from a new site needs its origin added to `frame-src`.
 
 ## Patterns
 
