@@ -123,6 +123,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 - **D20 · Light and dark (Daniel, 2026-12-14).** The site follows the device, and `ThemeToggle` switches it by hand.
   - **How a theme applies:** `base.css` sets `color-scheme: light dark` on `:root`, and every themed token is a `light-dark()` value. The toggle sets `data-color-scheme` on `<html>`, which pins `color-scheme`. No component knows the theme.
   - **The button:** one `IconButton` (`variant="ghost"`, `intent="subtle"`). Its icon and name say what pressing it does: a sun and "Switch to light theme" on dark, a moon and "Switch to dark theme" on light. The name changes, so there's no `aria-pressed`. A single button, not a segmented control, because there are two themes.
+  - **The turn (Daniel, 2026-12-14).** The sun and moon sit a quarter turn apart on one wheel, with its hub just below the icon, so one sets as the other rises. `ThemeIcon`'s CSS turns it, with the `slow` and `base` durations, and `IconButton` is unchanged. Only the glyphs move: the page's colors switch at once. Under reduced motion the glyph does too (CSS-03).
   - **Following the device again:** choosing the device's own theme removes the attribute and the saved choice, so there's no third "System" option. A pinned theme stays when the device changes.
   - **Memory:** the choice is in `localStorage` as `color-scheme`, and other open tabs follow it. If the browser blocks storage, the toggle still works for the visit.
   - **No flash:** an inline script in `<head>` pins a saved theme before the first paint. A cookie read on the server would stop every page being static. Both glyphs are in the HTML, and `light-dark()` strokes show one, so the icon is right before hydration too. The name is corrected at hydration, when the button starts working.
@@ -141,15 +142,17 @@ The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 - **Skip link:** a `SkipLink` pattern. A wrapper `<div>` holds an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`) to `#main` with the text "Skip to content".
   - The wrapper is visually hidden with the clip technique and `position: absolute`, so it's out of the flex flow.
   - On `:focus-within` it's shown `position: fixed` at the block start and inline start of the viewport, inset by `--dy-space-xs`, with `z-index: 2` (D11).
-- **Metadata:** `lang="en"` and the title template (`%s · Daniel Yuschick`, with "Daniel Yuschick" as the default) live in the root layout's `metadata`.
+- **Metadata:** `lang="en"` and the title template (`%s · Daniel Yuschick`, with "Daniel Yuschick" as the default) live in the root layout's `metadata`. Next doesn't apply a layout's template to the page in its own folder, so Home sets its whole title, "Home · Daniel Yuschick" (Daniel, 2026-12-14).
 
 ### SiteHeader
 
 The banner: Logo, primary navigation and the "Let's talk" call to action. It's sticky, and it collapses into a menu when its content doesn't fit.
 
-- **Element:** `<header className="page-grid">`, sticky (D11), with `background-color: var(--dy-color-surface-page)`, `--dy-space-m` block padding and no inline padding (D5).
+- **Element:** `<header className="page-grid">`, sticky (D11), with a frosted `--dy-color-surface-page` surface, `--dy-space-m` block padding and no inline padding (D5).
   - A transparent `border-block-end` at `--dy-border-width-default` keeps its edge visible over scrolling content in forced colors (CSS-08).
-  - Figma has no tokens yet for the translucency or the blur amount (see Token gaps). Until they exist the surface is opaque and there's no `backdrop-filter`, so no raw value enters the CSS.
+  - **Frosted glass (Daniel, 2026-12-14).** Two pseudo-elements sit behind the content: a `backdrop-filter: blur(var(--dy-space-m))`, and over it the page surface at `opacity: 0.8`. The blur is twice the header's height with its lower half masked away, so it also takes in what's about to pass under the header. At 80%, the header's text measured at least 6.46:1 over every page, in light and dark (A11Y-08).
+    - It's opaque without `backdrop-filter`, and under `prefers-reduced-transparency: reduce`, `prefers-contrast: more` and forced colors.
+    - Some Safari versions ignore a custom property in the prefixed `-webkit-backdrop-filter` (WebKit bug 297620). They show the tint without the blur, and the text keeps its contrast.
 - **Content:** one inner wrapper in the content column, `container-type: inline-size`, holding the home link, then the wide actions, then the menu.
 - **Home link:** the `HomeLink` island (D9, D18, D19): a Next `<Link href="/">` wrapping `Logo`, not an `Anchor` (D1). It uses `lockup="full"` (`size="s"`) on wide and `lockup="mark"` (`size="s"`) on narrow, with only one shown (see Collapse).
   - It takes `aria-label="Daniel Yuschick, home"`. That's needed because the mark lockup has no visible text. For the full lockup, the label starts with the visible "Daniel Yuschick", so it meets 2.5.3 (Label in Name).
@@ -232,8 +235,8 @@ A section's title block: the `h2`, an accent rule, a description and an optional
 
 Nothing here is invented. Where Figma has no token, the code leaves the effect out until one exists.
 
-1. **Header translucency.** There's no translucent page surface, so the header is opaque `--dy-color-surface-page` (as Figma's header is since 2026-12-14; translucency, blur and a shadow may come later as polish, Daniel).
-2. **Backdrop blur amount.** There's no blur token, so there's no `backdrop-filter` until one exists.
+1. **Header translucency.** There's no opacity token, so the header's 80% is a raw `opacity`, as Drawer's backdrop is (`drawer/D11`).
+2. **Backdrop blur amount.** There's no blur token, so the radius is `--dy-space-m`, as Drawer's is `--dy-space-xs` (`drawer/D11`).
 3. **Accent rule length.** `4rem` is a raw length on `inline-size`, which the shared Stylelint config allows. It's a content-driven size, like D4's thresholds.
 4. **Section block-start padding.** No one token equals it, so it's a `calc()` of two (see Section). A dedicated layout token would replace the `calc()`.
 5. **z-index.** There's no layer token, so the header and the skip link use raw `1` and `2` (D11).
