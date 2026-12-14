@@ -24,5 +24,12 @@
     "eslint": "10.12.0",
     "stylelint": "17.16.0",
     "typescript": "7.0.2"
-  }
+  },
+  "browserslist": [
+    "chrome 123",
+    "edge 123",
+    "firefox 120",
+    "safari 17.5",
+    "ios_saf 17.5"
+  ]
 }

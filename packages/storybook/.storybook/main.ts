@@ -9,6 +9,17 @@ const fontsDirectory = dirname(
   fileURLToPath(import.meta.resolve('@dy/fonts/inclusive-sans.css')),
 );
 
+// The first versions with light-dark(), matching the apps' browserslist, which
+// Vite doesn't read. Its older default compiles light-dark() to variables that
+// ignore an inline color-scheme, so every Light swatch would show its dark value.
+const cssTarget = [
+  'chrome123',
+  'edge123',
+  'firefox120',
+  'safari17.5',
+  'ios17.5',
+];
+
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   // One instance documents every package. Stories are read from source, so a
@@ -37,7 +48,10 @@ const config: StorybookConfig = {
   viteFinal: (viteConfig) =>
     // Resolve each file's imports through its nearest tsconfig.json, so
     // `@package-*` aliases work without Storybook knowing about them.
-    mergeConfig(viteConfig, { resolve: { tsconfigPaths: true } }),
+    mergeConfig(viteConfig, {
+      build: { cssTarget },
+      resolve: { tsconfigPaths: true },
+    }),
 };
 
 export default config;

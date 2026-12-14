@@ -69,7 +69,9 @@ Figma's free plan allows one mode per collection, so light mode is its own colle
 --dy-color-surface-page: light-dark(oklch(…), oklch(…));
 ```
 
-Components never see a mode. `color-scheme` picks the value: `dark` pins dark, and `light dark` follows the device. Set it in a stylesheet, not an inline style: for browsers without `light-dark()`, Next.js compiles it to variables it can only switch where it sees the declaration. For the same reason, set it on the root rather than on one section of a page.
+Components never see a mode. `color-scheme` picks the value: `dark` pins dark, and `light dark` follows the device. It works on the root, on one section of a page, or inline.
+
+Every build must target browsers with `light-dark()`: Chrome and Edge 123, Firefox 120, Safari and iOS Safari 17.5. An older target makes the CSS compiler replace it with variables that ignore an inline `color-scheme`. Next.js apps set the target in `browserslist`, and Storybook in `cssTarget` in its [`main.ts`](../storybook/.storybook/main.ts). Change them together.
 
 Every themed token needs a light value, and only colors may differ between modes. The build fails otherwise.
 
