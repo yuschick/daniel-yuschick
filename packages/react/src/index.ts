@@ -1,6 +1,7 @@
 export {
   Anchor,
   Announcer,
+  Badge,
   Button,
   Card,
   Drawer,
@@ -21,6 +22,7 @@ export type {
   AnnounceOptions,
   AnnouncerPoliteness,
   AnnouncerProps,
+  BadgeProps,
   ButtonProps,
   CardActionsProps,
   CardContentProps,

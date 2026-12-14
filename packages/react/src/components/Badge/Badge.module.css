@@ -1,0 +1,44 @@
+@layer dy.react {
+  .badge {
+    background-color: var(--badge-color-surface);
+    /* Draws the pill in forced colors, which replace its fill (CSS-08, D5). */
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-pill);
+    color: var(--badge-color-text);
+    /* As tall as its own lines of text, not its parent's. */
+    display: inline-block;
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    /* With text-transform, keeps an uppercase parent's type out (D4). */
+    letter-spacing: calc(var(--dy-font-letter-spacing-none) * 1em);
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+    padding: var(--dy-space-2xs) var(--dy-space-s);
+    text-transform: none;
+
+    &.intent-neutral {
+      --badge-color-surface: var(--dy-color-surface-raised);
+      --badge-color-text: var(--dy-color-text-default);
+    }
+
+    &.intent-notice {
+      --badge-color-surface: var(--dy-color-surface-notice-subtle);
+      --badge-color-text: var(--dy-color-text-notice);
+    }
+
+    &.intent-attention {
+      --badge-color-surface: var(--dy-color-surface-attention-subtle);
+      --badge-color-text: var(--dy-color-text-attention);
+    }
+
+    &.intent-positive {
+      --badge-color-surface: var(--dy-color-surface-positive-subtle);
+      --badge-color-text: var(--dy-color-text-positive);
+    }
+
+    &.intent-negative {
+      --badge-color-surface: var(--dy-color-surface-negative-subtle);
+      --badge-color-text: var(--dy-color-text-negative);
+    }
+  }
+}
