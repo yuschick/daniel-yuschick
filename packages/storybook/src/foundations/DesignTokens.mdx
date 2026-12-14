@@ -65,7 +65,7 @@ Load `@dy/css/global.css` once, which brings the reset, the fonts and every toke
 
 ### Color modes
 
-Colors are documented with one column per color mode. Today the system has a single mode, light. Each swatch sets its own `color-scheme`, so when dark mode arrives through `light-dark()`, it appears here as a second column without changes to this page.
+Colors are documented with one column per color mode the build ships. A token with a light and a dark value is one `light-dark()` custom property, and `color-scheme` decides which value shows, so components never mention a mode. Each swatch here sets its own `color-scheme`.
 
 ## Color
 

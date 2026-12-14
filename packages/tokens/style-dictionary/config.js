@@ -33,7 +33,7 @@ export const VALUE_OVERRIDES = new Map([
 export const PX_DIMENSION = /^dy-border-width-/;
 
 /** Source files that resolve references but never ship to CSS. */
-export const HIDDEN_FILE = /^(primitives|compact|theme\.[^.]+)\.json$/;
+export const HIDDEN_FILE = /^(primitives|compact|light|theme\.[^.]+)\.json$/;
 
 /**
  * Fluid tokens. Figma's "Portfolio Compact" collection holds the 390px value of
@@ -49,8 +49,17 @@ export const FLUID_RANGE = {
   wide: 'dy-viewport-wide',
 };
 
+/**
+ * Light mode. Figma's "Portfolio Light" collection and its light effect styles
+ * hold the light value of each themed token as `dy/light/<path>`; the usual
+ * collections hold the dark value at `<path>`. They're separate collections
+ * because Figma's free plan allows one mode each. The build pairs the two with
+ * light-dark() under the usual name.
+ */
+export const LIGHT_PREFIX = 'dy-light-';
+
 /** Tokens the build reads but never ships, wherever they live. */
-export const BUILD_ONLY_TOKEN = /^dy-viewport-/;
+export const BUILD_ONLY_TOKEN = /^dy-(viewport|light)-/;
 
 /** The viewport unit fluid values scale with: the logical inline size. */
 export const FLUID_UNIT = 'vi';

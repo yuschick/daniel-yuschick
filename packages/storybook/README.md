@@ -40,7 +40,7 @@ The fonts come from `@dy/fonts`. Inclusive Sans reaches Storybook's two apps in 
 `src/foundations/` holds pages about the system as a whole, starting with **Foundations/Design Tokens** (`DesignTokens.mdx`). Its doc blocks in `src/foundations/blocks/` read everything from `@dy/tokens/manifest.json`, so the page can't drift from what the token build ships and verifies:
 
 - Swatches, bars and specimens use the live custom properties, not copied values.
-- Colors and contrast ratios render one column per entry in the manifest's `modes`. Each swatch sets `color-scheme` to its mode, so once dark mode ships through `light-dark()`, it appears as a second column with no change to the page.
+- Colors and contrast ratios render one column per entry in the manifest's `modes`. Each swatch sets `color-scheme` to its mode, so `light-dark()` tokens render each mode's value side by side.
 - Contrast ratios are the build's own measurements, never recomputed here.
 - A token outside every documented prefix (`DOCUMENTED_PREFIXES` in `blocks/manifest.ts`) is listed at the top of the page, so a token synced from a new Figma collection can't go unseen.
 
