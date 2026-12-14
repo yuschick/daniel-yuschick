@@ -37,7 +37,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "WebKit blog: first shipped March 2021 in STP 122 'named color-contrast'. Colors 5 changelog lists 'Added the contrast-color() function' under 'Since the Working Draft of 28 June 2022', which lands in the 29 Feb 2024 draft, so the window holds. compat.json has color-contrast as null and contrast-color as Safari 26, Firefox 146, Chrome and Edge 147. 'Renamed' is slightly loose, since WebKit calls the new function a simplified successor, but the finding's text and F2 make that clear."
+        "reason": "WebKit blog: first shipped March 2021 in STP 122 'named color-contrast'. Colors 5 changelog lists 'Added the contrast-color() function' under 'Since the Working Draft of 28 June 2022', which lands in the 29 Feb 2024 draft, so the window holds. compat.json has color-contrast as null and contrast-color as Safari 26, Firefox 146, Chrome and Edge 147. 'Renamed' is slightly loose, since WebKit calls the new function a simplified successor, but the finding's text and F2 make that clear.",
+        "of": "807f0729087160c1"
       },
       "decision": {
         "verdict": "edited",
@@ -82,7 +83,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "Colors 5 grammar is 'contrast-color( <color> )', and it resolves to white or black. 'Simplified contrast-color(), per WG resolution' sits under 'Since the Working Draft of 29 February 2024', so the window to 2025-03-18 holds. WebKit's blog also says the original did much more. Every sentence of the change is supported."
+        "reason": "Colors 5 grammar is 'contrast-color( <color> )', and it resolves to white or black. 'Simplified contrast-color(), per WG resolution' sits under 'Since the Working Draft of 29 February 2024', so the window to 2025-03-18 holds. WebKit's blog also says the original did much more. Every sentence of the change is supported.",
+        "of": "1c3adedc8769dd08"
       },
       "decision": {
         "verdict": "edited",
@@ -127,7 +129,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "'Moved the color-contrast() function to level 6' sits under 'Since the Working Draft of 28 April 2022', so it is in the 28 June 2022 draft, after the article's 2022-05-26 date. The Level 6 draft shows 'contrast-color(wheat tbd-bg wcag2(aa), bisque, ...)' and 'defaulting to white or black if none qualify'."
+        "reason": "'Moved the color-contrast() function to level 6' sits under 'Since the Working Draft of 28 April 2022', so it is in the 28 June 2022 draft, after the article's 2022-05-26 date. The Level 6 draft shows 'contrast-color(wheat tbd-bg wcag2(aa), bisque, ...)' and 'defaulting to white or black if none qualify'.",
+        "of": "1a2b0a43685850c2"
       },
       "decision": {
         "verdict": "edited",
@@ -183,7 +186,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "MDN page: 'Baseline 2026, Newly available, Since April 2026'. Chrome 147 notes, Firefox 146 notes ('now supported') and the Safari 26.0 WebKit post all confirm support. compat.json has experimental:false and everywhere since 2026-04-10."
+        "reason": "MDN page: 'Baseline 2026, Newly available, Since April 2026'. Chrome 147 notes, Firefox 146 notes ('now supported') and the Safari 26.0 WebKit post all confirm support. compat.json has experimental:false and everywhere since 2026-04-10.",
+        "of": "11539d047d8e6a7e"
       },
       "decision": {
         "verdict": "accepted",
@@ -217,7 +221,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "MDN's example uses '@supports not (color: contrast-color(red))', so a one-color test detects the released function. The article's condition uses the old name and old syntax, which no browser parses. The changedOn window matches F1."
+        "reason": "MDN's example uses '@supports not (color: contrast-color(red))', so a one-color test detects the released function. The article's condition uses the old name and old syntax, which no browser parses. The changedOn window matches F1.",
+        "of": "3830d68c9088d872"
       },
       "decision": {
         "verdict": "edited",
@@ -254,7 +259,8 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "Colors 5 changelog says color-contrast() moved to level 6, so the #colorcontrast section is gone. The #contrast-color anchor is not visible in the saved text, and only the spec URL in compat.json points to it. The Level 6 claim is supported by F3's sources."
+        "reason": "Colors 5 changelog says color-contrast() moved to level 6, so the #colorcontrast section is gone. The #contrast-color anchor is not visible in the saved text, and only the spec URL in compat.json points to it. The Level 6 claim is supported by F3's sources.",
+        "of": "2b21d893d356a166"
       },
       "decision": {
         "verdict": "edited",
@@ -281,7 +287,8 @@
       "reason": "contrast-color() accepts any CSS color, so the color formats still work. What changed is the list, which F2 covers.",
       "review": {
         "verdict": "upheld",
-        "reason": "The Colors 5 grammar takes a single <color>, which accepts any CSS color format, so mixed color types still work."
+        "reason": "The Colors 5 grammar takes a single <color>, which accepts any CSS color format, so mixed color types still work.",
+        "of": "d9808e1bd6b02227"
       },
       "earlierReviews": [
         {
@@ -299,7 +306,8 @@
       "reason": "CSS Color Level 5 still warns that legibility also depends on the font and the size of the text.",
       "review": {
         "verdict": "upheld",
-        "reason": "Colors 5 still says sufficient contrast does not guarantee legibility, because font, size and surroundings also matter."
+        "reason": "Colors 5 still says sufficient contrast does not guarantee legibility, because font, size and surroundings also matter.",
+        "of": "600c2fc084a01c06"
       },
       "sources": [
         {
@@ -323,7 +331,8 @@
       "reason": "This is how custom properties handle any value a browser can’t use. It isn’t specific to this function.",
       "review": {
         "verdict": "upheld",
-        "reason": "This is standard custom-property behavior for values the browser cannot use. It does not depend on the function, and nothing read contradicts it."
+        "reason": "This is standard custom-property behavior for values the browser cannot use. It does not depend on the function, and nothing read contradicts it.",
+        "of": "168e31a8a859a068"
       },
       "earlierReviews": [
         {
@@ -341,7 +350,8 @@
       "reason": "WebKit’s announcement says the same of contrast-color(): more contrast isn’t always enough contrast.",
       "review": {
         "verdict": "upheld",
-        "reason": "The WebKit blog quote says 'more contrast' is not the same as 'enough contrast', matching the article."
+        "reason": "The WebKit blog quote says 'more contrast' is not the same as 'enough contrast', matching the article.",
+        "of": "d03ff6cc930a9045"
       },
       "sources": [
         {
@@ -365,7 +375,8 @@
       "reason": "The function accepts only a color, and CSS defines a gradient as an image.",
       "review": {
         "verdict": "upheld",
-        "reason": "The Colors 5 grammar accepts only <color>, and css-images-3 defines a gradient as an image. I did not open page 8, so the gradient quote itself is unchecked, but the grammar alone supports the reason."
+        "reason": "The Colors 5 grammar accepts only <color>, and css-images-3 defines a gradient as an image. I did not open page 8, so the gradient quote itself is unchecked, but the grammar alone supports the reason.",
+        "of": "0c6543f3ab10b64f"
       },
       "sources": [
         {
@@ -399,12 +410,24 @@
       ],
       "review": {
         "verdict": "upheld",
-        "reason": "WebKit says some colors never have enough contrast with either black or white, so the highest contrast on offer is not always accessible."
+        "reason": "WebKit says some colors never have enough contrast with either black or white, so the highest contrast on offer is not always accessible.",
+        "of": "eb4ca20ebf70bec7"
       }
     }
   ],
   "questions": [
     "Block 16 gives #000 on #222 a contrast ratio of 1.31, and block 54 gives #222 on #000 as 1.35. It’s the same pair, and its ratio is 1.32. That’s an error in the original, not a change since, so it isn’t a finding. Corrected separately, with the approver’s agreement."
   ],
-  "missed": []
+  "missed": [],
+  "rounds": [
+    {
+      "asOf": "2026-12-14"
+    },
+    {
+      "asOf": "2026-12-14"
+    },
+    {
+      "asOf": "2026-12-14"
+    }
+  ]
 }
