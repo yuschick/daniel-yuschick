@@ -21,7 +21,7 @@ export const ArticleLayout = function ArticleLayout({
   article,
   children,
 }: ArticleLayoutProps) {
-  const items = getContents({ body: article.body });
+  const items = getContents(article);
   const { id, title } = articlePage.contents;
   const body = <ArticleBody article={article}>{children}</ArticleBody>;
   const tools = <ArticleTools article={article} />;

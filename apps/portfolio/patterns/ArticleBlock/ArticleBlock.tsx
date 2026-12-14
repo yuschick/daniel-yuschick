@@ -1,4 +1,5 @@
 import { languageLabel } from '@portfolio-content/code-languages';
+import { ArticleNote } from '@portfolio-patterns/ArticleNote';
 import { EmbedBlock } from '@portfolio-patterns/EmbedBlock';
 import { Figure } from '@portfolio-patterns/Figure';
 import { RichList } from '@portfolio-patterns/RichList';
@@ -95,6 +96,16 @@ export const ArticleBlock = function ArticleBlock({
         <div className={styles.text}>
           <RichList list={block} />
         </div>
+      );
+    case 'note':
+      return block.note.codeCount === undefined ? (
+        <ArticleNote change={block.note.change} date={block.note.date} />
+      ) : (
+        <ArticleNote
+          change={block.note.change}
+          codeAriaLabel={`${languageLabel(block.note.change.code)} code ${String(block.note.codeCount)}`}
+          date={block.note.date}
+        />
       );
     case 'paragraph':
       return (

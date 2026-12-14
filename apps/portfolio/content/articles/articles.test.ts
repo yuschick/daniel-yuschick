@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ArticleBlock } from './article.types';
+import { placeBlocks } from './articleBlocks';
 import {
   ARTICLE_SLUGS,
   articles,
@@ -70,6 +71,52 @@ describe('articles', () => {
         expect(publication.href).toMatch(/^https:\/\//);
       }
     }
+  });
+
+  it('keeps each history newest first, one update a day, every change once (article D26)', () => {
+    for (const { updates = [] } of articles) {
+      const dates = updates.map(({ date }) => date);
+      const ids = updates.flatMap(({ changes }) => changes.map(({ id }) => id));
+
+      expect(dates).toEqual([...new Set(dates)].sort().reverse());
+      expect(new Set(ids).size).toBe(ids.length);
+
+      for (const { changes, date, summary } of updates) {
+        expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(summary).not.toBe('');
+        expect(changes.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("shows only its updates' changes in its notes, each once (article D28)", () => {
+    for (const article of articles) {
+      expect(() => placeBlocks(article)).not.toThrow();
+    }
+  });
+
+  it("shows the fluid typography article's 2021 update, before its Safari passage (article C6)", () => {
+    const { body, updates } = getArticle({
+      slug: 'fluid-typography-with-css-clamp-is-my-new-favorite-thing',
+    });
+    const noteIndex = body.findIndex((block) => block.kind === 'note');
+
+    expect(updates).toHaveLength(1);
+    expect(updates?.[0]).toMatchObject({
+      date: '2021-03-21',
+      isSignificant: false,
+    });
+    expect(updates?.[0]?.changes[0]?.sources).toEqual([]);
+    expect(body[noteIndex - 1]).toMatchObject({ kind: 'heading', level: 2 });
+    expect(JSON.stringify(body)).not.toContain('Update 21.3.21');
+  });
+
+  it('leaves the other eleven articles without updates', () => {
+    expect(
+      articles
+        .filter(({ updates }) => updates !== undefined)
+        .map(({ slug }) => slug),
+    ).toEqual(['fluid-typography-with-css-clamp-is-my-new-favorite-thing']);
   });
 
   it('starts every body heading at h2, under the page title', () => {

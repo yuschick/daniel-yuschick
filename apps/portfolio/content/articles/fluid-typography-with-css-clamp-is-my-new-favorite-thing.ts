@@ -317,17 +317,8 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
       text: 'Browser Support (Looking at you, Safari!)',
     },
     {
-      kind: 'paragraph',
-      text: [
-        {
-          kind: 'strong',
-          text: 'Update 21.3.21:',
-        },
-        {
-          kind: 'text',
-          text: ' Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
-        },
-      ],
+      changeId: 'safari-support',
+      kind: 'note',
     },
     {
       kind: 'paragraph',
@@ -520,4 +511,28 @@ export const fluidTypographyWithCssClampIsMyNewFavoriteThing = {
     'Flexbox and Grid offer incredible potential for responsive design, and this little CSS function does the same.',
   tags: ['css'],
   title: 'Fluid Typography with CSS Clamp() Is My New Favorite Thing',
+  updates: [
+    {
+      changes: [
+        {
+          id: 'safari-support',
+          // Daniel's own update, so it has no source (article C6)
+          sources: [],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'Browser support has expanded and standardized since originally writing this article to include more recent versions of Safari. The remainder of this section, though, is still written based on the lack of Safari support.',
+              },
+            ],
+          ],
+          title: 'Safari supports clamp()',
+        },
+      ],
+      date: '2021-03-21',
+      isSignificant: false,
+      summary:
+        'Browser support for clamp() has expanded to include more recent versions of Safari.',
+    },
+  ],
 } satisfies ArticleContent;

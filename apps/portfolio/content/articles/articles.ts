@@ -65,12 +65,16 @@ interface ProseOfOptions {
   block: ArticleBlock;
 }
 
-/** A block's readable words. Code, embeds and videos are looked at, not read. */
+/**
+ * A block's readable words. Code, embeds and videos are looked at, not read,
+ * and a note's words are its update's, not the article's.
+ */
 function proseOf({ block }: ProseOfOptions): string[] {
   switch (block.kind) {
     case 'code':
     case 'divider':
     case 'embed':
+    case 'note':
     case 'video':
       return [];
     case 'heading':

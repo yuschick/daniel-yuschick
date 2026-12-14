@@ -106,6 +106,11 @@ export type ArticleBlock =
     }
   /** A thematic break between parts of an article. */
   | { kind: 'divider' }
+  /**
+   * An update's note, before the passage it's about: it shows the change
+   * with this `id` (article D28).
+   */
+  | { changeId: string; kind: 'note' }
   | {
       caption: string;
       /**
@@ -129,6 +134,49 @@ export type ArticleBlock =
       rows: ArticleText[][];
     };
 
+/** A page that says what changed: a link out, with its name. */
+export interface ArticleSource {
+  href: string;
+  label: string;
+}
+
+/** One thing that changed in an update (article D26). */
+export interface ArticleChange {
+  /** Code that works today, when there is some. */
+  code?: { code: string; language: CodeLanguage };
+  /** Unique in the article, for the note that shows it. */
+  id: string;
+  /** What was replaced in place, when something was (article D31). */
+  replaced?: { from: string; to: string };
+  /** The pages that say so. Only a change Daniel made himself may have none. */
+  sources: ArticleSource[];
+  /** What changed, a paragraph to an entry. */
+  text: ArticleText[];
+  /** What changed, in a few words. */
+  title: string;
+}
+
+/** A change with code that works today, which its note shows after the Callout. */
+export type ArticleChangeWithCode = ArticleChange & {
+  code: NonNullable<ArticleChange['code']>;
+};
+
+/** A change with no code, so its note is the Callout alone. */
+export type ArticleChangeWithoutCode = Omit<ArticleChange, 'code'> & {
+  code?: never;
+};
+
+/** One day's update of an article (article D26). */
+export interface ArticleUpdate {
+  changes: ArticleChange[];
+  /** An ISO 8601 date: the day the update was published here. */
+  date: string;
+  /** Whether it's in the feed: a changed API or support status (article D34). */
+  isSignificant: boolean;
+  /** One or two sentences, for the Callout and the feed. */
+  summary: string;
+}
+
 /**
  * One article: the single source for its card on Home, its row on Writing,
  * its Markdown twins and its own page.
@@ -149,6 +197,11 @@ export interface ArticleContent {
   /** What it's about, at least one (writing D18). */
   tags: ArticleTag[];
   title: string;
+  /**
+   * Its whole history, newest first, one entry at most for each day. Left
+   * out, the article has never been updated (article D4, D26).
+   */
+  updates?: ArticleUpdate[];
 }
 
 /**

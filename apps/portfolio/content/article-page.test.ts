@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { articleCanonicalUrl, articleStructuredData } from './article-page';
-import { getArticle } from './articles';
+import {
+  articleCanonicalUrl,
+  articleStructuredData,
+  updateMissingFromOriginal,
+} from './article-page';
+import { articles, getArticle } from './articles';
+import { updatedArticle } from './articles/updates.mock';
 
 const published = getArticle({
   slug: 'the-key-to-good-component-design-is-selfishness',
@@ -43,5 +48,32 @@ describe('articleStructuredData', () => {
 
     expect(data).not.toContain('<');
     expect(JSON.parse(data)).toMatchObject({ headline: article.title });
+  });
+});
+
+describe('articleStructuredData dateModified', () => {
+  it("is the newest update's date (article D33)", () => {
+    expect(
+      JSON.parse(articleStructuredData({ article: updatedArticle })),
+    ).toMatchObject({
+      datePublished: updatedArticle.date,
+      dateModified: '2026-12-14',
+    });
+  });
+
+  it('is left out of every article never updated', () => {
+    for (const article of articles) {
+      expect(
+        articleStructuredData({ article }).includes('"dateModified":'),
+      ).toBe(article.updates !== undefined);
+    }
+  });
+});
+
+describe('updateMissingFromOriginal', () => {
+  it('names the publication (article D27)', () => {
+    expect(
+      updateMissingFromOriginal({ publication: { name: 'Smashing Magazine' } }),
+    ).toBe('The original on Smashing Magazine doesn’t have this update.');
   });
 });

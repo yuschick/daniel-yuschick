@@ -1,0 +1,5 @@
+@layer dy.react {
+  .callout {
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+}
