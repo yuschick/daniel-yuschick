@@ -1,0 +1,68 @@
+@layer dy.react {
+  .code-block {
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    /* No overflow here: clipping would cut the copy button's focus ring (D3) */
+    border-radius: var(--dy-border-radius-rounded-container);
+    /* Narrower than its code in a grid or flex parent */
+    min-inline-size: 0;
+  }
+
+  .header {
+    align-items: center;
+    border-block-end: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-m);
+    justify-content: space-between;
+    padding-block: var(--dy-space-2xs);
+    padding-inline: var(--dy-space-m) var(--dy-space-xs);
+  }
+
+  .body {
+    --code-block-border-radius-body: calc(
+      var(--dy-border-radius-rounded-container) - var(--dy-border-width-default)
+    );
+
+    /* Keeps the region's scrollbar inside the root's rounded corners (D3) */
+    border-radius: 0 0 var(--code-block-border-radius-body)
+      var(--code-block-border-radius-body);
+    overflow: clip;
+  }
+
+  .pre {
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-code);
+    font-variant-ligatures: none;
+    padding: var(--dy-space-m);
+
+    /* The browser gives `code` a font of its own */
+    & code {
+      font: inherit;
+    }
+  }
+
+  /* A token never changes role, so each rule sets its color directly (CSS-07) */
+  .role-comment {
+    color: var(--dy-color-text-code-comment);
+    font-style: italic;
+  }
+
+  .role-keyword {
+    color: var(--dy-color-text-code-keyword);
+  }
+
+  .role-name {
+    color: var(--dy-color-text-code-name);
+  }
+
+  .role-punctuation {
+    color: var(--dy-color-text-code-punctuation);
+  }
+
+  .role-string {
+    color: var(--dy-color-text-code-string);
+  }
+}

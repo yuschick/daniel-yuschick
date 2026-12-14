@@ -22,6 +22,8 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { CodeBlock } from './CodeBlock';
+export type { CodeBlockProps, CodeToken, CodeTokenRole } from './CodeBlock';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
 export { Drawer, useDrawer } from './Drawer';
