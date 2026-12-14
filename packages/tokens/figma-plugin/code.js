@@ -107,7 +107,8 @@ async function switchLayer({ node, variables, styles }) {
 
 /**
  * Figma sometimes collapses a filling instance when the layers in its slot are
- * rebuilt. Setting its height to hug and back recalculates it.
+ * rebuilt. Hugging and filling again recalculates its height. A row of filling
+ * cards takes the height of the last one set, so the tallest goes last.
  *
  * @param {{ root: any }} options
  */
@@ -119,10 +120,19 @@ function refreshLayout({ root }) {
       node.layoutSizingVertical === 'FILL',
   );
 
-  // Innermost first, so each parent measures a settled child
-  for (const instance of instances.reverse()) {
+  for (const instance of instances) {
     if (!instance.removed) {
       instance.layoutSizingVertical = 'HUG';
+    }
+  }
+
+  const byHeight = instances
+    .filter((instance) => !instance.removed)
+    .map((instance) => ({ instance, height: instance.height }))
+    .sort((first, second) => first.height - second.height);
+
+  for (const { instance } of byHeight) {
+    if (!instance.removed) {
       instance.layoutSizingVertical = 'FILL';
     }
   }
@@ -137,18 +147,13 @@ function refreshLayout({ root }) {
  */
 async function switchRoot({ root, variables, styles }) {
   let total = 0;
-  let wasRebuilt = false;
 
   for (let pass = 0; pass < MAX_PASSES; pass += 1) {
     let changedCount = 0;
     const layers = 'findAll' in root ? [root, ...root.findAll()] : [root];
 
     for (const node of layers) {
-      if (node.removed) {
-        wasRebuilt = true;
-        continue;
-      }
-      if (await switchLayer({ node, variables, styles })) {
+      if (!node.removed && (await switchLayer({ node, variables, styles }))) {
         changedCount += 1;
       }
     }
@@ -158,7 +163,8 @@ async function switchRoot({ root, variables, styles }) {
     }
   }
 
-  if (wasRebuilt) {
+  // Even when nothing changed: a component edit can collapse its instances too
+  if ('findAll' in root) {
     refreshLayout({ root });
   }
   return total;

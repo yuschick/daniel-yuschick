@@ -14,5 +14,6 @@ Select frames, then run **Plugins → Development → DY theme switcher → Swit
 
 - Switch copies of pages, not components: components stay dark, and a light page is a set of overrides on their instances.
 - Swapping an instance's variant, or adding a new instance, can bring dark layers back. Run the switch again.
+- Editing a component can collapse the cards that contain it on a switched page. Running the switch again also restores their height.
 - Images don't switch. Use the black logos from "Logos" on light surfaces.
 - A section meant to stay dark inside a light page can be switched back on its own.
