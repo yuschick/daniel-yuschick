@@ -224,12 +224,18 @@ const readParts = (root: HTMLElement) => ({
 
 const readCaption = (root: HTMLElement) => readElement(root.children[3]);
 
-const readPixels = (element: Element, cssProperty: string) =>
+interface ReadPixelsOptions {
+  cssProperty: string;
+  element: Element;
+}
+
+const readPixels = ({ cssProperty, element }: ReadPixelsOptions) =>
   Number.parseFloat(readStyle({ cssProperty, element }));
 
 /** A length in `rem`, in pixels at the page's current root font size. */
 const toPixels = (rem: number) =>
-  rem * readPixels(document.documentElement, 'font-size');
+  rem *
+  readPixels({ cssProperty: 'font-size', element: document.documentElement });
 
 interface ReadExpectedStyleOptions {
   container: HTMLElement;
@@ -254,7 +260,10 @@ const readExpectedStyle = ({
 /** The root's padding box, which its positioned children are placed in. */
 const readInnerRect = (root: HTMLElement) => {
   const { bottom, left, right, top } = root.getBoundingClientRect();
-  const border = readPixels(root, 'border-block-start-width');
+  const border = readPixels({
+    cssProperty: 'border-block-start-width',
+    element: root,
+  });
   return {
     bottom: bottom - border,
     left: left + border,
@@ -290,24 +299,23 @@ const expectTextInside = async (root: HTMLElement) => {
 const expectWideLayout = async (root: HTMLElement) => {
   const { panel } = readParts(root);
 
-  await expect(readPixels(panel, 'block-size')).toBeCloseTo(
-    root.clientHeight,
-    0,
-  );
-  await expect(readPixels(panel, 'inline-size')).toBeCloseTo(
-    toPixels(21.25),
-    1,
-  );
+  await expect(
+    readPixels({ cssProperty: 'block-size', element: panel }),
+  ).toBeCloseTo(root.clientHeight, 0);
+  await expect(
+    readPixels({ cssProperty: 'inline-size', element: panel }),
+  ).toBeCloseTo(toPixels(21.25), 1);
 };
 
 const expectNarrowLayout = async (root: HTMLElement) => {
   const { panel } = readParts(root);
 
-  await expect(readPixels(panel, 'block-size')).toBeCloseTo(toPixels(4.5), 1);
-  await expect(readPixels(panel, 'inline-size')).toBeCloseTo(
-    toPixels(11.25),
-    1,
-  );
+  await expect(
+    readPixels({ cssProperty: 'block-size', element: panel }),
+  ).toBeCloseTo(toPixels(4.5), 1);
+  await expect(
+    readPixels({ cssProperty: 'inline-size', element: panel }),
+  ).toBeCloseTo(toPixels(11.25), 1);
 };
 
 const meta = {
@@ -492,8 +500,6 @@ export const ContainerWidths: Story = {
   play: async ({ canvas, canvasElement }) => {
     const measure = (token: string) =>
       measureToken({ container: canvasElement, token });
-    const readExpected = (cssProperty: string, value: string) =>
-      readExpectedStyle({ container: canvasElement, cssProperty, value });
     const spaceXs = measure('--dy-space-xs');
     const spaceM = measure('--dy-space-m');
     const spaceL = measure('--dy-space-l');
@@ -541,7 +547,9 @@ export const ContainerWidths: Story = {
         await layout.expectLayout(root);
 
         // The panel starts at the corner of the fill, which ends at the border.
-        await expect(readPixels(panel, 'inset-inline-start')).toBe(0);
+        await expect(
+          readPixels({ cssProperty: 'inset-inline-start', element: panel }),
+        ).toBe(0);
         await expect(panelRect.top).toBeCloseTo(inner.top, 1);
         await expect(
           readStyle({ cssProperty: 'background-clip', element: root }),
@@ -557,12 +565,13 @@ export const ContainerWidths: Story = {
           0,
         );
         await expect(markRect.height).toBeCloseTo(layout.markBlockSize, 1);
-        await expect(readPixels(mark, 'column-gap')).toBe(layout.markGap);
+        await expect(
+          readPixels({ cssProperty: 'column-gap', element: mark }),
+        ).toBe(layout.markGap);
         for (const slant of mark.children) {
-          await expect(readPixels(slant, 'inline-size')).toBeCloseTo(
-            layout.slantInlineSize,
-            1,
-          );
+          await expect(
+            readPixels({ cssProperty: 'inline-size', element: slant }),
+          ).toBeCloseTo(layout.slantInlineSize, 1);
           await expect(slant.getBoundingClientRect().height).toBeCloseTo(
             layout.markBlockSize,
             1,
@@ -591,18 +600,31 @@ export const ContainerWidths: Story = {
           : layout.pulledLineSize;
         await expect(
           readStyle({ cssProperty: 'font-size', element: paragraph }),
-        ).toBe(readExpected('font-size', `var(${fontSize})`));
+        ).toBe(
+          readExpectedStyle({
+            container: canvasElement,
+            cssProperty: 'font-size',
+            value: `var(${fontSize})`,
+          }),
+        );
         await expect(
-          readPixels(paragraph, 'line-height') /
-            readPixels(paragraph, 'font-size'),
-        ).toBeCloseTo(readPixels(paragraph, '--dy-font-line-height-tight'), 2);
+          readPixels({ cssProperty: 'line-height', element: paragraph }) /
+            readPixels({ cssProperty: 'font-size', element: paragraph }),
+        ).toBeCloseTo(
+          readPixels({
+            cssProperty: '--dy-font-line-height-tight',
+            element: paragraph,
+          }),
+          2,
+        );
         await expect(
           readStyle({ cssProperty: 'letter-spacing', element: paragraph }),
         ).toBe(
-          readExpected(
-            'letter-spacing',
-            'calc(var(--dy-font-letter-spacing-none) * 1em)',
-          ),
+          readExpectedStyle({
+            container: canvasElement,
+            cssProperty: 'letter-spacing',
+            value: 'calc(var(--dy-font-letter-spacing-none) * 1em)',
+          }),
         );
 
         // The space under the last line, and above the attribution.
@@ -648,7 +670,9 @@ export const Paragraphs: Story = {
     const first = canvas.getByText('Don’t talk about it.');
     const second = canvas.getByText('Be about it.');
 
-    await expect(readPixels(first, 'margin-block-start')).toBe(0);
+    await expect(
+      readPixels({ cssProperty: 'margin-block-start', element: first }),
+    ).toBe(0);
     await expect(
       second.getBoundingClientRect().top - first.getBoundingClientRect().bottom,
     ).toBeCloseTo(
@@ -675,9 +699,11 @@ export const PlainText: Story = {
 
     await expect(
       text.getBoundingClientRect().height -
-        readPixels(text, 'padding-block-start') -
-        readPixels(text, 'padding-block-end'),
-    ).toBeLessThan(readPixels(text, 'line-height') * 1.5);
+        readPixels({ cssProperty: 'padding-block-start', element: text }) -
+        readPixels({ cssProperty: 'padding-block-end', element: text }),
+    ).toBeLessThan(
+      readPixels({ cssProperty: 'line-height', element: text }) * 1.5,
+    );
   },
 };
 
@@ -804,7 +830,8 @@ export const RightToLeft: Story = {
       // The angled edge leans right, so the box's left side is the panel's
       // inline end at its block start, and its inline size away is its start.
       await expect(
-        panelRect.left + readPixels(panel, 'inline-size'),
+        panelRect.left +
+          readPixels({ cssProperty: 'inline-size', element: panel }),
       ).toBeCloseTo(inner.right, 1);
       await expect(markRect.right).toBeLessThan(inner.right);
       await expect(markRect.left).toBeGreaterThan(panelRect.left);
@@ -848,7 +875,8 @@ export const InlineLink: Story = {
 
     const inner = readInnerRect(root);
     const ring =
-      readPixels(link, 'outline-width') + readPixels(link, 'outline-offset');
+      readPixels({ cssProperty: 'outline-width', element: link }) +
+      readPixels({ cssProperty: 'outline-offset', element: link });
 
     await expect(ring).toBeGreaterThan(0);
     for (const rect of link.getClientRects()) {
@@ -981,14 +1009,16 @@ export const TextResize: Story = {
 
     await expectWideLayout(root);
     await expectTextInside(root);
-    const fontSize = readPixels(text, 'font-size');
+    const fontSize = readPixels({ cssProperty: 'font-size', element: text });
 
     rootStyle.fontSize = `${String(defaultFontSize * 2)}px`;
     try {
       await expect(toPixels(1)).toBe(defaultFontSize * 2);
       await expectNarrowLayout(root);
       await expectTextInside(root);
-      await expect(readPixels(text, 'font-size')).toBeGreaterThan(fontSize);
+      await expect(
+        readPixels({ cssProperty: 'font-size', element: text }),
+      ).toBeGreaterThan(fontSize);
     } finally {
       rootStyle.fontSize = originalFontSize;
     }
