@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "manage-accessible-design-system-themes-with-css-color-contrast",
+    "kind": "comparison",
+    "asOf": "2026-12-14",
+    "session": "8d322436-2a2f-4ea0-8ee8-99beefd7301f",
+    "isError": false,
+    "seconds": 143,
+    "turns": 41,
+    "listCostUSD": 0.75,
+    "models": {
+      "claude-haiku-5-5": {
+        "new": 1330,
+        "cached": 0,
+        "output": 21
+      },
+      "claude-sonnet-5-5": {
+        "new": 106836,
+        "cached": 1194739,
+        "output": 20316
+      }
+    },
+    "findings": 5,
+    "significant": 4
+  }
+]

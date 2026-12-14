@@ -16,18 +16,20 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 /review: a component or a spec, on its own (the same review /implement runs)
 /retro:  after any session or PR
 /tidy:   whenever records start to stack up
+/refresh: when a published article may be out of date
 ```
 
-| Skill          | Does                                                                                      | Takes                     | Ends at                                              | Next                 |
-| :------------- | :---------------------------------------------------------------------------------------- | :------------------------ | :--------------------------------------------------- | :------------------- |
-| `/sync-tokens` | Exports Figma variables as DTCG tokens and builds them                                    | optional branch arguments | a committed `tokens/sync-<run-id>` branch            | `/pr`                |
-| `/sync-icons`  | Exports the Figma icon glyphs as a JSON manifest and builds SVG and React icons           | optional branch arguments | a committed `icons/sync-<run-id>` branch             | `/pr`                |
-| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                              | a Figma URL               | a committed `spec/<component>` branch                | `/pr`                |
-| `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop | a component name          | a reviewed, committed `implement/<component>` branch | `/pr`                |
-| `/review`      | One cold review of a component against its approved spec, or of a spec before it merges   | `--component` or `--spec` | a saved report and `result.json`                     | fixes, then `/pr`    |
-| `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                    | a branch                  | an open PR (draft for code)                          | a human merge        |
-| `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                   | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
-| `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded    | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
+| Skill          | Does                                                                                             | Takes                     | Ends at                                              | Next                 |
+| :------------- | :----------------------------------------------------------------------------------------------- | :------------------------ | :--------------------------------------------------- | :------------------- |
+| `/sync-tokens` | Exports Figma variables as DTCG tokens and builds them                                           | optional branch arguments | a committed `tokens/sync-<run-id>` branch            | `/pr`                |
+| `/sync-icons`  | Exports the Figma icon glyphs as a JSON manifest and builds SVG and React icons                  | optional branch arguments | a committed `icons/sync-<run-id>` branch             | `/pr`                |
+| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                                     | a Figma URL               | a committed `spec/<component>` branch                | `/pr`                |
+| `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop        | a component name          | a reviewed, committed `implement/<component>` branch | `/pr`                |
+| `/review`      | One cold review of a component against its approved spec, or of a spec before it merges          | `--component` or `--spec` | a saved report and `result.json`                     | fixes, then `/pr`    |
+| `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                           | a branch                  | an open PR (draft for code)                          | a human merge        |
+| `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                          | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
+| `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded           | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
+| `/refresh`     | Checks a published article against primary sources and adds a sourced update beside the original | `--article <slug>`        | a committed `refresh/<slug>` branch                  | `/pr`                |
 
 `/tickets` (splitting large work into issues) and `/grill` (specifying work that doesn't start in Figma) are deliberately out of scope for now.
 
@@ -38,7 +40,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 - Short, lowercase, one word where possible: a verb (`implement`, `review`) or the thing the step produces (`spec`, `pr`, `retro`).
 - No project prefix. A plugin namespaces its skills (`<plugin>:spec`) when they're installed elsewhere.
 - Subagents are named for what they review: `<artifact>-reviewer` (`spec-reviewer`, `component-reviewer`).
-- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`. `/review` and `/pr` create no branches.
+- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`, `refresh/<slug>`. `/review` and `/pr` create no branches.
 
 ### One step per command
 
@@ -62,7 +64,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 A skill that ends at a branch hands it to `/pr` in two parts:
 
 1. It writes the PR body, as `## ` sections, to `node_modules/.cache/skills/<branch>/body.md`: the sections it owes the PR, such as Decisions, Findings by round, Controls and Manual checks.
-2. It runs its own `scripts/write-handoff.js --title "<title>"` (with `--base` or `--draft` when they apply), a wrapper over [`_shared/scripts/handoff.js`](_shared/scripts/handoff.js). That writes `handoff.json` beside the body with the facts nobody types by hand: `skill`, `branch`, the commit (`head`), `base`, `title`, `draft` (always true for `/implement`) and the parsed `body`.
+2. It runs its own `scripts/write-handoff.js --title "<title>"` (with `--base` or `--draft` when they apply), a wrapper over [`_shared/scripts/handoff.js`](_shared/scripts/handoff.js). That writes `handoff.json` beside the body with the facts nobody types by hand: `skill`, `branch`, the commit (`head`), `base`, `title`, `draft` (always true for `/implement` and `/refresh`) and the parsed `body`.
 
 The handoff carries content, never a command. `/pr` verifies each skill's branch by that skill's own standard, which it alone defines, and refuses if the branch moved since the handoff. It fills the repo's PR template from the body, matching sections by heading, adds the attribution line, and prints the exact push and PR commands; a guard hook allows only those, on that commit. It never edits code. A branch with no handoff gets a title and body drafted from its commits, which the human edits on the PR.
 
@@ -75,9 +77,10 @@ Everything specific to this repo lives in [`project.json`](project.json), and no
 - `packages`: the components, Storybook, tokens and icons package names
 - `paths`: the components package and folder, its barrels and public entry, the internal components' folder and barrel, the type registry, specs, standards, the tokens package and manifest, the icons package, the PR template, and the project paths a review is pinned to
 - `pages`: the app `/implement` builds pages in, its package name, its page specs, the theme its Figma frames are drawn in, the code folders a page build may change, and the settings that prompt the approver
+- `articles`: where the articles and their ledgers are, and the articles `/refresh` never checks
 - `tokens.prefix` and `rules.domains`, which the checks build their patterns from
 - `commands`: building the tokens, building the icons, and the verify commands
-- `reviewers`: which agent reviews which artifact: a spec, a component or a page (`pattern`)
+- `reviewers`: which agent reviews which artifact: a spec, a component, a page (`pattern`) or an article's findings (`finding`)
 
 [`_shared/scripts/project.js`](_shared/scripts/project.js) loads it and stops with a message naming any missing or malformed field, so scripts read `project.<field>` and never a literal.
 

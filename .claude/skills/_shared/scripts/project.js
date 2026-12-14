@@ -40,6 +40,9 @@ const FIELDS = {
   'pages.colorScheme': isColorScheme,
   'pages.open': isStrings,
   'pages.settings': isStrings,
+  'articles.content': isString,
+  'articles.ledgers': isString,
+  'articles.outOfScope': isStrings,
   'tokens.prefix': isString,
   'rules.domains': isStrings,
   'commands.buildIcons': isString,
@@ -49,6 +52,7 @@ const FIELDS = {
   'reviewers.spec': isString,
   'reviewers.component': isString,
   'reviewers.pattern': isString,
+  'reviewers.finding': isString,
 };
 
 /**

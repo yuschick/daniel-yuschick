@@ -42,6 +42,7 @@ export const readyPath = (branch) => `${handoffDirectory(branch)}/ready.json`;
 /** Each skill's branch prefix, so a handoff can't claim another skill's work. */
 const BRANCH_PREFIX = {
   implement: 'implement/',
+  refresh: 'refresh/',
   retro: 'retro/',
   spec: 'spec/',
   'sync-icons': 'icons/',
@@ -73,6 +74,9 @@ export function checkHandoff(handoff, { branch, head }) {
   }
   if (handoff.skill === 'implement' && handoff.draft !== true) {
     errors.push("A build's PR is always a draft.");
+  }
+  if (handoff.skill === 'refresh' && handoff.draft !== true) {
+    errors.push("An article update's PR is always a draft.");
   }
   if (handoff.base === branch) {
     errors.push("A PR can't target its own branch.");
@@ -163,9 +167,20 @@ export async function verifyBranch({
       shellCheck('format', 'pnpm format:check', run),
     ];
   }
-  return project.commands.verify.map((command) =>
-    shellCheck(command, command, run),
-  );
+  return [
+    ...(skill === 'refresh'
+      ? [
+          shellCheck(
+            'article update',
+            `node .claude/skills/refresh/scripts/check-update.js --article ${shellQuote(component)}`,
+            run,
+          ),
+        ]
+      : []),
+    ...project.commands.verify.map((command) =>
+      shellCheck(command, command, run),
+    ),
+  ];
 }
 
 const normalize = (heading) =>

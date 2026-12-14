@@ -399,9 +399,10 @@ export function processLatestReport(component, skill = 'implement') {
  * no final text message, so the transcript is the fallback.
  *
  * @param {string} transcript JSONL, as Claude Code writes it.
+ * @param {string} [marker] Text that only a report has.
  * @returns {string | null} The reviewer's last report, or null if it has none.
  */
-export function readReportFromTranscript(transcript) {
+export function readReportFromTranscript(transcript, marker = 'VERDICT:') {
   for (const line of transcript.trim().split('\n').reverse()) {
     let entry;
     try {
@@ -417,7 +418,7 @@ export function readReportFromTranscript(transcript) {
           : part.type === 'tool_use' && part.name === 'SubagentHandback'
             ? part.input?.message
             : null;
-      if (typeof text === 'string' && text.includes('VERDICT:')) return text;
+      if (typeof text === 'string' && text.includes(marker)) return text;
     }
   }
   return null;
@@ -429,13 +430,14 @@ export function readReportFromTranscript(transcript) {
  * never read: it's the author's session, which must not be able to write a report.
  *
  * @param {{ agent_transcript_path?: string, last_assistant_message?: string }} input
+ * @param {string} [marker] Text that only a report has.
  * @returns {string | null}
  */
-export function readReport(input) {
+export function readReport(input, marker) {
   const path = input.agent_transcript_path;
   const report =
     path && existsSync(path)
-      ? readReportFromTranscript(readFileSync(path, 'utf8'))
+      ? readReportFromTranscript(readFileSync(path, 'utf8'), marker)
       : null;
   return report ?? input.last_assistant_message ?? null;
 }

@@ -1,0 +1,14 @@
+{
+  "hosts": [
+    { "host": "developer.chrome.com" },
+    { "host": "developer.mozilla.org" },
+    { "host": "drafts.csswg.org" },
+    { "host": "html.spec.whatwg.org" },
+    { "host": "react.dev" },
+    { "host": "stylelint.io" },
+    { "host": "web.dev" },
+    { "host": "webkit.org" },
+    { "host": "www.typescriptlang.org" },
+    { "host": "www.w3.org" }
+  ]
+}

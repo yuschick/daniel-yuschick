@@ -14,6 +14,7 @@ import { git } from './verification.js';
 export const HANDOFF_ROOT = 'node_modules/.cache/skills';
 export const HANDOFF_SKILLS = /** @type {const} */ ([
   'implement',
+  'refresh',
   'retro',
   'spec',
   'sync-icons',
