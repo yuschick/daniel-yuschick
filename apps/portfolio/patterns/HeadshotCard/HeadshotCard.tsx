@@ -1,10 +1,9 @@
-import { CopyButton } from '@portfolio-patterns/CopyButton';
-import { Link } from '@portfolio-patterns/Link';
+import { Link, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import Image from 'next/image';
 
 import { DownloadIcon } from '@dy/icons/react';
-import { Anchor, Card, Heading, Typography } from '@dy/react';
+import { Anchor, Card, CopyButton, Heading, Typography } from '@dy/react';
 
 import styles from './HeadshotCard.module.css';
 import type { HeadshotCardProps } from './HeadshotCard.types';
@@ -60,11 +59,18 @@ export const HeadshotCard = function HeadshotCard({
       <Card.Actions>
         <div className={cx('stack', styles.actions)}>
           <CopyButton
-            context={title}
-            copiedContext={`${title} ${HEADSHOT_LABELS.altText}`}
-            label={HEADSHOT_LABELS.copyAlt}
+            aria-label={linkName({
+              context: title,
+              label: HEADSHOT_LABELS.copyAlt,
+            })}
+            copiedAriaLabel={linkName({
+              context: `${title} ${HEADSHOT_LABELS.altText}`,
+              label: HEADSHOT_LABELS.copied,
+            })}
             text={alt}
-          />
+          >
+            {HEADSHOT_LABELS.copyAlt}
+          </CopyButton>
         </div>
       </Card.Actions>
     </Card>

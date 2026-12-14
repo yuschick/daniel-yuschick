@@ -1,8 +1,7 @@
-import { CopyButton } from '@portfolio-patterns/CopyButton';
 import { formatTextCount } from '@portfolio-utils/countText';
 import { cx } from '@portfolio-utils/cx';
 
-import { Card, Heading, Typography } from '@dy/react';
+import { Card, CopyButton, Heading, Typography } from '@dy/react';
 
 import styles from './BioCard.module.css';
 import type { BioCardProps } from './BioCard.types';
@@ -31,7 +30,7 @@ export const BioCard = function BioCard({
       </Card.Content>
       <Card.Actions>
         <div className={cx('stack', styles.actions)}>
-          <CopyButton label={copyLabel} text={text} />
+          <CopyButton text={text}>{copyLabel}</CopyButton>
         </div>
       </Card.Actions>
     </Card>

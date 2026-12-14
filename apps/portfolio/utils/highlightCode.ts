@@ -12,6 +12,8 @@ import jsx from 'shiki/langs/jsx.mjs';
 import tsx from 'shiki/langs/tsx.mjs';
 import ts from 'shiki/langs/typescript.mjs';
 
+import type { CodeToken, CodeTokenRole } from '@dy/react';
+
 const CODE_ROLES = [
   'comment',
   'keyword',
@@ -19,19 +21,7 @@ const CODE_ROLES = [
   'plain',
   'punctuation',
   'string',
-] as const;
-
-/**
- * What a run of code is, which CodeBlock's CSS colors from our tokens
- * (article D15). `plain` is everything else.
- */
-export type CodeRole = (typeof CODE_ROLES)[number];
-
-/** A run of code on one line. */
-export interface CodeToken {
-  role: CodeRole;
-  text: string;
-}
+] as const satisfies CodeTokenRole[];
 
 /**
  * shiki themes assign colors, and ours are tokens in CSS. So each role has a
@@ -44,9 +34,9 @@ const ROLE_COLORS = {
   plain: '#000000',
   punctuation: '#000004',
   string: '#000005',
-} satisfies Record<CodeRole, string>;
+} satisfies Record<CodeTokenRole, string>;
 
-const ROLES_BY_COLOR = new Map<string, CodeRole>(
+const ROLES_BY_COLOR = new Map<string, CodeTokenRole>(
   CODE_ROLES.map((role) => [ROLE_COLORS[role], role]),
 );
 
@@ -80,7 +70,7 @@ const ROLE_SCOPES = {
   ],
   punctuation: ['keyword.operator', 'meta.brace', 'punctuation'],
   string: ['string', 'punctuation.definition.string', 'punctuation.support'],
-} satisfies Record<CodeRole, string[]>;
+} satisfies Record<CodeTokenRole, string[]>;
 
 const theme: ThemeRegistrationRaw = {
   bg: '#ffffff',
