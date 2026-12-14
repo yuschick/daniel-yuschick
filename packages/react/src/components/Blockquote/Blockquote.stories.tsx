@@ -360,7 +360,7 @@ import { Blockquote } from '@dy/react';
 
 \`attribution\` decides which one it is:
 
-- **With it, it's a quotation.** A screen reader hears a figure named by who said it, holding a blockquote.
+- **With it, it's a quotation.** It renders a figure that holds a blockquote, with who said it as the figure's caption. The caption isn't the figure's accessible name: Chromium gives the figure none, and Safari and Firefox weren't checked.
 - **Without it, it's a line pulled from the text around it.** It renders plain \`<div>\` elements, so nobody is told that the article's own line is a quotation.
 
 ## Writing it
@@ -428,7 +428,7 @@ export const Default: Story = {
 /**
  * With an `attribution` it's a quotation: a `<figure>` holding a `<blockquote>`
  * and a `<figcaption>`. The `<figcaption>` is a direct child of the `<figure>`,
- * which is what names it.
+ * which makes the attribution its caption.
  */
 export const Attribution: Story = {
   args: {
@@ -436,14 +436,14 @@ export const Attribution: Story = {
     children: <p>{QUOTATION}</p>,
   },
   play: async ({ canvas }) => {
-    // Queried without its name, which browsers take from the figcaption and
-    // Testing Library doesn't compute.
+    // Queried by role alone: the figcaption is its caption, and Chromium gives
+    // the figure no accessible name (D15).
     const root = canvas.getByRole('figure');
     const { text } = readParts(root);
     const caption = readCaption(root);
 
     await expect(root.tagName).toBe('FIGURE');
-    // Nothing overrides the name that its figcaption gives it.
+    // No name of its own, which would only repeat the attribution (D15).
     await expect(root).not.toHaveAttribute('aria-label');
     await expect(root).not.toHaveAttribute('aria-labelledby');
     await expect(canvas.getByRole('blockquote')).toBe(text);
