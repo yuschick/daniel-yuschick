@@ -3,12 +3,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /*
- ** Runs before every shell command once /pr is used in a session. Only a push or
- ** `pr create` is judged, and if judging fails for any reason, it's denied:
- ** the one thing this hook must never do is let unverified work leave.
+ ** Runs before every shell command once /pr is used in a session. Only one that
+ ** mentions a push or `pr create` is judged, and only one that runs it needs to
+ ** be verified. If judging fails for any reason, it's denied: the one thing this
+ ** hook must never do is let unverified work leave.
  */
 
-const OUTBOUND = /\bgit\s+push\b|\bpr\s+create\b/;
+const MENTIONS_OUTBOUND = /\bpush\b|\bpr\s+create\b/;
 
 function deny(reason) {
   console.log(
@@ -35,7 +36,7 @@ const command = String(input?.tool_input?.command ?? '');
 
 if (input === null) {
   deny("The /pr guard couldn't read this tool call.");
-} else if (input.tool_name === 'Bash' && OUTBOUND.test(command)) {
+} else if (input.tool_name === 'Bash' && MENTIONS_OUTBOUND.test(command)) {
   try {
     const git = (args) =>
       spawnSync('git', args, {
