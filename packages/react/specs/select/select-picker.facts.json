@@ -1,0 +1,1050 @@
+{
+  "hash": "a70e6de3",
+  "payload": {
+    "source": {
+      "id": "580:57695",
+      "name": "SelectPicker",
+      "type": "COMPONENT"
+    },
+    "description": "The open picker of Select, where appearance: base-select is supported (::picker(select)). Figma only: a drawing of CSS on the native picker, not a component.\nLOOK: surface/raised, border/default, border-radius/rounded-container and elevation/high, space/2xs from the control. Each option is at least size/component/m tall. The selected one has a check and strong text. Hover and focus use surface/action/subtle/hover, and focus adds the ring inside the option. Elsewhere the browser or phone draws its own picker. The option text here is Contact&#39;s.",
+    "properties": {},
+    "axes": [],
+    "variantCount": 1,
+    "coverage": {
+      "walked": 31,
+      "summarized": 31,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "SelectPicker",
+        "type": "COMPONENT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:360"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/raised"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/default"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/default"
+          },
+          {
+            "field": "effects",
+            "value": "token:dy/elevation/high"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Option · Speaking",
+        "name": "Option · Speaking",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Option · Speaking/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Option · Speaking/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Option · Speaking/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Option · Speaking/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Option · Writing",
+        "name": "Option · Writing",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/hover"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Option · Writing/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "opacity",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Option · Writing/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Option · Writing/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Option · Writing/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Option · Podcasts and press",
+        "name": "Option · Podcasts and press",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Option · Podcasts and press/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "opacity",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Option · Podcasts and press/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Option · Podcasts and press/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Option · Podcasts and press/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Option · Work",
+        "name": "Option · Work",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Option · Work/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "opacity",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Option · Work/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Option · Work/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/3:Option · Work/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/4:Option · Accessibility",
+        "name": "Option · Accessibility",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/4:Option · Accessibility/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "opacity",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/4:Option · Accessibility/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/4:Option · Accessibility/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/4:Option · Accessibility/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/5:Option · Something else",
+        "name": "Option · Something else",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/5:Option · Something else/0:Check (selected)",
+        "name": "Check (selected)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "opacity",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/5:Option · Something else/0:Check (selected)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/5:Option · Something else/0:Check (selected)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/5:Option · Something else/1:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
