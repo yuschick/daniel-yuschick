@@ -360,7 +360,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
             },
             {
               kind: 'text',
-              text: ' 1.31',
+              text: ' 1.32',
             },
           ],
         },
@@ -524,7 +524,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         },
         {
           kind: 'text',
-          text: " colors dynamically can be intriguing, but it's not exactly like being in a high-speed car chase with Burt Reynolds either --- at least, I wouldn't think. Text and background colors tend to be quite static. Once they're rendered, they don't often change.",
+          text: " colors dynamically can be intriguing, but it's not exactly like being in a high-speed car chase with Burt Reynolds either — at least, I wouldn't think. Text and background colors tend to be quite static. Once they're rendered, they don't often change.",
         },
       ],
     },
@@ -561,7 +561,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       text: [
         {
           kind: 'text',
-          text: "When navigating a page by keyboard, there tends to be quite a variety of tab stops along the way --- links inside of body text, buttons, and inputs, maybe even a card or a linked image. While it's essential that each of these elements have a compliant focus indicator, it's rarely as straightforward as creating a single, universal style. Using ",
+          text: "When navigating a page by keyboard, there tends to be quite a variety of tab stops along the way — links inside of body text, buttons, and inputs, maybe even a card or a linked image. While it's essential that each of these elements have a compliant focus indicator, it's rarely as straightforward as creating a single, universal style. Using ",
         },
         {
           kind: 'code',
@@ -835,7 +835,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: 'If the color list does not contain a value that meets the target contrast, CSS will fill in the blanks with one that does --- either black or white.',
+          text: 'If the color list does not contain a value that meets the target contrast, CSS will fill in the blanks with one that does — either black or white.',
         },
       ],
     },
@@ -945,7 +945,7 @@ button {
         },
         {
           kind: 'code',
-          text: '1.35',
+          text: '1.32',
         },
         {
           kind: 'text',
@@ -1103,7 +1103,7 @@ button {
         },
         {
           kind: 'text',
-          text: ' to determine text color based on its background, the function is comparing exactly that --- the colors. What ',
+          text: ' to determine text color based on its background, the function is comparing exactly that — the colors. What ',
         },
         {
           kind: 'code',
@@ -1216,7 +1216,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "An interesting thing happens in unsupported browsers --- the custom property would be defined with the function itself. Here's an example of this from Chrome DevTools:",
+          text: "An interesting thing happens in unsupported browsers — the custom property would be defined with the function itself. Here's an example of this from Chrome DevTools:",
         },
       ],
     },
