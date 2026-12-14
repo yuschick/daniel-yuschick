@@ -81,7 +81,7 @@ export const theKeyToGoodComponentDesignIsSelfishness = {
       text: [
         {
           kind: 'text',
-          text: 'Far too often components are far too considerate. Too considerate of one another and, especially, too considerate of their own content. In order to create components that scale with a product, the name of the game is self-interest bordering on selfishness—cold-hearted, narcissistic, the-world-revolves-around-me selfishness.',
+          text: 'Far too often components are far too considerate. Too considerate of one another and, especially, too considerate of their own content. In order to create components that scale with a product, the name of the game is self-interest bordering on selfishness — cold-hearted, narcissistic, the-world-revolves-around-me selfishness.',
         },
       ],
     },
@@ -1408,7 +1408,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
       text: [
         {
           kind: 'text',
-          text: 'There’s an adage used in all team sports—”there’s no I in team.” While this mindset is noble, some of the greatest individual athletes have embodied other ideas.',
+          text: 'There’s an adage used in all team sports — “there’s no I in team.” While this mindset is noble, some of the greatest individual athletes have embodied other ideas.',
         },
       ],
     },
@@ -2133,7 +2133,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
         },
         {
           kind: 'text',
-          text: ' component. Nevertheless, let’s apply them again to another commonly problematic component—the modal.',
+          text: ' component. Nevertheless, let’s apply them again to another commonly problematic component — the modal.',
         },
       ],
     },
