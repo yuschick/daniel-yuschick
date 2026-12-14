@@ -28,9 +28,12 @@ const SHORT_LINE = 'const isShort = true;';
 const LONG_LINE =
   "export const supportedBrowsers = ['Chrome', 'Edge', 'Firefox', 'Opera', 'Safari', 'Samsung Internet'].map((browser) => browser.toLowerCase());";
 
-/** The text spacing a reader can set, at WCAG 1.4.12's values. */
+/**
+ * The text spacing a reader can set, at WCAG 1.4.12's values. It's scoped to
+ * one story's container, because every story shares the Documentation page.
+ */
 const TEXT_SPACING =
-  '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }';
+  '[data-text-spacing="true"] * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } [data-text-spacing="true"] p { margin-block-end: 2em !important; }';
 
 const CODE_STYLE = {
   font: 'var(--dy-font-weight-regular) var(--dy-font-size-body-s) / var(--dy-font-line-height-default) var(--dy-font-family-code)',
@@ -552,7 +555,7 @@ export const FocusRing: Story = {
  */
 export const NarrowWithTextSpacing: Story = {
   render: () => (
-    <div data-container="" style={{ inlineSize: 320 }}>
+    <div data-container="" data-text-spacing="true" style={{ inlineSize: 320 }}>
       <style>{TEXT_SPACING}</style>
       <ScrollRegion aria-label={NAME} data-region="">
         {renderCode(LONG_LINE)}
@@ -564,6 +567,13 @@ export const NarrowWithTextSpacing: Story = {
     const root = readRoot(canvasElement);
     await expectRegion(root);
 
+    // The spacing reaches the code, so the checks below test something.
+    await expect(
+      readStyle({
+        cssProperty: 'letter-spacing',
+        element: readElement(root.querySelector('code')),
+      }),
+    ).not.toBe('normal');
     await expect(container.scrollWidth).toBe(container.clientWidth);
     await expect(root.scrollHeight).toBe(root.clientHeight);
   },
