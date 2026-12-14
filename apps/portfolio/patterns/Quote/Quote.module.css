@@ -84,7 +84,7 @@
   }
 
   .slant {
-    background-color: var(--dy-color-surface-attention-strong);
+    background-color: var(--dy-color-text-highlight);
     inline-size: var(--quote-size-inline-slant);
     transform: skewX(-18.2deg);
   }

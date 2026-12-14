@@ -53,7 +53,7 @@
 
   /* The slant, centred in the gap before every item but the first */
   .item + .item::before {
-    background-color: var(--dy-color-surface-attention-strong);
+    background-color: var(--dy-color-text-highlight);
     block-size: var(--service-list-slant-block-size);
     clip-path: polygon(55.7% 0, 100% 0, 44.3% 100%, 0 100%);
     content: '';
