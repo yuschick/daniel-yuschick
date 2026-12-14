@@ -47,6 +47,7 @@ const ruleIds = new Set(['A11Y-05', 'CSS-03']);
 
 function specMarkdown({
   status,
+  internal,
   hash = facts.hash,
   apiRows = '| size | Size | m, l | m | size | figma |\n| children | ReactNode | - | - | label | figma |',
   restRow = '| ...htmlAttributes | `SanitizedHTMLAttributes<React.HTMLAttributes<HTMLSpanElement>>` | - | - | - | D1 |',
@@ -58,7 +59,7 @@ function specMarkdown({
   open = 'None.',
 } = {}) {
   return `---
-${status ? `status: ${status}\n` : ''}factsHash: ${hash}
+${status ? `status: ${status}\n` : ''}${internal ? `internal: ${internal}\n` : ''}factsHash: ${hash}
 ---
 
 ## Purpose
@@ -376,6 +377,15 @@ describe('checkSpec', () => {
   it('rejects a status field, because approval is being on main', () => {
     for (const status of ['draft', 'approved']) {
       assert.match(run({ status }).join(), /Remove status/);
+    }
+  });
+});
+
+describe('checkSpec with an internal component', () => {
+  it('accepts only true, so a typo can’t build it as public', () => {
+    assert.deepEqual(run({ internal: 'true' }), []);
+    for (const internal of ['yes', 'True', 'false']) {
+      assert.match(run({ internal }).join(), /write `internal: true`/);
     }
   });
 });

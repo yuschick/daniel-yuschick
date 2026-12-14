@@ -29,6 +29,7 @@ import {
 } from '../../_shared/scripts/check-review.js';
 import {
   classifyPath,
+  componentHome,
   toComponentFolderKey,
   treeHash,
 } from '../../_shared/scripts/verification.js';
@@ -86,6 +87,56 @@ describe('what a build may touch', () => {
       assert.equal(classifyPath(path, 'icon-button'), expected);
     });
   }
+});
+
+describe('what an internal build may touch', () => {
+  const cwd = process.cwd();
+  let directory;
+
+  before(() => {
+    directory = realpathSync(mkdtempSync(join(tmpdir(), 'dy-internal-')));
+    for (const [name, frontMatter] of [
+      ['chip', 'component: Chip\ninternal: true'],
+      ['tag', 'component: Tag'],
+    ]) {
+      const folder = join(directory, 'packages/react/specs', name);
+      mkdirSync(folder, { recursive: true });
+      writeFileSync(join(folder, `${name}.md`), `---\n${frontMatter}\n---\n`);
+    }
+    process.chdir(directory);
+  });
+  after(() => {
+    process.chdir(cwd);
+    rmSync(directory, { recursive: true, force: true });
+  });
+
+  for (const [path, expected] of [
+    ['packages/react/src/internal/components/Chip/Chip.tsx', 'allow'],
+    ['packages/react/src/internal/components/index.ts', 'allow'],
+    ['packages/react/specs/chip/chip.md', 'ask'],
+    ['packages/react/src/types/common.ts', 'ask'],
+    ['packages/react/src/internal/components/Other/Other.tsx', 'deny'],
+    ['packages/react/src/internal/utils/cx/cx.ts', 'deny'],
+    ['packages/react/src/components/Chip/Chip.tsx', 'deny'],
+    ['packages/react/src/components/index.ts', 'deny'],
+    ['packages/react/src/index.ts', 'deny'],
+  ]) {
+    it(`${expected}: ${path}`, () => {
+      assert.equal(classifyPath(path, 'chip'), expected);
+    });
+  }
+
+  it('gives a public component no internal folder', () => {
+    assert.equal(componentHome('tag').isInternal, false);
+    assert.equal(
+      classifyPath('packages/react/src/internal/components/Tag/Tag.tsx', 'tag'),
+      'deny',
+    );
+    assert.equal(
+      classifyPath('packages/react/src/internal/components/index.ts', 'tag'),
+      'deny',
+    );
+  });
 });
 
 describe('component folder keys', () => {

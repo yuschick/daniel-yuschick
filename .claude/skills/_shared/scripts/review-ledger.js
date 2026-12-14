@@ -15,6 +15,7 @@ import { buildBundle } from './review-bundle.js';
 import { parseSpec, partFactsPath, specParts } from './spec.js';
 import {
   classifyPath,
+  componentHome,
   componentPaths,
   git,
   MAX_REVIEW_ROUNDS,
@@ -210,7 +211,8 @@ export function writeComponentReview({
   const standards = readStandards(standardsDirectory);
 
   const ledger = [...buildLedger(spec), ...buildStandardsLedger(standards)];
-  const directory = `${project.paths.components}/${spec.meta.component}`;
+  const { root, barrels } = componentHome(component);
+  const directory = `${root}/${spec.meta.component}`;
   const code = collectFiles(directory);
   const gates = JSON.parse(
     readFileSync(resolve(paths.cache, 'gates.json'), 'utf8'),
@@ -227,7 +229,7 @@ export function writeComponentReview({
     '--',
     project.paths.standards,
     project.paths.typeRegistry,
-    ...project.paths.barrels,
+    ...barrels,
   ]).output;
 
   const bundle = [

@@ -10,6 +10,7 @@ import {
 import { resolve } from 'node:path';
 
 import { project } from './project.js';
+import { isInternalSpec, parseSpec } from './spec.js';
 
 /** Everything that decides what a component does or how it's judged, so a review stays pinned to it. */
 const REVIEWED_PATHS = [
@@ -21,8 +22,6 @@ const REVIEWED_PATHS = [
   ...project.paths.reviewed,
 ];
 const lower = (path) => path.toLowerCase();
-const COMPONENTS = lower(project.paths.components);
-const BARRELS = project.paths.barrels.map(lower);
 const SPECS = lower(project.paths.specs);
 const SHARED_RULES = [project.paths.standards, project.paths.typeRegistry].map(
   (path) => `${lower(path)}/`,
@@ -58,6 +57,29 @@ export const buildKind = (name) =>
   existsSync(resolve(project.pages.specs, `${name}.md`)) ? 'page' : 'component';
 
 /**
+ * Where a component's code lives and which barrels export it, from its spec's
+ * front matter. A component with no spec yet is public. Every script asks here,
+ * so none can disagree about an internal one.
+ *
+ * @param {string} component Lowercase spec name, as in the spec's file name
+ * @returns {{ isInternal: boolean, root: string, barrels: string[] }} `root` holds the component's folder
+ */
+export function componentHome(component) {
+  const { paths } = project;
+  const spec = resolve(paths.specs, component, `${component}.md`);
+  const isInternal =
+    existsSync(spec) &&
+    isInternalSpec(parseSpec(readFileSync(spec, 'utf8')).meta);
+  return isInternal
+    ? {
+        isInternal,
+        root: paths.internalComponents,
+        barrels: [paths.internalBarrel],
+      }
+    : { isInternal, root: paths.components, barrels: paths.barrels };
+}
+
+/**
  * The one table of what a build may touch, used by the hooks before a write and
  * by the scope gate after it. Anything unlisted is denied. Lowercased because
  * macOS treats `Specs/` and `specs/` as the same folder. The build's PR body is
@@ -90,11 +112,12 @@ export function classifyPath(file, component, kind = buildKind(component)) {
       return 'ask';
     }
   } else {
-    const folder = `${COMPONENTS}/${toComponentFolderKey(component)}`;
+    const { root, barrels } = componentHome(component);
+    const folder = `${lower(root)}/${toComponentFolderKey(component)}`;
     if (
       path === folder ||
       path.startsWith(`${folder}/`) ||
-      BARRELS.includes(path)
+      barrels.map(lower).includes(path)
     ) {
       return 'allow';
     }

@@ -3,6 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 
+import { isInternalSpec } from './spec.js';
+
 const CHECK_FILE = 'api-check.ts';
 const COMPILER_ERROR = /api-check\.ts\((\d+),\d+\): error TS\d+: (.+)/;
 // From node_modules/.cache/implement/<component>, where the check is generated.
@@ -37,6 +39,9 @@ export function readTypeExpression(cell) {
  * @returns {{ source: string, labels: Map<number, string> }}
  */
 export function renderApiCheck({ meta, sections }) {
+  const alias = isInternalSpec(meta)
+    ? '@package-internal/components'
+    : '@package-components';
   const rows = sections.get('API')?.rows.slice(1) ?? [];
   const props = rows.filter(([prop]) => !prop.startsWith('...'));
   const rest = rows.find(([prop]) => prop.startsWith('...'));
@@ -79,7 +84,7 @@ export function renderApiCheck({ meta, sections }) {
 
   const header = [
     "import type { SanitizedHTMLAttributes, SanitizedSVGAttributes, WithChildren } from '@package-internal/types/type-helpers';",
-    `import type { ${meta.component} } from '@package-components/${meta.component}/${meta.component}';`,
+    `import type { ${meta.component} } from '${alias}/${meta.component}/${meta.component}';`,
     `type Props = React.ComponentProps<typeof ${meta.component}>;`,
     `type Rest = ${rest ? readTypeExpression(rest[1]) : 'object'};`,
     'type OwnProps = Exclude<keyof Props, keyof Rest>;',

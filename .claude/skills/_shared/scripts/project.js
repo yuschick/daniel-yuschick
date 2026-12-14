@@ -22,6 +22,8 @@ const FIELDS = {
   'paths.components': isString,
   'paths.barrels': isStrings,
   'paths.entry': isString,
+  'paths.internalComponents': isString,
+  'paths.internalBarrel': isString,
   'paths.typeRegistry': isString,
   'paths.specs': isString,
   'paths.standards': isString,
