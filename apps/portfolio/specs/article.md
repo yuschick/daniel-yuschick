@@ -30,8 +30,8 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 - **D1 · Content.** The page and its Markdown twin both render the article's file, so they can't differ. The page's fixed copy, such as the talk band's heading, is `content/article-page.ts`, and the embeds' is `content/embeds.ts`, a file of its own because EmbedBlock runs in the browser. The twin reads both.
 - **D2 · Routes.** `/writing/[slug]` is static, with `dynamicParams = false`, so an unknown slug is a 404. `page` and `books` are Writing's (writing D2), and a static segment wins over this one. Writing's D11 is resolved: its article links work.
-- **D3 · One canonical URL.** `rel="canonical"` points to the publication when the article first ran in one, and to this page otherwise. `BlogPosting` structured data gives the title, author and date, the same canonical URL as `mainEntityOfPage`, and this page's own address as `url`.
-- **D4 · An article shows only what it has.** Without a publication there's no "Read on" link. Without `keyPoints` there's no TL;DR, without a recording no talk band, and with fewer than three `h2`s no contents list, and so no aside (case-study D5).
+- **D3 · One canonical URL.** `rel="canonical"` points to the publication when the article first ran in one, and to this page otherwise. `BlogPosting` structured data gives the title, author and date, the same canonical URL as `mainEntityOfPage`, and this page's own address as `url`. An article with updates also has a `dateModified` (D33).
+- **D4 · An article shows only what it has.** Without a publication there's no "Read on" link. Without `keyPoints` there's no TL;DR, without `updates` no Callout, without a recording no talk band, and with fewer than three `h2`s no contents list, and so no aside (case-study D5).
 - **D5 · New fields.** `keyPoints` is the TL;DR. A `quote` takes an `attribution`, a `video` a `description` and a `poster`, and a `table` a `label`. The last three are required, because each is what makes its block accessible.
 
 ### Layout
@@ -63,6 +63,49 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 - **D24 · Tools.** "Copy link" is a CopyButton of this page's URL, and "View as Markdown" a link to the twin. They follow the contents list in the aside. Where there's no aside, they follow the TL;DR. Both sets are in the HTML and CSS shows one, so the other is out of the accessibility tree too, as in SiteHeader (home-shell D14).
 - **D25 · The twin** is in `/llms.txt` through the registry, as every page's is. It names the original, gives code its fence and language, gives a video its description and link, and renders a demo as its link.
 
+### Updates
+
+An article stays as it was written. When a technical detail in it goes out of date, the new detail is added beside the old one (Daniel, 2026-12-14).
+
+- **D26 · `updates` holds an article's whole history,** newest first, with one entry at most for each day. Everything about an update comes from it: the Callout, the notes, `dateModified` and the feed. An `ArticleUpdate` is one day's work, and each of its `changes` is one thing that changed:
+
+  ```ts
+  interface ArticleUpdate {
+    changes: ArticleChange[];
+    /** An ISO 8601 date: the day the update was published here. */
+    date: string;
+    /** Whether it's in the feed: a changed API or support status (D34). */
+    isSignificant: boolean;
+    /** One or two sentences, for the Callout and the feed. */
+    summary: string;
+  }
+
+  interface ArticleChange {
+    /** Code that works today, when there is some. */
+    code?: { code: string; language: CodeLanguage };
+    /** Unique in the article, for the note that shows it. */
+    id: string;
+    /** What was replaced in place, when something was (D31). */
+    replaced?: { from: string; to: string };
+    /** The pages that say so. Only a change Daniel made himself may have none. */
+    sources: { href: string; label: string }[];
+    /** What changed, a paragraph to an entry. */
+    text: ArticleText[];
+    /** What changed, in a few words. */
+    title: string;
+  }
+  ```
+
+- **D27 · The Callout shows the latest update only.** It's a Callout with `intent="notice"`, below the article's facts and above the TL;DR, so it comes before anything that may be out of date. Its title is "Updated 14 Dec 2026", with the date in a `time`, and its text is the update's `summary`. When the article first ran in a publication it adds "The original on Smashing Magazine doesn't have this update.", with that publication's name. It isn't a heading, a landmark or a live region.
+- **D28 · A note comes before the passage it's about,** so nobody reads or copies the old detail first. It's a block of the body, `{ kind: 'note', changeId: string }`, which shows the change with that `id`. A test fails when a `changeId` matches no change, or two notes show the same one.
+- **D29 · A note is a named group:** a `<div role="group">` labelled by its title. Inside is a Callout with `intent="notice"`, holding the title, the date, the text and the sources as links. The change's `code` follows the Callout as a CodeBlock, because Callout's colors aren't checked for code. When there's no code that does the same today, the text says so. The title isn't a heading, so the article's outline and contents stay its own.
+- **D30 · One note for a passage.** A later update changes the block's `changeId`, and the change it replaced stays in `updates`. A detail the article repeats gets a note where it first appears, and another in each section whose code no longer works, because the contents link straight to a section.
+- **D31 · The original's text never changes.** Only two things are replaced in place, each logged in `replaced`: a link's `href`, when its target is gone or has moved, and the `summary` and `keyPoints`, which this site wrote to describe the page and which would mislead if they stayed out of date.
+- **D32 · Notes are neutral.** They say what changed, when and who says so, with no opinion and no first person. When an update overtakes an article's main subject, that's a reason for a new article, which is Daniel's to write.
+- **D33 · `dateModified` is calculated** from the newest update, so the two can't disagree. The article keeps its published date, its place in the archive and its canonical URL (D3).
+- **D34 · A significant update is its own item in the feed,** because readers don't show an item again when only its content changes. Its title is "Updated: " and the article's title, its `link` the article's page, its `pubDate` the update's date and its `description` the update's `summary`. Its `guid` is the page's URL with `#updated-2026-12-14`, marked `isPermaLink="false"`. The article's first item doesn't change, and the feed stays newest first.
+- **D35 · The twin** has the Callout as a paragraph in the same place, and each note as a blockquote that starts with its title and date, then its text and sources. Its code is a fence after the blockquote.
+
 ## Patterns
 
 ### ArticleLayout
@@ -71,7 +114,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### ArticleIntro
 
-`article: ArticleEntry` and `children?: ReactNode`, what follows the TL;DR. PageIntro with Breadcrumbs to Writing, ArticleMeta, and the TL;DR in a Disclosure, closed on load as every TL;DR on the site is (Daniel, 2026-12-13).
+`article: ArticleEntry` and `children?: ReactNode`, what follows the TL;DR. PageIntro with Breadcrumbs to Writing, ArticleMeta, UpdateCallout when the article has updates, and the TL;DR in a Disclosure, closed on load as every TL;DR on the site is (Daniel, 2026-12-13).
 
 ### ArticleMeta
 
@@ -80,6 +123,14 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 ### ArticleBody
 
 `article: ArticleEntry` and `children?: ReactNode`. An `<article>` named by its title, holding every block in order (D6), then what follows it. ArticleBlock renders each block. `--dy-space-l` separates them, with `--dy-space-2xl` before an `h2` and an extra `--dy-space-m` before an `h3`, as drawn.
+
+### UpdateCallout
+
+`publication?: ArticlePublication` and `update: ArticleUpdate` (D27). It keeps the reading measure.
+
+### ArticleNote
+
+`change: ArticleChange` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18).
 
 ### RichText and RichList
 
@@ -137,15 +188,15 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Content to confirm
 
-| #   | What                                                                                                                                                                                         | Stand-in                                                |
-| :-- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------ |
-| C1  | Every article's TL;DR points. The selfish components article's were drafted with the design, and the other eleven's from their own text (2026-12-13).                                        | The drafts, until Daniel confirms them                  |
-| C2  | Titles for the 16 CodePen demos that were "TBC". Where a recording shows the demo's own heading, that's the title. The rest are written from the paragraph around them.                      | Drafted                                                 |
-| C3  | The trust debt article leaves zeroheight's six brand illustrations to zeroheight (Daniel, 2026-12-13). Fuller alt text for the four syntax diagrams, and descriptions for the eleven videos. | Drafted from the images and recordings                  |
-| C4  | The logical properties article refers to a screenshot, `code-snippet-3.png`, that isn't in the repo. It showed `@supports not`.                                                              | Left out. The sentence before it still reads on its own |
-| C5  | Four articles opened with Smashing Magazine's "QUICK SUMMARY ↬" paragraph and a rule, which repeat the lede.                                                                                 | Removed, as in the frames                               |
-| C6  | The fluid typography article's "Update 21.3.21" was a quote.                                                                                                                                 | A paragraph, until the Callout component exists         |
-| C7  | The on-stage photo is the 1400px duotone from Figma. A larger original would stay sharper on wide, dense screens.                                                                            | Figma's image                                           |
+| #   | What                                                                                                                                                                                         | Stand-in                                                                                                                         |
+| :-- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Every article's TL;DR points. The selfish components article's were drafted with the design, and the other eleven's from their own text (2026-12-13).                                        | The drafts, until Daniel confirms them                                                                                           |
+| C2  | Titles for the 16 CodePen demos that were "TBC". Where a recording shows the demo's own heading, that's the title. The rest are written from the paragraph around them.                      | Drafted                                                                                                                          |
+| C3  | The trust debt article leaves zeroheight's six brand illustrations to zeroheight (Daniel, 2026-12-13). Fuller alt text for the four syntax diagrams, and descriptions for the eleven videos. | Drafted from the images and recordings                                                                                           |
+| C4  | The logical properties article refers to a screenshot, `code-snippet-3.png`, that isn't in the repo. It showed `@supports not`.                                                              | Left out. The sentence before it still reads on its own                                                                          |
+| C5  | Four articles opened with Smashing Magazine's "QUICK SUMMARY ↬" paragraph and a rule, which repeat the lede.                                                                                 | Removed, as in the frames                                                                                                        |
+| C6  | The fluid typography article's "Update 21.3.21" was a quote.                                                                                                                                 | A note (D28), in its own words, for an update dated 2021-03-21 that isn't significant. It has no source, because Daniel wrote it |
+| C7  | The on-stage photo is the 1400px duotone from Figma. A larger original would stay sharper on wide, dense screens.                                                                            | Figma's image                                                                                                                    |
 
 ## Token gaps
 
@@ -160,6 +211,7 @@ The frames were aligned with the build on 2026-12-13: the sticky aside, the 912p
 - **Shared patterns' spacing:** the code header is 48px tall, not 44px, with a wider gap by Copy's icon. The space in the talk band, its description's color, the space under the pager and the footer are Section's and the site shell's, as on every page (Daniel, 2026-12-13).
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
+- **The frames show no update.** They were drawn before Callout existed. UpdateCallout and ArticleNote take their look from Callout's own frame (598:99781) and their place from D27 to D29.
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
 
 ## Done when
@@ -173,6 +225,9 @@ The frames were aligned with the build on 2026-12-13: the sticky aside, the 912p
 - Without JavaScript the article, its code, the contents and every link still work.
 - `/writing/<slug>.md` renders every block, and all twelve twins are in `/llms.txt`.
 - axe reports no violations on any article, and nothing overflows the page at 320px.
+- The fluid typography article shows its 2021 update as a Callout and a note, on the page and in the twin. The other eleven look as they did, and have no `dateModified`.
+- Tests with a sample article cover the rest of D26 to D35: several updates, a replaced note, a note with code and one without, an article without a publication, and a feed with and without a significant update.
+- The feed is valid RSS 2.0, and has the same twelve items as before until an update is significant.
 - The gates pass, with Vitest coverage for the content helpers, the highlighter, each new pattern and the twin.
 
 ## Open questions
