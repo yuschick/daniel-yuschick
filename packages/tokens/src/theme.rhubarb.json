@@ -209,6 +209,13 @@
             "com.figma": { "scopes": [], "variableId": "VariableID:111:525" }
           }
         },
+        "650": {
+          "$type": "color",
+          "$value": "{dy.color.gray.650}",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:595:97108" }
+          }
+        },
         "700": {
           "$type": "color",
           "$value": "{dy.color.gray.700}",
@@ -523,6 +530,13 @@
           "$value": "{dy.color.pine.600}",
           "$extensions": {
             "com.figma": { "scopes": [], "variableId": "VariableID:111:514" }
+          }
+        },
+        "650": {
+          "$type": "color",
+          "$value": "{dy.color.pine.650}",
+          "$extensions": {
+            "com.figma": { "scopes": [], "variableId": "VariableID:595:97110" }
           }
         },
         "700": {

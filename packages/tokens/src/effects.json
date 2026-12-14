@@ -17,6 +17,26 @@
           }
         }
       }
+    },
+    "light": {
+      "elevation": {
+        "high": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{dy.light.color.shadow}",
+            "offsetX": { "value": 0, "unit": "px" },
+            "offsetY": { "value": 8, "unit": "px" },
+            "blur": { "value": 24, "unit": "px" },
+            "spread": { "value": 0, "unit": "px" }
+          },
+          "$description": "Elevation for floating elements above the page: popovers and menus. In CSS: box-shadow: var(--dy-elevation-high). Always pair it with a border-width/default solid transparent border, so forced colours mode still draws a frame when it removes shadows (CSS-08). Light counterpart of dy/elevation/high. Colour: dy/light/color/shadow.",
+          "$extensions": {
+            "com.figma": {
+              "styleId": "S:6ffa8215b5dce2e9401af8665df525ae5d9c3e0c,"
+            }
+          }
+        }
+      }
     }
   }
 }

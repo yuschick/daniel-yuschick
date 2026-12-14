@@ -116,7 +116,7 @@
       "shadow": {
         "$type": "color",
         "$value": "{dy.color.black-alpha.60}",
-        "$description": "The colour of elevation shadows (dy/elevation/*). Dark: dy/color/black-alpha/60.",
+        "$description": "The color of elevation shadows (dy/elevation/*). Dark: dy/color/black-alpha/60.",
         "$extensions": {
           "com.figma": {
             "scopes": ["EFFECT_COLOR"],
@@ -541,11 +541,68 @@
         "brand": {
           "$type": "color",
           "$value": "{dy.color.primary.400}",
-          "$description": "Brand-coloured text that is not an action, such as a tagline or eyebrow. Not for links or buttons: use text/link or text/action. Passes 4.5:1 on page, raised and sunken. Dark: dy/color/primary/400.",
+          "$description": "Brand-colored text that is not an action, such as a tagline or eyebrow. Not for links or buttons: use text/link or text/action. Passes 4.5:1 on page, raised and sunken. Dark: dy/color/primary/400.",
           "$extensions": {
             "com.figma": {
               "scopes": ["TEXT_FILL"],
               "variableId": "VariableID:415:1958"
+            }
+          }
+        },
+        "code": {
+          "comment": {
+            "$type": "color",
+            "$value": "{dy.color.neutral.200}",
+            "$description": "Comments in code blocks, drawn in italic. Passes 4.5:1 on sunken. Dark: dy/color/neutral/200.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["TEXT_FILL"],
+                "variableId": "VariableID:593:79910"
+              }
+            }
+          },
+          "keyword": {
+            "$type": "color",
+            "$value": "{dy.color.primary.400}",
+            "$description": "Keywords in code blocks. Passes 4.5:1 on sunken. Dark: dy/color/primary/400.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["TEXT_FILL"],
+                "variableId": "VariableID:593:79911"
+              }
+            }
+          },
+          "name": {
+            "$type": "color",
+            "$value": "{dy.color.notice.400}",
+            "$description": "Types, tags and attribute names in code blocks. Passes 4.5:1 on sunken. Dark: dy/color/notice/400.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["TEXT_FILL"],
+                "variableId": "VariableID:593:79912"
+              }
+            }
+          },
+          "punctuation": {
+            "$type": "color",
+            "$value": "{dy.color.neutral.200}",
+            "$description": "Brackets, operators and other punctuation in code blocks. Passes 4.5:1 on sunken. Dark: dy/color/neutral/200.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["TEXT_FILL"],
+                "variableId": "VariableID:593:79913"
+              }
+            }
+          },
+          "string": {
+            "$type": "color",
+            "$value": "{dy.color.attention.400}",
+            "$description": "Strings in code blocks. Passes 4.5:1 on sunken. Dark: dy/color/attention/400.",
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["TEXT_FILL"],
+                "variableId": "VariableID:593:79914"
+              }
             }
           }
         },
@@ -574,7 +631,7 @@
         "highlight": {
           "$type": "color",
           "$value": "{dy.color.attention.400}",
-          "$description": "Highlighted figures and metrics that should catch the eye without signalling a status (e.g. weekly npm download counts). Not a warning: use text/attention for that. Passes 4.5:1 on page, raised and sunken. Dark: dy/color/attention/400.",
+          "$description": "Highlighted figures and metrics that should catch the eye without signaling a status (e.g. weekly npm download counts). Also the accent on decorative marks: slants, quotation marks and the current contents link. Not a warning: use text/attention for that. Passes 4.5:1 on page, raised and sunken. Dark: dy/color/attention/400.",
           "$extensions": {
             "com.figma": {
               "scopes": ["TEXT_FILL"],

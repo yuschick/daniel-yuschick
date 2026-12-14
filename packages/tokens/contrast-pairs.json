@@ -635,6 +635,31 @@
       "foreground": "dy-color-border-focus",
       "background": "dy-color-surface-overlay",
       "minimum": 3
+    },
+    {
+      "foreground": "dy-color-text-code-comment",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-code-keyword",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-code-name",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-code-punctuation",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "dy-color-text-code-string",
+      "background": "dy-color-surface-sunken",
+      "minimum": 4.5
     }
   ]
 }
