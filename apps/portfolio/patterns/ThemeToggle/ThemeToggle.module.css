@@ -1,0 +1,36 @@
+@layer dy.react {
+  .theme-toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+
+    /* Without JavaScript the button does nothing, and the site follows the device */
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  /* Both glyphs in one grid cell, so they overlap exactly */
+  .icon {
+    display: grid;
+  }
+
+  /*
+   * `light-dark()` follows whatever sets the theme, the device or the toggle,
+   * so it picks the glyph without a selector for each (home-shell D20).
+   */
+
+  .moon,
+  .sun {
+    block-size: 100%;
+    grid-area: 1 / 1;
+    inline-size: 100%;
+  }
+
+  .moon {
+    stroke: light-dark(currentColor, transparent);
+  }
+
+  .sun {
+    stroke: light-dark(transparent, currentColor);
+  }
+}

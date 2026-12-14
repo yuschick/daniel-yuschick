@@ -151,6 +151,7 @@ export { TextField } from './TextField';
 export type { TextFieldProps } from './TextField';
 export { Textarea } from './Textarea';
 export type { TextareaProps } from './Textarea';
+export { ThemeToggle } from './ThemeToggle';
 export { UpcomingEvents } from './UpcomingEvents';
 export type { UpcomingEventsProps } from './UpcomingEvents';
 export { VideoBlock } from './VideoBlock';

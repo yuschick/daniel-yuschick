@@ -21,13 +21,13 @@
    */
 
   .full-lockup {
-    @container (width < 46rem) {
+    @container (width < 54.5rem) {
       display: none;
     }
   }
 
   .mark-lockup {
-    @container (width >= 46rem) {
+    @container (width >= 54.5rem) {
       display: none;
     }
   }
