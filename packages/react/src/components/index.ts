@@ -1,5 +1,12 @@
 export { Anchor } from './Anchor';
 export type { AnchorAsProps, AnchorProps } from './Anchor';
+export { Announcer, useAnnouncer } from './Announcer';
+export type {
+  AnnounceOptions,
+  AnnouncerPoliteness,
+  AnnouncerProps,
+  UseAnnouncerReturn,
+} from './Announcer';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Card } from './Card';

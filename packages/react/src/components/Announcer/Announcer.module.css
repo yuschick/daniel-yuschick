@@ -1,0 +1,16 @@
+@layer dy.react {
+  /*
+   * Clipped, never `display: none` or `visibility: hidden`, which would take
+   * the regions out of the accessibility tree. Out of flow, so they take no
+   * space or gap in the layout around them (D3).
+   */
+
+  .region {
+    block-size: var(--dy-border-width-default);
+    clip-path: inset(50%);
+    inline-size: var(--dy-border-width-default);
+    overflow: clip;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

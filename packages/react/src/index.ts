@@ -1,5 +1,6 @@
 export {
   Anchor,
+  Announcer,
   Button,
   Card,
   Drawer,
@@ -10,12 +11,16 @@ export {
   Navigation,
   Popover,
   Typography,
+  useAnnouncer,
   useDrawer,
   usePopover,
 } from './components';
 export type {
   AnchorAsProps,
   AnchorProps,
+  AnnounceOptions,
+  AnnouncerPoliteness,
+  AnnouncerProps,
   ButtonProps,
   CardActionsProps,
   CardContentProps,
@@ -44,6 +49,7 @@ export type {
   TypographyElement,
   TypographyProps,
   TypographyWeight,
+  UseAnnouncerReturn,
   UseDrawerOptions,
   UseDrawerReturn,
   UsePopoverOptions,
