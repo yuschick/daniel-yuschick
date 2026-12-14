@@ -1,4 +1,5 @@
 import { languageLabel } from '@portfolio-content/code-languages';
+import { ArticleNote } from '@portfolio-patterns/ArticleNote';
 import { CodeBlock } from '@portfolio-patterns/CodeBlock';
 import { DataTable } from '@portfolio-patterns/DataTable';
 import { EmbedBlock } from '@portfolio-patterns/EmbedBlock';
@@ -38,6 +39,7 @@ export const ArticleBlock = function ArticleBlock({
   block,
   count,
   id,
+  note,
 }: ArticleBlockProps) {
   switch (block.kind) {
     case 'code':
@@ -96,6 +98,18 @@ export const ArticleBlock = function ArticleBlock({
           <RichList list={block} />
         </div>
       );
+    case 'note':
+      return note ? (
+        <ArticleNote
+          change={note.change}
+          codeLabel={
+            note.change.code && note.codeCount !== undefined
+              ? `${languageLabel(note.change.code)} code ${String(note.codeCount)}`
+              : undefined
+          }
+          date={note.date}
+        />
+      ) : null;
     case 'paragraph':
       return (
         <div className={styles.text}>

@@ -1,0 +1,75 @@
+import { articlePage } from '@portfolio-content/article-page';
+import type { ArticleText } from '@portfolio-content/articles';
+import { CodeBlock } from '@portfolio-patterns/CodeBlock';
+import { RichText } from '@portfolio-patterns/RichText';
+import { cx } from '@portfolio-utils/cx';
+import { formatDate } from '@portfolio-utils/formatDate';
+
+import { Callout, Typography } from '@dy/react';
+
+import styles from './ArticleNote.module.css';
+import type { ArticleNoteProps } from './ArticleNote.types';
+
+/**
+ * One change of an update, before the passage it's about: a group named by
+ * its title, which isn't a heading, so the article's outline stays its own.
+ * Its code follows the Callout, whose colors aren't checked for code
+ * (article D28, D29).
+ */
+export const ArticleNote = function ArticleNote({
+  change: { code, id, sources, text, title },
+  codeLabel,
+  date,
+}: ArticleNoteProps) {
+  const titleId = `note-${id}`;
+  const sourceLinks = sources.flatMap(({ href, label }, index): ArticleText => [
+    ...(index === 0
+      ? []
+      : [{ kind: 'text', text: ', ' } satisfies ArticleText[number]]),
+    { href, kind: 'link', label },
+  ]);
+
+  return (
+    <div
+      aria-labelledby={titleId}
+      className={cx('stack', styles.note)}
+      role="group"
+    >
+      <div className={styles.callout}>
+        <Callout intent="notice">
+          <Typography id={titleId} weight="strong">
+            {title}
+          </Typography>
+          <Typography>
+            {articlePage.update.updated}{' '}
+            <time dateTime={date}>
+              {formatDate({ iso: date, style: 'medium' })}
+            </time>
+          </Typography>
+          {text.map((paragraph) => (
+            <Typography key={JSON.stringify(paragraph)}>
+              <RichText text={paragraph} />
+            </Typography>
+          ))}
+          {sourceLinks.length > 0 && (
+            <Typography>
+              <RichText
+                text={[
+                  { kind: 'text', text: `${articlePage.update.sources}: ` },
+                  ...sourceLinks,
+                ]}
+              />
+            </Typography>
+          )}
+        </Callout>
+      </div>
+      {code && codeLabel !== undefined && (
+        <CodeBlock
+          code={code.code}
+          label={codeLabel}
+          language={code.language}
+        />
+      )}
+    </div>
+  );
+};

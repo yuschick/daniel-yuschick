@@ -1,10 +1,16 @@
-import { articlePage } from '@portfolio-content/article-page';
 import {
-  type ArticleBlock,
+  articlePage,
+  updateMissingFromOriginal,
+} from '@portfolio-content/article-page';
+import {
   type ArticleEntry,
   type ArticleImage,
   type ArticleList,
   getAdjacentArticles,
+  getLatestUpdate,
+  type PlacedBlock,
+  type PlacedNote,
+  placeBlocks,
   tagLabels,
 } from '@portfolio-content/articles';
 import { embedText } from '@portfolio-content/embeds';
@@ -55,8 +61,64 @@ function listMarkdown({
   });
 }
 
+/** Quotes Markdown blocks, as one blockquote with a quoted blank line between them. */
+function blockquote(blocks: string[]): string {
+  return blocks
+    .map((text) => `> ${text.replaceAll('\n', '\n> ')}`)
+    .join('\n>\n');
+}
+
+/** "Updated 14 Dec 2026", an update's title in the Callout and in its notes. */
+function updatedOn(date: string): string {
+  return `${articlePage.update.updated} ${formatDate({ iso: date, style: 'medium' })}`;
+}
+
+/**
+ * A note as a blockquote that starts with its title and date, then its text
+ * and sources, and its code as a fence after it (article D35).
+ */
+function noteBlocks({ change, date }: PlacedNote): string[] {
+  const { code, sources, text, title } = change;
+
+  return [
+    blockquote([
+      richText({
+        text: [
+          { kind: 'strong', text: title },
+          { kind: 'text', text: ` · ${updatedOn(date)}` },
+        ],
+      }),
+      ...text.map((paragraphText) => richText({ text: paragraphText })),
+      ...(sources.length === 0
+        ? []
+        : [`${articlePage.update.sources}: ${sources.map(link).join(', ')}`]),
+    ]),
+    ...(code === undefined
+      ? []
+      : [codeFence({ language: code.language, text: code.code })]),
+  ];
+}
+
+/** The latest update, as a paragraph where the page has its Callout (article D35). */
+function updateBlocks({ publication, updates }: ArticleEntry): string[] {
+  const update = getLatestUpdate({ updates });
+
+  if (update === undefined) {
+    return [];
+  }
+
+  return [
+    paragraph({
+      text: [
+        `${updatedOn(update.date)}: ${update.summary}`,
+        ...(publication ? [updateMissingFromOriginal({ publication })] : []),
+      ].join(' '),
+    }),
+  ];
+}
+
 /** One block of the body, as Markdown blocks (article D25). */
-function bodyBlocks(block: ArticleBlock): string[] {
+function bodyBlocks({ block, note }: PlacedBlock): string[] {
   switch (block.kind) {
     case 'code':
       return [codeFence({ language: block.language, text: block.code })];
@@ -74,19 +136,19 @@ function bodyBlocks(block: ArticleBlock): string[] {
         : imageBlocks(block.image);
     case 'list':
       return [listMarkdown(block)];
+    case 'note':
+      return note === undefined ? [] : noteBlocks(note);
     case 'paragraph':
       return [richText({ text: block.text })];
     case 'quote':
       // A pulled line stands out on the page, and only a quotation has a source (D19)
       return [
-        [
+        blockquote([
           ...block.paragraphs.map((text) => richText({ text })),
           ...(block.attribution === undefined
             ? []
             : [paragraph({ text: `— ${block.attribution}` })]),
-        ]
-          .map((text) => `> ${text.replaceAll('\n', '\n> ')}`)
-          .join('\n>\n'),
+        ]),
       ];
     case 'table':
       return [
@@ -139,8 +201,7 @@ export interface RenderArticleOptions {
  * @returns The Markdown document.
  */
 export function renderArticle({ article }: RenderArticleOptions): string {
-  const { body, date, keyPoints, publication, slug, summary, tags, title } =
-    article;
+  const { date, keyPoints, publication, slug, summary, tags, title } = article;
   const { newer, older } = getAdjacentArticles({ slug });
 
   const blocks = [
@@ -164,6 +225,7 @@ export function renderArticle({ article }: RenderArticleOptions): string {
           ]
         : [],
     }),
+    ...updateBlocks(article),
     ...(keyPoints === undefined
       ? []
       : [
@@ -171,7 +233,7 @@ export function renderArticle({ article }: RenderArticleOptions): string {
           list({ items: keyPoints.map((text) => paragraph({ text })) }),
         ]),
 
-    ...body.flatMap(bodyBlocks),
+    ...placeBlocks(article).flatMap(bodyBlocks),
 
     ...talkBlocks(article),
 

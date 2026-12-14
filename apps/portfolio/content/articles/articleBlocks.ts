@@ -1,4 +1,19 @@
-import type { ArticleBlock } from './article.types';
+import type {
+  ArticleBlock,
+  ArticleChange,
+  ArticleUpdate,
+} from './article.types';
+
+/** What a note shows: its change, and its update's date (article D28, D29). */
+export interface PlacedNote {
+  change: ArticleChange;
+  /**
+   * Its code's place among the article's code blocks, from 1, in reading
+   * order, when the change has code (article D18).
+   */
+  codeCount?: number;
+  date: string;
+}
 
 /** A body block with what its page needs to place it. */
 export interface PlacedBlock {
@@ -7,10 +22,14 @@ export interface PlacedBlock {
   count: number;
   /** A heading's `id`, or the block's kind and count. Unique in the article. */
   id: string;
+  /** A note's change, found in the article's updates. */
+  note?: PlacedNote;
 }
 
 export interface PlaceBlocksOptions {
   body: ArticleBlock[];
+  /** The article's updates, which its notes show. */
+  updates?: ArticleUpdate[];
 }
 
 /** A heading's text as an `id`: "Me, Myself And UI" is `me-myself-and-ui`. */
@@ -26,17 +45,63 @@ function toId(text: string): string {
 
 /**
  * Gives each heading a stable `id` from its text, numbering a repeat, and
- * every other block one from its kind and place (article D13, D18).
+ * every other block one from its kind and place (article D13, D18). A note
+ * gets its change, and its code is counted with the article's other code.
  *
+ * @throws When a note's change is in no update, or two notes show the same
+ *   change (article D28).
  * @returns The blocks, in order.
  */
-export function placeBlocks({ body }: PlaceBlocksOptions): PlacedBlock[] {
+export function placeBlocks({
+  body,
+  updates = [],
+}: PlaceBlocksOptions): PlacedBlock[] {
   const kindCounts = new Map<string, number>();
   const idCounts = new Map<string, number>();
+  const changes = new Map(
+    updates.flatMap(({ changes: updateChanges, date }) =>
+      updateChanges.map((change): [string, PlacedNote] => [
+        change.id,
+        { change, date },
+      ]),
+    ),
+  );
+  const shownChanges = new Set<string>();
+
+  const countKind = (kind: string): number => {
+    const count = (kindCounts.get(kind) ?? 0) + 1;
+    kindCounts.set(kind, count);
+
+    return count;
+  };
 
   return body.map((block) => {
-    const count = (kindCounts.get(block.kind) ?? 0) + 1;
-    kindCounts.set(block.kind, count);
+    const count = countKind(block.kind);
+
+    if (block.kind === 'note') {
+      const found = changes.get(block.changeId);
+
+      if (found === undefined) {
+        throw new Error(
+          `A note shows "${block.changeId}", which no update has.`,
+        );
+      }
+
+      if (shownChanges.has(block.changeId)) {
+        throw new Error(`Two notes show "${block.changeId}".`);
+      }
+
+      shownChanges.add(block.changeId);
+
+      return {
+        block,
+        count,
+        id: `note-block-${String(count)}`,
+        note: found.change.code
+          ? { ...found, codeCount: countKind('code') }
+          : found,
+      };
+    }
 
     if (block.kind !== 'heading') {
       return { block, count, id: `${block.kind}-block-${String(count)}` };
@@ -68,8 +133,11 @@ const MINIMUM_CONTENTS = 3;
  *
  * @returns The items, or none when there are too few to need a list.
  */
-export function getContents({ body }: PlaceBlocksOptions): ContentsItem[] {
-  const items = placeBlocks({ body }).flatMap(({ block, id }) =>
+export function getContents({
+  body,
+  updates,
+}: PlaceBlocksOptions): ContentsItem[] {
+  const items = placeBlocks({ body, updates }).flatMap(({ block, id }) =>
     block.kind === 'heading' && block.level === 2
       ? [{ id, title: block.text }]
       : [],

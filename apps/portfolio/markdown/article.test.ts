@@ -4,6 +4,7 @@ import {
   articles,
   getArticle,
 } from '@portfolio-content/articles';
+import { updatedArticle } from '@portfolio-content/articles/updates.mock';
 import { describe, expect, it } from 'vitest';
 
 import { renderArticle } from './article';
@@ -144,5 +145,70 @@ describe('renderArticle', () => {
       'CodePen demo: [A demo](https://codepen.io/a/pen/b)',
     );
     expect(twin).toContain('/_next/static/media/a.png)\n\nIts caption');
+  });
+
+  it('has the Callout as a paragraph after the facts and before the TL;DR (article D35)', () => {
+    const twin = renderArticle({ article: updatedArticle });
+    const callout =
+      'Updated 14 Dec 2026: Every current browser supports clamp(), so its fallback is no longer needed.';
+
+    expect(twin).toContain(`\n\n${callout}\n\n`);
+    expect(twin.indexOf(callout)).toBeLessThan(twin.indexOf('TL;DR'));
+    expect(twin.indexOf(callout)).toBeGreaterThan(twin.indexOf('Topics:'));
+  });
+
+  it('names the original the update is missing from', () => {
+    const twin = renderArticle({
+      article: {
+        ...updatedArticle,
+        publication: { href: 'https://example.com/a', name: 'CSS-Tricks' },
+      },
+    });
+
+    expect(twin).toContain(
+      'needed. The original on CSS-Tricks doesn’t have this update.',
+    );
+  });
+
+  it('has each note as a blockquote with its title, date, text and sources, then its code (article D35)', () => {
+    const twin = renderArticle({ article: updatedArticle });
+
+    expect(twin).toContain(
+      [
+        '> **clamp() is supported everywhere** · Updated 14 Dec 2026',
+        '>',
+        '> Every current browser supports clamp().',
+        '>',
+        '> Sources: [Can I use: clamp()](https://caniuse.com/css-math-functions)',
+        '',
+        '```css',
+        '.title {',
+      ].join('\n'),
+    );
+    expect(twin).toContain(
+      [
+        '> **The fallback is no longer needed** · Updated 14 Dec 2026',
+        '>',
+        '> The min() and max() fallback is no longer needed.',
+        '>',
+        '> There is no replacement code, because none is needed.',
+        '>',
+        '> Sources: [MDN: clamp()](https://developer.mozilla.org/docs/Web/CSS/clamp)',
+        '',
+        'Use min() and max().',
+      ].join('\n'),
+    );
+    expect(twin).not.toContain('Safari supports clamp');
+  });
+
+  it("leaves out a note's sources when it has none, and every update when there are none", () => {
+    const fluid = renderArticle({ article: base });
+    const plain = renderArticle({
+      article: getArticle({ slug: 'keys-to-an-accessibility-mindset' }),
+    });
+
+    expect(fluid).toContain('Updated 21 Mar 2021');
+    expect(fluid).not.toContain('Sources:');
+    expect(plain).not.toContain('Updated ');
   });
 });

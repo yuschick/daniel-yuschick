@@ -10,13 +10,13 @@ import type { ArticleBodyProps } from './ArticleBody.types';
  * with it, in the one column (article D6, D22).
  */
 export const ArticleBody = function ArticleBody({
-  article: { body, title },
+  article: { body, title, updates },
   children,
 }: ArticleBodyProps) {
   return (
     <div className={cx('stack', styles.frame)}>
       <article aria-label={title} className={cx('stack', styles.article)}>
-        {placeBlocks({ body }).map((placedBlock) => (
+        {placeBlocks({ body, updates }).map((placedBlock) => (
           <ArticleBlock {...placedBlock} key={placedBlock.id} />
         ))}
       </article>
