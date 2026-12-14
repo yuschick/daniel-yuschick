@@ -2,7 +2,12 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { project } from '../../_shared/scripts/project.js';
-import { articleSlug, ledgerPath, loadArticle } from './article.js';
+import {
+  articleSlug,
+  ledgerPath,
+  loadArticle,
+  reviewFolder,
+} from './article.js';
 import { compatSummary } from './compat.js';
 import {
   REVIEW_ROUNDS,
@@ -15,7 +20,7 @@ import { fetchPage, readableLines } from './sources.js';
 // The reviewer gets the whole text of every cited page as a file, because its
 // own page reader cuts a long specification short.
 const slug = articleSlug();
-const folder = path.resolve('node_modules/.cache/skills/refresh', slug);
+const folder = reviewFolder(slug);
 const read = (file) => JSON.parse(readFileSync(ledgerPath(slug, file), 'utf8'));
 const write = (file, text) => {
   writeFileSync(path.join(folder, file), `${text}\n`);
@@ -64,4 +69,6 @@ MDN compat data: ${write('compat.json', JSON.stringify(compat, null, 2))}
 The full text of each cited page, saved by a script just now:
 ${pages.join('\n')}`;
 
+// Tells the hook that the next finding-reviewer to stop is this one
+writeFileSync(path.join(folder, '../waiting.json'), JSON.stringify({ folder }));
 console.log(write('prompt.md', prompt));

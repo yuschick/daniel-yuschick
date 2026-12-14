@@ -167,6 +167,20 @@ describe('verifying a branch', () => {
     });
   });
 
+  it('checks an article update against the default branch, then runs every gate', async () => {
+    const commands = [];
+    await verifyBranch({
+      skill: 'refresh',
+      branch: 'refresh/an-article',
+      run: (command) => {
+        commands.push(command);
+        return { status: 0, output: '' };
+      },
+    });
+    assert.match(commands[0], /check-update\.js --article 'an-article'$/);
+    assert.deepEqual(commands.slice(1), project.commands.verify);
+  });
+
   it('refuses a tidy handoff from another prefix', () => {
     assert.ok(
       checkHandoff(

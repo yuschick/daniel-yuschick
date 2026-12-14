@@ -111,14 +111,6 @@ describe('articles', () => {
     expect(JSON.stringify(body)).not.toContain('Update 21.3.21');
   });
 
-  it('leaves the other eleven articles without updates', () => {
-    expect(
-      articles
-        .filter(({ updates }) => updates !== undefined)
-        .map(({ slug }) => slug),
-    ).toEqual(['fluid-typography-with-css-clamp-is-my-new-favorite-thing']);
-  });
-
   it('starts every body heading at h2, under the page title', () => {
     for (const { body } of articles) {
       for (const block of body) {

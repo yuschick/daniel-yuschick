@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { blockText } from './article.js';
+import { blockText, originalBody } from './article.js';
 import { compatEntry, compatSummary } from './compat.js';
 import { isSource } from './sources.js';
 
@@ -64,7 +64,7 @@ function checkSource({ compat, quote, support, url }) {
 function placeText(article, block) {
   if (block === 'summary') return article.summary;
   if (block === 'keyPoints') return article.keyPoints?.join('\n');
-  const source = article.body[block];
+  const source = originalBody(article)[block];
   return source && blockText(source);
 }
 
@@ -209,6 +209,13 @@ export function needsReview(item) {
 /** How many review rounds this check has had. */
 export function roundsUsed({ asOf, rounds = [] }) {
   return rounds.filter((round) => round.asOf === asOf).length;
+}
+
+/** The JSON block a reviewer's report ends with. */
+export function parseReport(report) {
+  const block = [...report.matchAll(/```json\n([\s\S]*?)\n```/g)].at(-1);
+  if (!block) throw new Error('The report has no JSON block.');
+  return JSON.parse(block[1]);
 }
 
 /**
