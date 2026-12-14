@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: notFound.pageTitle };
  */
 export default function NotFound() {
   return (
-    <PageMain backdrop={<RhubarbPatch />}>
+    <PageMain backdrop={<RhubarbPatch />} colorScheme="dark">
       <NotFoundIntro notFound={notFound} />
     </PageMain>
   );

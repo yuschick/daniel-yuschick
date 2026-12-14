@@ -30,6 +30,7 @@ The painting was generated with AI for this page. It came out at 1536 × 864, wh
 - **D3 · The painting is PageMain's backdrop.** PageMain takes an optional `backdrop`, which replaces the BrandMark: the frames show no mark, and two decorations would compete. A slot, not a flag (RX-08).
   - **Decoration:** it's `aria-hidden` with an empty `alt`, because the lede already says what it shows (A11Y-04). It's a still image, so it has no motion to opt out of. It drops out in forced colors, as the BrandMark does (CSS-08).
   - **Blending:** its blacks are darker than `--dy-color-surface-page`, so it's blended with `lighten` over that surface and has no visible edge. A gradient of the same surface fades it in below the header.
+  - **Always dark (2026-12-14):** a night painting can't blend into a light page, and its title is about the dark. So the page passes PageMain `colorScheme="dark"`, which keeps `main`'s content dark while the header and footer follow the site's theme (home-shell D20).
   - **Wide:** it fills the band behind the copy, down to the footer. Its inset keeps the leaves clear of the copy at every width, so text never sits on the painting (A11Y-08).
   - **Sharpness:** it spans the window, so `deviceSizes` gains 2560 and 3840 (home-sections D6). A 1x screen up to 3840px, or a 2x one up to 1920px, gets a pixel for each of its own.
   - **Narrow:** below 60rem of the band's width the leaves have no room beside the copy, so the painting becomes a 25rem row below it. 60rem comes from the content: the copy's measure plus enough painting to read as one.
@@ -44,7 +45,7 @@ The painting was generated with AI for this page. It came out at 1536 × 864, wh
 
 ### PageMain (changed)
 
-`backdrop?: ReactNode`, decoration in the BrandMark's place (D3). Every other page is unchanged.
+`backdrop?: ReactNode`, decoration in the BrandMark's place, and `colorScheme?: 'dark' | 'light'`, a theme for the content that doesn't follow the site's (D3). Every other page is unchanged.
 
 ### RhubarbPatch
 

@@ -10,6 +10,8 @@
     --logo-mark-card-color-tile: var(--dy-color-surface-inverse);
 
     background-color: var(--logo-mark-card-color-tile);
+    /* The file's background, whatever the site's theme, so both tiles read one theme */
+    color-scheme: dark;
     forced-color-adjust: none;
     padding: var(--dy-space-2xl);
 

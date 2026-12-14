@@ -13,10 +13,15 @@ import type { PageMainProps } from './PageMain.types';
 export const PageMain = function PageMain({
   backdrop,
   children,
+  colorScheme,
 }: PageMainProps) {
   return (
     // base.css stretches main's row to this band, so the mark sits at main's end
-    <div className={cx('page-grid', styles['page-main'])} data-page-main="">
+    <div
+      className={cx('page-grid', styles['page-main'])}
+      data-color-scheme={colorScheme}
+      data-page-main=""
+    >
       {backdrop ?? (
         <div aria-hidden="true" className={styles.mark}>
           <BrandMark />
