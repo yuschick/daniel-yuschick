@@ -36,31 +36,31 @@ export interface SpeakingPageContent {
 const stats = getSpeakingStats({ now: BUILD_DATE });
 
 /**
- * Speaking's copy, exactly as typed in Figma, apostrophes included (speaking,
+ * Speaking's copy, as typed in Figma (speaking,
  * Content). The stats, the upcoming talks and the past years derive from
  * `events.ts` with the build date (D18).
  */
 export const speaking = {
   intro: {
     eyebrow: 'Speaking',
-    lede: "I've been teaching people to build for the web since 2015, first in bootcamp classrooms and meetups, now on conference stages.",
+    lede: 'I’ve been teaching people to build for the web since 2015, first in bootcamp classrooms and meetups, now on conference stages.',
     pitch: [
       [
         {
           kind: 'text',
-          text: "Good talks and workshops work like good stories. There's a character with a problem, a world that gets in the way, and an ending that sticks. It's how I write, and it's how I speak.",
+          text: 'Good talks and workshops work like good stories. There’s a character with a problem, a world that gets in the way, and an ending that sticks. It’s how I write, and it’s how I speak.',
         },
       ],
       [
         {
           kind: 'text',
-          text: "Every session is a labor of love: slides designed by hand, pre-recorded demos that work even when the event Wi-Fi doesn't, and real-world scenarios with takeaways your team can use the very next day (assuming it's not a weekend).",
+          text: 'Every session is a labor of love: slides designed by hand, pre-recorded demos that work even when the event Wi-Fi doesn’t, and real-world scenarios with takeaways your team can use the very next day (assuming it’s not a weekend).',
         },
       ],
       [
         {
           kind: 'text',
-          text: "From keynotes to technical deep dives and half-day workshops, I bring an entertaining, interactive story, hands-on practical insights and the expertise and professionalism your event deserves. Let's talk.",
+          text: 'From keynotes to technical deep dives and half-day workshops, I bring an entertaining, interactive story, hands-on practical insights and the expertise and professionalism your event deserves. Let’s talk.',
         },
       ],
     ],
@@ -82,7 +82,6 @@ export const speaking = {
     { label: 'Countries', value: stats.countries },
   ],
   topics: {
-    // A curly apostrophe, as typed in Figma (C4)
     description: 'The topics I’m most passionate about.',
     id: 'what-i-talk-about',
     title: 'What I talk about',

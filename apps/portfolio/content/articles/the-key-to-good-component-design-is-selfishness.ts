@@ -1458,7 +1458,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
         },
         {
           kind: 'emphasis',
-          text: '“M-E in team"',
+          text: '“M-E in team”',
         },
         {
           kind: 'text',

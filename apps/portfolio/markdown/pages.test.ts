@@ -54,6 +54,15 @@ describe('markdownPages', () => {
     });
   });
 
+  it.each(markdownPageEntries)(
+    'sets $slug with curly apostrophes (home-sections D1)',
+    ({ render }) => {
+      const copy = render().replaceAll(/```[^]*?```|`[^`]*`/g, '');
+
+      expect(copy).not.toMatch(/\w'\w/);
+    },
+  );
+
   it('keys each slug by its HTML path without the leading slash', () => {
     for (const entry of markdownPageEntries) {
       expect(entry.path === '/' ? 'index' : entry.path.slice(1)).toBe(

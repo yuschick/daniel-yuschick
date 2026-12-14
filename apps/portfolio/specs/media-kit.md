@@ -144,7 +144,7 @@ The root layout wraps `<body>`'s children in `<Announcer>` (D9). The build amend
 
 ## Content
 
-`content/media-kit.ts` holds this copy exactly as typed in Figma, apostrophes included. Values in `{braces}` are derived (D4, D5).
+`content/media-kit.ts` holds this copy as typed in Figma, with curly apostrophes and quotes (home-sections D1). Values in `{braces}` are derived (D4, D5).
 
 - **Eyebrow:** "Media kit".
 - **Title:** "Could have been an email". Figma's frames now type it "Could Have Been an Email"; the source keeps the site's sentence case for `h1`s, since Heading uppercases it (A11Y-15), and the words are Daniel's (Daniel, 2026-12-10).

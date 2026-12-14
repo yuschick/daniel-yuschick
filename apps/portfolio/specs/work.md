@@ -117,7 +117,7 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 
 ## Content
 
-`content/work.ts` holds this copy exactly as typed in Figma, apostrophes included. The case studies' copy lives in their own files (D2, amended), and includes the drafted key points of C1 and C2.
+`content/work.ts` holds this copy as typed in Figma, with curly apostrophes and quotes (home-sections D1). The case studies' copy lives in their own files (D2, amended), and includes the drafted key points of C1 and C2.
 
 - **Eyebrow:** "Work".
 - **Title:** "Systems teams actually use".

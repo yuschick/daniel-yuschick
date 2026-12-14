@@ -104,7 +104,7 @@ export const talks = {
   'the-shopping-dead': {
     summary:
       'How ARIA live regions work, and how to design status updates that assistive technology users can rely on.',
-    title: "The Shopping Dead: A Zombie's Guide to Web Accessibility",
+    title: 'The Shopping Dead: A Zombie’s Guide to Web Accessibility',
   },
 } satisfies Record<string, Talk>;
 
@@ -166,7 +166,7 @@ export const appearances: Appearance[] = [
     format: 'Talk',
     id: 'converge-2026',
     image: {
-      alt: "Daniel Yuschick speaking on stage at Zeroheight's Converge conference in October 2026. He's on stage beneath a large screen that shows a slide that reads \"It's easier to build it ourselves.\"",
+      alt: 'Daniel Yuschick speaking on stage at Zeroheight’s Converge conference in October 2026. He’s on stage beneath a large screen that shows a slide that reads “It’s easier to build it ourselves.”',
       src: convergeStage,
     },
     talkId: 'codebase-to-community',

@@ -127,7 +127,7 @@ const stats = getSpeakingStats({ now: BUILD_DATE });
 
 export const hero = {
   actions: [
-    { href: CONTACT_HREF, label: "Let's talk" },
+    { href: CONTACT_HREF, label: 'Let’s talk' },
     // The Contact page with its subject chosen, as every ask below (contact D8)
     { href: contactHref({ subject: 'speaking' }), label: 'Invite me to speak' },
   ],
@@ -144,7 +144,7 @@ export const hero = {
 export const sections = {
   'good-company': {
     description:
-      "The teams I've built with, the stages I've spoken on, and the pages I've written for.",
+      'The teams I’ve built with, the stages I’ve spoken on, and the pages I’ve written for.',
     hasDivider: true,
     id: 'good-company',
     // LogRocket is left out here on purpose (PR 255)
@@ -195,9 +195,9 @@ export const sections = {
     // Each from its own file, so Home and Work can't drift (work D2, amended)
     caseStudies: getCaseStudies({ slugs: ['posti', 'op-pohjola'] }),
     description:
-      "Rebuilding trust in the design systems of some of Finland's largest institutions.",
+      'Rebuilding trust in the design systems of some of Finland’s largest institutions.',
     id: 'selected-work',
-    title: "Systems I've led",
+    title: 'Systems I’ve led',
   },
   speaking: {
     action: {
@@ -258,7 +258,7 @@ export const sections = {
   'lets-work-together': {
     background: 'brand',
     description:
-      "Some of my favorite work started as a simple chat. Reach out, and let's see where it takes us.",
+      'Some of my favorite work started as a simple chat. Reach out, and let’s see where it takes us.',
     id: 'lets-work-together',
     routes: [
       {
@@ -293,6 +293,6 @@ export const sections = {
         title: 'Writing',
       },
     ],
-    title: "Let's work together",
+    title: 'Let’s work together',
   },
 } satisfies HomeSections;

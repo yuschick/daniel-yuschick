@@ -137,7 +137,7 @@ The materials' links for hiring managers, event organizers and editors, in the P
 
 ## Content
 
-`content/about.ts` holds this copy exactly as typed in Figma, apostrophes included (Content to confirm C2). Links are written `[text](href)` here; in `about.ts` each is a `link` segment, and the one italic word an `emphasis` segment.
+`content/about.ts` holds this copy as typed in Figma, with curly apostrophes and quotes (home-sections D1) (Content to confirm C2). Links are written `[text](href)` here; in `about.ts` each is a `link` segment, and the one italic word an `emphasis` segment.
 
 - **Eyebrow:** "About".
 - **Title:** "Hey y'all".
@@ -158,7 +158,7 @@ The materials' links for hiring managers, event organizers and editors, in the P
 | #   | What                                                                                                                                                                                                         | Stand-in                                                                                                    |
 | :-- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
 | C1  | The download labels name a size, as the items' annotation asks; Figma drew "CV (PDF)" and "Deck (PDF)" before the files existed.                                                                             | "CV (PDF, 64 KB)" and "Deck (PDF, 5.3 MB)", now in both frames too                                          |
-| C2  | Paragraph 5 uses curly apostrophes in "haven’t" and "there’s"; every other apostrophe on the page, and in `home.ts`, is straight.                                                                            | As typed in Figma                                                                                           |
+| C2  | Paragraph 5 uses curly apostrophes in "haven’t" and "there’s"; every other apostrophe on the page, and in `home.ts`, is straight.                                                                            | Curly everywhere (Daniel, 2026-12-14; home-sections D1)                                                     |
 | C3  | Four bio links have hrefs only in their annotations, not as Figma hyperlinks: OP Pohjola, Posti, "speak at conferences" and "horror fiction". `/writing/books` is a route no other spec or annotation names. | The annotated routes, coded now (D3)                                                                        |
 | C4  | The aside's annotation once said "Press kit becomes an Anchor → /press-kit"; the item's annotation and the footer say Media kit, `/media-kit`.                                                               | "Media kit" → `/media-kit`, as `site.footer.links`                                                          |
 | C5  | "Codebar" is capitalised in the bio; Home's logo wall names it "codebar", the organization's own casing.                                                                                                     | As typed in Figma                                                                                           |

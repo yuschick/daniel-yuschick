@@ -174,7 +174,7 @@ As D13, D14 and D15 say, for both pages. Their props: EventTicket `appearance` a
 
 ## Content
 
-`content/speaking.ts` holds this copy exactly as typed in Figma, apostrophes included (C4).
+`content/speaking.ts` holds this copy as typed in Figma, with curly apostrophes and quotes (home-sections D1) (C4).
 
 - **Eyebrow:** "Speaking".
 - **Title:** "Stories from the stage".
@@ -201,7 +201,7 @@ As D13, D14 and D15 say, for both pages. Their props: EventTicket `appearance` a
 | C1  | "Get in touch" is annotated `/contact`, "the eventual /contact page"; no Contact page exists, and every other contact ask uses `CONTACT_HREF`. | Settled by contact D8: it exists now, `/contact?subject=speaking` |
 | C2  | The frames draw Visit for NDC London, whose `event.href` isn't on `main`. Visit renders once that data merges (D4).                            | No Visit until the href exists                                    |
 | C3  | Figma's Stats notes ask whether RenderCon and RenderCon Nairobi are one series. D2 counts distinct names, so they're two events.               | Two events: 25 in all on 2026-12-09                               |
-| C4  | "The topics I’m most passionate about." uses a curly apostrophe; every other apostrophe on the page is straight.                               | As typed in Figma                                                 |
+| C4  | "The topics I’m most passionate about." uses a curly apostrophe; every other apostrophe on the page is straight.                               | Curly everywhere (Daniel, 2026-12-14; home-sections D1)           |
 
 ## Token gaps
 

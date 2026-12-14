@@ -373,7 +373,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       text: [
         {
           kind: 'text',
-          text: "As a result, the article's ",
+          text: 'As a result, the article’s ',
         },
         {
           kind: 'code',
@@ -415,7 +415,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         },
         {
           kind: 'text',
-          text: " functions by using the result of one as the base color of another. Let's extend the ",
+          text: ' functions by using the result of one as the base color of another. Let’s extend the ',
         },
         {
           kind: 'code',
@@ -487,7 +487,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         },
         {
           kind: 'text',
-          text: " function isn't limited to only comparing HEX codes either. In fact, it can compare multiple color types at once. The previous example can be modified to use different color types while returning the same results.",
+          text: ' function isn’t limited to only comparing HEX codes either. In fact, it can compare multiple color types at once. The previous example can be modified to use different color types while returning the same results.',
         },
       ],
     },
@@ -524,7 +524,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         },
         {
           kind: 'text',
-          text: " colors dynamically can be intriguing, but it's not exactly like being in a high-speed car chase with Burt Reynolds either — at least, I wouldn't think. Text and background colors tend to be quite static. Once they're rendered, they don't often change.",
+          text: ' colors dynamically can be intriguing, but it’s not exactly like being in a high-speed car chase with Burt Reynolds either --- at least, I wouldn’t think. Text and background colors tend to be quite static. Once they’re rendered, they don’t often change.',
         },
       ],
     },
@@ -533,7 +533,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       text: [
         {
           kind: 'text',
-          text: "So, let's shift gears and ",
+          text: 'So, let’s shift gears and ',
         },
         {
           kind: 'emphasis',
@@ -551,7 +551,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         [
           {
             kind: 'text',
-            text: "It's essential that all interactive elements have compliant focus indicators, but it's rarely as straight forward as creating a single, universal style.",
+            text: 'It’s essential that all interactive elements have compliant focus indicators, but it’s rarely as straight forward as creating a single, universal style.',
           },
         ],
       ],
@@ -561,7 +561,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       text: [
         {
           kind: 'text',
-          text: "When navigating a page by keyboard, there tends to be quite a variety of tab stops along the way — links inside of body text, buttons, and inputs, maybe even a card or a linked image. While it's essential that each of these elements have a compliant focus indicator, it's rarely as straightforward as creating a single, universal style. Using ",
+          text: 'When navigating a page by keyboard, there tends to be quite a variety of tab stops along the way --- links inside of body text, buttons, and inputs, maybe even a card or a linked image. While it’s essential that each of these elements have a compliant focus indicator, it’s rarely as straightforward as creating a single, universal style. Using ',
         },
         {
           kind: 'code',
@@ -602,7 +602,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: "There's a lot going on in this snippet demonstrating the potential of ",
+          text: 'There’s a lot going on in this snippet demonstrating the potential of ',
         },
         {
           kind: 'code',
@@ -610,7 +610,7 @@ button {
         },
         {
           kind: 'text',
-          text: ", so let's go through it.",
+          text: ', so let’s go through it.',
         },
       ],
     },
@@ -692,7 +692,7 @@ button {
         },
         {
           kind: 'text',
-          text: " custom property as the base color. It's compared to the current button styles. What this provides is the ability to have contextually-aware focus styles. Should the default focus styles be too low contrast given the element's background placement, a color matching that element can be used. Of course, the color list can also contain safe fallbacks, just in case.",
+          text: ' custom property as the base color. It’s compared to the current button styles. What this provides is the ability to have contextually-aware focus styles. Should the default focus styles be too low contrast given the element’s background placement, a color matching that element can be used. Of course, the color list can also contain safe fallbacks, just in case.',
         },
       ],
     },
@@ -716,7 +716,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: 'The requirements for compliant focus indicators stretch beyond the scope of this article, but Stephanie Eckles\' presentation, "',
+          text: 'The requirements for compliant focus indicators stretch beyond the scope of this article, but Stephanie Eckles’ presentation, “',
         },
         {
           href: 'https://www.deque.com/axe-con/sessions/modern-css-upgrades-to-improve-accessibility/',
@@ -725,7 +725,7 @@ button {
         },
         {
           kind: 'text',
-          text: '" covers them in great detail and with clear examples.',
+          text: '” covers them in great detail and with clear examples.',
         },
       ],
     },
@@ -802,7 +802,7 @@ button {
         },
         {
           kind: 'text',
-          text: " will return the first value from the color list that meets the target. However, when no value in the color list meets the target contrast, it's where the magic happens.",
+          text: ' will return the first value from the color list that meets the target. However, when no value in the color list meets the target contrast, it’s where the magic happens.',
         },
       ],
     },
@@ -818,7 +818,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: "Looking at the base color of black and the color list of two dark shades of grey, there's no value that would meet the ",
+          text: 'Looking at the base color of black and the color list of two dark shades of grey, there’s no value that would meet the ',
         },
         {
           kind: 'code',
@@ -874,7 +874,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: "Let's break this down.",
+          text: 'Let’s break this down.',
         },
       ],
     },
@@ -949,7 +949,7 @@ button {
         },
         {
           kind: 'text',
-          text: " may be the highest, but it's far from accessible.",
+          text: ' may be the highest, but it’s far from accessible.',
         },
       ],
     },
@@ -1016,7 +1016,7 @@ button {
         },
         {
           kind: 'text',
-          text: "-scoped custom property allowing the target contrast to be dynamic yet global. There's a real feeling of control on the product side, but that comes at a cost during the implementation.",
+          text: '-scoped custom property allowing the target contrast to be dynamic yet global. There’s a real feeling of control on the product side, but that comes at a cost during the implementation.',
         },
       ],
     },
@@ -1025,7 +1025,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: "There's a logical disconnect between the code and the result. The code doesn't communicate that the color white will be the result. And, of course, that control on the product side translates to uncertainty with the implementation. If a person is using a design system and passes specific colors into their theme, why are black and white being used instead?",
+          text: 'There’s a logical disconnect between the code and the result. The code doesn’t communicate that the color white will be the result. And, of course, that control on the product side translates to uncertainty with the implementation. If a person is using a design system and passes specific colors into their theme, why are black and white being used instead?',
         },
       ],
     },
@@ -1128,7 +1128,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: "This means it's possible to have a color pairing that technically meets a specific contrast threshold but still results in an inaccessible text because its size is too small, weight is too light, or its opacity is too transparent.",
+          text: 'This means it’s possible to have a color pairing that technically meets a specific contrast threshold but still results in an inaccessible text because its size is too small, weight is too light, or its opacity is too transparent.',
         },
       ],
     },
@@ -1137,7 +1137,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: 'To learn more about accessible typography, I highly recommend Carie Fisher\'s talk, "',
+          text: 'To learn more about accessible typography, I highly recommend Carie Fisher’s talk, “',
         },
         {
           href: 'https://www.deque.com/axe-con/sessions/accessible-typography-essentials/',
@@ -1146,7 +1146,7 @@ button {
         },
         {
           kind: 'text',
-          text: '."',
+          text: '.”',
         },
       ],
     },
@@ -1207,7 +1207,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: " would be used. Unfortunately, that's not how this works.",
+          text: ' would be used. Unfortunately, that’s not how this works.',
         },
       ],
     },
@@ -1216,7 +1216,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "An interesting thing happens in unsupported browsers — the custom property would be defined with the function itself. Here's an example of this from Chrome DevTools:",
+          text: 'An interesting thing happens in unsupported browsers --- the custom property would be defined with the function itself. Here’s an example of this from Chrome DevTools:',
         },
       ],
     },
@@ -1240,7 +1240,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: " property is technically defined, the fallback won't trigger.",
+          text: ' property is technically defined, the fallback won’t trigger.',
         },
       ],
     },
@@ -1249,7 +1249,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "However, that's not to say ",
+          text: 'However, that’s not to say ',
         },
         {
           kind: 'code',
@@ -1257,7 +1257,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: " can't be used progressively, though. It can be paired with the ",
+          text: ' can’t be used progressively, though. It can be paired with the ',
         },
         {
           kind: 'code',
@@ -1279,7 +1279,7 @@ color: var(--article-color, var(--fallback-color));`,
     {
       kind: 'heading',
       level: 3,
-      text: "The Highest Contrast Doesn't Mean Accessible Contrast",
+      text: 'The Highest Contrast Doesn’t Mean Accessible Contrast',
     },
     {
       kind: 'paragraph',
@@ -1294,7 +1294,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: " can offer with colors and themes, there are still limitations. When the function compares the base color against the list and no target contrast is specified, it will select the highest contrasting value. Just because the two colors offer the greatest contrast ratio, it doesn't mean it's an accessible one.",
+          text: ' can offer with colors and themes, there are still limitations. When the function compares the base color against the list and no target contrast is specified, it will select the highest contrasting value. Just because the two colors offer the greatest contrast ratio, it doesn’t mean it’s an accessible one.',
         },
       ],
     },
@@ -1327,7 +1327,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: ' would be selected for having the "greatest" contrast ratio, pairing it with black would be anything but great.',
+          text: ' would be selected for having the “greatest” contrast ratio, pairing it with black would be anything but great.',
         },
       ],
     },
@@ -1358,7 +1358,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "If a gradient transitioned from black to white, what would the base color be? And wouldn't it need to be relative to the position of the content? It's not like the function can interpret the UI. However, Michelle Barker has experimented with ",
+          text: 'If a gradient transitioned from black to white, what would the base color be? And wouldn’t it need to be relative to the position of the content? It’s not like the function can interpret the UI. However, Michelle Barker has experimented with ',
         },
         {
           href: 'https://codepen.io/michellebarker/pen/LYQPYoq',
@@ -1376,7 +1376,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "It's not you, ",
+          text: 'It’s not you, ',
         },
         {
           kind: 'code',
@@ -1384,7 +1384,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: ", it's me. Well, it's actually the gradients, but you know what I mean.",
+          text: ', it’s me. Well, it’s actually the gradients, but you know what I mean.',
         },
       ],
     },
@@ -1398,7 +1398,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "That was a lot of code and demos, so let's take a step back and review ",
+          text: 'That was a lot of code and demos, so let’s take a step back and review ',
         },
         {
           kind: 'code',
@@ -1415,7 +1415,7 @@ color: var(--article-color, var(--fallback-color));`,
       text: [
         {
           kind: 'text',
-          text: "The function compares a base color against a color list, then selects the highest contrasting value. Additionally, it can compare those values against a target contrast ratio and either select the first color to meet that threshold or use a dynamic color that does. Pair this with progressive enhancement, and we've got a feature that can drastically improve web accessibility.",
+          text: 'The function compares a base color against a color list, then selects the highest contrasting value. Additionally, it can compare those values against a target contrast ratio and either select the first color to meet that threshold or use a dynamic color that does. Pair this with progressive enhancement, and we’ve got a feature that can drastically improve web accessibility.',
         },
       ],
     },
@@ -1482,7 +1482,7 @@ color: var(--article-color, var(--fallback-color));`,
             {
               href: 'https://www.deque.com/axe-con/sessions/new-css-with-accessibility-in-mind/',
               kind: 'link',
-              label: '"New CSS with Accessibility in Mind"',
+              label: '“New CSS with Accessibility in Mind”',
             },
             {
               kind: 'text',
@@ -1495,7 +1495,7 @@ color: var(--article-color, var(--fallback-color));`,
             {
               href: 'https://css-tricks.com/exploring-color-contrast-for-the-first-time/',
               kind: 'link',
-              label: '"Exploring color-contrast() for the First Time"',
+              label: '“Exploring color-contrast() for the First Time”',
             },
             {
               kind: 'text',

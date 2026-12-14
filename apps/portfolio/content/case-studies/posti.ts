@@ -52,7 +52,7 @@ export const posti = {
         'Lerna monorepo for modular package ecosystem',
         'Chromatic, Storybook & zeroheight',
       ],
-      timeline: '11.2024 - 01.2026',
+      timeline: '11.2024–01.2026',
     },
     challenge: [
       [

@@ -90,7 +90,7 @@ Renders `SiteFooterLinks` in the end group, before the copyright, where the `<na
 
 ## Content
 
-`content/accessibility.ts` holds this copy exactly as typed in Figma, apostrophes included. Links are written `[text](href)` here; in `accessibility.ts` each is a `link` segment (about D2), and `CONTACT_HREF` stands for `contactHref({ subject: 'accessibility' })`, not a literal href (D3).
+`content/accessibility.ts` holds this copy as typed in Figma, with curly apostrophes and quotes (home-sections D1). Links are written `[text](href)` here; in `accessibility.ts` each is a `link` segment (about D2), and `CONTACT_HREF` stands for `contactHref({ subject: 'accessibility' })`, not a literal href (D3).
 
 - **Eyebrow:** "Accessibility".
 - **Title:** "Everyone's invited".
