@@ -64,6 +64,14 @@
       "vitest.setup.mjs"
     ]
   },
+  "articles": {
+    "content": "apps/portfolio/content/articles",
+    "ledgers": "content/article-updates",
+    "outOfScope": [
+      "refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles",
+      "the-key-to-good-component-design-is-selfishness"
+    ]
+  },
   "tokens": {
     "prefix": "--dy-"
   },
@@ -82,6 +90,7 @@
   "reviewers": {
     "spec": "spec-reviewer",
     "component": "component-reviewer",
-    "pattern": "pattern-reviewer"
+    "pattern": "pattern-reviewer",
+    "finding": "finding-reviewer"
   }
 }

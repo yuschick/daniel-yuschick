@@ -12,6 +12,7 @@
     "score": "node packages/evals/src/cli.js"
   },
   "devDependencies": {
+    "@mdn/browser-compat-data": "^8.1.13",
     "prettier": "3.9.6",
     "turbo": "^2.11.10",
     "typescript": "7.0.2"
