@@ -14,7 +14,7 @@
     &::before {
       block-size: var(--table-of-contents-size-indicator, 0);
       border-inline-start: var(--dy-border-width-strong) solid
-        var(--dy-color-border-attention);
+        var(--dy-color-text-highlight);
       content: '';
       display: var(--table-of-contents-display-indicator);
       inset-block-start: 0;

@@ -48,7 +48,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 - **D13 · Headings.** The title is the `h1` in `l`, however long it is: its size follows the viewport, not its length (Daniel, 2026-12-14). Then the file's headings keep their levels: `h2` in `s`, `h3` in `xs`, `h4` in `2xs`. Each gets a stable `id` from its text, and a repeated heading gets a number. The contents list has the `h2`s only.
 - **D14 · The current section** is the last `h2` above the upper third of the viewport, or above where a linked heading lands when that's lower, as on a short or zoomed screen. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors. The current link's start corners are square where it meets the bar, as Navigation.Item's are (Daniel, 2026-12-13).
-- **D15 · Highlighting is `shiki`, at build time (Daniel, 2026-12-13).** No highlighter JavaScript reaches the browser. It's behind one function, `highlightCode`, which turns code into lines of text and role, so replacing it changes one file. Our CSS colors each role from existing text tokens, as the frames do. The code's text is never altered.
+- **D15 · Highlighting is `shiki`, at build time (Daniel, 2026-12-13).** No highlighter JavaScript reaches the browser. It's behind one function, `highlightCode`, which turns code into lines of text and role, so replacing it changes one file. Our CSS colors each role with its own `--dy-color-text-code-*` token, as the frames do. The code's text is never altered.
 - **D16 · Code is text.** `pre` and `code`, with `translate="no"` and ligatures off. It's set in `--dy-font-family-code`, and every block has the same size, whatever its language or line length. Long lines scroll inside the block. The five code screenshots in the logical properties article become code (1.4.5). The annotated syntax diagrams stay images, with alt text that says everything they show.
 - **D17 · A scrolling block is focusable only when it scrolls.** Code and tables share ScrollRegion, which adds `tabindex="0"`, `role="region"` and a name only while its content overflows, so a short block adds no tab stop.
 - **D18 · Repeated controls have unique names.** "Copy" is named "Copy: TSX code 3", its place among the article's blocks (media-kit D8).
@@ -149,7 +149,7 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Token gaps
 
-1. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors. Figma has `dy/color/text/code/*` roles since 2026-12-14; CodeBlock takes them once they are synced.
+1. **Syntax color roles.** Closed on 2026-12-14: CodeBlock uses the `--dy-color-text-code-*` tokens.
 2. **Raw lengths.** The containers' thresholds, the quote's and the photo's angle (18.2deg, the hero's) and the indicator's width are content-driven (home-shell D4).
 
 ## Accepted differences
