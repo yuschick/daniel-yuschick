@@ -165,6 +165,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         ],
       ],
     },
+    { changeId: 'released-as-contrast-color', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -181,7 +182,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
           text: ' function is an experimental feature which is currently a part of ',
         },
         {
-          href: 'https://www.w3.org/TR/css-color-5/#colorcontrast',
+          href: 'https://www.w3.org/TR/css-color-5/#contrast-color',
           kind: 'link',
           label: 'Color Module 5',
         },
@@ -506,6 +507,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       kind: 'code',
       language: 'css',
     },
+    { changeId: 'focus-ring-list', kind: 'note' },
     {
       kind: 'heading',
       level: 2,
@@ -729,6 +731,7 @@ button {
         },
       ],
     },
+    { changeId: 'lists-and-targets', kind: 'note' },
     {
       kind: 'heading',
       level: 2,
@@ -1150,6 +1153,7 @@ button {
         },
       ],
     },
+    { changeId: 'detecting-support', kind: 'note' },
     {
       kind: 'heading',
       level: 3,
@@ -1524,7 +1528,7 @@ color: var(--article-color, var(--fallback-color));`,
         {
           text: [
             {
-              href: 'https://www.w3.org/TR/css-color-5/#colorcontrast',
+              href: 'https://www.w3.org/TR/css-color-5/#contrast-color',
               kind: 'link',
               label: 'Color-Contrast() on W3 Color Module Level 5',
             },
@@ -1537,10 +1541,10 @@ color: var(--article-color, var(--fallback-color));`,
   ],
   date: '2022-05-26',
   keyPoints: [
-    'The color-contrast() function picks the color that contrasts most with a background.',
-    'With a target, such as AA, it picks the first color that meets it.',
+    'The released contrast-color() picks black or white, whichever contrasts more.',
+    'The released function takes no color list or target ratio.',
     'The highest contrast in a list isn’t always an accessible one.',
-    'It was still experimental at the time of writing, so check browser support.',
+    'It’s supported in Safari 26, Firefox 146 and Chrome and Edge 147.',
   ],
   publication: {
     href: 'https://www.smashingmagazine.com/2022/05/accessible-design-system-themes-css-color-contrast/',
@@ -1548,7 +1552,209 @@ color: var(--article-color, var(--fallback-color));`,
   },
   slug: 'manage-accessible-design-system-themes-with-css-color-contrast',
   summary:
-    'Using color-contrast() to keep design system themes and handoff colors sufficiently contrasting.',
+    'Using color-contrast(), now contrast-color(), to keep design system themes and handoff colors sufficiently contrasting.',
   tags: ['accessibility', 'css', 'design-systems'],
   title: 'Manage Accessible Design System Themes With CSS Color-Contrast()',
+  updates: [
+    {
+      changes: [
+        {
+          code: {
+            code: 'article {\n    --article-bg: #222;\n\n    background: var(--article-bg);\n    color: contrast-color(var(--article-bg));\n}',
+            language: 'css',
+          },
+          id: 'released-as-contrast-color',
+          replaced: {
+            from: 'The color-contrast() function picks the color that contrasts most with a background.',
+            to: 'The released contrast-color() picks black or white, whichever contrasts more.',
+          },
+          sources: [
+            {
+              href: 'https://webkit.org/blog/16929/contrast-color/',
+              label: 'How to have the browser pick a contrasting color in CSS',
+            },
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color',
+              label: 'contrast-color() CSS function',
+            },
+          ],
+          text: [
+            [
+              { kind: 'code', text: 'color-contrast()' },
+              {
+                kind: 'text',
+                text: ' was the name used in early Safari Technology Previews. The function browsers released is ',
+              },
+              { kind: 'code', text: 'contrast-color()' },
+              {
+                kind: 'text',
+                text: ', so the snippets and demos in this article don’t work as written.',
+              },
+            ],
+            [
+              {
+                kind: 'text',
+                text: 'The released function is simpler. It takes one color and returns white or black, whichever contrasts more. It takes no list of candidates and no target ratio, which are now in the CSS Color Level 6 draft. It’s no longer experimental: Safari 26, Firefox 146, and Chrome and Edge 147 support it, and it became Baseline Newly available in April 2026.',
+              },
+            ],
+          ],
+          title: 'Renamed, simplified and now supported',
+        },
+        {
+          id: 'focus-ring-list',
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'The released function takes no list of candidate colors, so the focus ring below has no direct equivalent. It can only return white or black.',
+              },
+            ],
+          ],
+          title: 'No color list for the focus ring',
+        },
+        {
+          id: 'lists-and-targets',
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+            {
+              href: 'https://drafts.csswg.org/css-color-6/',
+              label: 'CSS Color Module Level 6',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'Candidate lists and target ratios moved out of CSS Color Level 5 and into the Level 6 draft, between its working drafts of April and June 2022. The draft uses a new syntax, such as ',
+              },
+              {
+                kind: 'code',
+                text: 'contrast-color(wheat tbd-bg wcag2(aa), bisque, olive)',
+              },
+              {
+                kind: 'text',
+                text: ', and still falls back to white or black when no candidate qualifies. No browser supports it yet.',
+              },
+            ],
+          ],
+          title: 'Lists and targets moved to Level 6',
+        },
+        {
+          code: {
+            code: '@supports (color: contrast-color(red)) {\n    /* contrast-color() is available */\n}',
+            language: 'css',
+          },
+          id: 'detecting-support',
+          replaced: {
+            from: 'It was still experimental at the time of writing, so check browser support.',
+            to: 'It’s supported in Safari 26, Firefox 146 and Chrome and Edge 147.',
+          },
+          sources: [
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color',
+              label: 'contrast-color() CSS function',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'The condition below tests the old name and syntax, which no browser parses. To detect the released function, test ',
+              },
+              { kind: 'code', text: 'contrast-color()' },
+              { kind: 'text', text: ' with one color.' },
+            ],
+          ],
+          title: 'A condition for the released function',
+        },
+        {
+          id: 'summary',
+          replaced: {
+            from: 'Using color-contrast() to keep design system themes and handoff colors sufficiently contrasting.',
+            to: 'Using color-contrast(), now contrast-color(), to keep design system themes and handoff colors sufficiently contrasting.',
+          },
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'The summary names the function by the name browsers released it under.',
+              },
+            ],
+          ],
+          title: 'Summary names the released function',
+        },
+        {
+          id: 'level-5-link',
+          replaced: {
+            from: 'https://www.w3.org/TR/css-color-5/#colorcontrast',
+            to: 'https://www.w3.org/TR/css-color-5/#contrast-color',
+          },
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'CSS Color Level 5 no longer has a ',
+              },
+              { kind: 'code', text: '#colorcontrast' },
+              { kind: 'text', text: ' section. Its link now goes to ' },
+              { kind: 'code', text: '#contrast-color' },
+              { kind: 'text', text: '.' },
+            ],
+          ],
+          title: 'Level 5 link updated',
+        },
+        {
+          id: 'tldr-target',
+          replaced: {
+            from: 'With a target, such as AA, it picks the first color that meets it.',
+            to: 'The released function takes no color list or target ratio.',
+          },
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'The TL;DR point about targets describes the Level 5 draft’s earlier function, not the released one.',
+              },
+            ],
+          ],
+          title: 'TL;DR point on targets',
+        },
+      ],
+      date: '2026-12-14',
+      isSignificant: true,
+      summary:
+        'color-contrast() was renamed contrast-color() and now returns white or black from a single color, with no list or target. It works in Safari 26, Firefox 146 and Chrome and Edge 147.',
+    },
+  ],
 } satisfies ArticleContent;
