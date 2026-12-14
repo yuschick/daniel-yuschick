@@ -1,0 +1,82 @@
+@layer dy.react {
+  .summary {
+    --disclosure-color-surface: transparent;
+    --disclosure-outline-style: none;
+
+    align-items: center;
+    background-color: var(--disclosure-color-surface);
+    /*
+     ** Invisible, until forced colors draw it as a box around the control
+     ** (D3, CSS-08).
+     */
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-rounded);
+    /* The chevron inherits it through `currentColor`. */
+    color: var(--dy-color-text-default);
+    column-gap: var(--dy-space-xs);
+    /* A control that isn't a link keeps the default cursor (D4). */
+    cursor: default;
+    display: grid;
+    grid-template-columns: [chevron] auto [label] minmax(0, 1fr);
+    /* Drops the browser's marker. With `none`, Safari drops the semantics too. */
+    list-style-type: '';
+    /*
+     ** Takes back the padding and the border, so the fill and the ring reach
+     ** past the text while nothing moves from where Figma draws it (D3).
+     */
+    margin: calc(-1 * (var(--dy-space-2xs) + var(--dy-border-width-default)))
+      calc(-1 * (var(--dy-space-xs) + var(--dy-border-width-default)));
+    outline: var(--dy-border-width-focus) var(--disclosure-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+    padding: var(--dy-space-2xs) var(--dy-space-xs);
+    /*
+     ** Above the next element, which the negative margin pulls over the
+     ** summary's last few pixels, where it would take their clicks (D3).
+     */
+    position: relative;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --disclosure-color-surface: var(
+          --dy-color-surface-action-subtle-default
+        );
+      }
+    }
+
+    &:focus-visible {
+      --disclosure-outline-style: solid;
+    }
+  }
+
+  /* Points to the right while closed, and turns down while open (D5). */
+  .chevron {
+    --disclosure-rotate-chevron: 0deg;
+
+    display: grid;
+    rotate: var(--disclosure-rotate-chevron);
+
+    /* Child selectors only, so a nested Disclosure keeps its own state. */
+    .disclosure[open] > .summary > & {
+      --disclosure-rotate-chevron: 90deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate var(--dy-motion-duration-fast)
+        var(--dy-motion-easing-standard);
+    }
+  }
+
+  /*
+   ** The space is the panel's and not a gap on the root, so a closed
+   ** Disclosure, which hides the panel, adds none.
+   */
+
+  .panel {
+    padding-block-start: var(--dy-space-m);
+  }
+}
