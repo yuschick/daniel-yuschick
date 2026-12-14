@@ -9,7 +9,12 @@ import {
   updatedArticle,
 } from './updates.mock';
 
-const heading = (text: string, level: 2 | 3 = 2): ArticleBlock => ({
+interface HeadingOptions {
+  level?: 2 | 3;
+  text: string;
+}
+
+const heading = ({ level = 2, text }: HeadingOptions): ArticleBlock => ({
   kind: 'heading',
   level,
   text,
@@ -19,10 +24,10 @@ const code: ArticleBlock = { code: 'a', kind: 'code', language: 'css' };
 describe('placeBlocks', () => {
   it('gives a heading an id from its text, and numbers a repeat (article D13)', () => {
     const body = [
-      heading('Me, Myself And UI'),
-      heading('You’re So Vain'),
-      heading('Recap'),
-      heading('Recap'),
+      heading({ text: 'Me, Myself And UI' }),
+      heading({ text: 'You’re So Vain' }),
+      heading({ text: 'Recap' }),
+      heading({ text: 'Recap' }),
     ];
 
     expect(placeBlocks({ body }).map(({ id }) => id)).toEqual([
@@ -34,7 +39,7 @@ describe('placeBlocks', () => {
   });
 
   it('counts each kind on its own (article D18)', () => {
-    const body = [code, heading('One'), code];
+    const body = [code, heading({ text: 'One' }), code];
 
     expect(placeBlocks({ body }).map(({ count }) => count)).toEqual([1, 1, 2]);
   });
@@ -95,10 +100,10 @@ describe('placeBlocks', () => {
 describe('getContents', () => {
   it('lists the h2s only', () => {
     const body = [
-      heading('One'),
-      heading('Part', 3),
-      heading('Two'),
-      heading('Three'),
+      heading({ text: 'One' }),
+      heading({ level: 3, text: 'Part' }),
+      heading({ text: 'Two' }),
+      heading({ text: 'Three' }),
     ];
 
     expect(getContents({ body })).toEqual([
@@ -109,7 +114,11 @@ describe('getContents', () => {
   });
 
   it('is empty with fewer than three (article D4)', () => {
-    expect(getContents({ body: [heading('One'), heading('Two')] })).toEqual([]);
+    expect(
+      getContents({
+        body: [heading({ text: 'One' }), heading({ text: 'Two' })],
+      }),
+    ).toEqual([]);
   });
 });
 
