@@ -1,0 +1,28 @@
+@layer dy.react {
+  /* Everything else is Field's shared control class, joined to this one (D1, D11) */
+  .textarea {
+    --field-space-padding-block: var(--dy-space-s);
+
+    /* So no browser's handle drags it wider than its container (D14) */
+    max-inline-size: 100%;
+
+    @supports (resize: block) {
+      resize: block;
+    }
+
+    /*
+     * Grows with its text. `field-sizing: content` ignores `rows`, so the
+     * resting height is read back from the attribute, and where that isn't
+     * possible the native `rows` sets it (D13).
+     */
+    @supports (field-sizing: content) and
+      (min-block-size: calc(attr(rows type(<integer>), 6) * 1lh)) {
+      --field-size-block-min: calc(
+        attr(rows type(<integer>), 6) * 1lh + 2 *
+          var(--field-space-padding-block) + 2 * var(--dy-border-width-default)
+      );
+
+      field-sizing: content;
+    }
+  }
+}
