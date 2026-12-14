@@ -41,6 +41,8 @@ export type {
   NavigationItemProps,
   NavigationProps,
 } from './Navigation';
+export { Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
 export { Popover, usePopover } from './Popover';
 export type {
   PopoverContentProps,
