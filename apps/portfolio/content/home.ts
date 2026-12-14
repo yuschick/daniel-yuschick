@@ -129,7 +129,7 @@ export const hero = {
   actions: [
     { href: CONTACT_HREF, label: "Let's talk" },
     // The Contact page with its subject chosen, as every ask below (contact D8)
-    { href: contactHref({ subject: 'speaking' }), label: 'Book me to speak' },
+    { href: contactHref({ subject: 'speaking' }), label: 'Invite me to speak' },
   ],
   availability: 'Open to design systems roles · Helsinki / remote',
   eyebrow: 'Design systems lead / architect / engineer',
@@ -285,7 +285,7 @@ export const sections = {
         actions: [
           {
             href: contactHref({ subject: 'writing' }),
-            label: 'Pitch an article',
+            label: 'Commission an article',
           },
         ],
         description: 'Pitch the publication, topic and deadline.',

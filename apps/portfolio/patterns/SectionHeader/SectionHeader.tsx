@@ -1,5 +1,5 @@
 import { AccentRule } from '@portfolio-patterns/AccentRule';
-import { Link } from '@portfolio-patterns/Link';
+import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
 import { ArrowRightIcon } from '@dy/icons/react';
@@ -52,7 +52,10 @@ export const SectionHeader = function SectionHeader({
               <Anchor
                 as={Link}
                 href={action.href}
-                iconTrailing={ArrowRightIcon}
+                iconTrailing={linkIcon({
+                  href: action.href,
+                  icon: ArrowRightIcon,
+                })}
                 intent="strong"
                 size="m"
                 variant="ghost"
@@ -63,6 +66,10 @@ export const SectionHeader = function SectionHeader({
               <Anchor
                 as={Link}
                 href={action.href}
+                iconTrailing={linkIcon({
+                  href: action.href,
+                  icon: ArrowRightIcon,
+                })}
                 intent={isInverse ? 'strong' : 'brand'}
                 size="m"
                 variant="filled"

@@ -50,13 +50,13 @@ As in the other page specs, Figma's `state` and `width` variants document the pa
 - **D7 · The hint shows only on arrival with a subject (Daniel, 2026-12-13).** Then Message's `description` is that subject's hint, and it follows the select, so it never describes a subject that's no longer chosen. On plain `/contact` there's never a hint, whatever is picked, so the form doesn't shift. This amends the frame at 580:59280, which hides it.
 - **D8 · Every contact link moves to `/contact`.** In `site.ts`, `CONTACT_HREF` becomes `'/contact'`, the footer's Contact link uses it, and the address moves to a new `CONTACT_EMAIL`. `contactHref({ subject })`, beside the subjects, builds the rest:
 
-  | Link                                                                  | Destination                      |
-  | :-------------------------------------------------------------------- | :------------------------------- |
-  | "Let's talk" (header, Home's Hero), "Contact" (footer)                | `/contact`                       |
-  | "Invite me to speak" (Speaking, Home), "Book me to speak"             | `/contact?subject=speaking`      |
-  | "Commission an article" (Writing, Home, articles), "Pitch an article" | `/contact?subject=writing`       |
-  | "Email me" (Home, Design systems work)                                | `/contact?subject=work`          |
-  | "email me" (Accessibility)                                            | `/contact?subject=accessibility` |
+  | Link                                                   | Destination                      |
+  | :----------------------------------------------------- | :------------------------------- |
+  | "Let's talk" (header, Home's Hero), "Contact" (footer) | `/contact`                       |
+  | "Invite me to speak" (Speaking, Home)                  | `/contact?subject=speaking`      |
+  | "Commission an article" (Writing, Home, articles)      | `/contact?subject=writing`       |
+  | "Email me" (Home, Design systems work)                 | `/contact?subject=work`          |
+  | "email me" (Accessibility)                             | `/contact?subject=accessibility` |
 
   No link uses `press` or `other` yet. `linkIcon` gives the calls to action their arrow back by itself, now that they're app routes (home-sections D5).
 
