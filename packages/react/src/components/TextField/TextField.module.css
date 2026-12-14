@@ -1,0 +1,7 @@
+@layer dy.react {
+  /* Everything else is Field's shared control class, joined to this one (D1) */
+  .text-field {
+    /* So no browser draws its own shape, as Safari does for a search (D14) */
+    appearance: none;
+  }
+}

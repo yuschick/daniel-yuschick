@@ -9,6 +9,10 @@ export type {
 } from './Announcer';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
+export { Blockquote } from './Blockquote';
+export type { BlockquoteProps } from './Blockquote';
+export { Breadcrumbs } from './Breadcrumbs';
+export type { BreadcrumbsItemProps, BreadcrumbsProps } from './Breadcrumbs';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Callout } from './Callout';
@@ -22,6 +26,8 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { CodeBlock } from './CodeBlock';
+export type { CodeBlockProps, CodeToken, CodeTokenRole } from './CodeBlock';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
 export { Disclosure, useDisclosure } from './Disclosure';
@@ -79,6 +85,8 @@ export type {
 } from './Table';
 export { Textarea } from './Textarea';
 export type { TextareaProps } from './Textarea';
+export { TextField } from './TextField';
+export type { TextFieldProps, TextFieldType } from './TextField';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
