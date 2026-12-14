@@ -81,7 +81,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
   }
   ```
 
-  The `subgrid` line carries a GEN-01 suppression: `/* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognise; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */`. It's a false positive: the rule rejects any value whose first token isn't a `[name]`, and `subgrid` has none of its own.
+  The `subgrid` line carries a GEN-01 suppression: `/* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognize; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */`. It's a false positive: the rule rejects any value whose first token isn't a `[name]`, and `subgrid` has none of its own.
 
   Children sit in `content` by default. A `full-bleed` child spans `full` and lays its own children back into `content` through `subgrid`, which keeps the named lines. No pattern has inline padding for the gutter (Josh W. Comeau, [Full-Bleed Layout Using CSS Grid](https://www.joshwcomeau.com/css/full-bleed/)). The lines are named because `defensive-css/require-named-grid-lines` requires it. The side columns' `minmax()` minimum keeps the gutter when the content column is at its cap.
 
@@ -109,7 +109,7 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
 
 - **D17 · Icons and share image.** Each comes from a frame in Figma's "Site icons & share image" section and is exported, never hand-drawn. They're Next file conventions, so Next writes their tags:
   - **Favicon:** the Logo mark (`lockup=mark`, `text/strong`) on `surface/brand` in a 512 frame, scaled up so the frame crops its tall strokes, which keeps it bold at 16 px. It ships as `app/icon.svg`, `app/favicon.ico` (16 and 32 px), `app/apple-icon.png` (180 px) and the manifest's `public/icon-192.png` and `icon-512.png` (`app/manifest.ts`). An exported asset can't read a CSS custom property, so these files carry the tokens' resolved values. When a token changes, they're re-exported from the frame.
-  - **Share image:** `app/opengraph-image.png`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's a PNG because it's flat colour and type, which a PNG keeps sharp at a smaller size than a JPEG. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image. `metadataBase` is `site.url` (`https://danielyuschick.com`), so the image's URL is absolute.
+  - **Share image:** `app/opengraph-image.png`, 1200 × 630, which is the size Open Graph, LinkedIn and X agree on. It's a PNG because it's flat color and type, which a PNG keeps sharp at a smaller size than a JPEG. Its alt text is in `opengraph-image.alt.txt` (A11Y-08). `twitter.card` is `summary_large_image`, and X falls back to the Open Graph image. `metadataBase` is `site.url` (`https://danielyuschick.com`), so the image's URL is absolute.
   - `metadata.description` and the manifest read `site.description` (D15).
 
 - **D18 · The easter egg.** Scrolling back to the top of a page plays the header Logo's animation once (`logo/D16`; Daniel, 2026-12-13, over playing it on hover). It's decoration: nothing is announced, nothing depends on it, and Logo plays nothing under reduced motion.
@@ -144,7 +144,7 @@ The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 The banner: Logo, primary navigation and the "Let's talk" call to action. It's sticky, and it collapses into a menu when its content doesn't fit.
 
 - **Element:** `<header className="page-grid">`, sticky (D11), with `background-color: var(--dy-color-surface-page)`, `--dy-space-m` block padding and no inline padding (D5).
-  - A transparent `border-block-end` at `--dy-border-width-default` keeps its edge visible over scrolling content in forced colours (CSS-08).
+  - A transparent `border-block-end` at `--dy-border-width-default` keeps its edge visible over scrolling content in forced colors (CSS-08).
   - Figma has no tokens yet for the translucency or the blur amount (see Token gaps). Until they exist the surface is opaque and there's no `backdrop-filter`, so no raw value enters the CSS.
 - **Content:** one inner wrapper in the content column, `container-type: inline-size`, holding the home link, then the wide actions, then the menu.
 - **Home link:** the `HomeLink` island (D9, D18, D19): a Next `<Link href="/">` wrapping `Logo`, not an `Anchor` (D1). It uses `lockup="full"` (`size="s"`) on wide and `lockup="mark"` (`size="s"`) on narrow, with only one shown (see Collapse).
@@ -176,9 +176,9 @@ The contentinfo: the brand mark, a quote, the footer links and the copyright.
   1. **The brand:** a `cluster` with gap `--dy-space-l`.
      - A `<span aria-hidden="true">` wrapping `Logo` (`lockup="mark"`, `size="m"`). It's decorative, since the copyright carries the name.
      - The quote: `Typography` (`size="s"`, `intent="subtle"`) from `site.footer.quote`. It's a `<p>` whose text keeps its quotation marks, straight as Figma types them (Daniel, 2026-12-08), since Typography has no `q` element. It wraps and never overflows. Figma's narrow frame overflows by 12px, and the code fixes that.
-  2. **The end group:** a `cluster` with gap `--dy-space-l`, Figma's "Footer links", which holds the links, then the copyright, so the row's `space-between` puts the brand at the start and this group at the end (Daniel, 2026-12-08, from About's review). When centred, it takes `--cluster-justify: center` and the row's gap, `--dy-space-m`.
+  2. **The end group:** a `cluster` with gap `--dy-space-l`, Figma's "Footer links", which holds the links, then the copyright, so the row's `space-between` puts the brand at the start and this group at the end (Daniel, 2026-12-08, from About's review). When centered, it takes `--cluster-justify: center` and the row's gap, `--dy-space-m`.
   3. **The links**, inside the end group: `<nav aria-label="Footer">` holding a `<ul role="list">` that's a `cluster`. The reset removes the markers only from a list with `role="list"`, which keeps the list semantics Safari drops from a list without markers, so the pattern doesn't set `list-style` itself.
-     - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centred.
+     - The gap is `--dy-space-l`, or `var(--dy-space-xs) var(--dy-space-s)` when centered.
      - Each `<li>` holds an `Anchor` (`variant="ghost"`, `intent="subtle"`, `size="s"`, `as={Link}`). From `site.footer.links`:
        - "Media kit" `/media-kit`
        - "Contact" `/contact`
@@ -187,7 +187,7 @@ The contentinfo: the brand mark, a quote, the footer links and the copyright.
        - "LinkedIn" `https://www.linkedin.com/in/danielyuschick`
        - "GitHub" `https://github.com/yuschick`
      - The last two go to other sites (D10).
-     - **Amended by accessibility D6 and D7:** the `<nav>` and its list move into the `SiteFooterLinks` client island (D9), unchanged, which SiteFooter renders here. The link to the current page gets `aria-current="page"` from `isCurrentPage`, and every `<li>` has a transparent `var(--dy-border-width-strong)` block-end border that turns `var(--dy-color-border-primary)` on the current link's item (`Canvas` and `Highlight` in forced colours), as Navigation.Item's current bar.
+     - **Amended by accessibility D6 and D7:** the `<nav>` and its list move into the `SiteFooterLinks` client island (D9), unchanged, which SiteFooter renders here. The link to the current page gets `aria-current="page"` from `isCurrentPage`, and every `<li>` has a transparent `var(--dy-border-width-strong)` block-end border that turns `var(--dy-color-border-primary)` on the current link's item (`Canvas` and `Highlight` in forced colors), as Navigation.Item's current bar.
   4. **The copyright**, inside the end group, after the links: `Typography` (`size="s"`, `intent="subtle"`), "© {year} Daniel Yuschick", where the year comes from the build date.
 
 ### Section
@@ -217,7 +217,7 @@ A section's title block: the `h2`, an accent rule, a description and an optional
 - **Anatomy:** a root wrapper with `container-type: inline-size`, holding a flex row (`display: flex`, `flex-wrap: wrap`, gap `--dy-space-l`, `justify-content: space-between`, `align-items: end`), not a `switcher`, because the action must keep its own width. Below a raw `40rem` container width (`@container (width < 40rem)`), it becomes a column (`flex-direction: column`, `align-items: stretch`). The threshold is about where Figma's wide title and description stop fitting beside an action, and the build confirms it against the longest description. It holds:
   1. **The title block:** a `stack` with `--stack-space: var(--dy-space-s)` and `flex: 1 1 0`, so a long description never pushes the action onto a line of its own above `40rem`:
      - `Heading as="h2" size="m" intent="strong"` with the `id`.
-     - **The accent rule:** an `aria-hidden` `<span>` with `inline-size: 4rem` and `border-block-start: var(--dy-border-width-strong) solid var(--dy-color-border-primary)`. It's a border, not a background, so it stays visible in forced colours.
+     - **The accent rule:** an `aria-hidden` `<span>` with `inline-size: 4rem` and `border-block-start: var(--dy-border-width-strong) solid var(--dy-color-border-primary)`. It's a border, not a background, so it stays visible in forced colors.
      - **The description:** `Typography size="l"`, with `intent="subtle"`, or `"strong"` when `isInverse`.
   2. **The action:** a wrapper `<div data-kind="link|ask">` that's a `stack`, at the inline and block end of the row on wide:
      - **`link`:** an `Anchor` (`variant="ghost"`, `intent="strong"`, `size="m"`, `iconTrailing={ArrowRightIcon}`, `as={Link}`), at the full inline size in the column (D14).
@@ -239,8 +239,8 @@ Nothing here is invented. Where Figma has no token, the code leaves the effect o
 - `pnpm dev` shows the shell on `localhost:3000`: the header, an empty `main` with placeholder Sections for Home's seven sections, and the footer. The placeholders (`content/home.ts`) carry Figma's titles, descriptions and actions, so every SectionHeader state shows. "All work" goes to `/work`; "See how I work" has no annotated href and goes to `/about` until the section-content spec settles it; the asks use the same contact href as the CTA. It works at 390 and 1440, with the header collapsing at its threshold.
 - Keyboard:
   - Tab reaches the skip link first, and Enter moves focus into `main`.
-  - The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behaviour).
+  - The menu opens with Enter and closes with Escape, returning focus to its trigger (Popover's own behavior).
   - Nothing focused is hidden under the sticky header.
 - axe reports no violations, the landmarks are as in D7, and the heading outline has no skipped levels.
-- In forced colours the header's edge, the footer border, the dividers and the accent rule stay visible.
+- In forced colors the header's edge, the footer border, the dividers and the accent rule stay visible.
 - The full gates pass (`pnpm turbo run lint check-types build test`, `pnpm format:check`), and a `pattern-reviewer` pass finds no violations of this spec or the standards.

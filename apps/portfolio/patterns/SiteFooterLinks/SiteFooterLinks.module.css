@@ -18,7 +18,7 @@
   /*
    * Every item reserves the bar, transparent, so the current one doesn't
    * shift the row. The current item's bar is Navigation.Item's: the same
-   * width and colour (D7, navigation D17). The selector reads the link's
+   * width and color (D7, navigation D17). The selector reads the link's
    * `aria-current`, so the bar can't drift from the semantics (CSS-11).
    */
 

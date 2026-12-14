@@ -48,7 +48,7 @@ export const HeadshotCard = function HeadshotCard({
             {label}
           </Anchor>
           <div className={cx('stack', styles.tight)}>
-            {/* The label's words carry its meaning, not only its colour (D18) */}
+            {/* The label's words carry its meaning, not only its color (D18) */}
             <Typography intent="highlight" size="s" weight="strong">
               {HEADSHOT_LABELS.suggestedAlt}
             </Typography>

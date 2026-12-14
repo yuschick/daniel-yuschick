@@ -286,7 +286,7 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
         },
         {
           kind: 'text',
-          text: ' custom property as a dark grey, ',
+          text: ' custom property as a dark gray, ',
         },
         {
           kind: 'code',
@@ -818,7 +818,7 @@ button {
       text: [
         {
           kind: 'text',
-          text: 'Looking at the base color of black and the color list of two dark shades of grey, there’s no value that would meet the ',
+          text: 'Looking at the base color of black and the color list of two dark shades of gray, there’s no value that would meet the ',
         },
         {
           kind: 'code',
@@ -1319,7 +1319,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
         {
           kind: 'text',
-          text: ' is compared against two shades of dark grey. While ',
+          text: ' is compared against two shades of dark gray. While ',
         },
         {
           kind: 'code',

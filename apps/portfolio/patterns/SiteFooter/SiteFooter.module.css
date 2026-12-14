@@ -42,7 +42,7 @@
       --cluster-justify: center;
     }
 
-    /* The row's own gap, so the centred footer keeps its spacing */
+    /* The row's own gap, so the centered footer keeps its spacing */
     .end {
       --cluster-justify: center;
       --cluster-space: var(--dy-space-m);

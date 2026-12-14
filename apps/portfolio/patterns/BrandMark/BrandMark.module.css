@@ -1,8 +1,8 @@
 @layer dy.react {
   /*
    * The initials, as a mask over a tinted fill, so the exported asset needs
-   * no colour of its own (home-sections, BrandMark). It's Figma's size,
-   * 1067 × 1744px at every width, centred in its parent's decoration wrapper
+   * no color of its own (home-sections, BrandMark). It's Figma's size,
+   * 1067 × 1744px at every width, centered in its parent's decoration wrapper
    * and bleeding past the band's edges, which clip it. A parent can start it
    * at the wrapper's inline start instead, through the custom properties
    * (the Hero does), or pin it to a corner (About, about D14).

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /*
-   * Optimised images (home-sections D6). AVIF first, WebP for browsers
+   * Optimized images (home-sections D6). AVIF first, WebP for browsers
    * without it, the source format last. Most frames are at most about
    * 750px, so 1920 covers them at 2x. 2560 and 3840 are for the 404's
    * full-width painting (not-found D3); 2048 would only add transformations.

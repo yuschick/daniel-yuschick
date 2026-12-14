@@ -15,7 +15,7 @@ import type { HeroProps } from './Hero.types';
 /**
  * The page's introduction and its `h1`: the copy and the headshot, over the
  * BrandMark and a diagonal brand panel. It isn't a Section, so it has no `h2`
- * and no labelled band (home-sections, Hero).
+ * and no labeled band (home-sections, Hero).
  *
  * The copy and the headshot share a row, and stack once the Hero's container
  * is too narrow for both, when the brand panel hides too.

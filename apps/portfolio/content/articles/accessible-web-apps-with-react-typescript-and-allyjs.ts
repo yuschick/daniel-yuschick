@@ -1079,7 +1079,7 @@ class Dialog extends React.Component<Props, {}> {
       text: [
         {
           kind: 'text',
-          text: 'Lastly, whenever the component unmounts we want to remove this behaviour. So inside of the ',
+          text: 'Lastly, whenever the component unmounts we want to remove this behavior. So inside of the ',
         },
         {
           kind: 'code',
@@ -1264,7 +1264,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: ' this behaviour, again, when the component unmounts.',
+          text: ' this behavior, again, when the component unmounts.',
         },
       ],
     },

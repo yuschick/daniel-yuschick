@@ -16,7 +16,7 @@ export interface StatsProps {
   isInverse?: boolean;
   /**
    * Whether the stats share the full width as equal columns, stacking once
-   * they stop fitting. Left out, they're a centred, content-sized row.
+   * they stop fitting. Left out, they're a centered, content-sized row.
    */
   isStretched?: boolean;
   /** In page order. */
