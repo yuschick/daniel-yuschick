@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T20:39:03.280Z",
+  "createdAt": "2026-12-14T20:42:04.868Z",
   "source": {
     "kind": "pr",
     "branch": "refresh/manage-accessible-design-system-themes-with-css-color-contrast",
-    "commit": "490dc1c2fc5270dce560e275fe222cd72ff7527e",
+    "commit": "9643c65daaa1e493622003e682d7d81198560a0f",
     "isDirty": false
   },
   "ruleset": {
@@ -23,7 +23,7 @@
         "apps/portfolio"
       ],
       "files": 506,
-      "lines": 39414,
+      "lines": 39421,
       "conformance": {
         "rate": 1,
         "passed": 22,
