@@ -51,6 +51,8 @@ export type {
   UsePopoverOptions,
   UsePopoverReturn,
 } from './Popover';
+export { ScrollRegion } from './ScrollRegion';
+export type { ScrollRegionProps } from './ScrollRegion';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
