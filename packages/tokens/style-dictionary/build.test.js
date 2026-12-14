@@ -386,7 +386,7 @@ describe('buildTokens', () => {
           },
         ],
       }),
-      /Contrast \(rhubarb\): dy-color-surface-page on dy-color-text-on-action/,
+      /Contrast \(rhubarb, light\): dy-color-surface-page on dy-color-text-on-action/,
     );
   });
 
@@ -398,6 +398,111 @@ describe('buildTokens', () => {
         pairs,
       }),
       null,
+    );
+  });
+});
+
+describe('buildTokens with a light collection', () => {
+  const darkVariables = exportedCollections.flatMap(({ variables }) =>
+    variables.filter(({ name }) =>
+      /^dy\/color\/(surface|text|shadow)/.test(name),
+    ),
+  );
+  // Light swaps the page and its text, and leaves every other color as it is
+  const lightValues = new Map([
+    ['dy/color/surface/page', alias(neutral900)],
+    ['dy/color/text/default', alias(neutral50)],
+  ]);
+  const lightVariables = darkVariables.map(({ name, values }) =>
+    variable({
+      name: name.replace('dy/', 'dy/light/'),
+      type: 'COLOR',
+      value: lightValues.get(name) ?? Object.values(values)[0],
+    }),
+  );
+  const lightCollections = exportedCollections
+    .map((entry) => {
+      if (entry.collection.name !== 'Effects') {
+        return entry;
+      }
+      const [effect] = entry.variables;
+      const variables = [
+        ...entry.variables,
+        { ...effect, id: 'S:light', name: 'dy/light/elevation/high' },
+      ];
+      return { ...entry, variables, total: variables.length };
+    })
+    .concat(collection({ name: 'Portfolio Light', variables: lightVariables }))
+    .map((entry) =>
+      entry.collection.name === 'Portfolio Color'
+        ? {
+            ...entry,
+            collection: { ...entry.collection, modes: ['Dark'] },
+            variables: entry.variables.map((item) => ({
+              ...item,
+              values: { Dark: Object.values(item.values)[0] },
+            })),
+          }
+        : entry,
+    );
+
+  /** @type {string} */
+  let workDir;
+
+  before(async () => {
+    workDir = await mkdtemp(join(tmpdir(), 'dy-tokens-light-'));
+    await writeTokenFiles({
+      files: buildTokenFiles({ collections: lightCollections }),
+      outputDir: join(workDir, 'src'),
+    });
+    await buildTokens({
+      srcDir: join(workDir, 'src'),
+      distDir: join(workDir, 'dist'),
+      pairs,
+    });
+  });
+
+  after(async () => {
+    await rm(workDir, { recursive: true, force: true });
+  });
+
+  it('ships one light-dark() value under the usual name', async () => {
+    const css = await readFile(join(workDir, 'dist/css/dy.css'), 'utf8');
+    assert.match(
+      css,
+      /--dy-color-surface-page: light-dark\(oklch\([^)]+\), oklch\(0\.9759 0\.0093 292\.8\)\);/,
+    );
+    assert.doesNotMatch(css, /--dy-light-/);
+  });
+
+  it('documents both modes, light first', async () => {
+    const { modes, tokens, contrast } = JSON.parse(
+      await readFile(join(workDir, 'dist/manifest.json'), 'utf8'),
+    );
+    assert.deepEqual(modes, ['light', 'dark']);
+    assert.deepEqual(Object.keys(tokens['dy-color-surface-page'].modes), modes);
+    assert.deepEqual(Object.keys(contrast[0].ratios), modes);
+  });
+
+  it('checks contrast in each mode and names the one that fails', async () => {
+    await assert.rejects(
+      buildTokens({
+        srcDir: join(workDir, 'src'),
+        distDir: join(workDir, 'dist-failing'),
+        pairs: [
+          // Passes in dark, where text is dark on a light page; fails in light
+          {
+            foreground: 'dy-color-text-on-action',
+            background: 'dy-color-text-default',
+            minimum: 4.5,
+          },
+        ],
+      }),
+      (error) => {
+        assert.match(error.message, /Contrast \(rhubarb, light\)/);
+        assert.doesNotMatch(error.message, /Contrast \(rhubarb, dark\)/);
+        return true;
+      },
     );
   });
 });

@@ -20,6 +20,7 @@ import {
   THEMED_TYPES,
 } from './config.js';
 import { applyFluidTokens } from './fluid.js';
+import { applyLightTokens } from './modes.js';
 import { transforms } from './transforms.js';
 import {
   findContrastFailures,
@@ -35,6 +36,7 @@ const HEADER =
  * @typedef {{ name: string, $type?: string, $value: unknown, $description?: string, filePath: string }} BuiltToken
  * @typedef {import('./verify.js').ContrastPair} ContrastPair
  * @typedef {import('./fluid.js').FluidEnds} FluidEnds
+ * @typedef {import('./modes.js').ModeValues} ModeValues
  */
 
 /** @param {{ token: BuiltToken }} options */
@@ -50,6 +52,20 @@ const isHidden = ({ token }) =>
 const isThemed = ({ token }) =>
   COLOR_FILE.test(basename(token.filePath)) ||
   THEMED_TYPES.has(String(token.$type));
+
+/**
+ * Every color as it renders in one mode, for measuring contrast.
+ *
+ * @param {{ colorTokens: BuiltToken[], modeValues: Map<string, ModeValues>, mode: string }} options
+ * @returns {Map<string, string>}
+ */
+const colorsIn = ({ colorTokens, modeValues, mode }) =>
+  new Map(
+    colorTokens.map((token) => [
+      token.name,
+      modeValues.get(token.name)?.[mode] ?? String(token.$value),
+    ]),
+  );
 
 /**
  * Resolves and transforms one theme × mode combination with Style Dictionary.
@@ -88,20 +104,19 @@ export function formatLayer({ layer, selector, tokens }) {
 
 /**
  * The manifest documents every shipped token of the default theme, and the
- * contrast of every verified pair. Colors and ratios are keyed by mode, so a
- * second mode adds a key rather than changing the shape.
+ * contrast of every verified pair. Colors and ratios are keyed by mode.
  *
  * Fluid tokens also document their two ends, and the manifest the viewport
  * range they scale across.
  *
- * @param {{ modes: string[], themes: string[], neutralTokens: BuiltToken[], colorTokens: BuiltToken[], mode: string, pairs: ContrastPair[], fluid?: Map<string, FluidEnds>, fluidRange?: FluidEnds }} options
+ * @param {{ modes: string[], themes: string[], neutralTokens: BuiltToken[], colorTokens: BuiltToken[], modeValues: Map<string, ModeValues>, pairs: ContrastPair[], fluid?: Map<string, FluidEnds>, fluidRange?: FluidEnds }} options
  */
 export function formatManifest({
   modes,
   themes,
   neutralTokens,
   colorTokens,
-  mode,
+  modeValues,
   pairs,
   fluid = new Map(),
   fluidRange,
@@ -111,12 +126,22 @@ export function formatManifest({
     type: token.$type,
     value: token.$value,
     ...(token.$description ? { description: token.$description } : {}),
-    ...(isColor ? { modes: { [mode]: token.$value } } : {}),
+    ...(isColor
+      ? {
+          modes: Object.fromEntries(
+            modes.map((mode) => [
+              mode,
+              modeValues.get(token.name)?.[mode] ?? token.$value,
+            ]),
+          ),
+        }
+      : {}),
     ...(fluid.has(token.name) ? { fluid: fluid.get(token.name) } : {}),
   });
-  const colors = new Map(
-    colorTokens.map((token) => [token.name, String(token.$value)]),
-  );
+  const colorsByMode = modes.map((mode) => ({
+    mode,
+    colors: colorsIn({ colorTokens, modeValues, mode }),
+  }));
 
   return {
     defaultTheme: DEFAULT_THEME,
@@ -133,16 +158,19 @@ export function formatManifest({
         )
         .map((entry) => [entry.token.name, toEntry(entry)]),
     ),
-    contrast: pairs.map(({ foreground, background, minimum }) => {
-      const ratio = measureContrast({ colors, foreground, background }) ?? 0;
-      return {
-        foreground,
-        background,
-        minimum,
-        // Rounded down, so a documented ratio never overstates the real one
-        ratios: { [mode]: Math.floor(ratio * 100) / 100 },
-      };
-    }),
+    contrast: pairs.map(({ foreground, background, minimum }) => ({
+      foreground,
+      background,
+      minimum,
+      ratios: Object.fromEntries(
+        colorsByMode.map(({ mode, colors }) => {
+          const ratio =
+            measureContrast({ colors, foreground, background }) ?? 0;
+          // Rounded down, so a documented ratio never overstates the real one
+          return [mode, Math.floor(ratio * 100) / 100];
+        }),
+      ),
+    })),
   };
 }
 
@@ -165,19 +193,20 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
   const themes = fileNames.flatMap(
     (fileName) => /^theme\.([^.]+)\.json$/.exec(fileName)?.[1] ?? [],
   );
-  const modes = fileNames.flatMap(
+  const colorModes = fileNames.flatMap(
     (fileName) => /^color\.([^.]+)\.json$/.exec(fileName)?.[1] ?? [],
   );
+  const [mode] = colorModes;
 
-  if (themes.length === 0 || modes.length === 0) {
+  if (themes.length === 0 || !mode) {
     throw new Error(
       `${srcDir} needs at least one theme.*.json and one color.*.json file.`,
     );
   }
-  if (modes.length > 1) {
-    // Dark mode will combine modes with light-dark(); not built until it exists in Figma
+  if (colorModes.length > 1) {
+    // Light mode comes from dy/light/* tokens, not a second mode (LIGHT_PREFIX)
     throw new Error(
-      `Multiple color modes (${modes.join(', ')}) aren't supported by the build yet.`,
+      `Multiple color files (${colorModes.join(', ')}) aren't supported: the light values belong in the Portfolio Light collection.`,
     );
   }
   if (!themes.includes(DEFAULT_THEME)) {
@@ -189,14 +218,13 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
   const sharedFiles = fileNames.filter(
     (fileName) => !/^(theme|color)\./.test(fileName),
   );
-  const [mode] = modes;
 
   /** @type {BuiltToken[]} */
   let neutralTokens = [];
   /** @type {Set<string>} */
   const hiddenNames = new Set();
-  /** @type {Map<string, BuiltToken[]>} */
-  const colorTokensByTheme = new Map();
+  /** @type {Map<string, { colorTokens: BuiltToken[], modeValues: Map<string, ModeValues>, problems: string[] }>} */
+  const colorsByTheme = new Map();
   /** @type {{ fluid: Map<string, FluidEnds>, range: FluidEnds | undefined, problems: string[] } | undefined} */
   let fluidResult;
 
@@ -205,21 +233,25 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
       sources: [
         ...sharedFiles,
         `theme.${theme}.json`,
-        `color.${String(mode)}.json`,
+        `color.${mode}.json`,
       ].map((fileName) => join(srcDir, fileName)),
     });
     const fluidTokens = applyFluidTokens({ tokens: resolved });
-    const { tokens } = fluidTokens;
+    const { tokens, modeValues, problems } = applyLightTokens({
+      tokens: fluidTokens.tokens,
+      isThemed,
+    });
     for (const token of tokens) {
       if (isHidden({ token })) {
         hiddenNames.add(token.name);
       }
     }
     const shipped = tokens.filter((token) => !isHidden({ token }));
-    colorTokensByTheme.set(
-      theme,
-      shipped.filter((token) => isThemed({ token })),
-    );
+    colorsByTheme.set(theme, {
+      colorTokens: shipped.filter((token) => isThemed({ token })),
+      modeValues,
+      problems,
+    });
     if (theme === DEFAULT_THEME) {
       fluidResult = fluidTokens;
       neutralTokens = shipped.filter((token) => !isThemed({ token }));
@@ -232,7 +264,7 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
     tokens: neutralTokens,
   });
   const themeCss = new Map(
-    [...colorTokensByTheme].map(([theme, tokens]) => [
+    [...colorsByTheme].map(([theme, { colorTokens }]) => [
       theme,
       formatLayer({
         layer: 'dy.themes',
@@ -240,7 +272,7 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
           theme === DEFAULT_THEME
             ? `:root,\n  [data-theme='${theme}']`
             : `[data-theme='${theme}']`,
-        tokens,
+        tokens: colorTokens,
       }),
     ]),
   );
@@ -249,7 +281,10 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
   const bundle = [HEADER, tokensCss, ...themeCss.values()].join('\n\n');
 
   // Verify before writing, so a failing build never leaves partial output
-  const defaultColors = colorTokensByTheme.get(DEFAULT_THEME) ?? [];
+  const { colorTokens: defaultColors = [], modeValues = new Map() } =
+    colorsByTheme.get(DEFAULT_THEME) ?? {};
+  // Light first, as light-dark() writes it
+  const modes = modeValues.size > 0 ? ['light', mode] : [mode];
   const problems = [
     ...(fluidResult?.problems ?? []).map((problem) => `Fluid: ${problem}`),
     ...findHiddenTokens({ css: bundle, hiddenNames: [...hiddenNames] }).map(
@@ -258,14 +293,15 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
     ...findUnresolvedReferences({ css: bundle }).map(
       (line) => `Unresolved reference: ${line}`,
     ),
-    ...[...colorTokensByTheme].flatMap(([theme, tokens]) =>
-      findContrastFailures({
-        colors: new Map(
-          tokens.map((token) => [token.name, String(token.$value)]),
-        ),
-        pairs,
-      }).map((failure) => `Contrast (${theme}): ${failure}`),
-    ),
+    ...[...colorsByTheme].flatMap(([theme, colors]) => [
+      ...colors.problems.map((problem) => `Light mode (${theme}): ${problem}`),
+      ...modes.flatMap((colorMode) =>
+        findContrastFailures({
+          colors: colorsIn({ ...colors, mode: colorMode }),
+          pairs,
+        }).map((failure) => `Contrast (${theme}, ${colorMode}): ${failure}`),
+      ),
+    ]),
   ];
   if (problems.length > 0) {
     throw new Error(
@@ -295,7 +331,7 @@ export async function buildTokens({ srcDir, distDir, pairs }) {
           themes,
           neutralTokens,
           colorTokens: defaultColors,
-          mode: String(mode),
+          modeValues,
           pairs,
           fluid: fluidResult?.fluid,
           fluidRange: fluidResult?.range,

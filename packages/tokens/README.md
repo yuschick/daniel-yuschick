@@ -12,18 +12,19 @@ The DY Design System's design tokens, synced from Figma. Figma variables and eff
 
 ## `src/`: generated, do not edit
 
-One [W3C DTCG](https://www.designtokens.org/tr/drafts/format/) file per Figma collection and mode, e.g. `color.light.json` or `theme.rhubarb.json`. Values mirror Figma exactly: colors as sRGB color objects, dimensions in `px`, durations in `ms`, shadows as DTCG shadow objects, references as `{dy.…}` aliases, and Figma's variable ID and scopes (or an effect style's ID) under `$extensions["com.figma"]`.
+One [W3C DTCG](https://www.designtokens.org/tr/drafts/format/) file per Figma collection and mode, e.g. `color.dark.json` or `theme.rhubarb.json`. Values mirror Figma exactly: colors as sRGB color objects, dimensions in `px`, durations in `ms`, shadows as DTCG shadow objects, references as `{dy.…}` aliases, and Figma's variable ID and scopes (or an effect style's ID) under `$extensions["com.figma"]`.
 
-| File                 | Layer                        | Ships to CSS |
-| :------------------- | :--------------------------- | :----------- |
-| `primitives.json`    | Raw values                   | No           |
-| `theme.<theme>.json` | Theme roles (primary, …)     | No           |
-| `color.<mode>.json`  | Color by purpose             | Yes          |
-| `space.json`         | Space scale                  | Yes          |
-| `shape.json`         | Border radius by shape       | Yes          |
-| `typography.json`    | Type roles                   | Yes          |
-| `foundation.json`    | Sizes, border widths, motion | Yes          |
-| `effects.json`       | Effect styles (elevation)    | Yes          |
+| File                 | Layer                         | Ships to CSS |
+| :------------------- | :---------------------------- | :----------- |
+| `primitives.json`    | Raw values                    | No           |
+| `theme.<theme>.json` | Theme roles (primary, …)      | No           |
+| `color.<mode>.json`  | Color by purpose, dark        | Yes          |
+| `light.json`         | The light value of each color | Merged       |
+| `space.json`         | Space scale                   | Yes          |
+| `shape.json`         | Border radius by shape        | Yes          |
+| `typography.json`    | Type roles                    | Yes          |
+| `foundation.json`    | Sizes, border widths, motion  | Yes          |
+| `effects.json`       | Effect styles (elevation)     | Yes          |
 
 Primitives and theme roles exist only to resolve references at build time; the browser only ever sees the top layer. Their variables carry no `$description`: those descriptions only document Figma, so they're left out of the export.
 
@@ -58,9 +59,21 @@ How Figma values become CSS ([`style-dictionary/config.js`](style-dictionary/con
 | Shape       | `circle` → `50%` and `pill` → `9999px`, which Figma can't express                                                                                            |
 | Shadow      | `box-shadow` value with lengths in `px`, like border widths: `0 8px 24px 0 oklch(0 0 0 / 0.6)`. Its colour is a color token, so it ships in the themes layer |
 
-The manifest is what documentation reads (Storybook's Foundations pages, the `/spec` and `/build` checks). Each token has its `type`, CSS `value` and Figma `description`. Colors also carry `modes`, their value in each color mode, and `contrast` lists every pair from `contrast-pairs.json` with its ratio per mode, rounded down. Values are keyed by mode now so dark mode adds a key rather than changing the shape.
+The manifest is what documentation reads (Storybook's Foundations pages, the `/spec` and `/build` checks). Each token has its `type`, CSS `value` and Figma `description`. Colors also carry `modes`, their value in each color mode, and `contrast` lists every pair from `contrast-pairs.json` with its ratio per mode, rounded down.
 
-Before writing anything, the build checks that no primitive or theme-role token appears in the CSS, that no `{dy.…}` reference is left unresolved, and that every pair in [`contrast-pairs.json`](contrast-pairs.json) meets its WCAG minimum in every theme. Any failure stops the build. Until `/sync-tokens` has run, `src/` doesn't exist and the build skips with a message.
+### Light and dark
+
+Figma's free plan allows one mode per collection, so light mode is its own collection, `Portfolio Light`, whose `dy/light/color/…` variables mirror the dark `dy/color/…` paths. Light effect styles do the same under `dy/light/elevation/…`. The build ([`style-dictionary/modes.js`](style-dictionary/modes.js)) pairs the two and ships one value under the usual name:
+
+```css
+--dy-color-surface-page: light-dark(oklch(…), oklch(…));
+```
+
+Components never see a mode. `color-scheme` picks the value: `dark` pins dark, and `light dark` follows the device. Set it in a stylesheet, not an inline style: for browsers without `light-dark()`, Next.js compiles it to variables it can only switch where it sees the declaration. For the same reason, set it on the root rather than on one section of a page.
+
+Every themed token needs a light value, and only colors may differ between modes. The build fails otherwise.
+
+Before writing anything, the build checks that no primitive or theme-role token appears in the CSS, that no `{dy.…}` reference is left unresolved, and that every pair in [`contrast-pairs.json`](contrast-pairs.json) meets its WCAG minimum in every theme and mode. Any failure stops the build. Until `/sync-tokens` has run, `src/` doesn't exist and the build skips with a message.
 
 ## Scripts
 

@@ -19,8 +19,8 @@ export interface ColorTokenTableProps {
 
 /**
  * Color tokens grouped by role, with one swatch column per color mode. Each
- * swatch sets `color-scheme` to its mode, so once the tokens use
- * `light-dark()`, the same custom property renders that mode's value.
+ * swatch sets `color-scheme` to its mode, so the same `light-dark()` custom
+ * property renders that mode's value.
  */
 export const ColorTokenTable = function ColorTokenTable({
   prefix,
