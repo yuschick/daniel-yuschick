@@ -1,11 +1,10 @@
 import { caseStudyPage } from '@portfolio-content/case-studies';
-import { labels } from '@portfolio-content/home';
 import { Breadcrumbs } from '@portfolio-patterns/Breadcrumbs';
 import { BulletList } from '@portfolio-patterns/BulletList';
 import { ContentSection } from '@portfolio-patterns/ContentSection';
 import { DescriptionList } from '@portfolio-patterns/DescriptionList';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
 import { Figure } from '@portfolio-patterns/Figure';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
@@ -69,9 +68,7 @@ export const CaseStudyBody = function CaseStudyBody({
         }
         intro={{ lede: page.lede, title: organization }}
       >
-        <Disclosure context={organization} summary={labels.keyPoints}>
-          <BulletList items={keyPoints} />
-        </Disclosure>
+        <KeyPoints context={organization} items={keyPoints} />
       </PageIntro>
       {hero !== undefined && (
         <Figure figure={hero} isEager sizes={FIGURE_SIZES} />

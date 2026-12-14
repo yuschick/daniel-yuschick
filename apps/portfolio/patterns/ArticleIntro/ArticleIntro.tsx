@@ -1,9 +1,7 @@
-import { labels } from '@portfolio-content/home';
 import { writing } from '@portfolio-content/writing';
 import { ArticleMeta } from '@portfolio-patterns/ArticleMeta';
 import { Breadcrumbs } from '@portfolio-patterns/Breadcrumbs';
-import { BulletList } from '@portfolio-patterns/BulletList';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 
 import styles from './ArticleIntro.module.css';
@@ -29,9 +27,7 @@ export const ArticleIntro = function ArticleIntro({
       <ArticleMeta article={article} />
       {keyPoints && (
         <div className={styles['key-points']}>
-          <Disclosure summary={labels.keyPoints}>
-            <BulletList items={keyPoints} />
-          </Disclosure>
+          <KeyPoints items={keyPoints} />
         </div>
       )}
       {children}
