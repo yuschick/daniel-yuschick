@@ -1,0 +1,557 @@
+{
+  "hash": "b9ce11f2",
+  "payload": {
+    "source": {
+      "id": "580:57538",
+      "name": "TextField",
+      "type": "COMPONENT_SET"
+    },
+    "description": "A single-line text field on the native input. Built as TextField in @dy/react.\nLabel, description, error, optional and invalid are Field&#39;s: see its description.\nPROPS: Field&#39;s label, description, errorMessage, isOptional and id, plus the native control&#39;s own attributes and ref. aria-describedby, aria-invalid, className, disabled, placeholder, required and style are left out, because Field decides them. type defaults to text.\nSTATES: default, hover, focus and invalid are drawn for documentation. None is a prop: hover and focus are CSS, and errorMessage makes it invalid. There&#39;s no disabled state. hasValue, value and showDescription are Figma only. The focus ring is an outline (border-width/focus, border/focus, offset space/2xs).\nSIZE: at least size/component/m (44px) tall, with body/m text (16px), so iOS doesn&#39;t zoom on focus. It fills its container.\nACCESSIBILITY: Pass type, autoComplete and inputMode so the browser can fill it and phones show the right keyboard. Never block paste or password managers.\nSCOPE: one look only. No intent, variant or size prop until a page needs one.\nCODE GENERATION NOTES: Renders Field and spreads controlProps on the control after the consumer&#39;s attributes, so nothing undoes the connections.",
+    "properties": {
+      "label#580:82": {
+        "type": "TEXT",
+        "defaultValue": "Label"
+      },
+      "description#580:88": {
+        "type": "TEXT",
+        "defaultValue": "Description"
+      },
+      "showDescription#580:94": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "value#580:100": {
+        "type": "TEXT",
+        "defaultValue": "Value"
+      },
+      "errorMessage#580:106": {
+        "type": "TEXT",
+        "defaultValue": "Error message"
+      },
+      "hasValue#580:112": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "isOptional#580:215": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "hover", "focus", "invalid"]
+      }
+    },
+    "axes": ["state"],
+    "variantCount": 4,
+    "coverage": {
+      "walked": 39,
+      "summarized": 27,
+      "hidden": 12,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "state=default",
+        "type": "COMPONENT",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:360"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Label and description",
+        "name": "Label and description",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Label and description/0:Label row",
+        "name": "Label row",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Label and description/0:Label row/0:Label (label)",
+        "name": "Label (label)",
+        "type": "TEXT",
+        "references": {
+          "characters": "label#580:82"
+        },
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/strong"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Control (input)",
+        "name": "Control (input)",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/m"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/sunken"
+          },
+          {
+            "field": "stroke",
+            "dependsOn": ["state"],
+            "values": {
+              "default": "token:dy/color/border/default",
+              "hover": "token:dy/color/border/strong",
+              "focus": "token:dy/color/border/default",
+              "invalid": "token:dy/color/border/negative"
+            }
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Control (input)/1:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:-4"
+          },
+          {
+            "field": "y",
+            "value": "raw:-4"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-focus"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/focus"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/focus"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message",
+        "name": "Error message",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message/0:Icon slot",
+        "name": "Icon slot",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:2.5"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message/0:Icon slot/0:Icon (aria-hidden)",
+        "name": "Icon (aria-hidden)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message/0:Icon slot/0:Icon (aria-hidden)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "circle-alert",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message/0:Icon slot/0:Icon (aria-hidden)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:13.333333969116211"
+          },
+          {
+            "field": "height",
+            "value": "raw:13.333333969116211"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/negative"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Error message/1:Error text",
+        "name": "Error text",
+        "type": "TEXT",
+        "references": {
+          "characters": "errorMessage#580:106"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/negative"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s"
+          }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Label and description/0:Label row/1:Optional marker",
+        "name": "Optional marker",
+        "type": "TEXT",
+        "references": {
+          "visible": "isOptional#580:215"
+        },
+        "hiddenInVariants": 4
+      },
+      {
+        "path": "root/0:Label and description/1:Description",
+        "name": "Description",
+        "type": "TEXT",
+        "references": {
+          "visible": "showDescription#580:94",
+          "characters": "description#580:88"
+        },
+        "hiddenInVariants": 4
+      },
+      {
+        "path": "root/1:Control (input)/0:Value",
+        "name": "Value",
+        "type": "TEXT",
+        "references": {
+          "visible": "hasValue#580:112",
+          "characters": "value#580:100"
+        },
+        "hiddenInVariants": 4
+      }
+    ]
+  }
+}
