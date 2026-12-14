@@ -130,7 +130,7 @@ An article stays as it was written. When a technical detail in it goes out of da
 
 ### ArticleNote
 
-`change: ArticleChange`, `codeLabel: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeLabel`, as it passes CodeBlock its `aria-label`. A change without code takes no `codeLabel`, and one with code must have it, so its code can't be dropped (TS-08). (Amended in the build: `change` and `date` alone can't give the count D18 asks for, and CodeBlock's `aria-label` is the precedent.)
+`change: ArticleChange`, `codeAriaLabel: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeAriaLabel`, as it passes CodeBlock its `aria-label`. A change without code takes no `codeAriaLabel`, and one with code must have it, so its code can't be dropped (TS-08). (Amended in the build: `change` and `date` alone can't give the count D18 asks for, CodeBlock's `aria-label` is the precedent, and PROP-07 names a plain-text, non-visual `aria-label` `[base]AriaLabel`.)
 
 ### RichText and RichList
 
@@ -144,21 +144,9 @@ An article stays as it was written. When a technical detail in it goes out of da
 
 `items: ContentsItem[]`. The client island that marks the current section in the aside's list, with `useCurrentSection` (D14).
 
-### CodeBlock
+### CodeBlock, ScrollRegion, Table and Blockquote
 
-`code: string`, `label: string` and `language: CodeLanguage`. A `figure` with the language, a ghost CopyButton and the highlighted code in a ScrollRegion (D15 to D18). It knows nothing about articles: its languages are in `content/code-languages.ts`.
-
-### ScrollRegion
-
-`children: ReactNode` and `label: string` (D17).
-
-### DataTable
-
-`columns: ReactNode[]`, `label: string` and `rows: ReactNode[][]`. A real table: `th scope="col"` on top, and each row's first cell is its `th scope="row"`. Rows are striped, as decoration, and it scrolls in a ScrollRegion.
-
-### Quote
-
-`attribution?: string` and `children: ReactNode` (D19). The hero's angled edge and the doubled slant are `aria-hidden`. Beside the text from a 48rem container, above it below that. Its border shows in forced colors.
+Promoted to `@dy/react` in #321, so their APIs are in their own specs: [`code-block`](../../../packages/react/specs/code-block/code-block.md), [`scroll-region`](../../../packages/react/specs/scroll-region/scroll-region.md), [`table`](../../../packages/react/specs/table/table.md) and [`blockquote`](../../../packages/react/specs/blockquote/blockquote.md). ArticleBlock names each code block with CodeBlock's `aria-label`, passes it `languageText` from `content/code-languages.ts`, and highlights it with `utils/highlightCode` (D15 to D18). An article's table is the app's ArticleTable, built on Table (D17). A quote is Blockquote (D19). (Amended in the build, from #321's promotions: these were app patterns here before.)
 
 ### VideoBlock
 
@@ -184,7 +172,7 @@ An article stays as it was written. When a technical detail in it goes out of da
 - **Breadcrumbs:** `current` is optional. An article's title is right below it, so only "Writing" shows, as drawn.
 - **CopyButton:** `variant?: 'ghost' | 'outlined'`, with `outlined` the default.
 
-CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that can be promoted to `@dy/react` after launch through their own `/spec` (Daniel, 2026-12-13).
+The rest are app patterns, with APIs that can be promoted to `@dy/react` after launch through their own `/spec` (Daniel, 2026-12-13). CodeBlock, ScrollRegion, Table and Blockquote already have been (#321).
 
 ## Content to confirm
 
