@@ -7,6 +7,8 @@ export type {
   AnnouncerProps,
   UseAnnouncerReturn,
 } from './Announcer';
+export { Badge } from './Badge';
+export type { BadgeProps } from './Badge';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Card } from './Card';
