@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T18:13:45.607Z",
+  "createdAt": "2026-12-14T18:42:05.718Z",
   "source": {
     "kind": "pr",
     "branch": "refactor/portfolio-audit",
-    "commit": "ad4e47cdf383a501d4191c6fcca48bd8b93214bc",
+    "commit": "19d0501534179c25d76d410c2211980c2cece5d6",
     "isDirty": false
   },
   "ruleset": {
@@ -23,7 +23,7 @@
         "apps/portfolio"
       ],
       "files": 492,
-      "lines": 37962,
+      "lines": 37971,
       "conformance": {
         "rate": 1,
         "passed": 22,
@@ -209,14 +209,15 @@
         ]
       },
       "escapeHatches": {
-        "total": 4,
-        "meetingGen01": 4,
+        "total": 5,
+        "meetingGen01": 5,
         "byTool": {
-          "eslint": 3,
+          "eslint": 4,
           "stylelint": 1,
           "typescript": 0
         },
         "byRule": {
+          "@typescript-eslint/no-meaningless-void-operator": 1,
           "@eslint-react/dom-no-dangerously-set-innerhtml": 2,
           "@typescript-eslint/naming-convention": 2,
           "@eslint-react/dom-no-unsafe-iframe-sandbox": 1,
@@ -225,7 +226,19 @@
         "items": [
           {
             "file": "apps/portfolio/app/layout.tsx",
-            "line": 40,
+            "line": 35,
+            "tool": "eslint",
+            "directive": "eslint-disable-next-line",
+            "rules": [
+              "@typescript-eslint/no-meaningless-void-operator"
+            ],
+            "reason": "the reference is the point, and the layout has no image to render; TODO: drop it once Turbopack shares a module that several routes import",
+            "isTracked": true,
+            "meetsGen01": true
+          },
+          {
+            "file": "apps/portfolio/app/layout.tsx",
+            "line": 49,
             "tool": "eslint",
             "directive": "eslint-disable-next-line",
             "rules": [
