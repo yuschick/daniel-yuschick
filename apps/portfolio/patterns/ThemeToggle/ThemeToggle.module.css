@@ -9,9 +9,27 @@
     }
   }
 
-  /* Both glyphs in one grid cell, so they overlap exactly */
+  /*
+   * Both glyphs in one grid cell, so they overlap exactly. They sit a quarter
+   * turn apart on one wheel, with its hub below the icon, so one sets as the
+   * other rises. `light-dark()` only takes colors, so the turn needs the
+   * theme's two selectors: the device's dark, and the pinned one.
+   */
+
   .icon {
+    --theme-icon-turn: 0deg;
+
     display: grid;
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-color-scheme='light']) & {
+        --theme-icon-turn: 90deg;
+      }
+    }
+
+    :root[data-color-scheme='dark'] & {
+      --theme-icon-turn: 90deg;
+    }
   }
 
   /*
@@ -24,13 +42,24 @@
     block-size: 100%;
     grid-area: 1 / 1;
     inline-size: 100%;
+    transform-origin: 50% 130%;
+
+    /* The theme itself changes at once, and only the glyphs take their time */
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        stroke var(--dy-motion-duration-base) var(--dy-motion-easing-standard),
+        transform var(--dy-motion-duration-slow)
+          var(--dy-motion-easing-standard);
+    }
   }
 
   .moon {
     stroke: light-dark(currentColor, transparent);
+    transform: rotate(calc(-1 * var(--theme-icon-turn)));
   }
 
   .sun {
     stroke: light-dark(transparent, currentColor);
+    transform: rotate(calc(90deg - var(--theme-icon-turn)));
   }
 }
