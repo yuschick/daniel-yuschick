@@ -1,0 +1,8 @@
+@layer dy.react {
+  /* A border, not a background, so it stays visible in forced colors (CSS-08) */
+  .accent-rule {
+    border-block-start: var(--dy-border-width-strong) solid
+      var(--dy-color-border-primary);
+    inline-size: 4rem;
+  }
+}

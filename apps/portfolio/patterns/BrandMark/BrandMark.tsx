@@ -2,7 +2,7 @@ import styles from './BrandMark.module.css';
 
 /**
  * The oversized initials behind the Hero and the brand Sections. Decoration
- * only: it's hidden from assistive technology and from forced colours. Its
+ * only: it's hidden from assistive technology and from forced colors. Its
  * parent places it, in an `aria-hidden` decoration wrapper (home-sections,
  * BrandMark's Placement).
  */

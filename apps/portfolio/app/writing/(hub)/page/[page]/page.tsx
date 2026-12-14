@@ -1,6 +1,7 @@
-import { ARTICLES_PAGE_COUNT, writing } from '@portfolio-content/writing';
+import { ARTICLES_PAGE_COUNT } from '@portfolio-content/writing';
 import { markdownPages } from '@portfolio-markdown/pages';
 import { ArticleArchive } from '@portfolio-patterns/ArticleArchive';
+import { pageMetadata } from '@portfolio-utils/pageMetadata';
 import type { Metadata } from 'next';
 
 /** Any page the archive doesn't have is a 404, and so is 1, which is `/writing` (writing D2). */
@@ -22,7 +23,7 @@ export function generateStaticParams(): { page: string }[] {
 }
 
 /**
- * The title says which page it is (writing D7). The twin holds every article,
+ * The title says which page it is, and each is its own canonical URL (writing D7). The twin holds every article,
  * so each page shares it (D16).
  *
  * @returns The page's metadata.
@@ -32,9 +33,11 @@ export async function generateMetadata({
 }: WritingPageProps): Promise<Metadata> {
   const { page } = await params;
 
+  const writing = pageMetadata({ slug: 'writing' });
+
   return {
-    alternates: { types: { 'text/markdown': '/writing.md' } },
-    description: writing.intro.lede,
+    ...writing,
+    alternates: { ...writing.alternates, canonical: `/writing/page/${page}` },
     title: `${markdownPages.writing.title}, page ${page}`,
   };
 }

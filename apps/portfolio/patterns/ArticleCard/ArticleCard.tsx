@@ -1,4 +1,5 @@
 import { labels } from '@portfolio-content/home';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -21,14 +22,7 @@ export const ArticleCard = function ArticleCard({
       <Card.Title>
         <div className={cx('stack', styles.title)}>
           <div className={cx('cluster', styles.meta)}>
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {publication}
-            </Typography>
+            <Eyebrow>{publication}</Eyebrow>
             <Typography as="time" dateTime={date} intent="subtle" size="s">
               {formatDate({ iso: date, style: 'numeric' })}
             </Typography>
@@ -43,36 +37,32 @@ export const ArticleCard = function ArticleCard({
       </Card.Content>
       <Card.Actions>
         <div className={cx('stack', styles.links)}>
-          <div>
-            <Anchor
-              as={Link}
-              aria-label={linkName({
-                context: title,
-                label: labels.readArticle,
-              })}
-              href={href}
-              iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
-              intent="brand"
-              variant="inline"
-            >
-              {labels.readArticle}
-            </Anchor>
-          </div>
-          <div>
-            <Anchor
-              as={Link}
-              href={publicationHref}
-              iconTrailing={linkIcon({
-                href: publicationHref,
-                icon: ArrowRightIcon,
-              })}
-              // Subtle, so the publication's copy reads as secondary to this site's
-              intent="subtle"
-              variant="inline"
-            >
-              {`${labels.readOn} ${publication}`}
-            </Anchor>
-          </div>
+          <Anchor
+            as={Link}
+            aria-label={linkName({
+              context: title,
+              label: labels.readArticle,
+            })}
+            href={href}
+            iconTrailing={linkIcon({ href, icon: ArrowRightIcon })}
+            intent="brand"
+            variant="inline"
+          >
+            {labels.readArticle}
+          </Anchor>
+          <Anchor
+            as={Link}
+            href={publicationHref}
+            iconTrailing={linkIcon({
+              href: publicationHref,
+              icon: ArrowRightIcon,
+            })}
+            // Subtle, so the publication's copy reads as secondary to this site's
+            intent="subtle"
+            variant="inline"
+          >
+            {`${labels.readOn} ${publication}`}
+          </Anchor>
         </div>
       </Card.Actions>
     </Card>

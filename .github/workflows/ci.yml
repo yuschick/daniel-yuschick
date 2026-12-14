@@ -74,17 +74,44 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Storybook stories run as tests in a real Chromium (FS-05, A11Y-14).
+      # Storybook stories run as tests in a real Chromium (FS-05, A11Y-14). The
+      # headless shell is all they use, and the runner's image already has the
+      # system libraries, since it ships Chrome.
       - name: Install Chromium for Storybook tests
         if: steps.scope.outputs.spec_only != 'true'
-        run: pnpm --filter @dy/storybook exec playwright install --with-deps chromium
+        run: pnpm --filter @dy/storybook exec playwright install --only-shell chromium
 
       - name: Check formatting
         run: pnpm format:check
 
+      # Turborepo keys each task by a hash of everything it reads, so a package
+      # nothing touched replays its last passing result instead of running. A
+      # pull request starts from its own last run, or from main's. A task that
+      # reads a file outside its package and its dependencies must list it in
+      # its turbo.json, or a stale pass could be replayed.
+      - name: Restore Turborepo's cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-node24-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: turbo-${{ runner.os }}-node24-
+
       - name: Lint, type-check, build and test
+        id: turbo
         if: steps.scope.outputs.spec_only != 'true'
         run: pnpm turbo run lint check-types build test --ui=stream
+        env:
+          TURBO_CACHE_MAX_AGE: 7d
+          TURBO_CACHE_MAX_SIZE: 500MB
+
+      # Even after a failure: only passing tasks are in it, so the next push
+      # runs just what failed and what changed.
+      - name: Save Turborepo's cache
+        if: ${{ !cancelled() && steps.turbo.outcome != 'skipped' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-node24-${{ github.sha }}-${{ github.run_attempt }}
 
       # The spec check reads the token manifest, which the full build writes
       # otherwise.

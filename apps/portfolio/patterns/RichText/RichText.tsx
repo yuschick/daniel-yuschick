@@ -8,9 +8,10 @@ import styles from './RichText.module.css';
 import type { RichTextProps } from './RichText.types';
 
 /**
- * An article's running text, inside whatever element holds it, so it takes
- * that element's type. It renders Prose's segments, plus inline code and
- * strong importance.
+ * Running text, inside whatever element holds it, so it takes that element's
+ * type. Emphasis is a native `<em>` (typography D14), and a link is an inline
+ * brand Anchor, with the up-right arrow only when it leaves the site (about
+ * D4). An article's text also has inline code and strong importance.
  */
 export const RichText = function RichText({ text }: RichTextProps) {
   return keyInlines({ text }).map(({ inline, key }) => {

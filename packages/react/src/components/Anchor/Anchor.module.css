@@ -20,6 +20,7 @@
     flex-wrap: nowrap;
     font: var(--anchor-font);
     justify-content: var(--anchor-justify-content);
+    margin-block: var(--anchor-space-margin-block);
     max-inline-size: var(--anchor-size-inline-max);
     min-block-size: var(--anchor-size-block-min);
     outline: var(--dy-border-width-focus) var(--anchor-outline-style)
@@ -140,6 +141,7 @@
       --anchor-overflow-wrap: anywhere;
       --anchor-size-inline-max: 100%;
       --anchor-space-icon-gap: 0;
+      --anchor-space-margin-block: 0;
       --anchor-space-padding: var(--dy-space-xs)
         var(--anchor-space-padding-inline);
       --anchor-text-align: center;
@@ -170,6 +172,10 @@
       --anchor-size-inline-max: none;
       /* Figma's inline itemSpacing, as the slot's margin toward the label (D25). */
       --anchor-space-icon-gap: var(--dy-space-2xs);
+      /* A flex or grid parent makes the link a block, where its padding would
+         take up space, and losing it on focus would move the layout. The margin
+         takes the same amount back. On an inline box it does nothing (D10). */
+      --anchor-space-margin-block: calc(-1 * var(--anchor-space-padding-block));
       --anchor-space-padding: var(--anchor-space-padding-block) 0;
       --anchor-text-align: inherit;
       --anchor-text-decoration: underline;

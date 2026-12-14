@@ -5,7 +5,7 @@ import type { AvailabilityStatusProps } from './AvailabilityStatus.types';
 
 /**
  * A status dot and one line of text. The dot is decoration: the text says the
- * status, so the colour carries no meaning on its own (A11Y-08).
+ * status, so the color carries no meaning on its own (A11Y-08).
  */
 export const AvailabilityStatus = function AvailabilityStatus({
   label,

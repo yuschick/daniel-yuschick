@@ -1,12 +1,12 @@
 import { tagLabels } from '@portfolio-content/articles';
 import { labels } from '@portfolio-content/home';
 import { readingTime, writingLabels } from '@portfolio-content/writing';
-import { Badge } from '@portfolio-patterns/Badge';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
-import { Anchor, Heading, Typography } from '@dy/react';
+import { Anchor, Badge, Heading, Typography } from '@dy/react';
 
 import styles from './ArticleRow.module.css';
 import type { ArticleRowProps } from './ArticleRow.types';
@@ -39,16 +39,7 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
           </Typography>
         </div>
         <div className={cx('stack', styles.text)}>
-          {publication && (
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {publication.name}
-            </Typography>
-          )}
+          {publication && <Eyebrow>{publication.name}</Eyebrow>}
           {/* The heading is in the link, as Heading's children are text (heading D4) */}
           <Link className={styles.title} href={href}>
             <Heading as="h3" id={slug} intent="strong" size="s">
@@ -68,7 +59,6 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             </li>
           ))}
         </ul>
-        {/* In a block, so the link is inline and its padding, which focus removes, takes no space */}
         {publication && (
           <div className={styles.original}>
             <Anchor

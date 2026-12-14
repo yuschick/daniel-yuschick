@@ -1,5 +1,7 @@
+import { AccentRule } from '@portfolio-patterns/AccentRule';
 import { AvailabilityStatus } from '@portfolio-patterns/AvailabilityStatus';
 import { BrandMark } from '@portfolio-patterns/BrandMark';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import Image from 'next/image';
@@ -13,7 +15,7 @@ import type { HeroProps } from './Hero.types';
 /**
  * The page's introduction and its `h1`: the copy and the headshot, over the
  * BrandMark and a diagonal brand panel. It isn't a Section, so it has no `h2`
- * and no labelled band (home-sections, Hero).
+ * and no labeled band (home-sections, Hero).
  *
  * The copy and the headshot share a row, and stack once the Hero's container
  * is too narrow for both, when the brand panel hides too.
@@ -28,24 +30,15 @@ export const Hero = function Hero({ hero }: HeroProps) {
         <BrandMark />
       </div>
       <div className={styles.frame}>
-        {/* Inside the frame, so the panel's container query reaches it; its containing block is still the band */}
-        <div aria-hidden="true" className={styles.decoration}>
-          <span className={styles.panel} />
-        </div>
+        {/* Inside the frame, so the panel's container query reaches it */}
+        <div aria-hidden="true" className={styles.panel} />
         <div className={styles.content}>
           <div className={cx('stack', styles.copy)}>
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {hero.eyebrow}
-            </Typography>
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
             <Heading as="h1" intent="strong" size="xl">
               {hero.name}
             </Heading>
-            <span aria-hidden="true" className={styles.accent} />
+            <AccentRule />
             <AvailabilityStatus label={hero.availability} />
             <Typography size="l">{hero.lede}</Typography>
             <div className={cx('cluster', styles.actions)}>

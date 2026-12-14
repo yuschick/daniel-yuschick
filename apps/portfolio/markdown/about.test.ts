@@ -20,7 +20,7 @@ describe('renderAbout', () => {
   });
 
   it('keeps the title in its source case', () => {
-    expect(markdown.startsWith("# Hey y'all\n")).toBe(true);
+    expect(markdown.startsWith('# Hey y’all\n')).toBe(true);
   });
 
   it("holds the eyebrow, the lede and both asides' descriptions as paragraphs", () => {

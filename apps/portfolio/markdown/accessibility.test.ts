@@ -17,7 +17,7 @@ describe('renderAccessibility', () => {
   });
 
   it('keeps the title in its source case', () => {
-    expect(markdown.startsWith("# Everyone's invited\n")).toBe(true);
+    expect(markdown.startsWith('# Everyone’s invited\n')).toBe(true);
   });
 
   it('holds the eyebrow and the lede as paragraphs, after the title', () => {

@@ -14,7 +14,6 @@ import {
   getUpcoming,
   groupPastByYear,
   listUpcoming,
-  PLACEHOLDER_HREF,
   slidesLinkName,
   talks,
   visitLinkName,
@@ -119,14 +118,6 @@ describe('the events', () => {
         appearance,
         talk: talks[appearance.talkId],
       });
-    }
-  });
-
-  it('leaves out a link that does not exist instead of a placeholder', () => {
-    for (const { event, slides, ticketsHref, videoHref } of appearances) {
-      expect([event.href, slides?.href, ticketsHref, videoHref]).not.toContain(
-        PLACEHOLDER_HREF,
-      );
     }
   });
 

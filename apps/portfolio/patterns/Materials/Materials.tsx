@@ -7,7 +7,7 @@ import styles from './Materials.module.css';
 import type { MaterialsProps } from './Materials.types';
 
 /**
- * The CV, the deck and the media kit, for hiring managers, event organisers
+ * The CV, the deck and the media kit, for hiring managers, event organizers
  * and editors: the links in About's PageAside, under its header (speaking
  * D19). PageAside owns the region, its `h2` and the description.
  */

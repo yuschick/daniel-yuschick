@@ -3,10 +3,11 @@ import {
   changeWithoutCode,
   replacedChange,
 } from '@portfolio-content/articles/updates.mock';
-import { Announcer } from '@portfolio-patterns/Announcer';
 import { render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Announcer } from '@dy/react';
 
 import { ArticleNote } from './ArticleNote';
 

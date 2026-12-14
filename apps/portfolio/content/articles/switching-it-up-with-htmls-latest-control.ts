@@ -1039,5 +1039,5 @@ if (checkForSwitchSupport()) {
   summary:
     'A first look at the proposed native switch attribute for checkbox inputs.',
   tags: ['accessibility', 'html'],
-  title: "Switching It Up With HTML's Latest Control",
+  title: 'Switching It Up With HTML’s Latest Control',
 } satisfies ArticleContent;

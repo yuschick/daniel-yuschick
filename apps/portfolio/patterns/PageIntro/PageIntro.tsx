@@ -1,6 +1,8 @@
+import { AccentRule } from '@portfolio-patterns/AccentRule';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { cx } from '@portfolio-utils/cx';
 
-import { Heading, Typography } from '@dy/react';
+import { Heading } from '@dy/react';
 
 import styles from './PageIntro.module.css';
 import type { PageIntroProps } from './PageIntro.types';
@@ -26,20 +28,11 @@ export const PageIntro = function PageIntro({
       )}
     >
       <div className={cx('stack', styles.heading)}>
-        {breadcrumbs ?? (
-          <Typography
-            casing="uppercase"
-            intent="brand"
-            size="s"
-            weight="strong"
-          >
-            {intro.eyebrow}
-          </Typography>
-        )}
+        {breadcrumbs ?? <Eyebrow>{intro.eyebrow}</Eyebrow>}
         <Heading as="h1" intent="strong" size="l">
           {intro.title}
         </Heading>
-        <span aria-hidden="true" className={styles.accent} />
+        <AccentRule />
       </div>
       {/* Display/s, which no Typography size offers yet: an exception to home-shell D1 (about D11) */}
       <p className={styles.lede}>{intro.lede}</p>

@@ -53,7 +53,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 - **D17 · A scrolling block is focusable only when it scrolls.** Code and tables share ScrollRegion, which adds `tabindex="0"`, `role="region"` and a name only while its content overflows, so a short block adds no tab stop.
 - **D18 · Repeated controls have unique names.** "Copy" is named "Copy: TSX code 3", its place among the article's blocks (media-kit D8).
 - **D19 · Two kinds of quote.** A line of the article's own, pulled out, is a paragraph in the decorated container: marking it as a quotation would be false. A quote with an `attribution` is a `figure` with a `blockquote` and a `figcaption`, in display/s, because those run long.
-- **D20 · Videos never play by themselves.** Native controls, a poster, `preload="metadata"`, `playsInline`, no autoplay and no loop (2.2.2). They're silent, so the caption is followed by a text description of what happens (1.2.1).
+- **D20 · Videos never play by themselves.** Native controls, a poster (optimized like every other image, through `getImageProps`), `preload="metadata"`, `playsInline`, no autoplay and no loop (2.2.2). They're silent, so the caption is followed by a text description of what happens (1.2.1).
 - **D21 · Demos load on request.** CodePen and Vimeo load only after "Load the demo" or "Load the video", so nothing is requested, tracked or animated before that. Focus then moves to the `iframe`, which has the demo's title. The plain link out always stays.
 
 ### After the article
@@ -130,7 +130,7 @@ An article stays as it was written. When a technical detail in it goes out of da
 
 ### ArticleNote
 
-`change: ArticleChange`, `codeLabel: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeLabel`, as it passes CodeBlock its `label`. A change without code takes no `codeLabel`, and one with code must have it, so its code can't be dropped (TS-08). (Amended in the build: `change` and `date` alone can't give the count D18 asks for, and CodeBlock's `label` is the precedent.)
+`change: ArticleChange`, `codeLabel: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeLabel`, as it passes CodeBlock its `aria-label`. A change without code takes no `codeLabel`, and one with code must have it, so its code can't be dropped (TS-08). (Amended in the build: `change` and `date` alone can't give the count D18 asks for, and CodeBlock's `aria-label` is the precedent.)
 
 ### RichText and RichList
 

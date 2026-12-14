@@ -5,7 +5,7 @@
 export interface SectionAction {
   /** The destination, decided by the `Link` adapter (home-shell D10). */
   href: string;
-  /** `link` renders a ghost Anchor with an arrow, `ask` a filled one. */
+  /** `link` renders a ghost Anchor, `ask` a filled one. Both take an arrow (home-sections D5). */
   kind: 'ask' | 'link';
   /** The visible text, which is also the accessible name. */
   label: string;

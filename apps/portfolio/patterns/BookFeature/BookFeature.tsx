@@ -1,5 +1,6 @@
 import { bookEyebrow, bookFacts, bookSynopsis } from '@portfolio-content/books';
 import { goodreadsLabel, writingLabels } from '@portfolio-content/writing';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import Image from 'next/image';
@@ -45,14 +46,7 @@ export const BookFeature = function BookFeature({ book }: BookFeatureProps) {
         )}
         <div className={cx('stack', styles.details)}>
           <div className={cx('stack', styles.header)}>
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {bookEyebrow({ book })}
-            </Typography>
+            <Eyebrow>{bookEyebrow({ book })}</Eyebrow>
             <Heading as="h3" id={slug} intent="strong" size="m">
               {title}
             </Heading>

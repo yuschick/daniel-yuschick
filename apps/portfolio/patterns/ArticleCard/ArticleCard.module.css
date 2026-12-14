@@ -7,13 +7,10 @@
     --cluster-justify: space-between;
   }
 
-  /*
-   * Figma's 12px between "Read article" and "Read on {publication}". Each link
-   * sits in a block, so it stays inline: its padding, which focus removes,
-   * takes no space, and it keeps its text's width.
-   */
-
+  /* Figma's 12px between the two links, each as wide as its text */
   .links {
     --stack-space: var(--dy-space-s);
+
+    align-items: start;
   }
 }

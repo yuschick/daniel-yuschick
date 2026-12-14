@@ -12,17 +12,15 @@ import styles from './RhubarbPatch.module.css';
 export const RhubarbPatch = function RhubarbPatch() {
   return (
     <div aria-hidden="true" className={styles['rhubarb-patch']}>
-      <div className={styles.scene}>
-        <div className={styles.painting}>
-          <Image
-            alt=""
-            className={styles.image}
-            fetchPriority="high"
-            loading="eager"
-            sizes="(width < 60rem) max(100vw, 54rem), 100vw"
-            src={rhubarbPatch}
-          />
-        </div>
+      <div className={styles.painting}>
+        <Image
+          alt=""
+          className={styles.image}
+          fetchPriority="high"
+          loading="eager"
+          sizes="(width < 60rem) max(100vw, 54rem), 100vw"
+          src={rhubarbPatch}
+        />
       </div>
     </div>
   );
