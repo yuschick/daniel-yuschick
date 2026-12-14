@@ -543,6 +543,9 @@ export const ContainerWidths: Story = {
         // The panel starts at the corner of the fill, which ends at the border.
         await expect(readPixels(panel, 'inset-inline-start')).toBe(0);
         await expect(panelRect.top).toBeCloseTo(inner.top, 1);
+        await expect(
+          readStyle({ cssProperty: 'background-clip', element: root }),
+        ).toBe('padding-box');
 
         // The mark: centered on the panel, with each slant as tall as it is.
         await expect(markRect.left - inner.left).toBeCloseTo(

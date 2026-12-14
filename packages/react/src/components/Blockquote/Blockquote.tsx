@@ -30,17 +30,14 @@ export const Blockquote = function Blockquote({
   const { attributionText, rootElement, rootProps, textElement, textProps } =
     getBlockquoteProps({ attribution, htmlAttributes });
 
-  // createElement, not JSX, as in Typography: React.Ref<HTMLElement> doesn't fit
-  // a JSX tag that's a union of elements without a cast (TS-09).
-  return createElement(
-    rootElement,
-    { ...rootProps, ref: externalRef },
+  const content = (
     <>
       <div aria-hidden="true" className={styles.panel} />
       <div aria-hidden="true" className={styles.mark}>
         <span className={styles.slant} />
         <span className={styles.slant} />
       </div>
+      {/* As a JSX tag, lint reads it as a component created during render. */}
       {createElement(textElement, textProps, children)}
       {attributionText !== undefined && (
         <figcaption className={styles.attribution}>
@@ -49,6 +46,26 @@ export const Blockquote = function Blockquote({
           </Typography>
         </figcaption>
       )}
-    </>,
+    </>
+  );
+
+  if (rootElement === 'figure') {
+    return (
+      <figure ref={externalRef} {...rootProps}>
+        {content}
+      </figure>
+    );
+  }
+
+  return (
+    <div
+      // A cast, because a ref object to any element, which this prop takes for
+      // both roots, isn't assignable to one for a div. createElement would take
+      // it, but the refs lint rule rejects a ref passed to a function (TS-09).
+      ref={externalRef as React.Ref<HTMLDivElement>}
+      {...rootProps}
+    >
+      {content}
+    </div>
   );
 };
