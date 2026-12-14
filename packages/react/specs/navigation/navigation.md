@@ -1,8 +1,8 @@
 ---
 component: Navigation
 figmaNode: 349:11281
-factsHash: 2ed8ff74
-parts.navigation-item: 349:11237 7701c830
+factsHash: 5b85b601
+parts.navigation-item: 349:11237 d6088f72
 ---
 
 # Navigation

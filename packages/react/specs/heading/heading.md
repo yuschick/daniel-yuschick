@@ -1,7 +1,7 @@
 ---
 component: Heading
 figmaNode: 344:7937
-factsHash: 2c25abb9
+factsHash: 30c84ec4
 ---
 
 # Heading
