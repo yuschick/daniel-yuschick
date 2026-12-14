@@ -51,6 +51,8 @@ export type {
   NavigationItemProps,
   NavigationProps,
 } from './Navigation';
+export { Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
 export { Popover, usePopover } from './Popover';
 export type {
   PopoverContentProps,
@@ -65,6 +67,16 @@ export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
 export { SkipLink } from './SkipLink';
 export type { SkipLinkProps } from './SkipLink';
+export { Table } from './Table';
+export type {
+  TableBodyProps,
+  TableCellProps,
+  TableColumnHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowHeaderProps,
+  TableRowProps,
+} from './Table';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
