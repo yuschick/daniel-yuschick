@@ -30,10 +30,8 @@ export const Hero = function Hero({ hero }: HeroProps) {
         <BrandMark />
       </div>
       <div className={styles.frame}>
-        {/* Inside the frame, so the panel's container query reaches it; its containing block is still the band */}
-        <div aria-hidden="true" className={styles.decoration}>
-          <span className={styles.panel} />
-        </div>
+        {/* Inside the frame, so the panel's container query reaches it */}
+        <div aria-hidden="true" className={styles.panel} />
         <div className={styles.content}>
           <div className={cx('stack', styles.copy)}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>

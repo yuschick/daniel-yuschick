@@ -2,10 +2,8 @@
   /*
    * The initials, as a mask over a tinted fill, so the exported asset needs
    * no color of its own (home-sections, BrandMark). It's Figma's size,
-   * 1067 × 1744px at every width, centered in its parent's decoration wrapper
-   * and bleeding past the band's edges, which clip it. A parent can start it
-   * at the wrapper's inline start instead, through the custom properties
-   * (the Hero does), or pin it to a corner (About, about D14).
+   * 1067 × 1744px at every width. Its parent's wrapper is a grid that aligns
+   * it, and it bleeds past the band's edges, which clip it.
    */
 
   .brand-mark {
@@ -13,14 +11,10 @@
     background-color: var(--dy-color-surface-inverse);
     /* Figma's 1744px, a raw rem like the other decoration lengths (Token gaps 3) */
     block-size: 109rem;
-    inset-block-start: var(--brand-mark-inset-block-start, 50%);
-    inset-inline-start: var(--brand-mark-inset-inline-start, 50%);
     mask: url('../../assets/daniel-yuschick--logo--mark.svg') center / contain
       no-repeat;
     /* No opacity token exists: Figma's 3% is the one raw value (Token gaps 5) */
     opacity: 0.03;
-    position: absolute;
-    translate: var(--brand-mark-translate, -50% -50%);
 
     /* Decoration only (CSS-08) */
     @media (forced-colors: active) {

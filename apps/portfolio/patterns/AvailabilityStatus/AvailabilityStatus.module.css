@@ -17,9 +17,10 @@
     background-color: var(--availability-status-color-dot);
     block-size: var(--dy-space-xs);
     border-radius: var(--dy-border-radius-circle);
+    /* The ring fills its one cell */
+    display: grid;
     flex-shrink: 0;
     inline-size: var(--dy-space-xs);
-    position: relative;
 
     /*
      * The ring: an outline growing from the dot's edge. Scaling the 0.5rem
@@ -30,11 +31,9 @@
     &::after {
       border-radius: var(--dy-border-radius-circle);
       content: '';
-      inset: 0;
       opacity: 0;
       outline: var(--dy-border-width-default) solid
         var(--availability-status-color-dot);
-      position: absolute;
     }
 
     /* Three rings on load, ending hidden; 3 × 3 × 550ms is 4.95s, under 5s (A11Y-10) */
