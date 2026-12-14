@@ -201,6 +201,7 @@ The frames were aligned with the build on 2026-12-13: the sticky aside, the 912p
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
 - **The frames show no update.** They were drawn before Callout existed. UpdateCallout and ArticleNote take their look from Callout's own frame (598:99781) and their place from D27 to D29.
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
+- **"Commission an article" has a trailing arrow,** where the frames draw none. #321 gave SectionHeader's filled action the arrow on every page, so it's the shared shell's, not this page's (Daniel, 2026-12-14).
 
 ## Done when
 
