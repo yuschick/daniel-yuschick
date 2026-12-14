@@ -74,7 +74,7 @@ Everything specific to this repo lives in [`project.json`](project.json), and no
 - `figma.fileKey`, and `figma.iconsSection`: the section holding the icon glyphs
 - `packages`: the components, Storybook, tokens and icons package names
 - `paths`: the components package and folder, its barrels and public entry, the internal components' folder and barrel, the type registry, specs, standards, the tokens package and manifest, the icons package, the PR template, and the project paths a review is pinned to
-- `pages`: the app `/implement` builds pages in, its package name, its page specs, the code folders a page build may change, and the settings that prompt the approver
+- `pages`: the app `/implement` builds pages in, its package name, its page specs, the theme its Figma frames are drawn in, the code folders a page build may change, and the settings that prompt the approver
 - `tokens.prefix` and `rules.domains`, which the checks build their patterns from
 - `commands`: building the tokens, building the icons, and the verify commands
 - `reviewers`: which agent reviews which artifact: a spec, a component or a page (`pattern`)

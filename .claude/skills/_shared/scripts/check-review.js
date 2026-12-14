@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, statSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -23,7 +23,10 @@ import {
 const VERDICT_ROW =
   /^\|\s*([A-Z]+\d+)\s*\|\s*(PASS|FAIL|QUESTION|N\/A)\s*\|(.*)\|\s*$/gm;
 const FINDING = /^- (F\d+) \[(FAIL|QUESTION)\]/gm;
-const CITATION = /([\w./-]+\.\w+):(\d+)/g;
+// A route's folder can be wrapped, as in `[slug]`, `[[...slug]]` or `(hub)`. Only
+// a whole folder can, so a citation in brackets of its own still reads as one.
+const CITATION =
+  /((?:(?:[\w.-]+|\[{1,2}[\w.-]+\]{1,2}|\([\w.-]+\))?\/)*[\w.-]+\.\w+):(\d+)/g;
 const ABSENT = /^absent:\s*`?(.+?)`?\s+in\s+(.+)$/;
 const NOT_APPLICABLE = /^n\/a:\s*\S/;
 const STANDARDS_ROW = /^STD\d+$/;
@@ -237,6 +240,21 @@ export function findRepeats({ flagged, rounds, file }) {
 }
 
 /**
+ * What a retry's reviewer is told. The errors only say how evidence was cited,
+ * so it stays cold about what the rejected report found.
+ *
+ * @param {string[]} errors
+ * @returns {string}
+ */
+export function buildRetryNote(errors) {
+  return [
+    "\n\nAn earlier report was rejected for how it cited its evidence. Cite whole paths that exist, so these errors don't happen again:\n",
+    ...errors.map((error) => `- ${error}`),
+    '',
+  ].join('\n');
+}
+
+/**
  * Validates and records the newest report. The reviewer's hook runs this as soon
  * as it saves a report, so the author can't change the code first and turn a
  * failed round into a stale report. Rechecking changes nothing already recorded.
@@ -317,11 +335,18 @@ export function processLatestReport(component, skill = 'implement') {
     });
     writeReviewState(cache, updated);
     if (updated.retried?.includes(file)) {
+      // The hook allows only this file's words, so the errors go in it
+      if (isRetry) {
+        appendFileSync(
+          resolve(cache, 'reviewer-prompt.txt'),
+          buildRetryNote(errors),
+        );
+      }
       return {
         result: 'INVALID',
         errors,
         lines: [
-          `RETRY: only the citation format failed, so this report doesn't count toward the invalid limit. Start a new reviewer, and add these errors to its task so it cites them correctly.`,
+          `RETRY: only the citation format failed, so this report doesn't count toward the invalid limit. These errors were added to reviewer-prompt.txt, so start a new reviewer with its contents.`,
         ],
       };
     }
