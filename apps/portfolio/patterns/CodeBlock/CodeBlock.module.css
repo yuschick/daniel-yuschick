@@ -34,25 +34,25 @@
     }
   }
 
-  /* Existing text colors stand in for syntax roles (Token gaps 1) */
+  /* Each syntax role has its own token (article D15) */
   .role-comment {
-    color: var(--dy-color-text-subtle);
+    color: var(--dy-color-text-code-comment);
     font-style: italic;
   }
 
   .role-keyword {
-    color: var(--dy-color-text-brand);
+    color: var(--dy-color-text-code-keyword);
   }
 
   .role-name {
-    color: var(--dy-color-text-notice);
+    color: var(--dy-color-text-code-name);
   }
 
   .role-punctuation {
-    color: var(--dy-color-text-subtle);
+    color: var(--dy-color-text-code-punctuation);
   }
 
   .role-string {
-    color: var(--dy-color-text-highlight);
+    color: var(--dy-color-text-code-string);
   }
 }
