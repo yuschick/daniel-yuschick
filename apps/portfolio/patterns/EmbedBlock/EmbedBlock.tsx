@@ -1,6 +1,7 @@
 'use client';
 
 import { embedText } from '@portfolio-content/embeds';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { useEffect, useRef, useState } from 'react';
@@ -69,14 +70,7 @@ export const EmbedBlock = function EmbedBlock({
     <div className={styles.frame}>
       <div className={cx('stack', styles.card)}>
         <div className={cx('stack', styles.text)}>
-          <Typography
-            casing="uppercase"
-            intent="brand"
-            size="s"
-            weight="strong"
-          >
-            {text.eyebrow}
-          </Typography>
+          <Eyebrow>{text.eyebrow}</Eyebrow>
           <Typography intent="strong" size="l" weight="strong">
             {title}
           </Typography>

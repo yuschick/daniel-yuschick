@@ -1,5 +1,7 @@
+import { AccentRule } from '@portfolio-patterns/AccentRule';
 import { AvailabilityStatus } from '@portfolio-patterns/AvailabilityStatus';
 import { BrandMark } from '@portfolio-patterns/BrandMark';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import Image from 'next/image';
@@ -34,18 +36,11 @@ export const Hero = function Hero({ hero }: HeroProps) {
         </div>
         <div className={styles.content}>
           <div className={cx('stack', styles.copy)}>
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {hero.eyebrow}
-            </Typography>
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
             <Heading as="h1" intent="strong" size="xl">
               {hero.name}
             </Heading>
-            <span aria-hidden="true" className={styles.accent} />
+            <AccentRule />
             <AvailabilityStatus label={hero.availability} />
             <Typography size="l">{hero.lede}</Typography>
             <div className={cx('cluster', styles.actions)}>

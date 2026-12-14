@@ -1,4 +1,5 @@
 import { labels } from '@portfolio-content/home';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -21,14 +22,7 @@ export const ArticleCard = function ArticleCard({
       <Card.Title>
         <div className={cx('stack', styles.title)}>
           <div className={cx('cluster', styles.meta)}>
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {publication}
-            </Typography>
+            <Eyebrow>{publication}</Eyebrow>
             <Typography as="time" dateTime={date} intent="subtle" size="s">
               {formatDate({ iso: date, style: 'numeric' })}
             </Typography>

@@ -1,6 +1,7 @@
 import { tagLabels } from '@portfolio-content/articles';
 import { labels } from '@portfolio-content/home';
 import { readingTime, writingLabels } from '@portfolio-content/writing';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -38,16 +39,7 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
           </Typography>
         </div>
         <div className={cx('stack', styles.text)}>
-          {publication && (
-            <Typography
-              casing="uppercase"
-              intent="brand"
-              size="s"
-              weight="strong"
-            >
-              {publication.name}
-            </Typography>
-          )}
+          {publication && <Eyebrow>{publication.name}</Eyebrow>}
           {/* The heading is in the link, as Heading's children are text (heading D4) */}
           <Link className={styles.title} href={href}>
             <Heading as="h3" id={slug} intent="strong" size="s">

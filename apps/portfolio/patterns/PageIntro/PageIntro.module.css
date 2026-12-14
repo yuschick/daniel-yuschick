@@ -16,13 +16,6 @@
     --stack-space: var(--dy-space-s);
   }
 
-  /* A border, not a background, so it stays visible in forced colours */
-  .accent {
-    border-block-start: var(--dy-border-width-strong) solid
-      var(--dy-color-border-primary);
-    inline-size: 4rem;
-  }
-
   /*
    * Figma's display/s, with Heading's own tokens for it: the heading family,
    * bold, the display-s size, tight line height and no letter spacing

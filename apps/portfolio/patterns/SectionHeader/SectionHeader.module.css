@@ -29,11 +29,4 @@
 
     flex: 1 1 0;
   }
-
-  /* A border, not a background, so it stays visible in forced colours */
-  .accent {
-    border-block-start: var(--dy-border-width-strong) solid
-      var(--dy-color-border-primary);
-    inline-size: 4rem;
-  }
 }

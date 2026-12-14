@@ -1,3 +1,4 @@
+import { AccentRule } from '@portfolio-patterns/AccentRule';
 import { Link } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
@@ -37,7 +38,7 @@ export const SectionHeader = function SectionHeader({
           >
             {title}
           </Heading>
-          <span aria-hidden="true" className={styles.accent} />
+          <AccentRule />
           {description && (
             <Typography intent={isInverse ? 'strong' : 'subtle'} size="l">
               {description}
