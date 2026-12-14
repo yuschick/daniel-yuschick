@@ -147,6 +147,22 @@
       ]
     },
     {
+      "name": "info",
+      "figma": {
+        "id": "598:99648",
+        "key": "c617d93d49d17254011fe7fd2807940e1ef04320"
+      },
+      "description": "Lucide \"info\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M12 16v-4m0-4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10"
+          }
+        ]
+      ]
+    },
+    {
       "name": "laptop",
       "figma": {
         "id": "352:1813",
@@ -247,6 +263,22 @@
           "path",
           {
             "d": "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "triangle-alert",
+      "figma": {
+        "id": "598:99655",
+        "key": "e35a54789783dc447d3c660e12b7b91b9ea72793"
+      },
+      "description": "Lucide \"triangle-alert\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M12 9v4m0 4h.01m9.72 1-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
           }
         ]
       ]
