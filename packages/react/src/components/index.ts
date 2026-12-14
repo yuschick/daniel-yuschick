@@ -20,6 +20,12 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { Disclosure, useDisclosure } from './Disclosure';
+export type {
+  DisclosureProps,
+  UseDisclosureOptions,
+  UseDisclosureReturn,
+} from './Disclosure';
 export { Drawer, useDrawer } from './Drawer';
 export type {
   DrawerMode,
