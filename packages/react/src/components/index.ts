@@ -11,6 +11,8 @@ export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Blockquote } from './Blockquote';
 export type { BlockquoteProps } from './Blockquote';
+export { Breadcrumbs } from './Breadcrumbs';
+export type { BreadcrumbsItemProps, BreadcrumbsProps } from './Breadcrumbs';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
 export { Callout } from './Callout';
@@ -26,6 +28,12 @@ export type {
 } from './Card';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
+export { Disclosure, useDisclosure } from './Disclosure';
+export type {
+  DisclosureProps,
+  UseDisclosureOptions,
+  UseDisclosureReturn,
+} from './Disclosure';
 export { Drawer, useDrawer } from './Drawer';
 export type {
   DrawerMode,

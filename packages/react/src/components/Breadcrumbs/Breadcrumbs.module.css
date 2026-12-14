@@ -1,0 +1,36 @@
+@layer dy.react {
+  .list {
+    align-items: center;
+    display: flex;
+    /* A long trail wraps, with the same gap between rows as between items (D1). */
+    flex-wrap: wrap;
+    gap: var(--dy-space-xs);
+  }
+
+  .item {
+    /* The link, the current page and the separator all inherit this type (D4). */
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-s) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    letter-spacing: calc(var(--dy-font-letter-spacing-loose) * 1em);
+    /* A word longer than the container breaks (A11Y-13). */
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+
+    /* The separator: every item but the first has one before it (D7). */
+    & + &::before {
+      color: var(--dy-color-text-subtle);
+      /* Only the space, where the slash would be read out. */
+      content: '';
+      margin-inline-end: var(--dy-space-xs);
+
+      /* The slash, with empty alternative text, so it's never read out. */
+      @supports (content: '/' / '') {
+        content: '/' / '';
+      }
+    }
+  }
+
+  .current {
+    color: var(--dy-color-text-brand);
+  }
+}
