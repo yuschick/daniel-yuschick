@@ -116,7 +116,7 @@ None. Every value is a token, and the page needs no raw length: the column is th
 
 ## Accepted differences
 
-- **The footer.** SiteFooter draws a block-start rule that the frames don't, and at 390 it stacks the logo mark above the quote, as about's and speaking's Accepted differences already record. It's the one shared shell (home-shell, SiteFooter), which this page changes only by its links' current bar (D7). Accepted (Daniel, 2026-12-09).
+None left. The footer was aligned with the build on 2026-12-14.
 
 ## Done when
 

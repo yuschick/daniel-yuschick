@@ -4,7 +4,7 @@ import type { CaseStudyContent } from './case-study.types';
 
 /**
  * Posti. The card's copy is Work's (work, Content); the page's is the
- * case study draft in Figma ("Case Study — A (aside)", 556:27043), apart from
+ * case study draft in Figma ("Case Study", 556:27043), apart from
  * the stand-ins marked TBC there.
  */
 export const posti = {

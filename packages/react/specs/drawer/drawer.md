@@ -1,7 +1,7 @@
 ---
 component: Drawer
 figmaNode: 453:1969
-factsHash: 4720ebf1
+factsHash: cb616ca6
 ---
 
 # Drawer

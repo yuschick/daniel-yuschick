@@ -4,7 +4,7 @@ route: /about
 figmaNodes:
   desktop: 358:16865
   mobile: 526:24643
-  patterns: 526:24487
+  patterns: 533:25253
 ---
 
 # About
@@ -17,15 +17,15 @@ These are app patterns in `apps/portfolio`, not `@dy/react` components (home-she
 
 ## Sources
 
-| What                              | Figma node                                                                |
-| :-------------------------------- | :------------------------------------------------------------------------ |
-| About, desktop (1440)             | 358:16865                                                                 |
-| About, mobile (390)               | 526:24643                                                                 |
-| The About patterns (Section)      | 526:24487                                                                 |
-| Materials, in PageAside (`width`) | 542:47013 (`wide` 542:46987, `narrow` 542:47000); 526:24541 is deprecated |
-| Pronouns and profiles (D17)       | 568:37885 (desktop "Asides" 568:37840), 568:37978 (mobile)                |
-| BrandMark                         | 517:15489                                                                 |
-| Daniel's annotations on the page  | on 358:16865: the page grid, BrandMark, bio column, aside, inline links   |
+| What                               | Figma node                                                              |
+| :--------------------------------- | :---------------------------------------------------------------------- |
+| About, desktop (1440)              | 358:16865                                                               |
+| About, mobile (390)                | 526:24643                                                               |
+| PageLayout, the band around it all | 593:75285                                                               |
+| Materials, in PageAside (`width`)  | 542:47013 (`wide` 542:46987, `narrow` 542:47000)                        |
+| Pronouns and profiles (D17)        | In the PageAside instances of 358:16865 and 526:24643                   |
+| BrandMark                          | 517:15489                                                               |
+| Daniel's annotations on the page   | on 358:16865: the page grid, BrandMark, bio column, aside, inline links |
 
 As in the Home specs, Figma's `width=wide|narrow` variants document a layout at each container size and are never props (home-shell D4).
 
@@ -119,7 +119,7 @@ Running text from segments (D2). It's general, so later pages (case studies, the
 
 ### Materials
 
-The materials' links for hiring managers, event organisers and editors, in the PageAside beside or below the bio, under its header (speaking D19, amended). Figma's "Links (ul)" in About's PageAside instances; the Materials component 526:24541 is deprecated.
+The materials' links for hiring managers, event organizers and editors, in the PageAside beside or below the bio, under its header (speaking D19, amended). Figma's "Links (ul)" in About's PageAside instances.
 
 - **Props:** `items: MaterialsItem[]`. `about.materials` is `MaterialsContent`, where `MaterialsContent` is `{ id: string; title: string; description: string; items: MaterialsItem[] }` and `MaterialsItem` is `{ href: string; icon: IconComponent; isDownload?: boolean; label: string }` (PROP-05). `isDownload` is left out for a page link.
   AboutIntro passes its `id`, `title` and `description` to PageAside and its `items` to Materials.
@@ -174,8 +174,7 @@ Nothing here is invented. Where Figma has no token, the code uses a raw content-
 
 ## Accepted differences
 
-- **The Materials heading at 1440.** "Materials" renders at 32px, PageAside's SectionHeader `Heading size="m"` (the fluid display/m), where the 1440 frame draws 24px, so the description and links sit about 13px lower and the aside's rule runs longer. Every aside is the one PageAside, with one set of styles and no per-page specifics, as Speaking's "What I talk about" is (speaking D16, D19; Daniel, 2026-12-09).
-- **The 390 footer's logo.** At 390, SiteFooter stacks the logo mark centred above the quote, where the mobile frame 526:24643 puts the mark beside the quote at the inline start. It's the shell's footer (home-shell, SiteFooter), which this page doesn't change, and the stacked wrap is acceptable (Daniel, 2026-12-08).
+None left. The frames were aligned with the build on 2026-12-14: the aside's heading size and the footer's stacked mark.
 
 ## Done when
 

@@ -46,7 +46,7 @@ It sits in the shell [`home-shell.md`](home-shell.md) defines and renders the sh
 
 ### Reading
 
-- **D13 · Headings.** The title is the `h1`, and the file's headings keep their levels: `h2` in `s`, `h3` in `xs`, `h4` in `2xs`. Each gets a stable `id` from its text, and a repeated heading gets a number. The contents list has the `h2`s only.
+- **D13 · Headings.** The title is the `h1` in `l`, however long it is: its size follows the viewport, not its length (Daniel, 2026-12-14). Then the file's headings keep their levels: `h2` in `s`, `h3` in `xs`, `h4` in `2xs`. Each gets a stable `id` from its text, and a repeated heading gets a number. The contents list has the `h2`s only.
 - **D14 · The current section** is the last `h2` above the upper third of the viewport, or above where a linked heading lands when that's lower, as on a short or zoomed screen. It has `aria-current="true"`, a heavier weight and a bar, so color is never the only cue (A11Y-08). The bar is one element that slides between items, only when motion is welcome, and is drawn as a border in forced colors. The current link's start corners are square where it meets the bar, as Navigation.Item's are (Daniel, 2026-12-13).
 - **D15 · Highlighting is `shiki`, at build time (Daniel, 2026-12-13).** No highlighter JavaScript reaches the browser. It's behind one function, `highlightCode`, which turns code into lines of text and role, so replacing it changes one file. Our CSS colors each role from existing text tokens, as the frames do. The code's text is never altered.
 - **D16 · Code is text.** `pre` and `code`, with `translate="no"` and ligatures off. It's set in `--dy-font-family-code`, and every block has the same size, whatever its language or line length. Long lines scroll inside the block. The five code screenshots in the logical properties article become code (1.4.5). The annotated syntax diagrams stay images, with alt text that says everything they show.
@@ -144,26 +144,23 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 | C3  | The trust debt article leaves zeroheight's six brand illustrations to zeroheight (Daniel, 2026-12-13). Fuller alt text for the four syntax diagrams, and descriptions for the eleven videos. | Drafted from the images and recordings                  |
 | C4  | The logical properties article refers to a screenshot, `code-snippet-3.png`, that isn't in the repo. It showed `@supports not`.                                                              | Left out. The sentence before it still reads on its own |
 | C5  | Four articles opened with Smashing Magazine's "QUICK SUMMARY ↬" paragraph and a rule, which repeat the lede.                                                                                 | Removed, as in the frames                               |
-| C6  | The fluid typography article's "Update 21.3.21" was a quote.                                                                                                                                 | A paragraph, until UpdateNote has a design              |
+| C6  | The fluid typography article's "Update 21.3.21" was a quote.                                                                                                                                 | A paragraph, until the Callout component exists         |
 | C7  | The on-stage photo is the 1400px duotone from Figma. A larger original would stay sharper on wide, dense screens.                                                                            | Figma's image                                           |
 
 ## Token gaps
 
-1. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors.
-2. **A display size between 32px and 72px** for long titles. The longest has 80 characters. The `h1` is `l` on every article for now.
-3. **Raw lengths.** The containers' thresholds, the quote's and the photo's angle (18.2deg, the hero's) and the indicator's width are content-driven (home-shell D4).
+1. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors. Figma has `dy/color/text/code/*` roles since 2026-12-14; CodeBlock takes them once they are synced.
+2. **Raw lengths.** The containers' thresholds, the quote's and the photo's angle (18.2deg, the hero's) and the indicator's width are content-driven (home-shell D4).
 
 ## Accepted differences
 
 The frames were aligned with the build on 2026-12-13: the sticky aside, the 912px column, the talk panel, and no contents on a phone.
 
-- **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller. Code text is larger there too (Daniel, 2026-12-13).
+- **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller (Daniel, 2026-12-13).
 - **Shared patterns' spacing:** the code header is 48px tall, not 44px, with a wider gap by Copy's icon. The space in the talk band, its description's color, the space under the pager and the footer are Section's and the site shell's, as on every page (Daniel, 2026-12-13).
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
-- **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
-- **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
 
 ## Done when
 
