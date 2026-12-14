@@ -3,13 +3,12 @@ import { CodeBlock } from '@portfolio-patterns/CodeBlock';
 import { DataTable } from '@portfolio-patterns/DataTable';
 import { EmbedBlock } from '@portfolio-patterns/EmbedBlock';
 import { Figure } from '@portfolio-patterns/Figure';
-import { Quote } from '@portfolio-patterns/Quote';
 import { RichList } from '@portfolio-patterns/RichList';
 import { RichText } from '@portfolio-patterns/RichText';
 import { VideoBlock } from '@portfolio-patterns/VideoBlock';
 import { cx } from '@portfolio-utils/cx';
 
-import { Heading, Typography } from '@dy/react';
+import { Blockquote, Heading, Typography } from '@dy/react';
 
 import styles from './ArticleBlock.module.css';
 import type { ArticleBlockProps } from './ArticleBlock.types';
@@ -106,13 +105,13 @@ export const ArticleBlock = function ArticleBlock({
       );
     case 'quote':
       return (
-        <Quote attribution={block.attribution}>
+        <Blockquote attribution={block.attribution}>
           {block.paragraphs.map((paragraph) => (
             <p key={JSON.stringify(paragraph)}>
               <RichText text={paragraph} />
             </p>
           ))}
-        </Quote>
+        </Blockquote>
       );
     case 'table':
       return (
