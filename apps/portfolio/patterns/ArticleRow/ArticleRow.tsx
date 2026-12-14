@@ -68,7 +68,6 @@ export const ArticleRow = function ArticleRow({ article }: ArticleRowProps) {
             </li>
           ))}
         </ul>
-        {/* In a block, so the link is inline and its padding, which focus removes, takes no space */}
         {publication && (
           <div className={styles.original}>
             <Anchor

@@ -33,7 +33,7 @@ export const EmbedBlock = function EmbedBlock({
   }, [isLoaded]);
 
   const linkOut = (
-    // In a block, so the link is inline and its padding takes no space
+    // In a block, so it's as wide as its text where the actions stretch
     <div>
       <Anchor
         aria-label={linkName({ context: title, label: text.open })}

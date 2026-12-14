@@ -112,7 +112,7 @@ None left. The frames were aligned with the build on 2026-12-13: Badge (572:3724
 
 ## For the design system later
 
-- **Anchor's inline form changes size on focus inside a flex or grid layout.** Its block padding, which gives it a 24px target, drops to 0 on focus (anchor D10). In running text that takes no space, but a flex or grid item's padding does, so its container shrinks by 8px. ArticleRow and Home's ArticleCard wrap the link in a block to avoid it. When patterns start moving into `@dy/react`, fix it in Anchor, through its spec, and remove both wrappers (Daniel, 2026-12-13).
+- **Anchor's inline form changes size on focus inside a flex or grid layout.** Its block padding, which gives it a 24px target, drops to 0 on focus (anchor D10). In running text that takes no space, but a flex or grid item's padding does, so its container shrinks by 8px. ArticleRow and Home's ArticleCard wrap the link in a block to avoid it. When patterns start moving into `@dy/react`, fix it in Anchor, through its spec, and remove both wrappers (Daniel, 2026-12-13). **Fixed (2026-12-14):** a negative block margin takes the padding back (anchor D10), so ArticleCard and ArticleMeta no longer wrap their links. ArticleRow's wrapper only holds its grid area.
 
 ## Done when
 

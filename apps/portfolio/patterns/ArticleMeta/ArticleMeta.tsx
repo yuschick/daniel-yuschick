@@ -43,19 +43,16 @@ export const ArticleMeta = function ArticleMeta({ article }: ArticleMetaProps) {
             </li>
           ))}
         </ul>
-        {/* In a block, so the link is inline and its padding, which focus removes, takes no space */}
         {publication && (
-          <div>
-            <Anchor
-              as={Link}
-              href={publication.href}
-              iconTrailing={linkIcon({ href: publication.href })}
-              intent="subtle"
-              variant="inline"
-            >
-              {`${labels.readOn} ${publication.name}`}
-            </Anchor>
-          </div>
+          <Anchor
+            as={Link}
+            href={publication.href}
+            iconTrailing={linkIcon({ href: publication.href })}
+            intent="subtle"
+            variant="inline"
+          >
+            {`${labels.readOn} ${publication.name}`}
+          </Anchor>
         )}
       </div>
     </div>
