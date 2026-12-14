@@ -10,7 +10,11 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readBorderColor,
+  readElement,
+  readPixels,
   readStyle,
+  readTokenColor,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/textarea/textarea.facts.json';
@@ -247,39 +251,6 @@ const REJECTS_ATTRIBUTES: Extract<
 > extends never
   ? true
   : false = true;
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
-const readPixels = ({
-  cssProperty,
-  element,
-}: {
-  cssProperty: string;
-  element: Element;
-}) => Number.parseFloat(readStyle({ cssProperty, element }));
-
-/** The color a token renders as, where the container is. */
-const readTokenColor = ({
-  container,
-  token,
-}: {
-  container: HTMLElement;
-  token: string;
-}) => {
-  const probe = document.createElement('div');
-  probe.style.color = `var(${token})`;
-  container.append(probe);
-  const color = readStyle({ cssProperty: 'color', element: probe });
-  probe.remove();
-  return color;
-};
-
-const readBorderColor = (element: HTMLElement) =>
-  readStyle({ cssProperty: 'border-block-start-color', element });
 
 const meta = {
   title: 'Components/Textarea',
@@ -423,7 +394,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
-    const root = readElement(control.parentElement);
+    const root = readElement({ node: control.parentElement });
 
     await expect(canvas.getByText(LABEL).tagName).toBe('LABEL');
     await expect(control.tagName).toBe('TEXTAREA');
@@ -480,7 +451,7 @@ export const WithError: Story = {
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
-    const error = readElement(control.nextElementSibling);
+    const error = readElement({ node: control.nextElementSibling });
 
     await expect(error.tagName).toBe('P');
     await expect(control).toHaveAttribute('aria-invalid', 'true');
@@ -582,7 +553,7 @@ export const EmptyStrings: Story = {
       await expect(control).not.toHaveAttribute('aria-describedby');
       await expect(control).not.toHaveAttribute('aria-invalid');
       await expect(
-        readElement(control.parentElement).querySelector('p'),
+        readElement({ node: control.parentElement }).querySelector('p'),
       ).toBeNull();
     }
   },
@@ -956,7 +927,7 @@ export const ForcedColors: Story = {
       ).toBe('solid');
       await expect(canvas.getByText(ERROR)).toBeVisible();
       await expect(
-        readElement(control.nextElementSibling).querySelector('svg'),
+        readElement({ node: control.nextElementSibling }).querySelector('svg'),
       ).toBeVisible();
     } finally {
       await commands.emulateMedia({ forcedColors: null });
@@ -990,8 +961,10 @@ export const NarrowWithTextSpacing: Story = {
   play: async ({ canvas, canvasElement }) => {
     const control = canvas.getByRole('textbox');
     const container = canvas.getByTestId('container');
-    const root = readElement(control.parentElement);
-    const texts = [...root.querySelectorAll('label, p')].map(readElement);
+    const root = readElement({ node: control.parentElement });
+    const texts = [...root.querySelectorAll('label, p')].map((node) =>
+      readElement({ node }),
+    );
     const rootStyle = document.documentElement.style;
     const originalFontSize = rootStyle.fontSize;
 
@@ -1125,7 +1098,7 @@ export const Growing: Story = {
 export const Resizing: Story = {
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
-    const container = readElement(control.parentElement);
+    const container = readElement({ node: control.parentElement });
 
     // What a handle that also changes the width would set.
     control.style.setProperty('inline-size', '2000px');

@@ -7,6 +7,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
@@ -161,19 +162,12 @@ const REJECTS_ATTRIBUTES: Extract<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The root in either state, since a plain one has no role to find it by. */
 const readRoot = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[data-region]'));
+  readElement({ node: canvasElement.querySelector('[data-region]') });
 
 const readContainer = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[data-container]'));
+  readElement({ node: canvasElement.querySelector('[data-container]') });
 
 const expectPlain = async (root: HTMLElement) => {
   await waitFor(() => expect(root).not.toHaveAttribute('role'));
@@ -571,7 +565,7 @@ export const NarrowWithTextSpacing: Story = {
     await expect(
       readStyle({
         cssProperty: 'letter-spacing',
-        element: readElement(root.querySelector('code')),
+        element: readElement({ node: root.querySelector('code') }),
       }),
     ).not.toBe('normal');
     await expect(container.scrollWidth).toBe(container.clientWidth);
@@ -595,7 +589,7 @@ export const BlockLayout: Story = {
     const root = readRoot(canvasElement);
     await expectRegion(root);
     await expect(root.children).toHaveLength(1);
-    const content = readElement(root.firstElementChild);
+    const content = readElement({ node: root.firstElementChild });
 
     await expect(content.tagName).toBe('DIV');
     await expect(content).not.toHaveAttribute('role');
@@ -655,8 +649,8 @@ export const NativeAttributes: Story = {
     </>
   ),
   play: async ({ args, canvasElement }) => {
-    const long = readElement(canvasElement.querySelector('#long'));
-    const short = readElement(canvasElement.querySelector('#short'));
+    const long = readElement({ node: canvasElement.querySelector('#long') });
+    const short = readElement({ node: canvasElement.querySelector('#short') });
     await expectRegion(long);
     await expectPlain(short);
 

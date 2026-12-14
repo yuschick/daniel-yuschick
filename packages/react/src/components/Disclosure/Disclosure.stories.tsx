@@ -11,6 +11,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
@@ -45,24 +46,17 @@ const PANEL = <p>Posti moved to one design system, in two years.</p>;
 const TEXT_SPACING =
   '[data-text-spacing="true"] * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } [data-text-spacing="true"] p { margin-block-end: 2em !important; }';
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The first Disclosure in a scope, and the elements it renders. */
 const readDisclosure = (scope: ParentNode) => {
   const root = scope.querySelector('details');
   if (!root) {
     throw new Error('Expected a <details>.');
   }
-  const summary = readElement(root.querySelector(':scope > summary'));
+  const summary = readElement({ node: root.querySelector(':scope > summary') });
   return {
-    chevron: readElement(summary.firstElementChild),
-    label: readElement(summary.lastElementChild),
-    panel: readElement(root.querySelector(':scope > div')),
+    chevron: readElement({ node: summary.firstElementChild }),
+    label: readElement({ node: summary.lastElementChild }),
+    panel: readElement({ node: root.querySelector(':scope > div') }),
     root,
     summary,
   };
@@ -76,7 +70,9 @@ const readByTestId = ({
   testId: string;
 }) =>
   readDisclosure(
-    readElement(within(canvasElement).getByTestId(testId).parentElement),
+    readElement({
+      node: within(canvasElement).getByTestId(testId).parentElement,
+    }),
   );
 
 /** The chevron's turn. It waits, because the turn can be animated. */
@@ -829,7 +825,7 @@ export const ToggledBeforeHydration: Story = {
 
     for (const [index, startsOpen] of [false, true].entries()) {
       await step(`It starts ${startsOpen ? 'open' : 'closed'}`, async () => {
-        const host = readElement(hosts[index]);
+        const host = readElement({ node: hosts[index] });
         const onIsOpenChange = fn();
         const tree = (
           <HydratedDisclosure
@@ -887,9 +883,9 @@ export const BottomEdge: Story = {
       await step(`While ${isOpen ? 'open' : 'closed'}`, async () => {
         await expect(root.open).toBe(isOpen);
         const { bottom, left, width } = summary.getBoundingClientRect();
-        const target = readElement(
-          document.elementFromPoint(left + width / 2, bottom - 2),
-        );
+        const target = readElement({
+          node: document.elementFromPoint(left + width / 2, bottom - 2),
+        });
         await expect(target).toBe(summary);
 
         await userEvent.click(target);
@@ -931,7 +927,7 @@ export const SummaryAriaLabel: Story = {
       posti: 'TL;DR: Posti',
     })) {
       const root = canvas.getByTestId(testId);
-      const summary = readElement(root.querySelector('summary'));
+      const summary = readElement({ node: root.querySelector('summary') });
       await expect(summary).toHaveAccessibleName(name);
       await expect(summary).toHaveTextContent(LABEL);
       await expect(root).not.toHaveAttribute('aria-label');
@@ -960,7 +956,9 @@ export const Independent: Story = {
     );
 
     for (const root of roots) {
-      await userEvent.click(readElement(root.querySelector('summary')));
+      await userEvent.click(
+        readElement({ node: root.querySelector('summary') }),
+      );
     }
     for (const root of roots) {
       await waitFor(() => expect(root).toHaveProperty('open', true));
@@ -1044,7 +1042,7 @@ export const Layout: Story = {
           canvasElement,
           testId,
         });
-        const container = readElement(root.parentElement);
+        const container = readElement({ node: root.parentElement });
         const containerRect = container.getBoundingClientRect();
         const chevronRect = chevron.getBoundingClientRect();
         const labelRect = label.getBoundingClientRect();
@@ -1078,7 +1076,7 @@ export const Layout: Story = {
         const panelSpace =
           testId === 'open'
             ? measure('--dy-space-m') +
-              readElement(panel.firstElementChild).offsetHeight
+              readElement({ node: panel.firstElementChild }).offsetHeight
             : 0;
         await expect(containerRect.height).toBe(labelRect.height + panelSpace);
       });
@@ -1279,9 +1277,9 @@ export const LongLabels: Story = {
     </div>
   ),
   play: async ({ canvasElement, step }) => {
-    const container = readElement(
-      canvasElement.querySelector('[data-container]'),
-    );
+    const container = readElement({
+      node: canvasElement.querySelector('[data-container]'),
+    });
     const expectWrapped = async () => {
       await expect(container.scrollWidth).toBe(container.clientWidth);
       for (const testId of ['long-label', 'long-word']) {
@@ -1377,11 +1375,11 @@ export const ColorSchemes: Story = {
       ['closed', 'open'].map((state) =>
         readStyle({
           cssProperty: 'color',
-          element: readElement(
-            canvas
+          element: readElement({
+            node: canvas
               .getByTestId(`${colorScheme}-${state}`)
               .querySelector('summary'),
-          ),
+          }),
         }),
       ),
     );
@@ -1479,7 +1477,7 @@ export const Conformance: Story = {
       if (axes.state !== 'default') {
         const key = getConformanceKey(axes);
         const root = canvas.getByTestId(key);
-        readElement(root.querySelector('summary')).setAttribute(
+        readElement({ node: root.querySelector('summary') }).setAttribute(
           'data-conformance',
           key,
         );

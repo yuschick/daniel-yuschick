@@ -11,6 +11,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type {
@@ -271,19 +272,12 @@ const renderParts = (browsers = BROWSERS) => [
   </Table.Body>,
 ];
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 const readContainer = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[data-container]'));
+  readElement({ node: canvasElement.querySelector('[data-container]') });
 
 /** The frame has no role and takes no attributes, so it's found from its container. */
 const readFrame = (canvasElement: HTMLElement) =>
-  readElement(readContainer(canvasElement).firstElementChild);
+  readElement({ node: readContainer(canvasElement).firstElementChild });
 
 /** The region appears once the browser has measured the table. */
 const findRegion = (canvasElement: HTMLElement) =>
@@ -538,7 +532,7 @@ export const Default: Story = {
     ).toHaveLength(0);
     await userEvent.tab();
     await expect(canvasElement).not.toContainElement(
-      readElement(document.activeElement),
+      readElement({ node: document.activeElement }),
     );
   },
 };
@@ -643,7 +637,7 @@ export const MappedRows: Story = {
     const [headRow, ...bodyRows] = canvas.getAllByRole('row');
 
     await expect(raised).not.toBe(TRANSPARENT);
-    await expect(readFill(readElement(headRow))).toBe(TRANSPARENT);
+    await expect(readFill(readElement({ node: headRow }))).toBe(TRANSPARENT);
     await expect(bodyRows.map(readFill)).toEqual([
       TRANSPARENT,
       raised,
@@ -721,7 +715,7 @@ export const LinkInCell: Story = {
   play: async ({ canvas, canvasElement }) => {
     const region = await findRegion(canvasElement);
     const link = canvas.getByRole('link', { name: 'Release notes' });
-    const cell = readElement(link.closest('td'));
+    const cell = readElement({ node: link.closest('td') });
 
     await userEvent.tab();
     await expect(region).toHaveFocus();
@@ -1072,7 +1066,9 @@ export const NativeAttributes: Story = {
     };
 
     for (const [id, tagName] of Object.entries(expectedElements)) {
-      const element = readElement(canvasElement.querySelector(`#${id}`));
+      const element = readElement({
+        node: canvasElement.querySelector(`#${id}`),
+      });
 
       await expect(element.tagName).toBe(tagName);
       await expect(element).toHaveAttribute('aria-describedby', 'note');

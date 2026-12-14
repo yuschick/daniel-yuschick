@@ -11,6 +11,7 @@ import {
   getConformanceKey,
   getConformanceVariants,
   measureToken,
+  readElement,
   readStyle,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
@@ -211,29 +212,27 @@ const REJECTS_PROPS: Extract<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The `<span>`s CopyButton puts in the Button's label. `sweep` is only there while copied. */
 function readParts(button: HTMLElement) {
-  const labels = readElement(button.querySelector(':scope > span > span'));
-  const [action, copied] = [...labels.children].map(readElement);
+  const labels = readElement({
+    node: button.querySelector(':scope > span > span'),
+  });
+  const [action, copied] = [...labels.children].map((node) =>
+    readElement({ node }),
+  );
   return {
-    action: readElement(action),
-    copied: readElement(copied),
+    action: readElement({ node: action }),
+    copied: readElement({ node: copied }),
     labels,
     sweep: labels.nextElementSibling,
   };
 }
 
-const readSweep = (button: HTMLElement) => readElement(readParts(button).sweep);
+const readSweep = (button: HTMLElement) =>
+  readElement({ node: readParts(button).sweep });
 
 const readRegion = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[aria-live="polite"]'));
+  readElement({ node: canvasElement.querySelector('[aria-live="polite"]') });
 
 interface WithClipboardOptions {
   /** `undefined` is an insecure page, which has no clipboard. */
@@ -688,7 +687,9 @@ export const Names: Story = {
   ),
   play: async ({ canvasElement }) => {
     for (const { atRest, copied, id } of NAMES) {
-      const button = readElement(canvasElement.querySelector(`#${id}`));
+      const button = readElement({
+        node: canvasElement.querySelector(`#${id}`),
+      });
       await expect(button).toHaveAccessibleName(atRest);
 
       await copyWithMouse(button);
@@ -795,7 +796,7 @@ export const Sweep: Story = {
             .elementsFromPoint(left + width / 2, top + height / 2)
             .filter((element) =>
               [button, copied, readSweep(button)].includes(
-                readElement(element),
+                readElement({ node: element }),
               ),
             );
           await expect(layers).toEqual([copied, readSweep(button), button]);
@@ -923,7 +924,7 @@ export const LongLabelWithTextSpacing: Story = {
   ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: /^Copy the/ });
-    const container = readElement(button.parentElement);
+    const container = readElement({ node: button.parentElement });
     const { action, copied } = readParts(button);
     const { height, width } = button.getBoundingClientRect();
 
@@ -1035,7 +1036,7 @@ export const Conformance: Story = {
     for (const button of canvasElement.querySelectorAll(
       '[data-state="copied"]',
     )) {
-      await copyWithMouse(readElement(button));
+      await copyWithMouse(readElement({ node: button }));
     }
 
     const failures = await checkConformance({
