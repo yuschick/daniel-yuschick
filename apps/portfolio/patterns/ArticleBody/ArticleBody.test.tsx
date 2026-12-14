@@ -46,9 +46,16 @@ describe('ArticleBody', () => {
     const { body } = article;
     const count = (kind: string) =>
       body.filter((block) => block.kind === kind).length;
+    // A note shows its change's code too, when there is some
+    const changes = (article.updates ?? []).flatMap((update) => update.changes);
+    const noteCodes = body.filter(
+      (block) =>
+        block.kind === 'note' &&
+        changes.some((change) => change.id === block.changeId && change.code),
+    );
 
     expect(container.querySelectorAll('article pre')).toHaveLength(
-      count('code'),
+      count('code') + noteCodes.length,
     );
     expect(container.querySelectorAll('article video')).toHaveLength(
       count('video'),
