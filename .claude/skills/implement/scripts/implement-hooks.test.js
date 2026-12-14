@@ -676,6 +676,60 @@ describe('hook decisions', () => {
     }
   });
 
+  it('follows variables, cd, subshells and heredocs to where a write lands', () => {
+    const chip = 'packages/react/src/components/Chip';
+    for (const command of [
+      `D=${chip}; mkdir -p $D; cat > $D/Chip.tsx <<'E'\n<a href="/b/c">x</a>\nE`,
+      `export D=${chip}\ncp "${'${D}'}/Chip.tsx" /tmp/chip.bak`,
+      'S=/private/tmp/work; pnpm lint > $S/lint.log',
+      'pnpm lint > "$TMPDIR/lint.log"',
+      `cd ${chip} && cat > Chip.types.ts <<E\nexport {};\nE`,
+      `cd ${chip}; sed -i '' 's/a/b/' Chip.tsx`,
+      `(cd packages/tokens; ls src); touch ${chip}/Chip.tsx`,
+      'node -e \'require("./packages/react/specs/chip/chip.facts.json")\'',
+      `# it's only a note\ntouch ${chip}/Chip.tsx`,
+      'mkdir -p node_modules/.cache/skills/implement/chip',
+      "python3 - <<'E'\nopen('node_modules/.cache/skills/implement/chip/body.md')\nE",
+      'python3 -c "1"; cat node_modules/.cache/implement/chip/reviewer-prompt.txt',
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'allow', command);
+    }
+    for (const command of [
+      'D=packages/tokens/src; echo x > $D/color.json',
+      'D=$(pwd); echo x > $D/packages/a.ts',
+      'cd packages/tokens && echo x > src/color.json',
+      'cd packages/tokens && rm src/color.json',
+      '(rm packages/tokens/src/color.json)',
+      'CI=1 rm packages/tokens/src/color.json',
+      'A=$(rm packages/tokens/src/color.json)',
+      'cat <<E\n$(rm packages/tokens/src/color.json)\nE',
+      "cat <<'E'\ntext\nE\nrm packages/tokens/src/color.json",
+      `(cd ${chip}); echo x > turbo.json/`,
+    ]) {
+      assert.equal(decide('Bash', { command }).decision, 'deny', command);
+    }
+    assert.equal(
+      decide('Bash', { command: 'CI=1 pnpm install' }).decision,
+      'ask',
+    );
+    assert.equal(
+      decide(
+        'Bash',
+        { command: 'CI=1 git commit -m a' },
+        { run: { staging: true } },
+      ).decision,
+      'deny',
+    );
+  });
+
+  it('names the path a denied command would write', () => {
+    assert.match(
+      decide('Bash', { command: 'D=packages/tokens; rm $D/src/color.json' })
+        .reason,
+      /packages\/tokens\/src\/color\.json/,
+    );
+  });
+
   it("allows a build's scripts to name the spec they read", () => {
     assert.equal(
       decide('Bash', {
@@ -1055,6 +1109,89 @@ describe('the hooks, as Claude Code runs them', () => {
       const { output } = runHook('stop', { stop_hook_active: false });
       assert.match(output.systemMessage, /The spec is silent on focus/);
       assert.equal(output.decision, undefined);
+    });
+
+    describe('for subagents, through run-hooks.js as settings.json runs it', () => {
+      const runAgentHook = (event, input) => {
+        const { status, stdout } = spawnSync(
+          'node',
+          [
+            HOOKS.replace('implement-hooks.js', 'run-hooks.js'),
+            event,
+            '--agents',
+          ],
+          {
+            // A subagent's worktree is its `cwd`; the hook starts elsewhere.
+            cwd: tmpdir(),
+            encoding: 'utf8',
+            input: JSON.stringify({
+              cwd: repo,
+              permission_mode: 'default',
+              ...input,
+            }),
+          },
+        );
+        return { status, output: stdout ? JSON.parse(stdout) : null };
+      };
+      const agent = { agent_id: 'a1', agent_type: 'general-purpose' };
+      const protectedWrite = () => ({
+        tool_name: 'Write',
+        tool_input: {
+          file_path: join(repo, 'packages/tokens/dist/manifest.json'),
+        },
+      });
+
+      it('denies a subagent a protected file', () => {
+        const { output } = runAgentHook('pre', {
+          ...agent,
+          ...protectedWrite(),
+        });
+        assert.equal(output.hookSpecificOutput.permissionDecision, 'deny');
+      });
+
+      it('leaves the main session to the skill’s own hooks', () => {
+        assert.deepEqual(runAgentHook('pre', protectedWrite()), {
+          status: 0,
+          output: null,
+        });
+        assert.deepEqual(runAgentHook('stop', {}), { status: 0, output: null });
+      });
+
+      it('leaves a subagent off a build branch alone', () => {
+        git('switch', '--quiet', 'main');
+        const result = runAgentHook('pre', { ...agent, ...protectedWrite() });
+        git('switch', '--quiet', 'implement/chip');
+        assert.deepEqual(result, { status: 0, output: null });
+      });
+
+      it('pushes back when a building subagent stops with red gates, but never traps a reader', () => {
+        write(`${COMPONENT}/Chip.tsx`, 'export const unfinished = 1;\n');
+        assert.equal(runAgentHook('stop', agent).output.decision, 'block');
+        assert.match(
+          runAgentHook('stop', { ...agent, stop_hook_active: true }).output
+            .systemMessage,
+          /without passing gates/,
+        );
+        for (const agent_type of ['component-reviewer', 'Explore']) {
+          assert.equal(
+            runAgentHook('stop', { ...agent, agent_type }).output,
+            null,
+          );
+        }
+      });
+
+      it('blocks when the input can’t be read', () => {
+        const { status } = spawnSync(
+          'node',
+          [
+            HOOKS.replace('implement-hooks.js', 'run-hooks.js'),
+            'pre',
+            '--agents',
+          ],
+          { cwd: repo, encoding: 'utf8', input: 'not json' },
+        );
+        assert.equal(status, 2);
+      });
     });
 
     it('stops honoring a pause once the code changes', () => {

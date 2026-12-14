@@ -139,7 +139,7 @@ describe('the skill', () => {
 
     assert.doesNotMatch(frontMatter, /SubagentStop/);
     const builds = hooks.SubagentStop.filter(({ hooks: [hook] }) =>
-      hook.command.includes('/implement/scripts/'),
+      /run-hooks\.js" review$/.test(hook.command),
     );
     assert.equal(builds.length, 1);
     // Both reviewers a build can start, a component's and a page's.
@@ -147,6 +147,30 @@ describe('the skill', () => {
       project.reviewers.component,
       project.reviewers.pattern,
     ]);
-    assert.match(builds[0].hooks[0].command, /run-hooks\.js" review$/);
+  });
+
+  // Nor does any other hook in it fire inside a subagent.
+  it('registers the same guards for subagents in the project settings', () => {
+    const { hooks } = JSON.parse(
+      readFileSync(new URL('../../../settings.json', import.meta.url), 'utf8'),
+    );
+    const findGuard = (event, name) =>
+      hooks[event].find(({ hooks: [hook] }) =>
+        hook.command.endsWith(`/run-hooks.js" ${name} --agents`),
+      );
+    const readMatcher = (event) =>
+      frontMatter.match(
+        new RegExp(`${event}:\\n\\s+- matcher: '([^']+)'`),
+      )?.[1];
+
+    const pre = findGuard('PreToolUse', 'pre');
+    assert.equal(pre.matcher, readMatcher('PreToolUse'));
+    assert.equal(pre.hooks[0].onFailure, 'block');
+    assert.equal(
+      findGuard('PostToolUse', 'post').matcher,
+      readMatcher('PostToolUse'),
+    );
+    // Any agent type can run a build, so nothing narrows this one.
+    assert.equal(findGuard('SubagentStop', 'stop').matcher, undefined);
   });
 });
