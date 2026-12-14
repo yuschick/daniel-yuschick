@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T14:41:12.415Z",
+  "createdAt": "2026-12-14T14:49:51.285Z",
   "source": {
     "kind": "pr",
     "branch": "implement/field",
-    "commit": "7b0e1fff07afa4571bd4b18af43bd3db814b41d0",
+    "commit": "2c158a7533b88211eb66dfa559ce16acb9fede86",
     "isDirty": false
   },
   "ruleset": {
@@ -882,9 +882,24 @@
           "applicable": 22,
           "failing": []
         }
+      },
+      {
+        "at": "2026-12-14T14:46:50.698Z",
+        "passed": true,
+        "failedGates": [],
+        "score": {
+          "rate": 1,
+          "passed": 22,
+          "applicable": 22,
+          "failing": []
+        }
       }
     ],
     "reviewRounds": [
+      {
+        "verdict": "PASS",
+        "flagged": []
+      },
       {
         "verdict": "PASS",
         "flagged": []
