@@ -8,6 +8,7 @@ import { project } from './project.js';
 import { parseSpec } from './spec.js';
 import {
   buildKind,
+  componentHome,
   componentPaths,
   readRun,
   treeHash,
@@ -114,7 +115,7 @@ export function main({
   const directory =
     buildKind(values.component) === 'page'
       ? project.pages.app
-      : `${project.paths.components}/${
+      : `${componentHome(values.component).root}/${
           parseSpec(
             readFileSync(
               resolve(componentPaths(values.component, skill).spec),

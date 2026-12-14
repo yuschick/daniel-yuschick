@@ -20,6 +20,8 @@
       "packages/react/src/index.ts"
     ],
     "entry": "packages/react/src/index.ts",
+    "internalComponents": "packages/react/src/internal/components",
+    "internalBarrel": "packages/react/src/internal/components/index.ts",
     "typeRegistry": "packages/react/src/types",
     "specs": "packages/react/specs",
     "standards": "brain/standards",

@@ -43,6 +43,14 @@ export function parseSpec(markdown) {
   return { meta, sections };
 }
 
+/**
+ * Whether the spec's component is internal: built for the package's own
+ * components, and never exported from it. Its front matter says `internal: true`.
+ *
+ * @param {Record<string, string>} meta The spec's front matter
+ */
+export const isInternalSpec = (meta) => meta.internal === 'true';
+
 // A part with its own Figma component, such as Navigation.Item, is listed in the
 // front matter as `parts.<name>: <figma node> <facts hash>`.
 const PART_KEY = /^parts\.([a-z][a-z0-9-]*)$/;

@@ -39,6 +39,7 @@ import { lintStyleSheet } from './lint-styles.js';
 import {
   buildKind,
   classifyPath,
+  componentHome,
   componentPaths,
   findReviewLimit,
   git,
@@ -869,7 +870,7 @@ function handlePost({ input, component, mode }) {
   const isPage = buildKind(component) === 'page';
   if (
     !file.startsWith(
-      `${isPage ? project.pages.app : project.paths.components}/`,
+      `${isPage ? project.pages.app : componentHome(component).root}/`,
     ) ||
     access !== 'allow' ||
     !existsSync(resolve(file))
@@ -923,7 +924,7 @@ function hasComponentFolder(component) {
   if (buildKind(component) === 'page') {
     return readRun(componentPaths(component).cache) !== null;
   }
-  const directory = resolve(project.paths.components);
+  const directory = resolve(componentHome(component).root);
   return (
     existsSync(directory) &&
     readdirSync(directory).some(

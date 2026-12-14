@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { project } from './project.js';
 import { parseSpec } from './spec.js';
 import {
+  componentHome,
   componentPaths,
   git,
   isReportRecorded,
@@ -267,7 +268,7 @@ export function processLatestReport(component, skill = 'implement') {
     kind === 'page'
       ? resolve(project.pages.app)
       : resolve(
-          project.paths.components,
+          componentHome(component).root,
           parseSpec(readFileSync(resolve(spec), 'utf8')).meta.component,
         );
   let rootFiles;

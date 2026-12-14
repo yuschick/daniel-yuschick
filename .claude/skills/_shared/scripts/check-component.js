@@ -3,10 +3,11 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { APPROVAL_REF, TOKEN_REFERENCE, project } from './project.js';
-import { outOfScopeItems, parseSpec } from './spec.js';
+import { isInternalSpec, outOfScopeItems, parseSpec } from './spec.js';
 import { checkApiTypes } from './check-api.js';
 import {
   classifyPath,
+  componentHome,
   componentPaths,
   git,
   hashFile,
@@ -22,7 +23,6 @@ const SUPPRESSION =
 const ISSUE_REFERENCE = /#\d+|\/issues\/\d+/;
 const STORY_EXPORT = /^export const ([A-Z]\w*)\b/gm;
 const MANIFEST = project.paths.tokensManifest;
-const COMPONENTS = project.paths.components;
 
 const dataRows = (section) => section?.rows.slice(1) ?? [];
 
@@ -251,6 +251,41 @@ export function checkStructure({
   return errors;
 }
 
+/**
+ * A public component is exported from both public barrels. An internal one is
+ * exported from the internal barrel only, so a consumer can't import it. That
+ * looks for the whole name, because `TextField` contains `Field`.
+ *
+ * @param {{ name: string, isInternal: boolean, readSource: (file: string) => string }} options
+ * @returns {string[]}
+ */
+export function checkExports({ name, isInternal, readSource }) {
+  const { barrels, components, entry, internalBarrel } = project.paths;
+  if (isInternal) {
+    const wholeName = new RegExp(`\\b${name}\\b`);
+    return [
+      ...(readSource(internalBarrel).includes(`'./${name}'`)
+        ? []
+        : [`${internalBarrel} doesn't export ${name}.`]),
+      ...barrels
+        .filter((barrel) => wholeName.test(readSource(barrel)))
+        .map(
+          (barrel) =>
+            `${barrel} names ${name}, which is internal: only ${internalBarrel} may export it.`,
+        ),
+    ];
+  }
+  const barrel = `${components}/index.ts`;
+  return [
+    ...(readSource(barrel).includes(`'./${name}'`)
+      ? []
+      : [`${barrel} doesn't export ${name}.`]),
+    ...(readSource(entry).includes(name)
+      ? []
+      : [`${entry} doesn't export ${name}.`]),
+  ];
+}
+
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** A boolean or number default is written bare in the signature, not quoted. */
@@ -465,8 +500,21 @@ export function main({ skill = 'implement' } = {}) {
   const specText = readFileSync(resolve(paths.spec), 'utf8');
   const spec = parseSpec(specText);
   const name = spec.meta.component;
-  const directory = `${COMPONENTS}/${name}`;
+  const home = componentHome(values.component);
+  const directory = `${home.root}/${name}`;
   const errors = [];
+
+  // `internal` decides which folder a build may write to and whether the package
+  // exports the component, so a build can't change it: only a /spec PR can.
+  const approved = git(['show', `${values.base}:${paths.spec}`]);
+  if (
+    approved.ok &&
+    isInternalSpec(parseSpec(approved.output).meta) !== home.isInternal
+  ) {
+    errors.push(
+      `${paths.spec} changes \`internal\`, which a build can't. Change it with /spec.`,
+    );
+  }
 
   if (!existsSync(resolve(directory))) {
     errors.push(`${directory} doesn't exist.`);
@@ -519,16 +567,13 @@ export function main({ skill = 'implement' } = {}) {
       }),
       ...checkApiTypes({ spec, cache: paths.cache }),
     );
-    if (
-      !readFileSync(resolve(`${COMPONENTS}/index.ts`), 'utf8').includes(
-        `'./${name}'`,
-      )
-    ) {
-      errors.push(`${COMPONENTS}/index.ts doesn't export ${name}.`);
-    }
-    if (!readFileSync(resolve(project.paths.entry), 'utf8').includes(name)) {
-      errors.push(`${project.paths.entry} doesn't export ${name}.`);
-    }
+    errors.push(
+      ...checkExports({
+        name,
+        isInternal: home.isInternal,
+        readSource: (file) => readFileSync(resolve(file), 'utf8'),
+      }),
+    );
   }
   const approvals = readApprovals(paths.cache);
   errors.push(

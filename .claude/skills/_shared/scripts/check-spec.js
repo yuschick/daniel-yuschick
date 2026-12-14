@@ -350,6 +350,11 @@ export function checkSpec({
       `Remove status: a spec is approved by merging it into ${project.defaultBranch}, not by a field.`,
     );
   }
+  if ('internal' in meta && meta.internal !== 'true') {
+    errors.push(
+      `internal is "${meta.internal}": write \`internal: true\`, or leave it out for a public component.`,
+    );
+  }
   if (meta.factsHash !== facts.hash) {
     errors.push(
       `factsHash ${meta.factsHash} doesn't match the facts (${facts.hash}). Re-run the spec from current facts.`,

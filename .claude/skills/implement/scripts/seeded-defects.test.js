@@ -28,6 +28,8 @@ const REACT_MODULES = resolve(
 );
 const COMPONENT = 'packages/react/src/components/Chip';
 const BASE_TAG = 'fixture-base';
+const INTERNAL_COMPONENT = 'packages/react/src/internal/components/Chip';
+const INTERNAL_BASE_TAG = 'fixture-internal-base';
 
 const SPEC = `---
 component: Chip
@@ -128,6 +130,80 @@ const BUILD_FILES = {
   [`${COMPONENT}/Chip.stories.tsx`]:
     "const argTypes = {\n  size: createArgType({ description: 'A size.', type: 'Size' }),\n  isDisabled: createArgType({ description: 'Disabled.', type: 'boolean' }),\n  ...createAdditionalTableGroups({ htmlAttributes: 'HTMLAttributes' }),\n};\n/** The defaults. */\nexport const Default = {};\n/** Compares each variant with Figma. */\nexport const Conformance = { argTypes, play: () => checkConformance({}) };\n",
 };
+
+/**
+ * The same component, marked internal. The public barrels already export
+ * `ChipGroup`, whose name contains `Chip`, so a loose match would fail.
+ */
+const INTERNAL_BASE_FILES = {
+  'packages/react/specs/chip/chip.md': SPEC.replace(
+    'component: Chip\n',
+    'component: Chip\ninternal: true\n',
+  ),
+  'packages/react/src/index.ts': "export { ChipGroup } from './components';\n",
+  'packages/react/src/components/index.ts':
+    "export { ChipGroup } from './ChipGroup';\n",
+};
+const INTERNAL_BUILD_FILES = {
+  'packages/react/src/internal/components/index.ts':
+    "export { Chip } from './Chip';\n",
+  ...Object.fromEntries(
+    Object.entries(BUILD_FILES)
+      .filter(([file]) => file.startsWith(`${COMPONENT}/`))
+      .map(([file, content]) => [
+        file.replace(COMPONENT, INTERNAL_COMPONENT),
+        content,
+      ]),
+  ),
+};
+
+const INTERNAL_DEFECTS = [
+  {
+    name: 'a public export of an internal component',
+    file: 'packages/react/src/index.ts',
+    edit: (source) =>
+      `${source}export { Chip } from '@package-internal/components/Chip';\n`,
+    expected: /src\/index\.ts names Chip, which is internal/,
+  },
+  {
+    name: 'an export from the components barrel',
+    file: 'packages/react/src/components/index.ts',
+    edit: (source) =>
+      `${source}export { Chip } from '../internal/components/Chip';\n`,
+    expected: /components\/index\.ts names Chip, which is internal/,
+  },
+  {
+    name: 'no export from the internal barrel',
+    file: 'packages/react/src/internal/components/index.ts',
+    edit: () => '',
+    expected: /internal\/components\/index\.ts doesn't export Chip/,
+  },
+  {
+    name: 'an invented prop',
+    file: `${INTERNAL_COMPONENT}/Chip.types.ts`,
+    edit: (source) =>
+      source.replace('isDisabled?', 'isLoading?: boolean;\n  isDisabled?'),
+    expected: /Invented prop: .*isLoading/,
+  },
+  {
+    name: 'an invented token',
+    file: `${INTERNAL_COMPONENT}/Chip.module.css`,
+    edit: (source) => source.replace('--dy-color-a', '--dy-color-invented'),
+    expected: /--dy-color-invented/,
+  },
+  {
+    name: 'a change to other internal code',
+    file: 'packages/react/src/internal/types/type-helpers.ts',
+    edit: (source) => `${source}// Changed.\n`,
+    expected: /type-helpers\.ts is outside/,
+  },
+  {
+    name: 'a spec that stops being internal mid-build',
+    file: 'packages/react/specs/chip/chip.md',
+    edit: (source) => source.replace('internal: true\n', ''),
+    expected: /chip\.md changes `internal`/,
+  },
+];
 
 let repo;
 
@@ -342,10 +418,10 @@ describe('seeded defects', () => {
     git('commit', '--quiet', '--no-gpg-sign', '-m', message);
   };
 
-  const runCheck = () => {
+  const runCheck = (base = BASE_TAG) => {
     const result = spawnSync(
       'node',
-      [CHECK_COMPONENT, '--component', 'chip', '--base', BASE_TAG],
+      [CHECK_COMPONENT, '--component', 'chip', '--base', base],
       { cwd: repo, encoding: 'utf8' },
     );
     return { status: result.status, output: result.stdout + result.stderr };
@@ -397,7 +473,7 @@ describe('seeded defects', () => {
     assert.equal(status, 0, output);
   });
 
-  for (const { name, file, edit, expected } of SEEDED_DEFECTS) {
+  const failsOn = ({ name, file, edit, expected, base }) => {
     it(`fails on ${name}`, () => {
       const path = join(repo, file);
       const source = readFileSync(path, 'utf8');
@@ -405,9 +481,40 @@ describe('seeded defects', () => {
       assert.notEqual(seeded, source, 'The seed changed nothing.');
       writeFileSync(path, seeded);
 
-      const { status, output } = runCheck();
+      const { status, output } = runCheck(base);
       assert.notEqual(status, 0, `The checks passed:\n${output}`);
       assert.match(output, expected);
     });
-  }
+  };
+
+  for (const defect of SEEDED_DEFECTS) failsOn(defect);
+
+  it('fails on a spec that becomes internal mid-build', () => {
+    const path = join(repo, 'packages/react/specs/chip/chip.md');
+    writeFileSync(
+      path,
+      INTERNAL_BASE_FILES['packages/react/specs/chip/chip.md'],
+    );
+    assert.match(runCheck().output, /chip\.md changes `internal`/);
+  });
+
+  describe('in an internal component', () => {
+    before(() => {
+      git('reset', '--quiet', '--hard', BASE_TAG);
+      writeFiles(INTERNAL_BASE_FILES);
+      commitAll('internal base');
+      git('tag', INTERNAL_BASE_TAG);
+      writeFiles(INTERNAL_BUILD_FILES);
+      commitAll('internal build');
+    });
+
+    it('passes the build with nothing seeded', () => {
+      const { status, output } = runCheck(INTERNAL_BASE_TAG);
+      assert.equal(status, 0, output);
+    });
+
+    for (const defect of INTERNAL_DEFECTS) {
+      failsOn({ ...defect, base: INTERNAL_BASE_TAG });
+    }
+  });
 });

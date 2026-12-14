@@ -2,9 +2,14 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { APPROVAL_REF, project } from './project.js';
+import { APPROVAL_REF } from './project.js';
 import { parseSpec, partFactsPath, specParts } from './spec.js';
-import { componentPaths, git, toComponentFolderKey } from './verification.js';
+import {
+  componentHome,
+  componentPaths,
+  git,
+  toComponentFolderKey,
+} from './verification.js';
 
 /*
  ** A component's stories test it against its spec's facts. When a re-spec
@@ -59,7 +64,7 @@ export function addTestSkip({ source, component }) {
 
 /** The component's stories file, matched by folder name in any case, so `icon-button` finds `IconButton/`. */
 function findStories(component) {
-  const root = project.paths.components;
+  const { root } = componentHome(component);
   const folder = readdirSync(resolve(root), { withFileTypes: true }).find(
     (entry) =>
       entry.isDirectory() &&

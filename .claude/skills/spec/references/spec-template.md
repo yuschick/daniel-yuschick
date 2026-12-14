@@ -6,6 +6,8 @@ factsHash: <hash from the facts file>
 
 # <Component>
 
+Add `internal: true` to the front matter only for a component the package never exports, such as one that other components share. `/implement` then builds it in `<paths.internalComponents>/`, exports it only from `<paths.internalBarrel>`, and fails if a public barrel names it.
+
 ## Purpose
 
 One or two sentences on what it's for and what it renders.
