@@ -112,9 +112,18 @@ const AUTO_LAYOUT_FIELDS = [
 const ICON_LAYER = 'root/1:Icon (aria-hidden)';
 const GLYPH_PART = ':scope > :nth-child(2) svg';
 
+const CONTENT_PART = ':scope > :nth-child(3)';
+
+/** Figma's root padding that has a token, which the content carries (D3). */
+const CONTENT_SPACE_FIELDS = {
+  paddingBottom: 'padding-block-end',
+  paddingRight: 'margin-inline-end',
+};
+
 const CONFORMANCE_LAYERS: ConformanceLayers = {
   root: {
     fields: {
+      ...CONTENT_SPACE_FIELDS,
       fill: CONFORMANCE_BOX_FIELDS.fill,
       radius: CONFORMANCE_BOX_FIELDS.radius,
       stroke: CONFORMANCE_BOX_FIELDS.stroke,
@@ -122,10 +131,18 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
     },
     // alignCounter, alignPrimary, itemSpacing and layoutMode: the root is a
     // block with two positioned children and one in flow (Anatomy, D2).
-    // The padding fields: they're on the content, because only the root's
-    // children can answer to its width. ContainerWidths checks them (D3, D10).
+    // paddingLeft and paddingTop: unbound in one of the two widths, where they
+    // hold the panel's size too. ContainerWidths checks both (D10).
     // width: Figma's specimen frames, since the root fills its parent (D3, D4).
-    ignored: [...AUTO_LAYOUT_FIELDS, 'width'],
+    ignored: [
+      'alignCounter',
+      'alignPrimary',
+      'itemSpacing',
+      'layoutMode',
+      'paddingLeft',
+      'paddingTop',
+      'width',
+    ],
     part: 'root',
   },
   'root/0:Angled panel (aria-hidden)': {
@@ -162,13 +179,13 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
     // itemSpacing: a margin between the children, checked by Default (D6).
     // The rest: a block, whose spacing Figma has on the root (D3).
     ignored: AUTO_LAYOUT_FIELDS,
-    part: ':scope > :nth-child(3)',
+    part: CONTENT_PART,
   },
   'root/2:Content/0:Typography': {
     fields: {},
     // Every field: Figma's sample content, which the consumer brings (D9).
     ignored: [...AUTO_LAYOUT_FIELDS, 'fill'],
-    part: ':scope > :nth-child(3)',
+    part: CONTENT_PART,
   },
   'root/2:Content/0:Typography/0:Label': {
     // Callout sets the sample text's color and nothing else of its type (D9).
@@ -187,7 +204,7 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
     fields: {},
     // Every field: Figma's sample content, which the consumer brings (D9).
     ignored: [...AUTO_LAYOUT_FIELDS, 'fill'],
-    part: ':scope > :nth-child(3)',
+    part: CONTENT_PART,
   },
   'root/2:Content/1:Typography/0:Label': {
     // Callout sets the sample text's color and nothing else of its type (D9).
@@ -204,7 +221,7 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
   },
 };
 
-const CONFORMANCE_CASES = deriveConformanceCases({
+const DERIVED_CASES = deriveConformanceCases({
   // Only the variant axes have a default: the slot property is `children`.
   facts: {
     ...facts.payload,
@@ -215,6 +232,17 @@ const CONFORMANCE_CASES = deriveConformanceCases({
   },
   layers: CONFORMANCE_LAYERS,
 });
+
+// The root's padding is on its content, because only the root's children can
+// answer to its width (D3).
+const CONFORMANCE_CASES = {
+  ...DERIVED_CASES,
+  cases: DERIVED_CASES.cases.map((testCase) =>
+    Object.values(CONTENT_SPACE_FIELDS).includes(testCase.cssProperty)
+      ? { ...testCase, part: CONTENT_PART }
+      : testCase,
+  ),
+};
 
 /** Figma's specimen widths, one on either side of the query (D3). */
 const CONFORMANCE_WIDTHS: Record<string, string> = {
@@ -1060,9 +1088,9 @@ export const Reflow: Story = {
 };
 
 /**
- * Every variant Figma's facts describe, compared with the rendered styles, in a
- * container of each of Figma's two widths. It proves which tokens render where.
- * Layout, spacing and behavior rest on the other stories.
+ * The variants Figma's facts describe, in containers of Figma's two widths,
+ * compared with the rendered styles. It proves which tokens render where. The
+ * rest of the layout, and the behavior, rest on the other stories.
  */
 export const Conformance: Story = {
   render: () => (
