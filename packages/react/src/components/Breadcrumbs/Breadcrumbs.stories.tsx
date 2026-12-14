@@ -57,19 +57,6 @@ const TEXT_SPACING = `[data-text-spacing="true"] * {
   word-spacing: 0.16em !important;
 }`;
 
-const readElement = ({
-  description,
-  node,
-}: {
-  description: string;
-  node: Element | null | undefined;
-}): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error(`Expected ${description} to be rendered.`);
-  }
-  return node;
-};
-
 /** The trail's `<nav>` and its list and items, found by their roles. */
 function readTrail({
   canvasElement,
@@ -81,24 +68,6 @@ function readTrail({
   const nav = within(canvasElement).getByRole('navigation', { name });
   const list = within(nav).getByRole('list');
   return { items: within(list).getAllByRole('listitem'), list, nav };
-}
-
-/** A token's value as the browser computes it for a property, in a scope. */
-function resolveToken({
-  container,
-  cssProperty,
-  token,
-}: {
-  container: HTMLElement;
-  cssProperty: string;
-  token: string;
-}) {
-  const probe = document.createElement('div');
-  probe.style.setProperty(cssProperty, `var(${token})`);
-  container.append(probe);
-  const value = readStyle({ cssProperty, element: probe });
-  probe.remove();
-  return value;
 }
 
 const CONFORMANCE_PADDING_FIELDS = {
@@ -503,50 +472,41 @@ export const EndsWithLink: Story = {
 /**
  * A trail four levels deep. A slash comes before every item but the first, with
  * the same space on either side, in the subtle text color. Its alternative text
- * is empty, so each link's name is its label alone.
+ * is empty, so each link's name is its label alone. The line below shows the same
+ * color.
  */
 export const Separators: Story = {
-  args: {
-    children: [
-      <Breadcrumbs.Item key="work" href="/work">
-        Work
-      </Breadcrumbs.Item>,
-      <Breadcrumbs.Item key="studies" href="/work/studies">
-        Case studies
-      </Breadcrumbs.Item>,
-      <Breadcrumbs.Item key="posti" href="/work/studies/posti">
-        Posti
-      </Breadcrumbs.Item>,
-      <Breadcrumbs.Item key="research">Research</Breadcrumbs.Item>,
-    ],
-  },
+  render: () => (
+    <>
+      <Breadcrumbs>
+        <Breadcrumbs.Item href="/work">Work</Breadcrumbs.Item>
+        <Breadcrumbs.Item href="/work/studies">Case studies</Breadcrumbs.Item>
+        <Breadcrumbs.Item href="/work/studies/posti">Posti</Breadcrumbs.Item>
+        <Breadcrumbs.Item>Research</Breadcrumbs.Item>
+      </Breadcrumbs>
+      <p style={{ color: 'var(--dy-color-text-subtle)' }}>Subtle text</p>
+    </>
+  ),
   play: async ({ canvas, canvasElement }) => {
     const { items, list } = readTrail({ canvasElement });
     const space = `${String(measureToken({ container: canvasElement, token: '--dy-space-xs' }))}px`;
-    const readSeparator = (item: HTMLElement) =>
-      getComputedStyle(item, '::before');
-    const [first, ...others] = items;
+    const subtleColor = readStyle({
+      cssProperty: 'color',
+      element: canvas.getByText('Subtle text'),
+    });
+    const [first, ...others] = items.map((item) =>
+      getComputedStyle(item, '::before'),
+    );
 
     await expect(items).toHaveLength(4);
-    await expect(
-      readSeparator(readElement({ description: 'an item', node: first }))
-        .content,
-    ).toBe('none');
+    await expect(first?.content).toBe('none');
     await expect(readStyle({ cssProperty: 'column-gap', element: list })).toBe(
       space,
     );
-    for (const item of others) {
-      const separator = readSeparator(item);
-
+    for (const separator of others) {
       await expect(separator.content).toBe(SLASH);
       await expect(separator.marginInlineEnd).toBe(space);
-      await expect(separator.color).toBe(
-        resolveToken({
-          container: canvasElement,
-          cssProperty: 'color',
-          token: '--dy-color-text-subtle',
-        }),
-      );
+      await expect(separator.color).toBe(subtleColor);
     }
     await expect(
       canvas.getAllByRole('link').map((link) => link.textContent),
@@ -853,35 +813,23 @@ export const Reflow: Story = {
       await expect(container.scrollWidth).toBe(container.clientWidth);
       for (const name of ['Long trail', 'Long link', 'Long current page']) {
         const { items, list } = readTrail({ canvasElement, name });
-        const lineHeight = Number.parseFloat(
-          readStyle({
-            cssProperty: 'line-height',
-            element: readElement({ description: 'an item', node: items[0] }),
-          }),
-        );
-        const last = readElement({
-          description: 'the last item',
-          node: items.at(-1),
-        });
         const tops = items.map((item) => item.getBoundingClientRect().top);
 
         // The items are on more than one row, and the last one's text wraps.
         await expect(new Set(tops).size).toBeGreaterThan(1);
-        await expect(last.getBoundingClientRect().height).toBeGreaterThan(
-          lineHeight * 1.5,
+        await expect(
+          items.at(-1)?.getBoundingClientRect().height ?? 0,
+        ).toBeGreaterThan(
+          (items[0]?.getBoundingClientRect().height ?? Infinity) * 1.5,
         );
         await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
         for (const item of items) {
-          const content = readElement({
-            description: "the item's content",
-            node: item.firstElementChild,
-          });
-          await expect(item.getBoundingClientRect().right).toBeLessThanOrEqual(
-            end,
-          );
-          await expect(
-            content.getBoundingClientRect().right,
-          ).toBeLessThanOrEqual(end);
+          // The item and the link or the current page inside it.
+          for (const element of [item, ...item.children]) {
+            await expect(
+              element.getBoundingClientRect().right,
+            ).toBeLessThanOrEqual(end);
+          }
           await expect(
             readStyle({ cssProperty: 'overflow-x', element: item }),
           ).toBe('visible');
@@ -914,12 +862,12 @@ export const Reflow: Story = {
       });
 
       await step('And at twice the root font size', async () => {
-        const link = canvas.getAllByRole('link', { name: 'Work' })[0];
+        const label = canvas.getByText(LONG_LABEL);
         const readFontSize = () =>
           Number.parseFloat(
             readStyle({
               cssProperty: 'font-size',
-              element: readElement({ description: 'a link', node: link }),
+              element: label,
             }),
           );
         const before = readFontSize();
@@ -950,19 +898,14 @@ export const RightToLeft: Story = {
   ),
   play: async ({ canvasElement }) => {
     const { items } = readTrail({ canvasElement, name: 'مسار التنقل' });
-    const [first, second] = items.map((item) =>
-      readElement({ description: 'an item', node: item }),
-    );
-    const separator = getComputedStyle(
-      readElement({ description: 'the second item', node: second }),
-      '::before',
+    const [first, second] = items.map((item) => item.getBoundingClientRect());
+    const [, separator] = items.map((item) =>
+      getComputedStyle(item, '::before'),
     );
 
-    await expect(second?.getBoundingClientRect().right).toBeLessThan(
-      first?.getBoundingClientRect().left ?? 0,
-    );
-    await expect(separator.marginRight).toBe('0px');
-    await expect(separator.marginLeft).toBe(
+    await expect(second?.right).toBeLessThan(first?.left ?? 0);
+    await expect(separator?.marginRight).toBe('0px');
+    await expect(separator?.marginLeft).toBe(
       `${String(measureToken({ container: canvasElement, token: '--dy-space-xs' }))}px`,
     );
   },
