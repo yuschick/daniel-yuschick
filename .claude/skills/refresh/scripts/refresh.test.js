@@ -32,9 +32,15 @@ const claim = {
   kind: 'support',
   claim: 'It works.',
 };
+const summaryClaim = {
+  ...claim,
+  id: 'C9',
+  block: 'summary',
+  quote: 'A summary',
+};
 const ledger = (changes) => ({
   slug: 'an-article',
-  claims: [{ ...claim, ...changes }],
+  claims: [{ ...claim, ...changes }, summaryClaim],
 });
 const finding = {
   id: 'F1',
@@ -46,7 +52,7 @@ const finding = {
 };
 const findings = (changes) => ({
   findings: [{ ...finding, ...changes }],
-  unchanged: [],
+  unchanged: [{ claim: 'C9', reason: 'It still holds.' }],
 });
 
 describe('checkClaims', () => {
@@ -67,6 +73,24 @@ describe('checkClaims', () => {
       assert.equal(checkClaims({ article, ledger: ledger(changes) }).length, 1);
     });
   }
+});
+
+describe('the TL;DR and summary', () => {
+  it('catches a key point no claim covers', () => {
+    const withPoints = { ...article, keyPoints: ['One.', 'Two.'] };
+    const point = { ...claim, id: 'C2', block: 'keyPoints', quote: 'One.' };
+    const { claims, slug } = ledger();
+    const errors = checkClaims({
+      article: withPoints,
+      ledger: { slug, claims: [...claims, point] },
+    });
+    assert.deepEqual(errors, ['No claim covers the key point “Two.”']);
+  });
+
+  it('catches a summary no claim covers', () => {
+    const only = { slug: 'an-article', claims: [claim] };
+    assert.equal(checkClaims({ article, ledger: only }).length, 1);
+  });
 });
 
 describe('checkFindings', () => {
@@ -191,7 +215,7 @@ describe('applyReview', () => {
   it('adds one verdict to each finding', () => {
     const review = {
       findings: [{ id: 'F1', verdict: 'refuted', reason: 'It never shipped.' }],
-      unchanged: [],
+      unchanged: [{ claim: 'C9', verdict: 'upheld', reason: 'It holds.' }],
       missed: [],
     };
     const result = applyReview({ findings: findings(), review });
@@ -200,7 +224,11 @@ describe('applyReview', () => {
   });
 
   it('catches a finding the reviewer skipped', () => {
-    const review = { findings: [], unchanged: [], missed: [] };
+    const review = {
+      findings: [],
+      unchanged: [{ claim: 'C9', verdict: 'upheld', reason: 'It holds.' }],
+      missed: [],
+    };
     const { errors } = applyReview({ findings: findings(), review });
     assert.equal(errors.length, 1);
   });

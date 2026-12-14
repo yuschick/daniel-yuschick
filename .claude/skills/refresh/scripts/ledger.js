@@ -96,6 +96,22 @@ export function checkClaims({ article, ledger }) {
       if (!compatEntry(key)) errors.push(`${id}: MDN has no data for ${key}.`);
     }
   }
+  // The TL;DR and the summary are what most people read, so all of it is checked
+  const isClaimed = (block, text) =>
+    ledger.claims.some(
+      (claim) =>
+        claim.block === block &&
+        isText(claim.quote) &&
+        text.includes(claim.quote),
+    );
+  for (const point of article.keyPoints ?? []) {
+    if (!isClaimed('keyPoints', point)) {
+      errors.push(`No claim covers the key point “${point}”`);
+    }
+  }
+  if (!isClaimed('summary', article.summary)) {
+    errors.push('No claim covers the summary.');
+  }
   return errors;
 }
 

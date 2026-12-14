@@ -20,6 +20,8 @@ export function isSource(url) {
 export async function fetchPage(url, hops = 5) {
   if (!isSource(url)) throw new Error(`${url} isn’t an allowed source`);
   const response = await fetch(url, {
+    // Some hosts translate a page when a request names no language
+    headers: { 'accept-language': 'en-US,en;q=0.9' },
     redirect: 'manual',
     signal: AbortSignal.timeout(30_000),
   });

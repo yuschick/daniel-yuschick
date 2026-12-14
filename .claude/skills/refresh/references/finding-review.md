@@ -24,6 +24,8 @@ Look for evidence against a finding on other pages too, but only on the hosts in
 
 One unsupported sentence refutes a finding, even if the rest is right. Say which sentence. If you can't read a source, the verdict is `uncertain`.
 
+Then read the `summary` and each of the article's `keyPoints` against the findings. If a finding makes one wrong or misleading and doesn't list its claim, report it in `missed`, with `summary` or `keyPoints` as the `block`.
+
 Then check the `unchanged` reasons the same way, and read the article once more for a technical claim that isn't in the ledger and has changed.
 
 ## Report
