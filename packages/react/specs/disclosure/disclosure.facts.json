@@ -1,0 +1,925 @@
+{
+  "hash": "67342183",
+  "payload": {
+    "source": {
+      "id": "548:48721",
+      "name": "Disclosure",
+      "type": "COMPONENT_SET"
+    },
+    "description": "A heading-like button that shows and hides a panel. Built as Disclosure in @dy/react on the native details and summary elements.\nPURPOSE: Detail that some readers want and most can skip, such as a TL;DR or the key points of a case study.\nBEHAVIOR: Closed by default. Clicking the summary, Enter or Space toggles it, with no JavaScript. Find-in-page opens it when the match is inside.\nCOMPOSITION: The summary is a chevron (Icon s) and a label (Typography m strong) with a space/xs gap. The panel follows after space/m and is a slot: any elements. The component draws no border or divider. The container adds one if it needs it, as CaseStudyCard does.\nPROPS: summaryText (string, required: the visible label), children (the panel), summaryAriaLabel (string, optional) and defaultIsOpen (boolean, default false). There&#39;s no controlled isOpen until something needs it. Native details attributes and ref pass through, except open.\nSTATES: open, hover and focus are presentation only. Hover fills behind the summary with surface/action/subtle/default, space/2xs beyond the text in block and space/xs in inline, so the text never moves. The focus ring is outside that fill.\nUSAGE: Never hide something the reader has to see. For a menu or a panel over the page use Popover. Several disclosures in a row are independent: opening one leaves the others alone.\nACCESSIBILITY: The summary is the only control, and the browser gives it its expanded state. No role overrides and no second button. When the label repeats on a page, summaryAriaLabel adds what it belongs to and starts with the visible text (2.5.3): &quot;TL;DR: Posti&quot;. The chevron is aria-hidden. The summary is at least 24px tall (2.5.8) and grows with its text.\nMOTION: the chevron turns from right to down, and the turn is animated only under prefers-reduced-motion: no-preference.\nCODE GENERATION NOTES: list-style-type: &quot;&quot; drops the browser&#39;s marker and keeps the semantics in Safari. The space above the panel is the panel&#39;s own padding, so a closed disclosure adds none.",
+    "properties": {
+      "Content#598:293": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "open": {
+        "type": "VARIANT",
+        "defaultValue": "false",
+        "variantOptions": ["false", "true"]
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "hover", "focus"]
+      }
+    },
+    "axes": ["open", "state"],
+    "variantCount": 6,
+    "coverage": {
+      "walked": 55,
+      "summarized": 55,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "open=false, state=default",
+        "type": "COMPONENT",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:560"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/none"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)",
+        "name": "Summary (summary)",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/0:Chevron (aria-hidden)",
+        "name": "Chevron (aria-hidden)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/0:Chevron (aria-hidden)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "chevron-right",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/0:Chevron (aria-hidden)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:4"
+          },
+          {
+            "field": "height",
+            "value": "raw:8"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/1:Label",
+        "name": "Label",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/1:Label/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/0:Chevron (aria-hidden)/0:chevron-down",
+        "name": "chevron-down",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "chevron-down",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Summary (summary)/0:Chevron (aria-hidden)/0:chevron-down/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:8"
+          },
+          {
+            "field": "height",
+            "value": "raw:4"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": {
+          "slotContentId": "Content#598:293"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content/0:Typography",
+        "name": "Typography",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Content/0:Typography/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Hover fill (background, -2xs block, -xs inline)",
+        "name": "Hover fill (background, -2xs block, -xs inline)",
+        "type": "RECTANGLE",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:-8"
+          },
+          {
+            "field": "y",
+            "value": "raw:-4"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)",
+        "name": "Summary (summary)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/0:Chevron (aria-hidden)",
+        "name": "Chevron (aria-hidden)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/0:Chevron (aria-hidden)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "chevron-right",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/0:Chevron (aria-hidden)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:4"
+          },
+          {
+            "field": "height",
+            "value": "raw:8"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/1:Label",
+        "name": "Label",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/1:Label/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/0:Chevron (aria-hidden)/0:chevron-down",
+        "name": "chevron-down",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "chevron-down",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Summary (summary)/0:Chevron (aria-hidden)/0:chevron-down/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:8"
+          },
+          {
+            "field": "height",
+            "value": "raw:4"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/default"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content",
+        "name": "Content",
+        "type": "FRAME",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Typography",
+        "name": "Typography",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Typography/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:-12"
+          },
+          {
+            "field": "y",
+            "value": "raw:-8"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-focus"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/focus"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/focus"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Focus ring",
+        "name": "Focus ring",
+        "type": "RECTANGLE",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:-12"
+          },
+          {
+            "field": "y",
+            "value": "raw:-8"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-focus"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/focus"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/focus"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
