@@ -2,14 +2,16 @@ import '@dy/css/global.css';
 import '../styles/base.css';
 import '../styles/compositions.css';
 
+import { FEED_TITLE } from '@portfolio-content/feed';
+import { RSS_HREF, site } from '@portfolio-content/site';
+import { Announcer } from '@portfolio-patterns/Announcer';
+import { SiteFooter } from '@portfolio-patterns/SiteFooter';
+import { SiteHeader } from '@portfolio-patterns/SiteHeader';
+import { SkipLink } from '@portfolio-patterns/SkipLink';
+import { COLOR_SCHEME_SCRIPT } from '@portfolio-utils/colorScheme';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-
-import { FEED_TITLE } from '../content/feed';
-import { RSS_HREF, site } from '../content/site';
-import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
-import { COLOR_SCHEME_SCRIPT } from '../utils/colorScheme';
 
 /*
  * The icons and share image are file conventions in this folder (favicon.ico,
