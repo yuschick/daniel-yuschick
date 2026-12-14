@@ -130,7 +130,7 @@ An article stays as it was written. When a technical detail in it goes out of da
 
 ### ArticleNote
 
-`change: ArticleChange`, `codeLabel?: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeLabel`, as it passes CodeBlock its `label`. A change without code needs none. (Amended in the build: `change` and `date` alone can't give the count D18 asks for, and CodeBlock's `label` is the precedent.)
+`change: ArticleChange`, `codeLabel: string` and `date: string`, its update's (D29). The Callout keeps the reading measure and the code spans the column (D6). `--dy-space-m` separates them. The code's Copy button is counted with the article's other code, in reading order (D18): `placeBlocks` counts it, and ArticleBlock passes the name as `codeLabel`, as it passes CodeBlock its `label`. A change without code takes no `codeLabel`, and one with code must have it, so its code can't be dropped (TS-08). (Amended in the build: `change` and `date` alone can't give the count D18 asks for, and CodeBlock's `label` is the precedent.)
 
 ### RichText and RichList
 

@@ -63,9 +63,9 @@ describe('articleStructuredData dateModified', () => {
 
   it('is left out of every article never updated', () => {
     for (const article of articles) {
-      const data = JSON.parse(articleStructuredData({ article })) as object;
-
-      expect('dateModified' in data).toBe(article.updates !== undefined);
+      expect(
+        articleStructuredData({ article }).includes('"dateModified":'),
+      ).toBe(article.updates !== undefined);
     }
   });
 });

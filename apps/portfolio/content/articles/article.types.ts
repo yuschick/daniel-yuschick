@@ -156,6 +156,16 @@ export interface ArticleChange {
   title: string;
 }
 
+/** A change with code that works today, which its note shows after the Callout. */
+export type ArticleChangeWithCode = ArticleChange & {
+  code: NonNullable<ArticleChange['code']>;
+};
+
+/** A change with no code, so its note is the Callout alone. */
+export type ArticleChangeWithoutCode = Omit<ArticleChange, 'code'> & {
+  code?: never;
+};
+
 /** One day's update of an article (article D26). */
 export interface ArticleUpdate {
   changes: ArticleChange[];

@@ -25,6 +25,8 @@ export type {
 export type {
   ArticleBlock,
   ArticleChange,
+  ArticleChangeWithCode,
+  ArticleChangeWithoutCode,
   ArticleContent,
   ArticleEntry,
   ArticleImage,

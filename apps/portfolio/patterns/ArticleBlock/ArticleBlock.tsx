@@ -99,17 +99,19 @@ export const ArticleBlock = function ArticleBlock({
         </div>
       );
     case 'note':
-      return note ? (
+      if (note === undefined) {
+        return null;
+      }
+
+      return note.codeCount === undefined ? (
+        <ArticleNote change={note.change} date={note.date} />
+      ) : (
         <ArticleNote
           change={note.change}
-          codeLabel={
-            note.change.code && note.codeCount !== undefined
-              ? `${languageLabel(note.change.code)} code ${String(note.codeCount)}`
-              : undefined
-          }
+          codeLabel={`${languageLabel(note.change.code)} code ${String(note.codeCount)}`}
           date={note.date}
         />
-      ) : null;
+      );
     case 'paragraph':
       return (
         <div className={styles.text}>

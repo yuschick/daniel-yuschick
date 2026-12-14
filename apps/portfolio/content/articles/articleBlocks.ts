@@ -1,18 +1,38 @@
 import type {
   ArticleBlock,
   ArticleChange,
+  ArticleChangeWithCode,
+  ArticleChangeWithoutCode,
   ArticleUpdate,
 } from './article.types';
 
-/** What a note shows: its change, and its update's date (article D28, D29). */
-export interface PlacedNote {
+/**
+ * What a note shows: its change, and its update's date (article D28, D29).
+ * A change with code also has its code's place among the article's code
+ * blocks, from 1, in reading order (article D18).
+ */
+export type PlacedNote =
+  | { change: ArticleChangeWithCode; codeCount: number; date: string }
+  | { change: ArticleChangeWithoutCode; codeCount?: never; date: string };
+
+/** A change found in an update, before it's placed. */
+interface PlacedChange {
   change: ArticleChange;
-  /**
-   * Its code's place among the article's code blocks, from 1, in reading
-   * order, when the change has code (article D18).
-   */
-  codeCount?: number;
   date: string;
+}
+
+interface PlaceNoteOptions extends PlacedChange {
+  /** Counts one more code block, and returns its place. */
+  countCode: () => number;
+}
+
+/** A note's change, split by whether it has code, which is then counted (article D18). */
+function placeNote({ change, countCode, date }: PlaceNoteOptions): PlacedNote {
+  const { code, ...rest } = change;
+
+  return code === undefined
+    ? { change: rest, date }
+    : { change: { ...rest, code }, codeCount: countCode(), date };
 }
 
 /** A body block with what its page needs to place it. */
@@ -60,7 +80,7 @@ export function placeBlocks({
   const idCounts = new Map<string, number>();
   const changes = new Map(
     updates.flatMap(({ changes: updateChanges, date }) =>
-      updateChanges.map((change): [string, PlacedNote] => [
+      updateChanges.map((change): [string, PlacedChange] => [
         change.id,
         { change, date },
       ]),
@@ -97,9 +117,7 @@ export function placeBlocks({
         block,
         count,
         id: `note-block-${String(count)}`,
-        note: found.change.code
-          ? { ...found, codeCount: countKind('code') }
-          : found,
+        note: placeNote({ ...found, countCode: () => countKind('code') }),
       };
     }
 

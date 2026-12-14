@@ -1,6 +1,5 @@
 import {
   type ArticleBlock,
-  type ArticleEntry,
   articles,
   getArticle,
 } from '@portfolio-content/articles';
@@ -15,8 +14,8 @@ const base = getArticle({
 const image = { height: 100, src: '/_next/static/media/a.png', width: 200 };
 
 /** The twin of an article with only these blocks. */
-function render(body: ArticleBlock[], rest: Partial<ArticleEntry> = {}) {
-  return renderArticle({ article: { ...base, ...rest, body } });
+function render(body: ArticleBlock[]) {
+  return renderArticle({ article: { ...base, body } });
 }
 
 describe('renderArticle', () => {

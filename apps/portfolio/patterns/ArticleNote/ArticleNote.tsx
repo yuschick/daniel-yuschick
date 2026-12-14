@@ -16,11 +16,11 @@ import type { ArticleNoteProps } from './ArticleNote.types';
  * Its code follows the Callout, whose colors aren't checked for code
  * (article D28, D29).
  */
-export const ArticleNote = function ArticleNote({
-  change: { code, id, sources, text, title },
-  codeLabel,
-  date,
-}: ArticleNoteProps) {
+export const ArticleNote = function ArticleNote(props: ArticleNoteProps) {
+  const {
+    change: { id, sources, text, title },
+    date,
+  } = props;
   const titleId = `note-${id}`;
   const sourceLinks = sources.flatMap(({ href, label }, index): ArticleText => [
     ...(index === 0
@@ -63,11 +63,11 @@ export const ArticleNote = function ArticleNote({
           )}
         </Callout>
       </div>
-      {code && codeLabel !== undefined && (
+      {props.codeLabel !== undefined && (
         <CodeBlock
-          code={code.code}
-          label={codeLabel}
-          language={code.language}
+          code={props.change.code.code}
+          label={props.codeLabel}
+          language={props.change.code.language}
         />
       )}
     </div>

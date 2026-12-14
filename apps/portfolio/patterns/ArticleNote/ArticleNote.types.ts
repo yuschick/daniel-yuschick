@@ -1,13 +1,28 @@
-import type { ArticleChange } from '@portfolio-content/articles';
+import type {
+  ArticleChangeWithCode,
+  ArticleChangeWithoutCode,
+} from '@portfolio-content/articles';
 
-export interface ArticleNoteProps {
-  change: ArticleChange;
+/** A change with code, which follows the Callout, named by its place (article D18). */
+interface ArticleNoteWithCodeProps {
+  change: ArticleChangeWithCode;
   /**
    * What names the change's code and its copy button, counted with the
-   * article's other code, such as "CSS code 3" (article D18). Only a change
-   * with code needs one.
+   * article's other code, such as "CSS code 3" (article D18).
    */
-  codeLabel?: string;
+  codeLabel: string;
   /** An ISO 8601 date: its update's. */
   date: string;
 }
+
+/** A change with no code, so there's nothing to name. */
+interface ArticleNoteWithoutCodeProps {
+  change: ArticleChangeWithoutCode;
+  codeLabel?: never;
+  /** An ISO 8601 date: its update's. */
+  date: string;
+}
+
+/** A change with code always comes with its name, so its code can't be dropped (TS-08). */
+export type ArticleNoteProps =
+  ArticleNoteWithCodeProps | ArticleNoteWithoutCodeProps;
