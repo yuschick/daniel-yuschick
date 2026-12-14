@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "slug": "manage-accessible-design-system-themes-with-css-color-contrast",
+  "claims": [
+    {
+      "id": "C1",
+      "block": 9,
+      "quote": "The CSS color-contrast() function is an experimental feature",
+      "kind": "support",
+      "claim": "color-contrast() is experimental.",
+      "compat": ["css.types.color.contrast-color"]
+    },
+    {
+      "id": "C2",
+      "block": 9,
+      "quote": "currently a part of Color Module 5",
+      "kind": "standard",
+      "claim": "color-contrast() is specified in CSS Color Module Level 5."
+    },
+    {
+      "id": "C3",
+      "block": 15,
+      "quote": "compared against each item in the color list to find the highest contrasting value",
+      "kind": "api",
+      "claim": "The function takes a base color and a list of candidate colors, and returns the candidate with the most contrast."
+    },
+    {
+      "id": "C4",
+      "block": 24,
+      "quote": "it can compare multiple color types at once",
+      "kind": "api",
+      "claim": "The function accepts any kind of CSS color, not only hex codes."
+    },
+    {
+      "id": "C5",
+      "block": 34,
+      "quote": "What this provides is the ability to have contextually-aware focus styles.",
+      "kind": "api",
+      "claim": "A list of candidates lets a focus ring pick a color that contrasts with the page behind it."
+    },
+    {
+      "id": "C6",
+      "block": 41,
+      "quote": "The optional third parameter for color-contrast() defines a target contrast ratio.",
+      "kind": "api",
+      "claim": "A target ratio, as AA, AA-large, AAA, AAA-large or a number, makes the function return the first candidate that meets it."
+    },
+    {
+      "id": "C7",
+      "block": 47,
+      "quote": "CSS will fill in the blanks with one that does",
+      "kind": "behavior",
+      "claim": "When no candidate meets the target, the function returns black or white."
+    },
+    {
+      "id": "C8",
+      "block": 64,
+      "quote": "does not take into consideration are other styles that may affect visual contrast, such as font size, weight, and opacity",
+      "kind": "behavior",
+      "claim": "The function ignores font size, weight and opacity."
+    },
+    {
+      "id": "C9",
+      "block": 71,
+      "quote": "the custom property would be defined with the function itself",
+      "kind": "behavior",
+      "claim": "In a browser without support, a custom property keeps the unsupported function as its value, so a var() fallback never applies."
+    },
+    {
+      "id": "C10",
+      "block": 72,
+      "quote": "Unsupported browsers, like Chrome",
+      "kind": "support",
+      "claim": "Chrome doesn’t support the function.",
+      "compat": ["css.types.color.contrast-color"]
+    },
+    {
+      "id": "C11",
+      "block": 74,
+      "quote": "with such limited support and potential for syntax and/or functionality changes",
+      "kind": "support",
+      "claim": "Support is limited and the syntax may change.",
+      "compat": ["css.types.color.contrast-color"]
+    },
+    {
+      "id": "C12",
+      "block": 75,
+      "quote": "@supports (color: color-contrast(#000 vs #fff, #eee))",
+      "kind": "api",
+      "claim": "This @supports condition detects the feature."
+    },
+    {
+      "id": "C13",
+      "block": 77,
+      "quote": "Just because the two colors offer the greatest contrast ratio, it doesn't mean it's an accessible one.",
+      "kind": "behavior",
+      "claim": "The highest contrast available isn’t always an accessible contrast."
+    },
+    {
+      "id": "C14",
+      "block": 81,
+      "quote": "it seems gradients are not supported",
+      "kind": "behavior",
+      "claim": "The function doesn’t accept a gradient."
+    },
+    {
+      "id": "C15",
+      "block": 91,
+      "quote": "Color-Contrast() on W3 Color Module Level 5",
+      "kind": "link",
+      "claim": "The #colorcontrast link leads to the function’s section of CSS Color Level 5."
+    },
+    {
+      "id": "C16",
+      "block": "keyPoints",
+      "quote": "With a target, such as AA, it picks the first color that meets it.",
+      "kind": "api",
+      "claim": "The TL;DR says the function takes a target."
+    },
+    {
+      "id": "C17",
+      "block": "keyPoints",
+      "quote": "It was still experimental at the time of writing, so check browser support.",
+      "kind": "support",
+      "claim": "The TL;DR says the function is experimental.",
+      "compat": ["css.types.color.contrast-color"]
+    }
+  ]
+}

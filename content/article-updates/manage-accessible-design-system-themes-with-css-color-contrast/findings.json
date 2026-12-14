@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "slug": "manage-accessible-design-system-themes-with-css-color-contrast",
+  "asOf": "2026-12-14",
+  "findings": [
+    {
+      "id": "F1",
+      "claims": ["C1", "C3", "C12"],
+      "change": "The function was renamed. color-contrast() was the name in early Safari Technology Previews. The version browsers released is contrast-color(). MDN’s browser data lists no support under the old name, so the article’s snippets and demos don’t work as written.",
+      "changedOn": "2024-02-29",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/16929/contrast-color/",
+          "quote": "Support for this feature first shipped in March 2021, in Safari Technology Preview 122. (Also, at that time it was named color-contrast.)"
+        },
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "Added the contrast-color() function"
+        }
+      ],
+      "review": {
+        "verdict": "refuted",
+        "reason": "The sentence 'MDN's browser data lists no support under the old name' isn't supported by either cited source (WebKit blog and W3C Color 5). The MDN page I read never mentions the old name. The rename itself is supported by the WebKit quote. The changedOn date 2024-02-29 is only the date of a draft that already has contrast-color(), so it is an upper bound for the rename."
+      },
+      "decision": null
+    },
+    {
+      "id": "F2",
+      "claims": ["C3", "C5", "C6", "C7", "C16"],
+      "change": "The released function does less than the article describes. contrast-color() takes one color and returns white or black, whichever contrasts more. It takes no list of candidates and no target ratio, so the focus ring and target contrast examples have no direct equivalent.",
+      "changedOn": "2025-03-18",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "contrast-color() = contrast-color( <color> )"
+        },
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "contrast-color() resolves to either white or black, whichever produces maximum color contrast for text when the input color is used as a solid background."
+        },
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "Simplified contrast-color(), per WG resolution"
+        }
+      ],
+      "review": {
+        "verdict": "uncertain",
+        "reason": "The one-color syntax and white-or-black result are supported by the Chrome 147 notes, Safari 26 notes, WebKit blog and the Level 6 draft ('only mandatory argument is the base color'). I couldn't read the Changes entry 'Simplified contrast-color(), per WG resolution' or its heading, so 2025-03-18 may be just the draft date."
+      },
+      "decision": null
+    },
+    {
+      "id": "F3",
+      "claims": ["C2", "C6", "C7", "C16"],
+      "change": "Candidate lists and target ratios moved out of CSS Color Level 5 and into the Level 6 draft, with a new syntax: contrast-color(wheat tbd-bg wcag2(aa), bisque, olive). The draft’s tbd-bg and tbd-fg keywords are placeholders. The draft keeps the fallback to white or black when no candidate qualifies.",
+      "changedOn": "2022-06-28",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "Moved the color-contrast() function to level 6"
+        },
+        {
+          "url": "https://drafts.csswg.org/css-color-6/",
+          "quote": "contrast-color(wheat tbd-bg wcag2(aa), bisque, darkgoldenrod, olive, sienna, darkgreen, maroon)"
+        },
+        {
+          "url": "https://drafts.csswg.org/css-color-6/",
+          "quote": "the returned color is the first color candidate that meets or exceeds that level, defaulting to white or black if none qualify"
+        }
+      ],
+      "review": {
+        "verdict": "uncertain",
+        "reason": "The Level 6 syntax, the tbd-bg placeholders and the fallback are supported by the Level 6 draft. The 2022-06-28 draft lists 'Moved the color-contrast() function to level 6' under 'Since the Working Draft of 28 April 2022', and the 2022-04-28 draft still has color-contrast(). So the move happened between 2022-04-28 and 2022-06-28 and may predate the article's 2022-05-26 publication. 'Since publication' and changedOn are not established."
+      },
+      "decision": null
+    },
+    {
+      "id": "F4",
+      "claims": ["C1", "C10", "C11", "C17"],
+      "change": "contrast-color() is no longer experimental. Safari 26, Firefox 146, and Chrome and Edge 147 support it, and it became Baseline Newly available in April 2026.",
+      "changedOn": "2026-04",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color",
+          "quote": "Since April 2026, this feature works across the latest devices and browser versions."
+        },
+        {
+          "url": "https://developer.chrome.com/release-notes/147",
+          "quote": "You can use the contrast-color() function anywhere in CSS where a color value is expected."
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/146",
+          "quote": "The contrast-color() function is now supported."
+        },
+        {
+          "url": "https://webkit.org/blog/17333/webkit-features-in-safari-26-0/",
+          "quote": "Safari 26.0 adds support for the contrast-color() function."
+        }
+      ],
+      "review": {
+        "verdict": "uncertain",
+        "reason": "MDN Baseline newly available since April 2026, Chrome 147, Firefox 146 and Safari 26.0 are all supported by the cited pages. Nothing cited mentions Edge 147, which is an unsupported clause in the change sentence."
+      },
+      "decision": null
+    },
+    {
+      "id": "F5",
+      "claims": ["C12"],
+      "change": "The article’s @supports condition tests the old name and syntax. Testing contrast-color() with one color detects the released function.",
+      "changedOn": "2026-04",
+      "significance": "minor",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color",
+          "quote": "@supports not (color: contrast-color(red))"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The MDN example '@supports not (color: contrast-color(red))' supports detecting the released function with one color. The 2026-04 date is consistent with the Baseline date."
+      },
+      "decision": null
+    },
+    {
+      "id": "F6",
+      "claims": ["C15"],
+      "change": "CSS Color Level 5 no longer has a #colorcontrast section. Its replacement is #contrast-color, and the candidate list version is in CSS Color Level 6.",
+      "changedOn": "2022-06-28",
+      "significance": "minor",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "Moved the color-contrast() function to level 6"
+        }
+      ],
+      "review": {
+        "verdict": "uncertain",
+        "reason": "The Level 5 TOC links the function as #contrast-color and the 'Moved ... to level 6' quote is real. I couldn't confirm the #colorcontrast anchor is gone, and the date has the same problem as F3: it is a draft date, and the move may predate the article."
+      },
+      "decision": null
+    }
+  ],
+  "unchanged": [
+    {
+      "claim": "C4",
+      "reason": "contrast-color() accepts any CSS color, so the color formats still work. What changed is the list, which F2 covers.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "The released one-argument form takes any <color>, and the list change is covered by F2."
+      }
+    },
+    {
+      "claim": "C8",
+      "reason": "CSS Color Level 5 still warns that legibility also depends on the font and the size of the text.",
+      "review": {
+        "verdict": "uncertain",
+        "reason": "I couldn't read the Level 5 section that carries the font and size legibility caveat, so I can't confirm the reason."
+      }
+    },
+    {
+      "claim": "C9",
+      "reason": "This is how custom properties handle any value a browser can’t use. It isn’t specific to this function.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "This is generic custom-property behavior for values a browser can't use, not specific to the function."
+      }
+    },
+    {
+      "claim": "C13",
+      "reason": "WebKit’s announcement says the same of contrast-color(): more contrast isn’t always enough contrast.",
+      "review": {
+        "verdict": "uncertain",
+        "reason": "My fetch of the WebKit post did not surface a statement that more contrast isn't always enough contrast, so I couldn't confirm the reason."
+      }
+    },
+    {
+      "claim": "C14",
+      "reason": "Both levels of the specification accept only a color.",
+      "review": {
+        "verdict": "uncertain",
+        "reason": "The Level 6 draft says the base color is the only mandatory argument, but I didn't see text confirming that gradients are rejected in both levels."
+      }
+    }
+  ],
+  "questions": [
+    "Block 16 gives #000 on #222 a contrast ratio of 1.31, and block 54 gives #222 on #000 as 1.35. It’s the same pair, and its ratio is 1.32. That’s an error in the original, not a change since, so it isn’t a finding."
+  ],
+  "missed": []
+}
