@@ -163,6 +163,28 @@ function checkNotes({ after, claims, shown }) {
 }
 
 /**
+ * A finding that lists the summary or a key point says it's out of date, so
+ * the update must correct it (article D31).
+ *
+ * @returns {string[]} The lines still to correct.
+ */
+function checkTldr({ before, claims, replacements, shown }) {
+  const outdated = claims.filter(({ id }) =>
+    shown.some((finding) => finding.claims.includes(id)),
+  );
+  return [before.summary, ...(before.keyPoints ?? [])]
+    .filter((line, index) =>
+      outdated.some(
+        ({ block, quote }) =>
+          block === (index === 0 ? 'summary' : 'keyPoints') &&
+          line.includes(quote),
+      ),
+    )
+    .filter((line) => !replacements.some(({ from }) => from === line))
+    .map((line) => `Still out of date: “${line}”`);
+}
+
+/**
  * Compares an updated article with the one on the default branch: the
  * author's text is the same, and the update says what the findings do.
  *
@@ -216,6 +238,7 @@ export function checkUpdate({ after, before, claims, findings, today }) {
   errors.push(
     ...changes.flatMap((change) => checkChange({ change, findings: shown })),
     ...checkNotes({ after, claims, shown }),
+    ...checkTldr({ before, claims, replacements, shown }),
   );
 
   const logged = changes.flatMap(({ replaced }) => replaced ?? []);

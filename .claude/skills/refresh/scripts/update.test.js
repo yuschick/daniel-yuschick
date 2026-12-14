@@ -160,6 +160,14 @@ describe('checkUpdate', () => {
       /Logged, but not replaced/,
     ],
     [
+      'a TL;DR point left out of date',
+      ({ after }) => {
+        after.keyPoints[0] = 'Use old-name().';
+        delete after.updates[0].changes[0].replaced;
+      },
+      /Still out of date: “Use old-name/,
+    ],
+    [
       'a note after its passage',
       ({ after }) => {
         const [note] = after.body.splice(1, 1);
@@ -270,6 +278,7 @@ describe('describeUpdate', () => {
     assert.match(body.Findings, /The function is new-name\(\)/);
     assert.match(body.Findings, /“new-name\(\)” \(https:\/\/www\.w3\.org/);
     assert.match(body['Replaced in place'], /#old” is now “.*#new”/);
+    assert.equal(body['Left out'], undefined);
   });
 
   it('keeps CSS from becoming HTML or mentioning someone', () => {

@@ -17,11 +17,18 @@ function parseFeed({ xml }: ParseFeedOptions): Document {
   return feed;
 }
 
+/** The articles' own items, without their updates' (article D34). */
+function getArticleItems({ xml }: ParseFeedOptions): Element[] {
+  return [...parseFeed({ xml }).querySelectorAll('item')].filter(
+    (item) =>
+      item.querySelector('guid')?.getAttribute('isPermaLink') !== 'false',
+  );
+}
+
 describe('renderFeed', () => {
   it('lists every article, newest first, by its page on this site', () => {
-    const feed = parseFeed({ xml: renderFeed() });
-    const links = [...feed.querySelectorAll('item > link')].map(
-      ({ textContent }) => textContent,
+    const links = getArticleItems({ xml: renderFeed() }).map(
+      (item) => item.querySelector('link')?.textContent,
     );
 
     expect(links).toEqual(
@@ -30,8 +37,7 @@ describe('renderFeed', () => {
   });
 
   it("carries each article's title, summary and date", () => {
-    const feed = parseFeed({ xml: renderFeed() });
-    const items = [...feed.querySelectorAll('item')].map((item) => ({
+    const items = getArticleItems({ xml: renderFeed() }).map((item) => ({
       date: new Date(item.querySelector('pubDate')?.textContent ?? '')
         .toISOString()
         .slice(0, 10),

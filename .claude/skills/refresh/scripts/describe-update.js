@@ -10,7 +10,8 @@ const plain = (text) =>
     .replaceAll('<', '&lt;')
     .replace(/@(?=\w)/g, '@<!-- -->');
 
-const list = (items) => items.map((item) => `- ${item}`).join('\n');
+const list = (items) =>
+  [...new Set(items)].map((item) => `- ${item}`).join('\n');
 
 function describeFinding({ changes, claims, finding }) {
   const { change, changedOn, changeIds, id, review, significance, sources } =
@@ -52,7 +53,6 @@ export function describeUpdate({ after, before, claims, file }) {
       ({ block, change, url }) =>
         `The reviewer says block ${block} was missed: ${plain(change)} (${url})`,
     ),
-    ...questions.map(plain),
   ];
   return {
     'What’s Changed?': update
@@ -73,6 +73,7 @@ export function describeUpdate({ after, before, claims, file }) {
       ),
     }),
     ...(others.length > 0 && { 'Left out': list(others) }),
+    ...(questions.length > 0 && { Questions: list(questions.map(plain)) }),
     'How it was checked': list([
       'Each quote is on its live page, and each version matches MDN’s compat data.',
       'A cold reviewer tried to disprove each finding.',
