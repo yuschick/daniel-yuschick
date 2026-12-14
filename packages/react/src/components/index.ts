@@ -53,6 +53,16 @@ export type {
 } from './Popover';
 export { ScrollRegion } from './ScrollRegion';
 export type { ScrollRegionProps } from './ScrollRegion';
+export { Table } from './Table';
+export type {
+  TableBodyProps,
+  TableCellProps,
+  TableColumnHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowHeaderProps,
+  TableRowProps,
+} from './Table';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
