@@ -1,0 +1,110 @@
+{
+  "hash": "5b94bf91",
+  "payload": {
+    "source": { "id": "598:99804", "name": "Badge", "type": "COMPONENT_SET" },
+    "description": "A short static label, such as an article&#39;s topic or an item&#39;s status. Built as Badge in @dy/react.\nPURPOSE: Labels one thing with a word or two. intent adds a status meaning: neutral for a plain label such as a tag, notice, attention, positive and negative for status.\nCOMPOSITION: A filled pill: padding space/2xs block and space/s inline, border-radius/pill, text body/s strong. neutral is surface/raised with text/default. The status intents are surface/{intent}/subtle with text/{intent}, the same color ramps as Callout. No border, so it never reads as an outlined Button.\nPROPS: intent (neutral | notice | attention | positive | negative; default neutral) and children (string). No size, variant or icon prop.\nUSAGE: One or two words in sentence case. Use neutral unless the label really is a status. A group of badges is a list (ul) in the app.\nACCESSIBILITY: Renders a span. It isn&#39;t a control: no hover, focus, pointer or tab stop. If it needs to navigate or act, it&#39;s an Anchor or a Button. Color never carries the status alone, so the text has to say it: &quot;Cancelled&quot;, not a red &quot;Event&quot; (A11Y-08). When the surrounding text doesn&#39;t explain it, add that context to the sentence or heading next to it.\nCODE GENERATION NOTES: ONE Badge component; intent selects a class that sets the surface and text custom properties. Typography has no status intents, so Badge sets its own text color. A transparent border of border-width/default draws the pill in forced colors (CSS-08). It&#39;s as tall as its own line of text, not its parent&#39;s.",
+    "properties": {
+      "intent": {
+        "type": "VARIANT",
+        "defaultValue": "neutral",
+        "variantOptions": [
+          "neutral",
+          "notice",
+          "attention",
+          "positive",
+          "negative"
+        ]
+      }
+    },
+    "axes": ["intent"],
+    "variantCount": 5,
+    "coverage": {
+      "walked": 15,
+      "summarized": 15,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "intent=neutral",
+        "type": "COMPONENT",
+        "visibleInVariants": 5,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:HORIZONTAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:CENTER" },
+          { "field": "paddingTop", "value": "token:dy/space/2xs" },
+          { "field": "paddingRight", "value": "token:dy/space/s" },
+          { "field": "paddingBottom", "value": "token:dy/space/2xs" },
+          { "field": "paddingLeft", "value": "token:dy/space/s" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "radius", "value": "token:dy/border-radius/pill" },
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "neutral": "token:dy/color/surface/raised",
+              "notice": "token:dy/color/surface/notice/subtle",
+              "attention": "token:dy/color/surface/attention/subtle",
+              "positive": "token:dy/color/surface/positive/subtle",
+              "negative": "token:dy/color/surface/negative/subtle"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:Label",
+        "name": "Label",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 5,
+        "facts": [
+          { "field": "layoutMode", "value": "raw:VERTICAL" },
+          { "field": "alignPrimary", "value": "raw:MIN" },
+          { "field": "alignCounter", "value": "raw:MIN" },
+          { "field": "paddingTop", "value": "raw:0" },
+          { "field": "paddingRight", "value": "raw:0" },
+          { "field": "paddingBottom", "value": "raw:0" },
+          { "field": "paddingLeft", "value": "raw:0" },
+          { "field": "itemSpacing", "value": "raw:0" },
+          { "field": "fill", "value": "none" }
+        ]
+      },
+      {
+        "path": "root/0:Label/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": { "characters": "children#344:0" },
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "neutral": "token:dy/color/text/default",
+              "notice": "token:dy/color/text/notice",
+              "attention": "token:dy/color/text/attention",
+              "positive": "token:dy/color/text/positive",
+              "negative": "token:dy/color/text/negative"
+            }
+          },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/semi-bold" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/s" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          { "field": "textStyle", "value": "raw:body/s-strong" }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
