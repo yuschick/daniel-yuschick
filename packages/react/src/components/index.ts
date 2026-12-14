@@ -11,6 +11,8 @@ export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
+export { Callout } from './Callout';
+export type { CalloutProps } from './Callout';
 export { Card } from './Card';
 export type {
   CardActionsProps,
