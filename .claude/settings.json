@@ -11,6 +11,31 @@
         ]
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|Agent|Task|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/implement/scripts/run-hooks.js\" pre --agents",
+            "onFailure": "block",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/implement/scripts/run-hooks.js\" post --agents",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
     "SubagentStop": [
       {
         "matcher": "component-reviewer|pattern-reviewer",
@@ -38,6 +63,15 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/spec/scripts/record-review.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/implement/scripts/run-hooks.js\" stop --agents",
             "timeout": 30
           }
         ]

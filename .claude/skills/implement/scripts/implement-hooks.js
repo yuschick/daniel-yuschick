@@ -6,6 +6,7 @@ import {
   realpathSync,
   writeFileSync,
 } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import {
   basename,
   dirname,
@@ -58,15 +59,23 @@ import {
 } from '../../_shared/scripts/verification.js';
 
 /*
- ** Claude Code runs these hooks, so the author can't choose to skip them. They
- ** register for the whole session once /implement runs, so they only act on a
- ** `implement/*` branch, leaving /spec and /sync-tokens alone.
+ ** Claude Code runs these hooks, so the author can't choose to skip them. The skill
+ ** registers them for the whole session once /implement runs, and settings.json
+ ** for every subagent, so they only act on a `implement/*` branch, leaving /spec
+ ** and /sync-tokens alone.
  */
 
 const IMPLEMENT_BRANCH = /^implement\/(.+)$/;
 const FILE_TOOLS = new Set(['Edit', 'NotebookEdit', 'Write']);
 const SUBAGENT_TOOLS = new Set(['Agent', 'Task']);
 const RESET_FLAG = '--reset';
+// Agents that can't edit or run the gates, so stopping one finishes no build.
+const READ_ONLY_AGENTS = new Set([
+  ...Object.values(project.reviewers),
+  'Explore',
+  'Plan',
+]);
+
 /**
  * The one subagent a build may start: a component's or a page's cold reviewer.
  *
@@ -149,7 +158,6 @@ const WRITING_COMMANDS = new Set([
   'dd',
   'install',
   'ln',
-  'mkdir',
   'mv',
   'node',
   'patch',
@@ -164,6 +172,8 @@ const WRITING_COMMANDS = new Set([
   'touch',
   'truncate',
 ]);
+const INTERPRETERS = new Set(['node', 'perl', 'python', 'python3', 'ruby']);
+const INLINE_SCRIPT_FLAG = /^(?:-\w*[ecp]|--eval|--expression|--print)$/;
 const GIT_WRITING_COMMANDS = new Set([
   'am',
   'apply',
@@ -229,28 +239,51 @@ const WRAPPER_COMMANDS = new Set([
   'zsh',
 ]);
 
+const ASSIGNMENT = /^(\w+)=([\s\S]*)$/;
+const SUBSTITUTION = /\$\(|`/;
+
 /**
  * Splits a shell command into its simple commands, and the files its
- * redirects write to. Anything this can't be sure of counts as unsafe, which
- * only means its paths are checked more closely.
+ * redirects write to. It follows what decides where a write lands: variables
+ * set to plain text, `cd`, subshells and heredocs, whose text is data and not
+ * commands. Anything this can't be sure of counts as unsafe, which only means
+ * its paths are checked more closely.
  *
  * @param {string} command
- * @returns {{ commands: string[][], isUnsafe: boolean, writesTo: string[] }}
+ * @param {{ directory?: string, variables?: Map<string, string> }} [context] Where the command runs, and the variables it can read
+ * @returns {{ commands: string[][], directories: string[], heredocs: string[], isUnsafe: boolean, writesTo: string[] }} `directories` holds the folder each command runs in, relative to the start (`''`) or absolute
  */
-export function parseCommand(command) {
+export function parseCommand(
+  command,
+  { directory: startDirectory = '', variables: startVariables } = {},
+) {
   const commands = [];
+  const directories = [];
+  const heredocs = [];
+  const writesTo = [];
+  const variables = new Map(
+    startVariables ?? [
+      ['HOME', homedir()],
+      ['TMPDIR', tmpdir()],
+    ],
+  );
+  const subshells = [];
+  let pendingHeredocs = [];
+  let directory = startDirectory;
   let tokens = [];
   let token = '';
   let hasToken = false;
   let quote = null;
+  let substitutionDepth = 0;
   let isUnsafe = false;
   let isRedirecting = false;
-  const writesTo = [];
 
+  const toPath = (path) =>
+    directory === '' || isAbsolute(path) ? path : join(directory, path);
   const endToken = () => {
     if (hasToken) {
       tokens.push(token);
-      if (isRedirecting) writesTo.push(token);
+      if (isRedirecting) writesTo.push(toPath(token));
       isRedirecting = false;
     }
     token = '';
@@ -258,8 +291,49 @@ export function parseCommand(command) {
   };
   const endCommand = () => {
     endToken();
-    if (tokens.length > 0) commands.push(tokens);
+    if (tokens.length > 0) {
+      commands.push(tokens);
+      directories.push(directory);
+      if (tokens[0] === 'cd') directory = toPath(tokens[1] ?? homedir());
+      // Only a command that's nothing but assignments sets them for what follows.
+      const assignments = tokens[0] === 'export' ? tokens.slice(1) : tokens;
+      if (assignments.every((part) => ASSIGNMENT.test(part))) {
+        for (const part of assignments) {
+          const [, name, value] = part.match(ASSIGNMENT);
+          if (SUBSTITUTION.test(value)) variables.delete(name);
+          else variables.set(name, value);
+        }
+      }
+    }
     tokens = [];
+  };
+  /** Reads past the heredocs a line opened, to the line that closes each. */
+  const skipHeredocs = (from) => {
+    let position = from;
+    for (const { delimiter, isLiteral } of pendingHeredocs) {
+      const lines = command.slice(position).split('\n');
+      const last = lines.findIndex((line) => line.trim() === delimiter);
+      const body = (last === -1 ? lines : lines.slice(0, last)).join('\n');
+      heredocs.push(body);
+      position =
+        last === -1
+          ? command.length
+          : position + lines.slice(0, last + 1).join('\n').length + 1;
+      // An unquoted heredoc still runs the substitutions in its text.
+      for (const [, inner, ticked] of isLiteral
+        ? []
+        : body.matchAll(/(?<!\\)(?:\$\(([^()]*)\)|`([^`]*)`)/g)) {
+        const nested = parseCommand(inner ?? ticked ?? '', {
+          directory,
+          variables,
+        });
+        commands.push(...nested.commands);
+        directories.push(...nested.directories);
+        writesTo.push(...nested.writesTo);
+      }
+    }
+    pendingHeredocs = [];
+    return position;
   };
 
   for (let index = 0; index < command.length; index += 1) {
@@ -269,22 +343,71 @@ export function parseCommand(command) {
     if (quote === "'") {
       if (character === "'") quote = null;
       else token += character;
-    } else if (character === '`' || (character === '$' && next === '(')) {
+      continue;
+    }
+    if (character === '`' || (character === '$' && next === '(')) {
       isUnsafe = true;
+      hasToken = true;
       token += character;
-    } else if (quote === '"') {
+      if (character === '$') {
+        token += next;
+        index += 1;
+        if (quote === null) substitutionDepth += 1;
+      }
+      continue;
+    }
+    if (character === '$') {
+      const [reference, name] =
+        command
+          .slice(index)
+          .match(/^\$(?:\{(\w+)\}|(\w+))/)
+          ?.filter((part) => part !== undefined) ?? [];
+      const value = variables.get(name);
+      token += value ?? character;
+      hasToken = true;
+      if (value !== undefined) index += reference.length - 1;
+      continue;
+    }
+    if (quote === '"') {
       if (character === '"') quote = null;
       else token += character;
-    } else if (character === '"' || character === "'") {
+      continue;
+    }
+
+    if (character === '"' || character === "'") {
       quote = character;
       hasToken = true;
     } else if (character === '\\') {
       index += 1;
-      token += command[index] ?? '';
+      // A backslash at the end of a line only continues it.
+      if (next !== '\n') {
+        token += next ?? '';
+        hasToken = true;
+      }
+    } else if (character === '#' && !hasToken) {
+      while (index + 1 < command.length && command[index + 1] !== '\n') {
+        index += 1;
+      }
+    } else if (character === '~' && !hasToken && /^[/\s]?$/.test(next ?? '')) {
+      token = homedir();
       hasToken = true;
     } else if (character === '<' && next === '<') {
       isUnsafe = true;
-      index += 1;
+      endToken();
+      const heredoc = command
+        .slice(index)
+        .match(/^<<-?[ \t]*(['"\\]?)([\w.-]+)['"]?/);
+      if (command[index + 2] === '<') {
+        index += 2;
+      } else if (heredoc) {
+        pendingHeredocs.push({
+          delimiter: heredoc[2],
+          isLiteral: heredoc[1] !== '',
+        });
+        index += heredoc[0].length - 1;
+      } else {
+        index += 1;
+      }
     } else if (character === '>') {
       // `2>&1` and `> /dev/null` write nothing worth guarding.
       const rest = command.slice(index + 1);
@@ -301,8 +424,22 @@ export function parseCommand(command) {
         isRedirecting = true;
         if (command[index + 1] === '>') index += 1;
       }
+    } else if (character === ')' && substitutionDepth > 0) {
+      substitutionDepth -= 1;
+      token += character;
+      hasToken = true;
+    } else if (character === '(') {
+      endCommand();
+      subshells.push(directory);
+    } else if (character === ')') {
+      endCommand();
+      // What a subshell changes to doesn't outlive it.
+      directory = subshells.pop() ?? directory;
     } else if (/[;|&\n]/.test(character)) {
       endCommand();
+      if (character === '\n' && pendingHeredocs.length > 0) {
+        index = skipHeredocs(index + 1) - 1;
+      }
     } else if (/\s/.test(character)) {
       endToken();
     } else {
@@ -311,7 +448,48 @@ export function parseCommand(command) {
     }
   }
   endCommand();
-  return { commands, isUnsafe: isUnsafe || quote !== null, writesTo };
+  return {
+    commands,
+    directories,
+    heredocs,
+    isUnsafe: isUnsafe || quote !== null,
+    writesTo,
+  };
+}
+
+/**
+ * A command without the assignments in front of it, so `CI=1 rm` is judged as
+ * `rm`. One that only assigns has nothing left.
+ *
+ * @param {string[]} tokens
+ * @returns {string[]}
+ */
+export function dropAssignments(tokens) {
+  const first = tokens.findIndex((token) => !ASSIGNMENT.test(token));
+  return first === -1 ? [] : tokens.slice(first);
+}
+
+/**
+ * A writing command's arguments without the code written inline in them, such
+ * as `node -e '…'` or a `sed` script: that's text, not a path.
+ *
+ * @param {string[]} tokens
+ * @returns {string[]}
+ */
+export function dropInlineScripts([program = '', ...args]) {
+  const name = program.split('/').at(-1) ?? '';
+  const isSed = name === 'sed';
+  if (!isSed && !INTERPRETERS.has(name)) return [program, ...args];
+  const isScript = (_arg, index) =>
+    INLINE_SCRIPT_FLAG.test(args[index - 1] ?? '');
+  const script =
+    isSed && !args.some(isScript)
+      ? args.findIndex((arg) => arg !== '' && !arg.startsWith('-'))
+      : -1;
+  return [
+    program,
+    ...args.filter((arg, index) => index !== script && !isScript(arg, index)),
+  ];
 }
 
 /**
@@ -433,7 +611,7 @@ export function isWritingCommand([program = '', first, ...rest]) {
 export function toSubcommands(tokens) {
   const subcommands = [[]];
   for (const token of tokens) {
-    const match = token.match(/^(?:\$\(|`)+(.*)$/);
+    const match = token.match(/^(?:\w+=)?(?:\$\(|`)+([\s\S]*)$/);
     if (match) {
       subcommands.push(match[1] ? [match[1]] : []);
     } else {
@@ -591,7 +769,7 @@ export function decideTool({
     const reviewer = reviewerFor(component);
     if (input.subagent_type !== reviewer) {
       return deny(
-        `A build may only start ${reviewer}. Other subagents can write without these hooks.`,
+        `A build may only start ${reviewer}, so one author answers for all of its code.`,
       );
     }
     const problem = findReviewerProblem(input);
@@ -625,7 +803,14 @@ export function decideTool({
   }
 
   if (tool === 'Bash') {
-    const { commands, isUnsafe, writesTo } = parseCommand(input.command ?? '');
+    const {
+      commands: parsed,
+      directories: parsedDirectories,
+      heredocs,
+      isUnsafe,
+      writesTo,
+    } = parseCommand(input.command ?? '');
+    const commands = parsed.map(dropAssignments);
     // Work in another checkout, such as a fix branch's worktree, isn't the
     // build's, so the normal permission flow decides it.
     const directories = commands
@@ -683,31 +868,51 @@ export function decideTool({
       }
     }
     // A command inside `$(…)` is judged on its own, so it can't hide behind an expected one.
-    const unexpected = commands
-      .flatMap(toSubcommands)
-      .filter((tokens) => !isExpectedCommand(tokens, component));
+    // An assignment in front can change what a command does, so it's never expected.
+    const unexpectedCalls = parsed
+      .flatMap((tokens, index) =>
+        toSubcommands(tokens).map((subcommand) => ({
+          directory: parsedDirectories[index] ?? '',
+          subcommand,
+        })),
+      )
+      .filter(({ subcommand }) => !isExpectedCommand(subcommand, component))
+      .map(({ directory, subcommand }) => ({
+        directory,
+        tokens: dropAssignments(subcommand),
+      }))
+      .filter(({ tokens }) => tokens.length > 0);
+    const unexpected = unexpectedCalls.map(({ tokens }) => tokens);
     if (!isUnsafe && unexpected.length === 0) return allow();
 
-    const isProtected = (token) => {
+    const isProtected = (token, directory = '') => {
       if (token.startsWith('-') || token.includes('://')) return false;
-      const repoPath = toRepoPath(token);
+      const path = resolve(cwd, directory, token);
+      const repoPath = toRepoPath(path);
       return (
         repoPath !== null &&
         repoPath !== '' &&
-        (token.includes('/') || existsSync(resolve(cwd, token))) &&
+        (token.includes('/') || existsSync(path)) &&
         // A shared rule or the spec too: only an edit tool reaches the prompt.
         classifyPath(repoPath, component) !== 'allow'
       );
     };
     // A branch name isn't a path, and a person still approves leaving the branch.
-    const writesProtected =
-      writesTo.some(isProtected) ||
-      unexpected
-        .filter(isWritingCommand)
-        .some((tokens) => toPathCandidates(tokens).some(isProtected));
-    if (writesProtected) {
+    const writingCalls = unexpectedCalls.filter(({ tokens }) =>
+      isWritingCommand(tokens),
+    );
+    const protectedPath =
+      writesTo.find((path) => isProtected(path)) ??
+      writingCalls
+        .flatMap(({ directory, tokens }) =>
+          toPathCandidates(dropInlineScripts(tokens)).filter((token) =>
+            isProtected(token, directory),
+          ),
+        )
+        .at(0);
+    if (protectedPath !== undefined) {
       return deny(
-        'This command can write to a path /implement may not change. Reading one is fine: use a read-only command or the Read tool.',
+        `This command can write to a path /implement may not change: ${protectedPath}. Name only paths inside the build, spelled out. Reading one is fine: use a read-only command or the Read tool.`,
       );
     }
     // A script that only names a protected path, such as a heredoc fed to
@@ -715,11 +920,16 @@ export function decideTool({
     // gate fails any write it made. The build's own records are the exception,
     // since no gate checks them: a script naming one asks.
     const scriptNamesRecords =
-      unexpected.some(isWritingCommand) &&
-      commands
-        .flat()
+      writingCalls.length > 0 &&
+      [...writingCalls.flatMap(({ tokens }) => tokens), ...heredocs]
         .flatMap(findPathsInToken)
-        .some((token) => toRepoPath(token)?.startsWith('node_modules/.cache/'));
+        .map(toRepoPath)
+        .some(
+          (path) =>
+            path?.startsWith('node_modules/.cache/') &&
+            // Its own PR body is prose the build writes.
+            classifyPath(path, component) !== 'allow',
+        );
     if (scriptNamesRecords) {
       return ask(
         'This script names the build’s own records, which no gate checks. Run it?',
@@ -935,6 +1145,7 @@ function hasComponentFolder(component) {
 }
 
 function handleStop({ input, component }) {
+  if (READ_ONLY_AGENTS.has(input.agent_type)) return;
   const { cache } = componentPaths(component);
   if (!hasComponentFolder(component) || isGatesCurrent(cache)) return;
 
