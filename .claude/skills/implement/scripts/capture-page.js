@@ -91,6 +91,8 @@ try {
     const context = await browser.newContext({
       viewport: { width, height: VIEWPORT_HEIGHT },
       deviceScaleFactor: 1,
+      // The frames are drawn in one theme, so the page is captured in it
+      colorScheme: project.pages.colorScheme,
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();

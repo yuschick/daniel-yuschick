@@ -44,7 +44,7 @@ A page has no stories or `Conformance` story. Write the Vitest tests for the log
 
 After `GATES: PASS` and a commit:
 
-1. `node .claude/skills/implement/scripts/capture-page.js --page <name>` starts the production build the gates made, with `next start`, and captures the spec's `route` at 1440 and 390 with reduced motion, as tiles of the same size as the frame's, `page-<width>-<n>.png`. It refuses code the gates haven't passed.
+1. `node .claude/skills/implement/scripts/capture-page.js --page <name>` starts the production build the gates made, with `next start`, and captures the spec's `route` at 1440 and 390 with reduced motion, in the theme the frames are drawn in (`<pages.colorScheme>`), as tiles of the same size as the frame's, `page-<width>-<n>.png`. It refuses code the gates haven't passed.
 2. `node .claude/skills/implement/scripts/implement-ledger.js --component <name>` writes the page's bundle, ledger and prompt. It names every tile itself, so pass no `--screenshot`, and it refuses a capture older than the code. The prompt carries the round.
 3. Start a **new** `<reviewers.pattern>` subagent with the printed prompt, exactly as for a component.
 

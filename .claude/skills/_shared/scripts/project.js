@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 export const PROFILE_URL = new URL('../../project.json', import.meta.url);
 
 const isString = (value) => typeof value === 'string' && value.length > 0;
+const isColorScheme = (value) => value === 'dark' || value === 'light';
 const isStrings = (value) =>
   Array.isArray(value) && value.length > 0 && value.every(isString);
 
@@ -36,6 +37,7 @@ const FIELDS = {
   'pages.app': isString,
   'pages.package': isString,
   'pages.specs': isString,
+  'pages.colorScheme': isColorScheme,
   'pages.open': isStrings,
   'pages.settings': isStrings,
   'tokens.prefix': isString,
