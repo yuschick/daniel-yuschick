@@ -30,7 +30,7 @@ describe('getCodeBlockProps', () => {
     });
   });
 
-  it('gives each part its class, and keeps a translator out of the code', () => {
+  it('gives each part its class, and keeps the code as it is on any page', () => {
     const { bodyProps, headerProps, preProps, rootProps } =
       renderCodeBlockProps();
 
@@ -38,6 +38,7 @@ describe('getCodeBlockProps', () => {
     expect(headerProps.className).toContain('header');
     expect(bodyProps.className).toContain('body');
     expect(preProps.className).toContain('pre');
+    expect(preProps.dir).toBe('ltr');
     expect(preProps.translate).toBe('no');
   });
 

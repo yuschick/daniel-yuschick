@@ -15,7 +15,7 @@ import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/code-block/code-block.facts.json';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Announcer } from '../Announcer';
 import { CodeBlock } from './CodeBlock';
@@ -274,34 +274,28 @@ const REJECTS_ATTRIBUTES: Extract<
   ? true
   : false = true;
 
-const readElement = (node: Element | null | undefined): HTMLElement => {
-  if (!(node instanceof HTMLElement)) {
-    throw new Error('Expected an element.');
-  }
-  return node;
-};
-
 /** The parts of one block, found by where they are. */
 function readParts(figure: HTMLElement) {
-  const [header, body] = [...figure.children];
-  const region = readElement(body?.firstElementChild);
-  const pre = readElement(region.querySelector('pre'));
-  return {
-    body: readElement(body),
-    button: readElement(figure.querySelector('button')),
-    code: readElement(pre.firstElementChild),
-    header: readElement(header),
-    language: readElement(header?.firstElementChild),
-    pre,
-    region,
-  };
+  const button = within(figure).getByRole('button');
+  const code = within(figure).getByRole('code');
+  const pre = code.closest('pre');
+  const [header, body] = figure.querySelectorAll<HTMLElement>(':scope > div');
+  const language = header?.querySelector<HTMLElement>(':scope > span');
+  const region = body?.querySelector<HTMLElement>(':scope > div');
+  if (!body || !header || !language || !pre || !region) {
+    throw new Error('Expected every part of the block.');
+  }
+  return { body, button, code, header, language, pre, region };
 }
 
-const readContainer = (canvasElement: HTMLElement) =>
-  readElement(canvasElement.querySelector('[data-container]'));
-
-const readPixels = (element: Element, cssProperty: string) =>
-  Number.parseFloat(readStyle({ cssProperty, element }));
+/** Reads one element's styles, and those in pixels as numbers. */
+function createStyleReader(element: HTMLElement) {
+  const read = (cssProperty: string) => readStyle({ cssProperty, element });
+  return {
+    read,
+    readNumber: (cssProperty: string) => Number.parseFloat(read(cssProperty)),
+  };
+}
 
 /** What someone gets by selecting all of the code. */
 function readSelectedText(code: HTMLElement): string {
@@ -310,37 +304,6 @@ function readSelectedText(code: HTMLElement): string {
   const text = selection?.toString() ?? '';
   selection?.removeAllRanges();
   return text;
-}
-
-/**
- * Copies with a stand-in for the clipboard, then gives the real one back, so
- * the button really copies when someone tries it in Storybook. It waits for the
- * button's labels to cross-fade, so axe never measures one mid-fade.
- *
- * @returns What was written to the clipboard.
- */
-async function copyWithMouse(button: HTMLElement): Promise<string[]> {
-  const written: string[] = [];
-  Object.defineProperty(navigator, 'clipboard', {
-    configurable: true,
-    value: {
-      writeText: (text: string) => {
-        written.push(text);
-        return Promise.resolve();
-      },
-    },
-  });
-  try {
-    await userEvent.click(button);
-    const copied = within(button).getByText('Copied');
-    await waitFor(() => expect(copied).not.toHaveAttribute('aria-hidden'));
-    await waitFor(() =>
-      expect(readStyle({ cssProperty: 'opacity', element: copied })).toBe('1'),
-    );
-  } finally {
-    Reflect.deleteProperty(navigator, 'clipboard');
-  }
-  return written;
 }
 
 const meta = {
@@ -456,7 +419,6 @@ export const Roles: Story = {
     <div style={{ display: 'grid' }}>
       {COLOR_SCHEMES.map((colorScheme) => (
         <div
-          data-scheme={colorScheme}
           key={colorScheme}
           style={{
             backgroundColor: 'var(--dy-color-surface-page)',
@@ -467,7 +429,7 @@ export const Roles: Story = {
           <CodeBlock {...args} aria-label={`Code in ${colorScheme} mode`} />
           {CODE_TOKEN_ROLES.map((role) => (
             <span
-              data-role={role}
+              data-testid={`${colorScheme}-${role}`}
               hidden
               key={role}
               style={{ color: ROLE_COLORS[role] }}
@@ -477,9 +439,7 @@ export const Roles: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const readColor = (element: Element) =>
-      readStyle({ cssProperty: 'color', element });
+  play: async ({ canvas }) => {
     // Plain code has no element, so every element is one of the others.
     const highlighted = HIGHLIGHTED_LINES.flat().filter(
       ({ role }) => role !== 'plain',
@@ -487,32 +447,33 @@ export const Roles: Story = {
     const fills = new Set<string>();
 
     for (const colorScheme of COLOR_SCHEMES) {
-      const scheme = readElement(
-        canvasElement.querySelector(`[data-scheme="${colorScheme}"]`),
-      );
-      const figure = readElement(scheme.querySelector('figure'));
+      const figure = canvas.getByRole('figure', {
+        name: `Code in ${colorScheme} mode`,
+      });
       const { code } = readParts(figure);
-      const elements = [...code.children];
+      const tokens = code.querySelectorAll<HTMLElement>(':scope > *');
       const readExpectedColor = (role: CodeTokenRole) =>
-        readColor(readElement(scheme.querySelector(`[data-role="${role}"]`)));
+        readStyle({
+          cssProperty: 'color',
+          element: canvas.getByTestId(`${colorScheme}-${role}`),
+        });
+      const { read: readCode } = createStyleReader(code);
 
       fills.add(
         readStyle({ cssProperty: 'background-color', element: figure }),
       );
-      await expect(elements.map(({ textContent }) => textContent)).toEqual(
-        highlighted.map(({ text }) => text),
-      );
-      await expect(readColor(code)).toBe(readExpectedColor('plain'));
-      await expect(
-        readStyle({ cssProperty: 'font-style', element: code }),
-      ).toBe('normal');
+      await expect(readCode('color')).toBe(readExpectedColor('plain'));
+      await expect(readCode('font-style')).toBe('normal');
 
-      for (const [index, { role }] of highlighted.entries()) {
-        const element = readElement(elements[index]);
-        await expect(element.tagName).toBe('SPAN');
-        await expect(readColor(element)).toBe(readExpectedColor(role));
-        await expect(readColor(element)).not.toBe(readColor(code));
-        await expect(readStyle({ cssProperty: 'font-style', element })).toBe(
+      await expect(tokens).toHaveLength(highlighted.length);
+      for (const [index, { role, text }] of highlighted.entries()) {
+        const token = tokens.item(index);
+        const { read } = createStyleReader(token);
+        await expect(token.tagName).toBe('SPAN');
+        await expect(token.textContent).toBe(text);
+        await expect(read('color')).toBe(readExpectedColor(role));
+        await expect(read('color')).not.toBe(readCode('color'));
+        await expect(read('font-style')).toBe(
           role === 'comment' ? 'italic' : 'normal',
         );
       }
@@ -566,11 +527,25 @@ export const CopiesCode: Story = {
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: `Copy: ${NAME}` });
 
-    await expect(await copyWithMouse(button)).toEqual([
-      `${HIGHLIGHTED_CODE}\n`,
-    ]);
-    await expect(button).toHaveAccessibleName(`Copied: ${NAME}`);
+    const writeText = spyOn(navigator.clipboard, 'writeText');
+    writeText.mockResolvedValue(undefined);
+
+    await userEvent.click(button);
+
+    await expect(writeText).toHaveBeenCalledOnce();
+    await expect(writeText).toHaveBeenCalledWith(`${HIGHLIGHTED_CODE}\n`);
+    await waitFor(() => expect(button).toHaveAccessibleName(`Copied: ${NAME}`));
     await expect(button).toHaveFocus();
+    // The labels cross-fade, and axe mustn't measure one halfway.
+    await waitFor(() =>
+      expect(
+        readStyle({
+          cssProperty: 'opacity',
+          element: canvas.getByText('Copied', { selector: 'button *' }),
+        }),
+      ).toBe('1'),
+    );
+    writeText.mockRestore();
   },
 };
 
@@ -658,11 +633,13 @@ export const FocusRing: Story = {
       readStyle({ cssProperty: 'outline-style', element: button }),
     ).toBe('solid');
 
+    const buttonStyle = createStyleReader(button);
+    const bodyStyle = createStyleReader(body);
     const reach =
-      readPixels(button, 'outline-width') +
-      readPixels(button, 'outline-offset');
+      buttonStyle.readNumber('outline-width') +
+      buttonStyle.readNumber('outline-offset');
     await expect(reach).toBeGreaterThan(
-      readPixels(header, 'padding-block-start'),
+      createStyleReader(header).readNumber('padding-block-start'),
     );
     for (const element of [header, figure]) {
       for (const cssProperty of ['overflow-x', 'overflow-y']) {
@@ -676,9 +653,9 @@ export const FocusRing: Story = {
     const inner =
       measure('--dy-border-radius-rounded-container') -
       measure('--dy-border-width-default');
-    await expect(readPixels(body, 'border-end-start-radius')).toBe(inner);
-    await expect(readPixels(body, 'border-end-end-radius')).toBe(inner);
-    await expect(readPixels(body, 'border-start-start-radius')).toBe(0);
+    await expect(bodyStyle.readNumber('border-end-start-radius')).toBe(inner);
+    await expect(bodyStyle.readNumber('border-end-end-radius')).toBe(inner);
+    await expect(bodyStyle.readNumber('border-start-start-radius')).toBe(0);
   },
 };
 
@@ -691,14 +668,17 @@ export const LongLines: Story = {
   render: ({ languageText }) => (
     <div data-text-spacing="true" style={STACK_STYLE}>
       <style>{TEXT_SPACING}</style>
-      <div style={{ inlineSize: 320 }}>
+      <div data-testid="Code in a block" style={{ inlineSize: 320 }}>
         <CodeBlock
           aria-label="Code in a block"
           code={LONG_CODE}
           languageText={languageText}
         />
       </div>
-      <div style={{ display: 'grid', inlineSize: 320 }}>
+      <div
+        data-testid="Code in a grid"
+        style={{ display: 'grid', inlineSize: 320 }}
+      >
         <CodeBlock
           aria-label="Code in a grid"
           code={LONG_CODE}
@@ -711,7 +691,7 @@ export const LongLines: Story = {
     for (const name of ['Code in a block', 'Code in a grid']) {
       const region = await canvas.findByRole('region', { name });
       const figure = canvas.getByRole('figure', { name });
-      const container = readElement(figure.parentElement);
+      const container = canvas.getByTestId(name);
       const { code, pre } = readParts(figure);
 
       await expect(figure.offsetWidth).toBe(320);
@@ -740,23 +720,24 @@ export const LongLanguage: Story = {
     languageText: 'TypeScript with embedded GraphQL queries and fragments',
   },
   render: (args) => (
-    <div data-container="" style={{ inlineSize: 320 }}>
+    <div data-testid="container" style={{ inlineSize: 320 }}>
       <CodeBlock {...args} />
     </div>
   ),
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas }) => {
     const { button, header, language } = readParts(canvas.getByRole('figure'));
-    const container = readContainer(canvasElement);
+    const container = canvas.getByTestId('container');
+    const headerStyle = createStyleReader(header);
 
     await expect(language.offsetHeight).toBeGreaterThan(
-      readPixels(language, 'line-height') * 1.5,
+      createStyleReader(language).readNumber('line-height') * 1.5,
     );
     await expect(button.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       language.getBoundingClientRect().bottom,
     );
     await expect(button.getBoundingClientRect().left).toBeCloseTo(
       header.getBoundingClientRect().left +
-        readPixels(header, 'padding-inline-start'),
+        headerStyle.readNumber('padding-inline-start'),
       0,
     );
     await expect(container.scrollWidth).toBe(container.clientWidth);
@@ -791,7 +772,9 @@ export const ForcedColors: Story = {
         await expect(readStyle({ cssProperty: `${side}-style`, element })).toBe(
           'solid',
         );
-        await expect(readPixels(element, `${side}-width`)).toBeGreaterThan(0);
+        await expect(
+          createStyleReader(element).readNumber(`${side}-width`),
+        ).toBeGreaterThan(0);
         await expect(
           readStyle({ cssProperty: `${side}-color`, element }),
         ).not.toBe(
@@ -811,7 +794,7 @@ export const ForcedColors: Story = {
  */
 export const Layout: Story = {
   render: (args) => (
-    <div data-container="">
+    <div data-testid="container">
       <CodeBlock {...args} />
     </div>
   ),
@@ -819,8 +802,10 @@ export const Layout: Story = {
     const figure = canvas.getByRole('figure');
     const { body, button, code, header, language, pre, region } =
       readParts(figure);
-    const read = (element: Element, cssProperty: string) =>
-      readStyle({ cssProperty, element });
+    const codeStyle = createStyleReader(code);
+    const figureStyle = createStyleReader(figure);
+    const headerStyle = createStyleReader(header);
+    const preStyle = createStyleReader(pre);
     const border = measureToken({
       container: canvasElement,
       token: '--dy-border-width-default',
@@ -832,7 +817,7 @@ export const Layout: Story = {
     ).toEqual(['DIV', 'SPAN', 'DIV', 'DIV']);
     await expect(code.tagName).toBe('CODE');
     await expect(figure.offsetWidth).toBe(
-      readContainer(canvasElement).offsetWidth,
+      canvas.getByTestId('container').offsetWidth,
     );
     for (const side of [
       'margin-block-start',
@@ -844,33 +829,33 @@ export const Layout: Story = {
       'padding-inline-start',
       'padding-inline-end',
     ]) {
-      await expect(read(figure, side)).toBe('0px');
+      await expect(figureStyle.read(side)).toBe('0px');
     }
     for (const side of ['block-start', 'inline-start']) {
-      await expect(read(figure, `border-${side}-style`)).toBe('solid');
-      await expect(readPixels(figure, `border-${side}-width`)).toBe(border);
+      await expect(figureStyle.read(`border-${side}-style`)).toBe('solid');
+      await expect(figureStyle.readNumber(`border-${side}-width`)).toBe(border);
     }
 
     await expect(body.getBoundingClientRect().top).toBe(
       header.getBoundingClientRect().bottom,
     );
 
-    await expect(read(header, 'display')).toBe('flex');
-    await expect(read(header, 'align-items')).toBe('center');
-    await expect(read(header, 'justify-content')).toBe('space-between');
-    await expect(read(header, 'border-block-end-style')).toBe('solid');
-    await expect(readPixels(header, 'border-block-end-width')).toBe(border);
-    await expect(readPixels(header, 'border-block-start-width')).toBe(0);
+    await expect(headerStyle.read('display')).toBe('flex');
+    await expect(headerStyle.read('align-items')).toBe('center');
+    await expect(headerStyle.read('justify-content')).toBe('space-between');
+    await expect(headerStyle.read('border-block-end-style')).toBe('solid');
+    await expect(headerStyle.readNumber('border-block-end-width')).toBe(border);
+    await expect(headerStyle.readNumber('border-block-start-width')).toBe(0);
     await expect(button.getBoundingClientRect().right).toBeCloseTo(
       header.getBoundingClientRect().right -
-        readPixels(header, 'padding-inline-end'),
+        headerStyle.readNumber('padding-inline-end'),
       0,
     );
 
-    await expect(read(pre, 'white-space')).toBe('pre');
+    await expect(preStyle.read('white-space')).toBe('pre');
     await expect(pre.offsetWidth).toBe(region.clientWidth);
-    for (const element of [pre, code]) {
-      await expect(read(element, 'font-variant-ligatures')).toBe('none');
+    for (const { read } of [preStyle, codeStyle]) {
+      await expect(read('font-variant-ligatures')).toBe('none');
     }
     for (const cssProperty of [
       'font-family',
@@ -878,22 +863,32 @@ export const Layout: Story = {
       'font-weight',
       'line-height',
     ]) {
-      await expect(read(code, cssProperty)).toBe(read(pre, cssProperty));
+      await expect(codeStyle.read(cssProperty)).toBe(
+        preStyle.read(cssProperty),
+      );
     }
     const probe = document.createElement('div');
     probe.style.font =
       'var(--dy-font-weight-regular) var(--dy-font-size-body-s) / var(--dy-font-line-height-default) var(--dy-font-family-code)';
     canvasElement.append(probe);
-    await expect(read(pre, 'font-family')).toBe(read(probe, 'font-family'));
-    await expect(read(pre, 'font-weight')).toBe(read(probe, 'font-weight'));
-    await expect(read(pre, 'line-height')).toBe(read(probe, 'line-height'));
+    const probeStyle = createStyleReader(probe);
+    await expect(preStyle.read('font-family')).toBe(
+      probeStyle.read('font-family'),
+    );
+    await expect(preStyle.read('font-weight')).toBe(
+      probeStyle.read('font-weight'),
+    );
+    await expect(preStyle.read('line-height')).toBe(
+      probeStyle.read('line-height'),
+    );
     probe.remove();
   },
 };
 
 /**
  * In a right-to-left container the header is mirrored: the language is at the
- * right with the wider space beside it, and the copy button is at the left.
+ * right with the wider space beside it, and the copy button is at the left. The
+ * code still reads left to right, from the left edge, as it's written.
  */
 export const RightToLeft: Story = {
   render: (args) => (
@@ -902,18 +897,30 @@ export const RightToLeft: Story = {
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const { button, header, language } = readParts(canvas.getByRole('figure'));
+    const { button, code, header, language, pre } = readParts(
+      canvas.getByRole('figure'),
+    );
+    const headerStyle = createStyleReader(header);
+    const preStyle = createStyleReader(pre);
     const measure = (token: string) =>
       measureToken({ container: canvasElement, token });
 
-    await expect(readPixels(header, 'padding-inline-start')).toBe(
+    await expect(headerStyle.readNumber('padding-inline-start')).toBe(
       measure('--dy-space-m'),
     );
-    await expect(readPixels(header, 'padding-inline-end')).toBe(
+    await expect(headerStyle.readNumber('padding-inline-end')).toBe(
       measure('--dy-space-xs'),
     );
     await expect(language.getBoundingClientRect().left).toBeGreaterThan(
       button.getBoundingClientRect().right,
+    );
+
+    await expect(pre).toHaveAttribute('dir', 'ltr');
+    await expect(preStyle.read('direction')).toBe('ltr');
+    await expect(code.getBoundingClientRect().left).toBeCloseTo(
+      pre.getBoundingClientRect().left +
+        preStyle.readNumber('padding-inline-start'),
+      0,
     );
   },
 };

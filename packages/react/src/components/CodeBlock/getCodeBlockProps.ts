@@ -50,7 +50,8 @@ export function getCodeBlockProps({
     },
     headerProps: { className: styles.header },
     keyedLines,
-    preProps: { className: styles.pre, translate: 'no' },
+    // Code reads left to right on any page, as it's written (D12).
+    preProps: { className: styles.pre, dir: 'ltr', translate: 'no' },
     rootProps: mergedProps,
     scrollRegionProps: { 'aria-label': ariaLabel },
   };
