@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T20:24:30.224Z",
+  "createdAt": "2026-12-14T20:29:51.900Z",
   "source": {
     "kind": "pr",
     "branch": "feat/whimsy",
-    "commit": "7b757649b4f5cc3bc8642ab5d3da7acfdbf63905",
+    "commit": "0373b55ca22177b24c3aec972c8cf7a0cf657bef",
     "isDirty": false
   },
   "ruleset": {
@@ -23,7 +23,7 @@
         "apps/portfolio"
       ],
       "files": 506,
-      "lines": 39216,
+      "lines": 39191,
       "conformance": {
         "rate": 1,
         "passed": 22,
