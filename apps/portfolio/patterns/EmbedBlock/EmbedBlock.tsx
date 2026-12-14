@@ -4,13 +4,22 @@ import { embedText } from '@portfolio-content/embeds';
 import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { Anchor, Button, Typography } from '@dy/react';
 
 import styles from './EmbedBlock.module.css';
 import type { EmbedBlockProps } from './EmbedBlock.types';
 import { embedUrl } from './embedUrl';
+
+/**
+ * Moves focus into the demo as it mounts: the button it replaces had focus,
+ * which would otherwise be lost (A11Y-07). At module level, so the ref never
+ * changes and React calls it once.
+ */
+function focusOnMount(iframe: HTMLIFrameElement | null): void {
+  iframe?.focus();
+}
 
 /**
  * A demo hosted on another site. Nothing is requested from there until a
@@ -23,15 +32,7 @@ export const EmbedBlock = function EmbedBlock({
   title,
 }: EmbedBlockProps) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const internalIframeRef = useRef<HTMLIFrameElement>(null);
   const text = embedText[provider];
-
-  // The button it replaces had focus, which would otherwise be lost (A11Y-07)
-  useEffect(() => {
-    if (isLoaded) {
-      internalIframeRef.current?.focus();
-    }
-  }, [isLoaded]);
 
   const linkOut = (
     // In a block, so it's as wide as its text where the actions stretch
@@ -55,7 +56,7 @@ export const EmbedBlock = function EmbedBlock({
         <iframe
           allow="fullscreen"
           className={cx(styles.iframe, styles[`provider-${provider}`])}
-          ref={internalIframeRef}
+          ref={focusOnMount}
           // eslint-disable-next-line @eslint-react/dom-no-unsafe-iframe-sandbox -- both sites need their scripts and their own storage, and neither shares this site's origin, so they can't reach out of the sandbox; TODO: drop allow-same-origin if their embeds stop needing it
           sandbox="allow-forms allow-popups allow-same-origin allow-scripts"
           src={embedUrl({ href, provider })}
