@@ -71,7 +71,7 @@ export const mediaKit = {
     ],
   },
   logoMarks: {
-    description: 'SVG files that scale to any size, in two colours.',
+    description: 'SVG files that scale to any size, in two colors.',
     id: 'logo-mark',
     title: 'Logo mark',
     items: [
