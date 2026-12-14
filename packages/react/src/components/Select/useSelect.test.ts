@@ -15,10 +15,15 @@ const CONTROL_PROPS = {
   required: true,
 } satisfies FieldControlProps;
 
+const OPTIONS = [
+  { label: 'Speaking', value: 'speaking' },
+  { label: 'Writing', value: 'writing' },
+];
+
 /** Renders the hook and reads the `<select>`'s props from its latest render. */
 const renderUseSelect = (options: Partial<UseSelectOptions> = {}) => {
   const { result } = renderHook(() =>
-    useSelect({ htmlAttributes: {}, ...options }),
+    useSelect({ htmlAttributes: {}, options: OPTIONS, ...options }),
   );
   return {
     readControlProps: (controlProps: FieldControlProps = CONTROL_PROPS) =>
@@ -117,6 +122,15 @@ describe('useSelect', () => {
         renderUseSelect({ value: 'writing' }).readControlProps().value,
       ).toBe('writing');
       expect(renderUseSelect({ value: '' }).readControlProps().value).toBe('');
+    });
+
+    it('is empty when no option has the value, in both modes (D13)', () => {
+      expect(
+        renderUseSelect({ defaultValue: 'gardening' }).readControlProps().value,
+      ).toBe('');
+      expect(
+        renderUseSelect({ value: 'gardening' }).readControlProps().value,
+      ).toBe('');
     });
 
     it.each([

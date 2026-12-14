@@ -782,19 +782,54 @@ export const Uncontrolled: Story = {
 };
 
 /**
- * A `defaultValue` that matches no option is no answer: the field starts empty,
- * never on the first option, and `required` turns it away.
+ * A `defaultValue` or a `value` that matches no option is no answer: the field
+ * is on its empty option, never on the first one in the list, and `required`
+ * turns it away. Resetting the form, even twice in a row, keeps it there.
  */
-export const UnknownDefaultValue: Story = {
-  args: { defaultValue: 'gardening' },
+export const UnknownValue: Story = {
+  args: { emptyOptionText: 'Choose one' },
+  render: ({ emptyOptionText, onChange, options }) => (
+    <form
+      aria-label="Subjects"
+      style={{ display: 'grid', gap: 'var(--dy-space-l)' }}
+    >
+      <Select
+        defaultValue="gardening"
+        emptyOptionText={emptyOptionText}
+        label="Uncontrolled"
+        options={options}
+      />
+      <Select
+        emptyOptionText={emptyOptionText}
+        label="Controlled"
+        onChange={onChange}
+        options={options}
+        value="gardening"
+      />
+      <button type="reset">Reset</button>
+    </form>
+  ),
   play: async ({ canvas }) => {
-    const control = canvas.getByRole<HTMLSelectElement>('combobox', {
-      name: LABEL,
-    });
+    const controls = canvas.getAllByRole<HTMLSelectElement>('combobox');
+    const expectEmpty = async () => {
+      for (const control of controls) {
+        await expect(control).toHaveValue('');
+        await expect(control.selectedIndex).toBe(0);
+        await expect(control).toHaveDisplayValue('Choose one');
+        await expect(control.validity.valueMissing).toBe(true);
+      }
+    };
 
-    await expect(control).toHaveValue('');
-    await expect(control.selectedIndex).toBe(0);
-    await expect(control.validity.valueMissing).toBe(true);
+    await expect(controls).toHaveLength(2);
+    await expectEmpty();
+    for (let resetCount = 0; resetCount < 2; resetCount += 1) {
+      await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+      // The component restores the value in the task after the event.
+      await new Promise((resolve) => {
+        setTimeout(resolve);
+      });
+      await expectEmpty();
+    }
   },
 };
 

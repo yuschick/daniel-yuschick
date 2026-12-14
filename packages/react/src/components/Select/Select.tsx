@@ -48,6 +48,7 @@ export const Select = function Select({
     defaultValue,
     externalRef,
     htmlAttributes,
+    options,
     value,
   });
 

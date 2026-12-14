@@ -52,6 +52,7 @@ export interface UseSelectOptions {
   externalRef?: SelectProps['ref'];
   /** Everything the component doesn't destructure. */
   htmlAttributes: SelectHTMLAttributes;
+  options: SelectProps['options'];
   value?: SelectProps['value'];
 }
 

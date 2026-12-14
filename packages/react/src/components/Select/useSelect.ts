@@ -12,20 +12,26 @@ import type { UseSelectOptions, UseSelectReturn } from './Select.types';
  * Holds the field's value, controlled or not, and builds the `<select>`'s props.
  * Internal: not exported from `index.ts` (RX-09, D10).
  *
- * @param options - The value props, the consumer's ref and the remaining attributes.
+ * @param options - The value props, the choices, the consumer's ref and the remaining attributes.
  * @returns A function that turns Field's `controlProps` into the `<select>`'s finished props.
  */
 export function useSelect({
   defaultValue,
   externalRef,
   htmlAttributes,
+  options,
   value,
 }: UseSelectOptions): UseSelectReturn {
+  // An unknown value is the empty option's, or a form reset would select nothing
+  // at all (D13).
+  const resolveKnownValue = (candidate: string | undefined) =>
+    options.find((option) => option.value === candidate)?.value ?? '';
+
   // The branch gives `useFieldValue` one side of its union, never both (RX-07).
   const valueProps = useFieldValue<HTMLSelectElement>(
     value === undefined
-      ? { defaultValue, externalRef }
-      : { externalRef, value },
+      ? { defaultValue: resolveKnownValue(defaultValue), externalRef }
+      : { externalRef, value: resolveKnownValue(value) },
   );
 
   const getControlProps = ({
