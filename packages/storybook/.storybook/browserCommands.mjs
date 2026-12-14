@@ -78,3 +78,11 @@ export async function pressKey(context, key) {
 export async function clickElement(context, selector) {
   await context.iframe.locator(selector).first().click();
 }
+
+/**
+ * Moves the mouse off the page. It stays where `clickElement` left it, even in
+ * the next story file, where it would hover whatever renders there.
+ */
+export async function resetPointer(context) {
+  await context.page.mouse.move(-1, -1);
+}
