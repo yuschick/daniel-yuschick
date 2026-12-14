@@ -6,8 +6,8 @@ import {
 import { profiles } from '@portfolio-content/profiles';
 import { CONTACT_HREF } from '@portfolio-content/site';
 import { markdownPages } from '@portfolio-markdown/pages';
-import { ContactCall } from '@portfolio-patterns/ContactCall';
 import { ContactForm } from '@portfolio-patterns/ContactForm';
+import { PageAction } from '@portfolio-patterns/PageAction';
 import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
@@ -48,16 +48,9 @@ export default async function Contact({ searchParams }: PageProps<'/contact'>) {
               size="s"
               title={contact.call.title}
             >
-              <ContactCall action={contact.call.action} />
+              <PageAction action={contact.call.action} variant="outlined" />
             </PageAside>
-            <PageAside
-              description={profiles.description}
-              id={profiles.id}
-              size="s"
-              title={profiles.title}
-            >
-              <Profiles items={profiles.items} />
-            </PageAside>
+            <Profiles {...profiles} />
           </>
         }
         asideSize="s"
