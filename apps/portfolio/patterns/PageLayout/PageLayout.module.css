@@ -63,7 +63,7 @@
     --page-layout-flex-main: 1 1 0;
   }
 
-  /* The reading measure, centred in the content column with its aside */
+  /* The reading measure, centered in the content column with its aside */
   .main-size-prose {
     --page-layout-flex-main: 0 1 var(--dy-size-prose-inline-max);
   }
@@ -100,7 +100,7 @@
   /*
    * PageAside's own widths and thresholds: the measure, the gap and the aside
    * stop fitting there (37.5rem + 3rem + the width). Below it they stack at
-   * the measure, centred. The values are the same in both queries; only the
+   * the measure, centered. The values are the same in both queries; only the
    * threshold differs, since a container query can't read a custom property.
    * These follow the main sizes, so stacking wins.
    */

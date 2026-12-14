@@ -1,9 +1,7 @@
-export { BOOK_SLUGS, books, getBook, getBooks } from './books';
-export type { GetBookOptions, GetBooksOptions } from './books';
+export { books } from './books';
 export type {
   BookContent,
   BookCover,
-  BookEntry,
   BookFacts,
   BookLinks,
   BookSlug,

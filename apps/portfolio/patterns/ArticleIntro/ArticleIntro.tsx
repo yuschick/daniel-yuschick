@@ -1,10 +1,10 @@
-import { labels } from '@portfolio-content/home';
 import { writing } from '@portfolio-content/writing';
 import { ArticleMeta } from '@portfolio-patterns/ArticleMeta';
-import { Breadcrumbs } from '@portfolio-patterns/Breadcrumbs';
-import { BulletList } from '@portfolio-patterns/BulletList';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
+import { Link } from '@portfolio-patterns/Link';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
+
+import { Breadcrumbs } from '@dy/react';
 
 import styles from './ArticleIntro.module.css';
 import type { ArticleIntroProps } from './ArticleIntro.types';
@@ -19,9 +19,11 @@ export const ArticleIntro = function ArticleIntro({
   return (
     <PageIntro
       breadcrumbs={
-        <Breadcrumbs
-          ancestors={[{ href: '/writing', label: writing.intro.eyebrow }]}
-        />
+        <Breadcrumbs>
+          <Breadcrumbs.Item as={Link} href="/writing">
+            {writing.intro.eyebrow}
+          </Breadcrumbs.Item>
+        </Breadcrumbs>
       }
       intro={{ lede: summary, title }}
       titleSize="fill"
@@ -29,9 +31,7 @@ export const ArticleIntro = function ArticleIntro({
       <ArticleMeta article={article} />
       {keyPoints && (
         <div className={styles['key-points']}>
-          <Disclosure summary={labels.keyPoints}>
-            <BulletList items={keyPoints} />
-          </Disclosure>
+          <KeyPoints items={keyPoints} />
         </div>
       )}
       {children}

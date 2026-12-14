@@ -2,8 +2,8 @@
   /*
    * The tile behind the mark: the background the file is for (media-kit
    * D11). Its padding is the largest space token, so the mark previews larger
-   * than Figma's 56px (Accepted differences). In forced colours it keeps the
-   * colours it previews, as LogoWall's logos do.
+   * than Figma's 56px (Accepted differences). In forced colors it keeps the
+   * colors it previews, as LogoWall's logos do.
    */
 
   .tile {

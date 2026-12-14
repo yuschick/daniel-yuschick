@@ -2,8 +2,14 @@
   "$schema": "https://turborepo.com/schema.json",
   "extends": ["//"],
   "tasks": {
+    "build": {
+      "outputs": ["$TURBO_EXTENDS$", "next-env.d.ts"]
+    },
     "check-types": {
       "dependsOn": ["^check-types", "build"]
+    },
+    "lint": {
+      "dependsOn": ["$TURBO_EXTENDS$", "build"]
     }
   }
 }

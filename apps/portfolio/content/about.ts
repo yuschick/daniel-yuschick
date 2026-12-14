@@ -34,18 +34,18 @@ export const about = {
     [
       {
         kind: 'text',
-        text: "I've been building for the web for over 25 years. It started in Notepad, with one undo, and a first job title of assistant web master (or assistant ",
+        text: 'I’ve been building for the web for over 25 years. It started in Notepad, with one undo, and a first job title of assistant web master (or assistant ',
       },
       { kind: 'emphasis', text: 'to' },
       {
         kind: 'text',
-        text: " the web master, depending on who you asked). For a long time I wasn't designer enough for the design team or techy enough to be a developer. That in-between became my career: UI, then UX, frontend then accessibility and, eventually, design systems.",
+        text: ' the web master, depending on who you asked). For a long time I wasn’t designer enough for the design team or techy enough to be a developer. That in-between became my career: UI, then UX, frontend then accessibility and, eventually, design systems.',
       },
     ],
     [
       {
         kind: 'text',
-        text: "Most recently I've led design system work at ",
+        text: 'Most recently I’ve led design system work at ',
       },
       // The case study's own href and name, so the link can't drift (work D2, amended)
       { href: opPohjola.href, kind: 'link', label: opPohjola.organization },
@@ -84,7 +84,7 @@ export const about = {
         kind: 'link',
         label: 'LogRocket',
       },
-      { kind: 'text', text: ", and was Smashing's " },
+      { kind: 'text', text: ', and was Smashing’s ' },
       {
         href: 'https://www.smashingmagazine.com/person-of-the-week/daniel-yuschick/',
         kind: 'link',
@@ -94,14 +94,14 @@ export const about = {
       { href: '/speaking', kind: 'link', label: 'speak at conferences' },
       {
         kind: 'text',
-        text: " across Europe and the US, from zeroheight's ",
+        text: ' across Europe and the US, from zeroheight’s ',
       },
       {
         href: 'https://converge.zeroheight.com/',
         kind: 'link',
         label: 'Converge',
       },
-      { kind: 'text', text: " to Deque's " },
+      { kind: 'text', text: ' to Deque’s ' },
       {
         href: 'https://www.deque.com/axe-con/',
         kind: 'link',
@@ -140,7 +140,7 @@ export const about = {
         kind: 'link',
         label: 'Codebar',
       },
-      { kind: 'text', text: ", and I'm an active member of the " },
+      { kind: 'text', text: ', and I’m an active member of the ' },
       {
         href: 'https://joinredwoods.com/members/',
         kind: 'link',
@@ -153,7 +153,7 @@ export const about = {
       { href: '/writing/books', kind: 'link', label: 'horror fiction' },
       {
         kind: 'text',
-        text: " (it's always October for me), keep track of what I'm reading on ",
+        text: ' (it’s always October for me), keep track of what I’m reading on ',
       },
       {
         href: 'https://www.goodreads.com/author/list/19160978.Daniel_Yuschick',
@@ -162,12 +162,12 @@ export const about = {
       },
       {
         kind: 'text',
-        text: ", and have a love for great chocolate and beautiful tattoos. If you've caught one of my talks, you might've even won some Finnish chocolate. And if you haven’t, there’s always next time!",
+        text: ', and have a love for great chocolate and beautiful tattoos. If you’ve caught one of my talks, you might’ve even won some Finnish chocolate. And if you haven’t, there’s always next time!',
       },
     ],
   ],
   eyebrow: 'About',
-  lede: "I'm Daniel, a design systems lead, architect and engineer in Helsinki. I turn design intent into accessible, AI-ready systems that teams actually want to use.",
+  lede: 'I’m Daniel, a design systems lead, architect and engineer in Helsinki. I turn design intent into accessible, AI-ready systems that teams actually want to use.',
   materials: {
     description: 'For hiring managers, event organizers and editors.',
     id: 'materials',
@@ -189,5 +189,5 @@ export const about = {
     title: 'Materials',
   },
   profiles,
-  title: "Hey y'all",
+  title: 'Hey y’all',
 } satisfies AboutContent;

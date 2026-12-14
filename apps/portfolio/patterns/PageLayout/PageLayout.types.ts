@@ -14,7 +14,7 @@ interface PageLayoutBaseProps {
    * Where the main column sits (case-study D13). `fill`, for a page with
    * content below its intro that spans the content column, starts the column
    * at that content's edge and takes the rest of the row. `prose`, for a page
-   * that ends with its prose, is the reading measure, centred with its aside.
+   * that ends with its prose, is the reading measure, centered with its aside.
    */
   mainSize: 'fill' | 'prose';
 }

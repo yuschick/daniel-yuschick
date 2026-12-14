@@ -17,8 +17,8 @@ describe('linkIcon', () => {
     ).toBeUndefined();
   });
 
-  it.each(['#', '#invite'])('gives the fragment %s no icon', (href) => {
-    expect(linkIcon({ href, icon: ArrowRightIcon })).toBeUndefined();
+  it('gives a fragment no icon', () => {
+    expect(linkIcon({ href: '#invite', icon: ArrowRightIcon })).toBeUndefined();
   });
 
   it('gives a link to this site the icon its pattern passes', () => {

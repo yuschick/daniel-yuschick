@@ -1,16 +1,12 @@
 'use client';
 
-import { Notice } from '@portfolio-patterns/Notice';
-import { Prose } from '@portfolio-patterns/Prose';
-import { Select } from '@portfolio-patterns/Select';
-import { Textarea } from '@portfolio-patterns/Textarea';
-import { TextField } from '@portfolio-patterns/TextField';
 import { cx } from '@portfolio-utils/cx';
 
-import { Button } from '@dy/react';
+import { Button, Select, Textarea, TextField } from '@dy/react';
 
 import styles from './ContactForm.module.css';
 import type { ContactFormProps } from './ContactForm.types';
+import { ContactNotice } from './ContactNotice';
 import { useContactForm } from './useContactForm';
 
 /**
@@ -39,11 +35,7 @@ export const ContactForm = function ContactForm({
   const { failed, labels, sent } = content;
 
   if (status === 'sent') {
-    return (
-      <Notice intent="positive" ref={noticeRef} title={sent.title}>
-        <Prose paragraphs={[sent.body]} />
-      </Notice>
-    );
+    return <ContactNotice content={sent} intent="positive" ref={noticeRef} />;
   }
 
   return (
@@ -70,9 +62,7 @@ export const ContactForm = function ContactForm({
         </div>
       </div>
       {status === 'failed' && (
-        <Notice intent="negative" title={failed.title}>
-          <Prose paragraphs={[failed.body]} />
-        </Notice>
+        <ContactNotice content={failed} intent="negative" />
       )}
       <div className={styles.action}>
         <Button

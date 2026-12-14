@@ -7,14 +7,6 @@ import type { StaticImageData } from 'next/image';
  * D2).
  */
 
-/**
- * The stand-in for a link that doesn't exist yet. It's one constant, so a
- * search finds every filler before launch. The Link adapter treats `#` as a
- * fragment: a plain `<a>` with no icon. Appearances never use it: a link
- * that doesn't exist is left out, so the page renders nothing for it (D12).
- */
-export const PLACEHOLDER_HREF = '#';
-
 /** The build date: a rebuild moves the tickets, the rows and the stats on (speaking D18). */
 export const BUILD_DATE = new Date();
 
@@ -112,7 +104,7 @@ export const talks = {
   'the-shopping-dead': {
     summary:
       'How ARIA live regions work, and how to design status updates that assistive technology users can rely on.',
-    title: "The Shopping Dead: A Zombie's Guide to Web Accessibility",
+    title: 'The Shopping Dead: A Zombie’s Guide to Web Accessibility',
   },
 } satisfies Record<string, Talk>;
 
@@ -174,7 +166,7 @@ export const appearances: Appearance[] = [
     format: 'Talk',
     id: 'converge-2026',
     image: {
-      alt: "Daniel Yuschick speaking on stage at Zeroheight's Converge conference in October 2026. He's on stage beneath a large screen that shows a slide that reads \"It's easier to build it ourselves.\"",
+      alt: 'Daniel Yuschick speaking on stage at Zeroheight’s Converge conference in October 2026. He’s on stage beneath a large screen that shows a slide that reads “It’s easier to build it ourselves.”',
       src: convergeStage,
     },
     talkId: 'codebase-to-community',

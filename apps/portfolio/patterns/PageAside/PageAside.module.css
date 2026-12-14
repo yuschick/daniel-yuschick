@@ -7,8 +7,8 @@
    * the page's h1, so the heading's capitals line up with the h1's within
    * 1-2px (speaking D19, amended). Stacked, the rule turns to the block
    * start, with xl above the content, and the aside spans the column up to
-   * the reading measure, centred. A border, not a background, so it stays
-   * visible in forced colours (CSS-08). Its width includes its border and
+   * the reading measure, centered. A border, not a background, so it stays
+   * visible in forced colors (CSS-08). Its width includes its border and
    * padding (the reset's border-box). The header and the content sit l apart.
    */
 
@@ -39,7 +39,7 @@
     flex: var(--page-aside-flex);
     /*
      * Stacked, the full column up to the measure: the auto inline margins
-     * that centre it turn off stretching, and SectionHeader's inline-size
+     * that center it turn off stretching, and SectionHeader's inline-size
      * container gives it no intrinsic width, so it would shrink to its links.
      */
     inline-size: var(--page-aside-size-inline);

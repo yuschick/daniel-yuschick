@@ -6,12 +6,12 @@ import {
   getOtherCaseStudies,
   moreDescription,
 } from '@portfolio-content/case-studies';
-import { markdownPages } from '@portfolio-markdown/pages';
 import { CaseStudyBody } from '@portfolio-patterns/CaseStudyBody';
 import { CaseStudyList } from '@portfolio-patterns/CaseStudyList';
 import { PageMain } from '@portfolio-patterns/PageMain';
 import { Section } from '@portfolio-patterns/Section';
 import { Stats } from '@portfolio-patterns/Stats';
+import { pageMetadata } from '@portfolio-utils/pageMetadata';
 import type { Metadata } from 'next';
 
 /** Any slug without a file is a 404, so `params.slug` is always a known one. */
@@ -39,14 +39,8 @@ export async function generateMetadata({
   params,
 }: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { href, summary } = getCaseStudy({ slug });
 
-  return {
-    alternates: { types: { 'text/markdown': `${href}.md` } },
-    description: summary,
-    // The registry's title, so the string has one source
-    title: markdownPages[`work/case-studies/${slug}`].title,
-  };
+  return pageMetadata({ slug: `work/case-studies/${slug}` });
 }
 
 /**

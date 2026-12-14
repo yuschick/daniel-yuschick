@@ -2,14 +2,17 @@ import '@dy/css/global.css';
 import '../styles/base.css';
 import '../styles/compositions.css';
 
+import { FEED_TITLE } from '@portfolio-content/feed';
+import { RSS_HREF, site } from '@portfolio-content/site';
+import { SiteFooter } from '@portfolio-patterns/SiteFooter';
+import { SiteHeader } from '@portfolio-patterns/SiteHeader';
+import { COLOR_SCHEME_SCRIPT } from '@portfolio-utils/colorScheme';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-import { FEED_TITLE } from '../content/feed';
-import { RSS_HREF, site } from '../content/site';
-import { Announcer, SiteFooter, SiteHeader, SkipLink } from '../patterns';
-import { COLOR_SCHEME_SCRIPT } from '../utils/colorScheme';
+import { Announcer, SkipLink } from '@dy/react';
 
 /*
  * The icons and share image are file conventions in this folder (favicon.ico,
@@ -23,6 +26,14 @@ export const metadata: Metadata = {
   title: { default: site.name, template: `%s · ${site.name}` },
   twitter: { card: 'summary_large_image' },
 };
+
+/*
+ * Keeps next/image in the JavaScript every page shares. Without a reference
+ * here, Turbopack copies it into each route's own file, so a visitor downloads
+ * it again on the next page. A bare `import 'next/image'` is removed as unused.
+ */
+// eslint-disable-next-line @typescript-eslint/no-meaningless-void-operator -- the reference is the point, and the layout has no image to render; TODO: drop it once Turbopack shares a module that several routes import
+void Image;
 
 export default function RootLayout({
   children,

@@ -5,9 +5,9 @@ import styles from './LogoWall.module.css';
 import type { LogoWallProps } from './LogoWall.types';
 
 /**
- * Good company's logos: a centred, wrapping list, one logo per item. Each logo
- * is a named image whose single-colour file is a mask over a token fill, so
- * one asset serves light, dark and forced colours (home-sections, LogoWall).
+ * Good company's logos: a centered, wrapping list, one logo per item. Each logo
+ * is a named image whose single-color file is a mask over a token fill, so
+ * one asset serves light, dark and forced colors (home-sections, LogoWall).
  */
 export const LogoWall = function LogoWall({
   logos,

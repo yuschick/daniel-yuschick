@@ -1,10 +1,9 @@
 import { articlePage, articleUrl } from '@portfolio-content/article-page';
-import { CopyButton } from '@portfolio-patterns/CopyButton';
 import { Link } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 
 import { NewspaperIcon } from '@dy/icons/react';
-import { Anchor } from '@dy/react';
+import { Anchor, CopyButton } from '@dy/react';
 
 import type { ArticleToolsProps } from './ArticleLayout.types';
 import styles from './ArticleTools.module.css';
@@ -15,11 +14,9 @@ export const ArticleTools = function ArticleTools({
 }: ArticleToolsProps) {
   return (
     <div className={cx('cluster', styles['article-tools'])}>
-      <CopyButton
-        label={articlePage.tools.copyLink}
-        text={articleUrl({ article })}
-        variant="ghost"
-      />
+      <CopyButton text={articleUrl({ article })} variant="ghost">
+        {articlePage.tools.copyLink}
+      </CopyButton>
       <Anchor
         as={Link}
         href={`${article.href}.md`}

@@ -1,4 +1,5 @@
-import { getBook } from '@portfolio-content/books';
+import { diggingUpTheDark } from '@portfolio-content/books/digging-up-the-dark';
+import { theMines } from '@portfolio-content/books/the-mines';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -6,11 +7,11 @@ import { BookFeature } from './BookFeature';
 
 describe('BookFeature', () => {
   it('shows a published book with its cover, facts and stores', () => {
-    const book = getBook({ slug: 'the-mines' });
+    const book = theMines;
     render(<BookFeature book={book} />);
 
     expect(screen.getByRole('article', { name: 'The Mines' })).toBeDefined();
-    expect(screen.getByAltText(book.cover?.alt ?? '')).toBeDefined();
+    expect(screen.getByAltText(book.cover.alt)).toBeDefined();
     expect(screen.getByText('Horror novel')).toBeDefined();
     expect(
       screen.getAllByRole('definition').map(({ textContent }) => textContent),
@@ -24,15 +25,15 @@ describe('BookFeature', () => {
   });
 
   it('shows a hook the synopsis repeats only once (writing D14)', () => {
-    const book = getBook({ slug: 'the-mines' });
+    const book = theMines;
     render(<BookFeature book={book} />);
 
     expect(book.synopsis).toContain(book.hook);
-    expect(screen.getAllByText(book.hook ?? '')).toHaveLength(1);
+    expect(screen.getAllByText(book.hook)).toHaveLength(1);
   });
 
   it('shows only what an unpublished book has', () => {
-    render(<BookFeature book={getBook({ slug: 'digging-up-the-dark' })} />);
+    render(<BookFeature book={diggingUpTheDark} />);
 
     expect(screen.queryByRole('img')).toBeNull();
     expect(
@@ -44,9 +45,8 @@ describe('BookFeature', () => {
   });
 
   it('leaves no gap for a synopsis that is not written yet', () => {
-    const book = getBook({ slug: 'digging-up-the-dark' });
     const { container } = render(
-      <BookFeature book={{ ...book, synopsis: [] }} />,
+      <BookFeature book={{ ...diggingUpTheDark, synopsis: [] }} />,
     );
 
     expect(container.querySelector('div:empty')).toBeNull();
@@ -56,7 +56,7 @@ describe('BookFeature', () => {
     render(
       <BookFeature
         book={{
-          ...getBook({ slug: 'digging-up-the-dark' }),
+          ...diggingUpTheDark,
           links: { goodreads: 'https://www.goodreads.com/book/show/1' },
         }}
       />,

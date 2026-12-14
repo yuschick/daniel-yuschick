@@ -1,8 +1,6 @@
-import { labels } from '@portfolio-content/home';
-import { BulletList } from '@portfolio-patterns/BulletList';
 import { CaseStudyCard } from '@portfolio-patterns/CaseStudyCard';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
 import { ItemList } from '@portfolio-patterns/ItemList';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
 
 import type { CaseStudyListProps } from './CaseStudyList.types';
 
@@ -20,12 +18,7 @@ export const CaseStudyList = function CaseStudyList({
         <li key={caseStudy.href}>
           {/* The key points are the card's content, not its data (work D7) */}
           <CaseStudyCard caseStudy={caseStudy}>
-            <Disclosure
-              context={caseStudy.organization}
-              summary={labels.keyPoints}
-            >
-              <BulletList items={keyPoints} />
-            </Disclosure>
+            <KeyPoints context={caseStudy.organization} items={keyPoints} />
           </CaseStudyCard>
         </li>
       ))}

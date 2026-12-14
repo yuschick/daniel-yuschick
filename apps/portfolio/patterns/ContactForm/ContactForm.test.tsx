@@ -4,7 +4,6 @@ import {
   contactSubjects,
 } from '@portfolio-content/contact-subjects';
 import { CONTACT_EMAIL } from '@portfolio-content/site';
-import { Announcer } from '@portfolio-patterns/Announcer';
 import {
   act,
   fireEvent,
@@ -13,6 +12,8 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Announcer } from '@dy/react';
 
 import { ContactForm } from './ContactForm';
 import type { ContactFormAction, ContactFormState } from './ContactForm.types';

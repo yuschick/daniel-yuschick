@@ -17,7 +17,4 @@ export interface ProfilesContent {
   title: string;
 }
 
-export interface ProfilesProps {
-  /** The rows, in order; the content's header goes to PageAside. */
-  items: ProfileItem[];
-}
+export type ProfilesProps = ProfilesContent;

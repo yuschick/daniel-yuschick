@@ -51,7 +51,7 @@
     position: relative;
   }
 
-  /* The slant, centred in the gap before every item but the first */
+  /* The slant, centered in the gap before every item but the first */
   .item + .item::before {
     background-color: var(--dy-color-text-highlight);
     block-size: var(--service-list-slant-block-size);
