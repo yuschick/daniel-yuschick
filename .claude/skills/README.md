@@ -25,7 +25,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 | `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                              | a Figma URL               | a committed `spec/<component>` branch                | `/pr`                |
 | `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop | a component name          | a reviewed, committed `implement/<component>` branch | `/pr`                |
 | `/review`      | One cold review of a component against its approved spec, or of a spec before it merges   | `--component` or `--spec` | a saved report and `result.json`                     | fixes, then `/pr`    |
-| `/pr`          | Pushes a verified branch and opens its PR from the handoff and template                   | a branch                  | an open PR (draft for code)                          | a human merge        |
+| `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                    | a branch                  | an open PR (draft for code)                          | a human merge        |
 | `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                   | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
 | `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded    | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
 
@@ -53,7 +53,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 
 ### Only `/pr` goes outside the machine
 
-- Other skills commit locally and never push or open a PR. `/pr` is the only skill allowed to push or call `gh pr create`.
+- Other skills commit locally and never push or open a PR. `/pr` is the only skill allowed to push, open a PR or update one.
 - Approving and merging are human decisions. No skill approves, reviews on GitHub, or merges, and the deny list in [`settings.json`](../settings.json) enforces that.
 - A spec is approved only by being merged into `main`. `/implement` checks that.
 

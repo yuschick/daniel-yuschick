@@ -12,6 +12,7 @@ import {
   handoffDirectory,
 } from '../../_shared/scripts/handoff.js';
 import { project } from '../../_shared/scripts/project.js';
+import { dropAssignments, parseCommand } from '../../_shared/scripts/shell.js';
 import { readSpecEditErrors } from '../../_shared/scripts/spec-edits.js';
 import {
   componentPaths,
@@ -216,12 +217,83 @@ export function findGh() {
 }
 
 /**
- * @param {{ gh: string, branch: string, base: string, title: string, draft: boolean, bodyPath: string }} options
+ * The branch's open PR into the base, the one `gh pr create` would refuse to
+ * duplicate. A fork's branch of the same name isn't this branch.
+ *
+ * @param {{ gh: string, branch: string, base: string, run?: typeof runShell }} options
+ * @returns {{ pr: { number: number, url: string, title: string, body: string } | null, warning: string | null }}
+ */
+export function findOpenPr({ gh, branch, base, run = runShell }) {
+  const { status, output } = run(
+    `${gh} pr list --state open --head ${shellQuote(branch)} --base ${shellQuote(base)} --json number,url,title,body,isCrossRepository`,
+  );
+  try {
+    if (status !== 0) throw new Error(output.trim());
+    const pr = JSON.parse(output).find((open) => !open.isCrossRepository);
+    return { pr: pr ?? null, warning: null };
+  } catch (error) {
+    return {
+      pr: null,
+      warning: `Couldn't check GitHub for an open PR, so the commands below open a new one: ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+}
+
+// GitHub trims a body, and its editor saves CRLF line endings.
+const toComparable = (text) => text.replaceAll('\r\n', '\n').trim();
+
+/**
+ * What to change on a PR that's already open. A field /pr never rendered was
+ * edited by a person, so it's kept: their words win over the handoff's.
+ *
+ * @param {{ open: { title: string, body: string }, next: { title: string, body: string }, rendered: { title: string, body: string }[] }} options `rendered` is every title and body /pr has rendered for this branch
+ * @returns {{ update: ('title' | 'body')[], keep: ('title' | 'body')[] }}
+ */
+export function planUpdate({ open, next, rendered }) {
+  const changed = /** @type {const} */ (['title', 'body']).filter(
+    (field) => toComparable(open[field]) !== toComparable(next[field]),
+  );
+  const isOurs = (field) =>
+    rendered.some(
+      (earlier) => toComparable(earlier[field]) === toComparable(open[field]),
+    );
+  return {
+    update: changed.filter(isOurs),
+    keep: changed.filter((field) => !isOurs(field)),
+  };
+}
+
+/**
+ * @param {{ gh: string, branch: string, base: string, title: string, draft: boolean, bodyPath: string, existing?: { number: number, update: ('title' | 'body')[] } | null }} options `existing` is the branch's open PR, which is updated instead of opened again.
  * @returns {string[]} The push, then the PR, exactly as the guard will allow them.
  */
-export function buildCommands({ gh, branch, base, title, draft, bodyPath }) {
+export function buildCommands({
+  gh,
+  branch,
+  base,
+  title,
+  draft,
+  bodyPath,
+  existing = null,
+}) {
+  const push = `git push -u origin ${branch}`;
+  if (existing !== null) {
+    if (existing.update.length === 0) return [push];
+    return [
+      push,
+      [
+        `${gh} pr edit ${existing.number}`,
+        ...(existing.update.includes('title')
+          ? [`--title ${shellQuote(title)}`]
+          : []),
+        ...(existing.update.includes('body')
+          ? [`--body-file ${bodyPath}`]
+          : []),
+      ].join(' '),
+    ];
+  }
   return [
-    `git push -u origin ${branch}`,
+    push,
     [
       `${gh} pr create --base ${base} --head ${branch}`,
       `--title ${shellQuote(title)} --body-file ${bodyPath}`,
@@ -231,9 +303,57 @@ export function buildCommands({ gh, branch, base, title, draft, bodyPath }) {
 }
 
 const OUTBOUND = /\bgit\s+push\b|\bpr\s+create\b/;
+// These run the text they're given, so a mention inside it may be a command.
+const SHELLS = new Set(['bash', 'dash', 'eval', 'sh', 'source', 'ssh', 'zsh']);
+const STARTS_PROCESS =
+  /\b(?:child_process|exec(?:File)?Sync|spawnSync|subprocess|os\.(?:system|popen))\b/;
+const GIT_VALUE_OPTIONS = new Set(['-C', '-c', '--git-dir', '--work-tree']);
+// A heredoc with a quoted delimiter is data: the shell runs nothing in it.
+const LITERAL_HEREDOC =
+  /(<<-?[ \t]*(['"])([\w.-]+)\2[^\n]*\n)(?:[\s\S]*?\n)??[ \t]*\3(?![^\s)"';|&])/g;
 
-/** @param {string} command */
-export const isOutbound = (command) => OUTBOUND.test(command);
+const toName = (token) => token.split('/').at(-1) ?? '';
+
+/** The subcommand git runs, past options such as `-C <path>`. */
+function toGitSubcommand(args) {
+  for (let index = 0; index < args.length; index += 1) {
+    if (GIT_VALUE_OPTIONS.has(args[index])) index += 1;
+    else if (!args[index].startsWith('-')) return args[index];
+  }
+  return '';
+}
+
+/**
+ * Whether a command pushes or opens a PR, rather than only mentioning it: in a
+ * search, a commit message or a note. What can't be told apart counts as
+ * outbound, so a doubt denies.
+ *
+ * @param {string} command
+ * @returns {boolean}
+ */
+export function isOutbound(command) {
+  if (!/\bpush\b|\bpr\s+create\b/.test(command)) return false;
+  const text = command.replaceAll(LITERAL_HEREDOC, '$1$3');
+  const { commands, isUnclosed, substitutionIndex } = parseCommand(text);
+  // Any position, so `time git push` and `then git push` count too.
+  const isCall = commands.map(dropAssignments).some((tokens) =>
+    tokens.some((token, index) => {
+      const args = tokens.slice(index + 1);
+      return (
+        (toName(token) === 'git' && toGitSubcommand(args) === 'push') ||
+        (token === 'pr' && args[0] === 'create')
+      );
+    }),
+  );
+  if (isCall) return true;
+  if (!OUTBOUND.test(command)) return false;
+  return (
+    isUnclosed ||
+    STARTS_PROCESS.test(command) ||
+    commands.flat().some((token) => SHELLS.has(toName(token))) ||
+    (substitutionIndex !== -1 && OUTBOUND.test(text.slice(substitutionIndex)))
+  );
+}
 
 /**
  * Only /pr pushes or opens a PR, and only with the exact commands it printed
@@ -263,7 +383,7 @@ export function decideGuard({ command, ready, branch, head }) {
     : {
         decision: 'deny',
         reason:
-          'Run exactly the commands prepare-pr.js printed, one at a time.',
+          'Run exactly the commands prepare-pr.js printed, one at a time, with nothing added: no `cd`, pipe or second command.',
       };
 }
 
