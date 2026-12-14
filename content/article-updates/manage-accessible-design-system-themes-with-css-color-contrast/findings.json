@@ -107,6 +107,7 @@
       "changeIds": [
         "released-as-contrast-color",
         "focus-ring-list",
+        "highest-contrast-list",
         "tldr-target"
       ]
     },
@@ -425,7 +426,9 @@
       }
     }
   ],
-  "questions": [],
+  "questions": [
+    "The update overtakes the article’s main subject: the released contrast-color() has no color list or target ratio. A new article about contrast-color() in design systems may serve readers better."
+  ],
   "missed": [],
   "rounds": [
     {

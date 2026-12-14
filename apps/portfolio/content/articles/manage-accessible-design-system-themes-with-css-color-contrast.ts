@@ -507,12 +507,12 @@ export const manageAccessibleDesignSystemThemesWithCssColorContrast = {
       kind: 'code',
       language: 'css',
     },
-    { changeId: 'focus-ring-list', kind: 'note' },
     {
       kind: 'heading',
       level: 2,
       text: 'From Pseudo-Elements to Pseudo-Classes',
     },
+    { changeId: 'focus-ring-list', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -731,12 +731,12 @@ button {
         },
       ],
     },
-    { changeId: 'lists-and-targets', kind: 'note' },
     {
       kind: 'heading',
       level: 2,
       text: 'Define a Target Contrast Ratio',
     },
+    { changeId: 'lists-and-targets', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1153,7 +1153,6 @@ button {
         },
       ],
     },
-    { changeId: 'detecting-support', kind: 'note' },
     {
       kind: 'heading',
       level: 3,
@@ -1248,6 +1247,7 @@ color: var(--article-color, var(--fallback-color));`,
         },
       ],
     },
+    { changeId: 'detecting-support', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1285,6 +1285,7 @@ color: var(--article-color, var(--fallback-color));`,
       level: 3,
       text: 'The Highest Contrast Doesn’t Mean Accessible Contrast',
     },
+    { changeId: 'highest-contrast-list', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1646,7 +1647,7 @@ color: var(--article-color, var(--fallback-color));`,
               },
               {
                 kind: 'text',
-                text: ', and still falls back to white or black when no candidate qualifies. No browser supports it yet.',
+                text: ', and still falls back to white or black when no candidate qualifies.',
               },
             ],
           ],
@@ -1672,13 +1673,31 @@ color: var(--article-color, var(--fallback-color));`,
             [
               {
                 kind: 'text',
-                text: 'The condition below tests the old name and syntax, which no browser parses. To detect the released function, test ',
+                text: 'The condition below tests the old name and syntax. To detect the released function, test ',
               },
               { kind: 'code', text: 'contrast-color()' },
               { kind: 'text', text: ' with one color.' },
             ],
           ],
           title: 'A condition for the released function',
+        },
+        {
+          id: 'highest-contrast-list',
+          sources: [
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'The released function takes no list, so the example below doesn’t work as written. It returns white or black, whichever contrasts more with the color it’s given.',
+              },
+            ],
+          ],
+          title: 'No color list to choose from',
         },
         {
           id: 'summary',
@@ -1696,7 +1715,7 @@ color: var(--article-color, var(--fallback-color));`,
             [
               {
                 kind: 'text',
-                text: 'The summary names the function by the name browsers released it under.',
+                text: 'The summary now gives the function’s released name beside the original one.',
               },
             ],
           ],
