@@ -11,6 +11,7 @@ import {
   emulateMedia,
   forcePseudoState,
   pressKey,
+  resetPointer,
 } from './.storybook/browserCommands.mjs';
 
 // Every story is a test: it renders in a real browser, runs its play
@@ -26,7 +27,13 @@ export default defineConfig({
       enabled: true,
       headless: true,
       provider: playwright(),
-      commands: { clickElement, emulateMedia, forcePseudoState, pressKey },
+      commands: {
+        clickElement,
+        emulateMedia,
+        forcePseudoState,
+        pressKey,
+        resetPointer,
+      },
       instances: [{ browser: 'chromium' }],
     },
     // Writes .test-results/storybook.json for @dy/test-runner
