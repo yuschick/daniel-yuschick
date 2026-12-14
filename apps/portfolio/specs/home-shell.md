@@ -142,7 +142,7 @@ The root layout's frame, in `app/layout.tsx`, not a pattern folder.
 - **Skip link:** a `SkipLink` pattern. A wrapper `<div>` holds an `Anchor` (`variant="filled"`, `intent="brand"`, `size="s"`, `as={Link}`) to `#main` with the text "Skip to content".
   - The wrapper is visually hidden with the clip technique and `position: absolute`, so it's out of the flex flow.
   - On `:focus-within` it's shown `position: fixed` at the block start and inline start of the viewport, inset by `--dy-space-xs`, with `z-index: 2` (D11).
-- **Metadata:** `lang="en"` and the title template (`%s · Daniel Yuschick`, with "Daniel Yuschick" as the default) live in the root layout's `metadata`.
+- **Metadata:** `lang="en"` and the title template (`%s · Daniel Yuschick`, with "Daniel Yuschick" as the default) live in the root layout's `metadata`. Next doesn't apply a layout's template to the page in its own folder, so Home sets its whole title, "Home · Daniel Yuschick" (Daniel, 2026-12-14).
 
 ### SiteHeader
 

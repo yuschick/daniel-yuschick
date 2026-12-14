@@ -1,4 +1,5 @@
 import { hero, sections } from '@portfolio-content/home';
+import { site } from '@portfolio-content/site';
 import { ArticleCard } from '@portfolio-patterns/ArticleCard';
 import { CaseStudyCard } from '@portfolio-patterns/CaseStudyCard';
 import { ContactRoute } from '@portfolio-patterns/ContactRoute';
@@ -10,8 +11,16 @@ import { Section } from '@portfolio-patterns/Section';
 import { ServiceList } from '@portfolio-patterns/ServiceList';
 import { SpeakingContent } from '@portfolio-patterns/SpeakingContent';
 import { pageMetadata } from '@portfolio-utils/pageMetadata';
+import type { Metadata } from 'next';
 
-export const metadata = pageMetadata({ slug: 'index' });
+/*
+ * Next applies the layout's title template only to the routes below it, so
+ * Home, in the same folder, writes its whole title.
+ */
+export const metadata: Metadata = {
+  ...pageMetadata({ slug: 'index' }),
+  title: { absolute: `Home · ${site.name}` },
+};
 
 /**
  * Home: the Hero, then one Section per entry of `sections`, each wrapping its
