@@ -1,4 +1,3 @@
-import { PLACEHOLDER_HREF } from '@portfolio-content/events';
 import { hero, sections } from '@portfolio-content/home';
 import { describe, expect, it } from 'vitest';
 
@@ -99,21 +98,10 @@ describe('renderHome', () => {
     }
   });
 
-  it('links every real href absolutely', () => {
-    const realHrefs = hrefs.filter((href) => href !== PLACEHOLDER_HREF);
-
-    expect(realHrefs.length).toBeGreaterThan(0);
-
-    for (const href of realHrefs) {
+  it('links every href absolutely', () => {
+    for (const href of hrefs) {
       expect(markdown).toContain(`](${absoluteUrl({ href })})`);
     }
-  });
-
-  it('never links a placeholder', () => {
-    expect(markdown).not.toContain(`](${PLACEHOLDER_HREF})`);
-    expect(markdown).not.toContain(
-      `](${absoluteUrl({ href: PLACEHOLDER_HREF })})`,
-    );
   });
 
   it('lists every logo by name', () => {

@@ -12,9 +12,8 @@ export interface LinkIconOptions {
 
 /**
  * Picks a link's trailing icon from its destination (home-sections D5):
- * another site always gets the up-right arrow, a `mailto:` or a fragment
- * (which includes the placeholder `#`) gets none, and a link to this site
- * gets the icon its pattern passes.
+ * another site always gets the up-right arrow, a `mailto:` or a fragment gets
+ * none, and a link to this site gets the icon its pattern passes.
  *
  * @returns The icon to pass to `iconTrailing`, or `undefined` for none.
  */

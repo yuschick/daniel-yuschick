@@ -13,10 +13,6 @@
       --item-list-align-items: stretch;
     }
 
-    &.min-item-size-narrow {
-      --grid-min: 16rem;
-    }
-
     &.min-item-size-medium {
       --grid-min: 18rem;
     }

@@ -81,8 +81,6 @@ export const posti = {
       description:
         '“When will this be fixed?” became “Will this be in this sprint’s release?”',
       stats: [
-        // The first major release's notes: 25 accessibility bug fixes and 21 accessibility improvements
-        // { label: 'Accessibility fixes in one release', value: '46+' },
         { label: 'Increased component accessibility', value: '63%' },
         { label: 'On-time sprint releases', value: '24' },
         // Average attendance, from about 20 to 60 in a year

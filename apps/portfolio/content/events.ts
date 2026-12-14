@@ -7,14 +7,6 @@ import type { StaticImageData } from 'next/image';
  * D2).
  */
 
-/**
- * The stand-in for a link that doesn't exist yet. It's one constant, so a
- * search finds every filler before launch. The Link adapter treats `#` as a
- * fragment: a plain `<a>` with no icon. Appearances never use it: a link
- * that doesn't exist is left out, so the page renders nothing for it (D12).
- */
-export const PLACEHOLDER_HREF = '#';
-
 /** The build date: a rebuild moves the tickets, the rows and the stats on (speaking D18). */
 export const BUILD_DATE = new Date();
 

@@ -1,4 +1,3 @@
-import { PLACEHOLDER_HREF } from '@portfolio-content/events';
 import { describe, expect, it } from 'vitest';
 
 import { absoluteUrl, link } from './link';
@@ -37,10 +36,6 @@ describe('link', () => {
     expect(link({ href: 'mailto:hello@example.com', label: 'Email me' })).toBe(
       '[Email me](mailto:hello@example.com)',
     );
-  });
-
-  it('renders a placeholder as its plain text', () => {
-    expect(link({ href: PLACEHOLDER_HREF, label: 'Slides' })).toBe('Slides');
   });
 
   it('escapes its label', () => {

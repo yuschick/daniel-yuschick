@@ -1,4 +1,3 @@
-import { PLACEHOLDER_HREF } from '@portfolio-content/events';
 import { site } from '@portfolio-content/site';
 
 import { escapeMarkdown } from './escapeMarkdown';
@@ -22,25 +21,17 @@ export function absoluteUrl({ href }: AbsoluteUrlOptions): string {
 }
 
 export interface LinkOptions {
-  /** The destination. `PLACEHOLDER_HREF` renders the label alone. */
+  /** The destination. */
   href: string;
   /** Plain text, escaped here. */
   label: string;
 }
 
 /**
- * Renders an inline link with an absolute destination. A filler link
- * (`PLACEHOLDER_HREF`, D12) renders as its plain text, so an agent never
- * follows it.
+ * Renders an inline link with an absolute destination.
  *
  * @returns The link, such as `[All work](https://danielyuschick.com/work)`.
  */
 export function link({ href, label }: LinkOptions): string {
-  const text = escapeMarkdown(label);
-
-  if (href === PLACEHOLDER_HREF) {
-    return text;
-  }
-
-  return `[${text}](${absoluteUrl({ href })})`;
+  return `[${escapeMarkdown(label)}](${absoluteUrl({ href })})`;
 }
