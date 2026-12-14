@@ -809,7 +809,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "Using only your keyboard, open the dialog window and try to enter text into the form. You'll notice that you must tab through the entire document to reach the elements within the dialog. This is a less-than-ideal experience. When the dialog opens, our focus should be the dialog --- not the content behind it. So let's look at our first use of Ally.js to begin remedying this issue.",
+          text: "Using only your keyboard, open the dialog window and try to enter text into the form. You'll notice that you must tab through the entire document to reach the elements within the dialog. This is a less-than-ideal experience. When the dialog opens, our focus should be the dialog — not the content behind it. So let's look at our first use of Ally.js to begin remedying this issue.",
         },
       ],
     },
