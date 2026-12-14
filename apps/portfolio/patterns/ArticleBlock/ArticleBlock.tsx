@@ -1,18 +1,18 @@
 import { languageLabel } from '@portfolio-content/code-languages';
-import { CodeBlock } from '@portfolio-patterns/CodeBlock';
-import { DataTable } from '@portfolio-patterns/DataTable';
+import { ArticleNote } from '@portfolio-patterns/ArticleNote';
 import { EmbedBlock } from '@portfolio-patterns/EmbedBlock';
 import { Figure } from '@portfolio-patterns/Figure';
-import { Quote } from '@portfolio-patterns/Quote';
 import { RichList } from '@portfolio-patterns/RichList';
 import { RichText } from '@portfolio-patterns/RichText';
 import { VideoBlock } from '@portfolio-patterns/VideoBlock';
 import { cx } from '@portfolio-utils/cx';
+import { highlightCode } from '@portfolio-utils/highlightCode';
 
-import { Heading, Typography } from '@dy/react';
+import { Blockquote, CodeBlock, Heading, Typography } from '@dy/react';
 
 import styles from './ArticleBlock.module.css';
 import type { ArticleBlockProps } from './ArticleBlock.types';
+import { ArticleTable } from './ArticleTable';
 import { OwnWidth } from './OwnWidth';
 
 /** The column beside the contents, or the reading measure once the page stacks (article D8). */
@@ -43,9 +43,10 @@ export const ArticleBlock = function ArticleBlock({
     case 'code':
       return (
         <CodeBlock
+          aria-label={`${languageLabel(block)} code ${String(count)}`}
           code={block.code}
-          label={`${languageLabel(block)} code ${String(count)}`}
-          language={block.language}
+          languageText={languageLabel(block)}
+          lines={highlightCode(block)}
         />
       );
     case 'divider':
@@ -96,6 +97,16 @@ export const ArticleBlock = function ArticleBlock({
           <RichList list={block} />
         </div>
       );
+    case 'note':
+      return block.note.codeCount === undefined ? (
+        <ArticleNote change={block.note.change} date={block.note.date} />
+      ) : (
+        <ArticleNote
+          change={block.note.change}
+          codeAriaLabel={`${languageLabel(block.note.change.code)} code ${String(block.note.codeCount)}`}
+          date={block.note.date}
+        />
+      );
     case 'paragraph':
       return (
         <div className={styles.text}>
@@ -106,28 +117,16 @@ export const ArticleBlock = function ArticleBlock({
       );
     case 'quote':
       return (
-        <Quote attribution={block.attribution}>
+        <Blockquote attribution={block.attribution}>
           {block.paragraphs.map((paragraph) => (
             <p key={JSON.stringify(paragraph)}>
               <RichText text={paragraph} />
             </p>
           ))}
-        </Quote>
+        </Blockquote>
       );
     case 'table':
-      return (
-        <DataTable
-          columns={block.head.map((cell) => (
-            <RichText key={JSON.stringify(cell)} text={cell} />
-          ))}
-          label={block.label}
-          rows={block.rows.map((row) =>
-            row.map((cell) => (
-              <RichText key={JSON.stringify(cell)} text={cell} />
-            )),
-          )}
-        />
-      );
+      return <ArticleTable table={block} />;
     case 'video':
       return (
         <OwnWidth media={block.poster}>

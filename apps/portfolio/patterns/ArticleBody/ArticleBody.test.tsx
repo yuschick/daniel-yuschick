@@ -3,9 +3,11 @@ import {
   articles,
   getArticle,
 } from '@portfolio-content/articles';
-import { Announcer } from '@portfolio-patterns/Announcer';
+import { updatedArticle } from '@portfolio-content/articles/updates.mock';
 import { render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Announcer } from '@dy/react';
 
 import { ArticleBody } from './ArticleBody';
 
@@ -84,5 +86,31 @@ describe('ArticleBody', () => {
     );
     expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
     expect(within(table).getAllByRole('rowheader')).toHaveLength(5);
+  });
+
+  it('shows each note before its passage, as a group (article D28, D29)', () => {
+    renderBody(updatedArticle);
+
+    const [first, second] = screen.getAllByRole('group');
+
+    expect(first).toBe(
+      screen.getByRole('group', { name: 'clamp() is supported everywhere' }),
+    );
+    expect(second).toBe(
+      screen.getByRole('group', { name: 'The fallback is no longer needed' }),
+    );
+    expect(second?.nextElementSibling?.textContent).toBe(
+      'Use min() and max().',
+    );
+  });
+
+  it("counts a note's code with the article's other code (article D18)", () => {
+    renderBody(updatedArticle);
+
+    expect(
+      screen
+        .getAllByRole('button', { name: /^Copy: / })
+        .map((button) => button.getAttribute('aria-label')),
+    ).toEqual(['Copy: CSS code 1', 'Copy: CSS code 2', 'Copy: CSS code 3']);
   });
 });

@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
-/** Each book's slug: its file's name, and its page's last URL segment. */
+/** Each book's slug: its file's name, and its `id` on the page. */
 export type BookSlug =
   'digging-up-the-dark' | 'the-mines' | 'with-the-devil-i-rest';
 
@@ -23,7 +23,6 @@ export interface BookFacts {
   formats?: string[];
   /** One or more, such as "Horror" or "Thriller", most defining first. */
   genres: string[];
-  isbn?: string;
   pages?: number;
   /** An ISO 8601 date: the first edition's publication day. */
   published?: string;
@@ -38,7 +37,7 @@ export interface BookLinks {
 }
 
 /**
- * One book: the single source for Writing's books, Home and its own page.
+ * One book: the single source for Writing's books and their Markdown twin.
  * Only `slug`, `title`, `status` and `facts.genres` are needed, so a book can
  * be listed before it has a cover, a synopsis or links.
  */
@@ -53,9 +52,4 @@ export interface BookContent {
   /** The back-cover copy, one string per paragraph. */
   synopsis: string[];
   title: string;
-}
-
-/** A book with its page's `href`, as the registry gives it. */
-export interface BookEntry extends BookContent {
-  href: `/writing/books/${BookSlug}`;
 }

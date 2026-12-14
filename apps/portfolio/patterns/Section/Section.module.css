@@ -6,31 +6,22 @@
      */
     --section-border-block-start: none;
     --section-color-surface: transparent;
-    --section-isolation: auto;
     --section-overflow: visible;
-    --section-position: static;
     --section-space-padding-block: var(--page-space-section);
     --section-space-padding-block-start: var(--section-space-padding-block);
 
     background-color: var(--section-color-surface);
     border-block-start: var(--section-border-block-start);
-    isolation: var(--section-isolation);
     overflow: var(--section-overflow);
     padding-block: var(--section-space-padding-block-start)
       var(--section-space-padding-block);
-    position: var(--section-position);
 
     /* The fill and the divider reach the viewport edges (D6) */
     &.background-brand {
       --section-color-surface: var(--dy-color-surface-brand);
 
-      /*
-       * It places the BrandMark's decoration and paints it below the content
-       * without a competing z-index (home-sections D11, BrandMark's Placement).
-       */
-      --section-isolation: isolate;
+      /* Clips the BrandMark, which bleeds past it (home-sections D11) */
       --section-overflow: clip;
-      --section-position: relative;
     }
 
     &[data-has-divider='true'] {
@@ -56,18 +47,24 @@
   }
 
   /*
-   * Spans the whole band. `grid-row` stays `auto`, which for an absolute
-   * grid child is the padding edge, so it covers the block padding too.
+   * The decoration and the content share one grid cell, and the content comes
+   * later, so it paints on top without a z-index. `contain: size` keeps the
+   * mark from sizing the cell, and it overflows the cell from its center.
    */
 
   .decoration {
+    contain: size;
+    display: grid;
     grid-column: full;
-    inset: 0;
-    position: absolute;
-    z-index: -1;
+    grid-row: 1;
+    place-content: center;
   }
 
+  /* Isolated, so it paints in the same step as the mark, whose opacity raises it */
   .content {
     --stack-space: var(--dy-space-2xl);
+
+    grid-row: 1;
+    isolation: isolate;
   }
 }

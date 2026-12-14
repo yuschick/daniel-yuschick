@@ -5,13 +5,13 @@
     --logo-wall-color-surface: var(--dy-color-text-strong);
     --logo-wall-size-block: clamp(1.5rem, 1.2446rem + 1.0476vi, 2.1875rem);
 
-    /* Kept visible as the text colour (CSS-08) */
+    /* Kept visible as the text color (CSS-08) */
     @media (forced-colors: active) {
       --logo-wall-color-surface: CanvasText;
     }
   }
 
-  /* One quiet row at the column's start, centred where it wraps (writing) */
+  /* One quiet row at the column's start, centered where it wraps (writing) */
   .size-s {
     --cluster-justify: flex-start;
     --logo-wall-color-surface: var(--dy-color-text-subtle);
@@ -42,7 +42,7 @@
     /* The fill is a background, which print drops by default */
     print-color-adjust: exact;
 
-    /* Its fill is a system colour then, so nothing needs adjusting (CSS-08) */
+    /* Its fill is a system color then, so nothing needs adjusting (CSS-08) */
     @media (forced-colors: active) {
       forced-color-adjust: none;
     }

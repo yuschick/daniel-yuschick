@@ -1,6 +1,6 @@
 @layer dy.react {
   /*
-   * By default a content-sized, centred row, whose gap narrows below
+   * By default a content-sized, centered row, whose gap narrows below
    * SpeakingIntro's 65.5rem container, its narrow variant (speaking, Stats).
    * Stretched, a switcher: equal columns 48px apart, or one column with 32px
    * between its rows once three of them stop fitting (case-study D8).

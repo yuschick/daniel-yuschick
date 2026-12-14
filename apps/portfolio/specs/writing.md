@@ -41,7 +41,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 - **D10 · The meta line comes first in the DOM,** at every width: date and reading time, then the publication. Wide, it's the start column. Stacked, it's above the publication, because one DOM order can't match both (A11Y-06).
 - **D11 · Article links open the article pages** that [`article.md`](article.md) specifies. Until they were built, the links were 404s, as Work's were (work D3).
 - **D12 · Headings.** The `h1` is "Words of systems and fiction". Each view has one `h2`, "Articles" or "Horror fiction", and each article or book is an `h3`. BookFeature's note asks for an `h2` per book, but the frames put the books under "Horror fiction" (A11Y-13).
-- **D13 · All three books show,** With The Devil I Rest included (Daniel, 2026-12-12), in `BOOK_SLUGS`' order: published first, then by how far along they are.
+- **D13 · All three books show,** With The Devil I Rest included (Daniel, 2026-12-12), in `books`' order: published first, then by how far along they are.
 - **D14 · A book shows only what it has.** No store link means no button. A hook that repeats in the synopsis shows once, above it. A book without a cover keeps Figma's dashed "Cover coming soon" frame, `aria-hidden`, because the cover is half of the layout. It's the exception to case-study D5.
 - **D15 · Published in** shows all four publications, LogRocket included, though Home's wall hides it (Daniel, 2026-12-12). So every logo lives once in `content/logos.ts`, and each wall picks its own.
 - **D16 · The Markdown twins.** `/writing.md` lists every article, unpaged, since a twin has nothing to page. `/writing/books.md` lists the books in full. Both are in `/llms.txt` through the registry, and every archive page points to `/writing.md`.
@@ -82,7 +82,7 @@ The article pages (`/writing/<slug>`) and book pages (`/writing/books/<slug>`) a
 
 ### BookFeature
 
-`book: BookEntry`. An `<li>` holding an `<article>` named by its `h3`. From a 32rem container, a cover of at most 20rem or 35% beside details of at most 40rem, open, with a rule between books. Below that, a raised card with the cover above the details (D20). The facts are a `<dl>`: published, pages and formats for a published book, status and genre for the rest.
+`book: BookContent`. An `<li>` holding an `<article>` named by its `h3`. From a 32rem container, a cover of at most 20rem or 35% beside details of at most 40rem, open, with a rule between books. Below that, a raised card with the cover above the details (D20). The facts are a `<dl>`: published, pages and formats for a published book, status and genre for the rest.
 
 ### LogoWall (changed)
 
@@ -112,7 +112,7 @@ None left. The frames were aligned with the build on 2026-12-13: Badge (572:3724
 
 ## For the design system later
 
-- **Anchor's inline form changes size on focus inside a flex or grid layout.** Its block padding, which gives it a 24px target, drops to 0 on focus (anchor D10). In running text that takes no space, but a flex or grid item's padding does, so its container shrinks by 8px. ArticleRow and Home's ArticleCard wrap the link in a block to avoid it. When patterns start moving into `@dy/react`, fix it in Anchor, through its spec, and remove both wrappers (Daniel, 2026-12-13).
+- **Anchor's inline form changes size on focus inside a flex or grid layout.** Its block padding, which gives it a 24px target, drops to 0 on focus (anchor D10). In running text that takes no space, but a flex or grid item's padding does, so its container shrinks by 8px. ArticleRow and Home's ArticleCard wrap the link in a block to avoid it. When patterns start moving into `@dy/react`, fix it in Anchor, through its spec, and remove both wrappers (Daniel, 2026-12-13). **Fixed (2026-12-14):** a negative block margin takes the padding back (anchor D10), so ArticleCard and ArticleMeta no longer wrap their links. ArticleRow's wrapper only holds its grid area.
 
 ## Done when
 

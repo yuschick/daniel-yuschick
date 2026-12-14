@@ -1,37 +1,44 @@
-import { labels } from '@portfolio-content/home';
+import { getLatestUpdate } from '@portfolio-content/articles';
 import { writing } from '@portfolio-content/writing';
 import { ArticleMeta } from '@portfolio-patterns/ArticleMeta';
-import { Breadcrumbs } from '@portfolio-patterns/Breadcrumbs';
-import { BulletList } from '@portfolio-patterns/BulletList';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
+import { Link } from '@portfolio-patterns/Link';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
+import { UpdateCallout } from '@portfolio-patterns/UpdateCallout';
+
+import { Breadcrumbs } from '@dy/react';
 
 import styles from './ArticleIntro.module.css';
 import type { ArticleIntroProps } from './ArticleIntro.types';
 
-/** An article's title, its facts and its TL;DR, when it has one (article D4). */
+/**
+ * An article's title, its facts, its latest update and its TL;DR, each when
+ * it has one (article D4, D27).
+ */
 export const ArticleIntro = function ArticleIntro({
   article,
   children,
 }: ArticleIntroProps) {
-  const { keyPoints, summary, title } = article;
+  const { keyPoints, publication, summary, title, updates } = article;
+  const update = getLatestUpdate({ updates });
 
   return (
     <PageIntro
       breadcrumbs={
-        <Breadcrumbs
-          ancestors={[{ href: '/writing', label: writing.intro.eyebrow }]}
-        />
+        <Breadcrumbs>
+          <Breadcrumbs.Item as={Link} href="/writing">
+            {writing.intro.eyebrow}
+          </Breadcrumbs.Item>
+        </Breadcrumbs>
       }
       intro={{ lede: summary, title }}
       titleSize="fill"
     >
       <ArticleMeta article={article} />
+      {update && <UpdateCallout publication={publication} update={update} />}
       {keyPoints && (
         <div className={styles['key-points']}>
-          <Disclosure summary={labels.keyPoints}>
-            <BulletList items={keyPoints} />
-          </Disclosure>
+          <KeyPoints items={keyPoints} />
         </div>
       )}
       {children}

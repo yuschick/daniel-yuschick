@@ -1,0 +1,10 @@
+@layer dy.react {
+  .note {
+    --stack-space: var(--dy-space-m);
+  }
+
+  /* The Callout keeps the reading measure, and the code spans the column (article D6) */
+  .callout {
+    max-inline-size: var(--dy-size-prose-inline-max);
+  }
+}

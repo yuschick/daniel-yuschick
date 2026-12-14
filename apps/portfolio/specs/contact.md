@@ -50,13 +50,13 @@ As in the other page specs, Figma's `state` and `width` variants document the pa
 - **D7 · The hint shows only on arrival with a subject (Daniel, 2026-12-13).** Then Message's `description` is that subject's hint, and it follows the select, so it never describes a subject that's no longer chosen. On plain `/contact` there's never a hint, whatever is picked, so the form doesn't shift. This amends the frame at 580:59280, which hides it.
 - **D8 · Every contact link moves to `/contact`.** In `site.ts`, `CONTACT_HREF` becomes `'/contact'`, the footer's Contact link uses it, and the address moves to a new `CONTACT_EMAIL`. `contactHref({ subject })`, beside the subjects, builds the rest:
 
-  | Link                                                                  | Destination                      |
-  | :-------------------------------------------------------------------- | :------------------------------- |
-  | "Let's talk" (header, Home's Hero), "Contact" (footer)                | `/contact`                       |
-  | "Invite me to speak" (Speaking, Home), "Book me to speak"             | `/contact?subject=speaking`      |
-  | "Commission an article" (Writing, Home, articles), "Pitch an article" | `/contact?subject=writing`       |
-  | "Email me" (Home, Design systems work)                                | `/contact?subject=work`          |
-  | "email me" (Accessibility)                                            | `/contact?subject=accessibility` |
+  | Link                                                   | Destination                      |
+  | :----------------------------------------------------- | :------------------------------- |
+  | "Let's talk" (header, Home's Hero), "Contact" (footer) | `/contact`                       |
+  | "Invite me to speak" (Speaking, Home)                  | `/contact?subject=speaking`      |
+  | "Commission an article" (Writing, Home, articles)      | `/contact?subject=writing`       |
+  | "Email me" (Home, Design systems work)                 | `/contact?subject=work`          |
+  | "email me" (Accessibility)                             | `/contact?subject=accessibility` |
 
   No link uses `press` or `other` yet. `linkIcon` gives the calls to action their arrow back by itself, now that they're app routes (home-sections D5).
 
@@ -73,12 +73,12 @@ As in the other page specs, Figma's `state` and `width` variants document the pa
 - **D11 · Validation: the browser's rules, our words.** The native constraints, `required` and `type="email"`, decide what's valid (A11Y-02, A11Y-11). On submit the browser fires `invalid` on each failing control: the handler prevents its bubble and shows the field's own message, read from `validity`. Once shown, a message updates on every change and goes when the field is valid; nothing is flagged before the first submit. The server checks again and also trims, so a message of only spaces comes back as an error. Server errors show the same way, with the same focus.
 - **D12 · Sending: a Server Action and Resend (Daniel, 2026-12-13).** `app/contact/sendContactMessage.ts` is a thin `'use server'` module over `utils/submitContactMessage.ts`, since the app's tests cover its utilities and not `app/` (`vitest.config.mjs`). It validates, then calls `POST https://api.resend.com/emails` with `fetch`, so there's no new dependency.
   - **Email:** to `CONTACT_EMAIL`, `reply_to` the visitor, subject "Portfolio: {subject label}". The body is plain text, never HTML, so nothing a visitor types can be markup.
-  - **Sender:** `CONTACT_FROM`, or Resend's shared `onboarding@resend.dev` while that's unset. The shared address is reported to deliver only to the Resend account's own address, so until a domain is verified the account must be `CONTACT_EMAIL`'s. Verifying one and setting `CONTACT_FROM` needs no code change.
+  - **Sender:** named "Portfolio Contact", since an inbox otherwise shows "onboarding" (Daniel, 2026-12-14), from the address in `CONTACT_FROM`, or Resend's shared `onboarding@resend.dev` while that's unset. The shared address is reported to deliver only to the Resend account's own address, so until a domain is verified the account must be `CONTACT_EMAIL`'s. Verifying one and setting `CONTACT_FROM` needs no code change.
   - **Failure:** no `RESEND_API_KEY`, a response that isn't OK, or no answer in 10 seconds all return `failed`. The log gets one line on `process.stderr` with the status or the error's name, never the address, the message or Resend's response, which could repeat them. (`console` is an error in every package, GEN-01.)
   - **Environment:** `apps/portfolio/turbo.json` lists both variables in the `build` task's `passThroughEnv`, which `turbo/no-undeclared-env-vars` requires. They're read at request time, so they don't belong in the build's hash. That file is a setting, so the build prompts for it.
 - **D13 · It works without JavaScript.** The form's `action` is the Server Action, through `useActionState`. The browser validates, the page comes back with the result, and after a failure or an error the returned values refill the fields. With JavaScript, `onSubmit` prevents that and calls the same action in a transition, because React resets an uncontrolled form after its `action` runs, which would clear a failed message.
 - **D14 · Announcements go through Announcer.** Figma draws `role="alert"` and `role="status"` on the notices. A live region has to exist before its content does (A11Y-12), so the site's two regions (media-kit D9) announce instead and the Notice has no live role. Failed is assertive: its title and text. Sent is polite and announces only the text, because focus lands on the Notice, which is named by its title, so nothing is read twice.
-- **D15 · Spam: a honeypot and a rate limit, no CAPTCHA,** which shuts people out (Figma's notes). The honeypot is a text input named `website` inside a `hidden` wrapper, so no one sees, tabs to or hears it. If it's filled in, the action returns `sent` and sends nothing. The rate limit is a Vercel Firewall rule, not code (Before launch).
+- **D15 · Spam: a honeypot and a rate limit, no CAPTCHA,** which shuts people out (Figma's notes). The honeypot is a text input named `website` inside a `hidden` wrapper, so no one sees, tabs to or hears it. If it's filled in, the action returns `sent` and sends nothing. The rate limit is a Vercel Firewall rule, not code (Before launch). **Amended (2026-12-14):** it has no path condition. Next runs a Server Action posted to any of the site's paths, `/`, `/about` and even a 404 included, so a rule on `/contact` alone is bypassed by posting somewhere else. It matches a `POST` whose `content-type` contains `multipart/form-data` instead: the form sends that with and without JavaScript, the action can't reach sending with any other type, and Vercel Analytics posts its page views to the same domain without it, so they aren't counted.
 - **D16 · Limits.** The server turns away a message over 10,000 characters and an address over 254. There's no `maxlength` on the message, because it would silently cut a paste.
 
 ### Page
@@ -208,7 +208,7 @@ Daniel's, outside the code:
 
 1. `RESEND_API_KEY` is set for Production in Vercel (done, 2026-12-13). Previews have no key, so there the form shows its failed state.
 2. The Resend account uses `CONTACT_EMAIL`'s address until a domain is verified (D12).
-3. A Vercel Firewall rate limit on `POST /contact` (D15).
+3. A Vercel Firewall rate limit (D15): method equals `POST` and the `content-type` header contains `multipart/form-data`, with no path condition, at 5 requests per 10 minutes per IP address.
 4. Later: verify a domain in Resend and set `CONTACT_FROM`.
 
 ## Done when

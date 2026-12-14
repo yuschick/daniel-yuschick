@@ -1,11 +1,10 @@
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { LogoWall } from '@portfolio-patterns/LogoWall';
 import { PageAction } from '@portfolio-patterns/PageAction';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Prose } from '@portfolio-patterns/Prose';
 import { cx } from '@portfolio-utils/cx';
-
-import { Typography } from '@dy/react';
 
 import styles from './WritingIntro.module.css';
 import type { WritingIntroProps } from './WritingIntro.types';
@@ -26,14 +25,7 @@ export const WritingIntro = function WritingIntro({
         <Prose paragraphs={body} />
         <PageAction action={cta} />
         <div className={cx('stack', styles['published-in'])}>
-          <Typography
-            casing="uppercase"
-            intent="subtle"
-            size="s"
-            weight="strong"
-          >
-            {publishedIn.label}
-          </Typography>
+          <Eyebrow intent="subtle">{publishedIn.label}</Eyebrow>
           <LogoWall logos={publishedIn.logos} size="s" />
         </div>
       </PageIntro>

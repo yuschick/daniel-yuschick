@@ -3,8 +3,18 @@ import { describe, expect, it } from 'vitest';
 import type { ArticleBlock } from './article.types';
 import { getContents, placeBlocks } from './articleBlocks';
 import { articles, getAdjacentArticles } from './articles';
+import {
+  changeWithCode,
+  changeWithoutCode,
+  updatedArticle,
+} from './updates.mock';
 
-const heading = (text: string, level: 2 | 3 = 2): ArticleBlock => ({
+interface HeadingOptions {
+  level?: 2 | 3;
+  text: string;
+}
+
+const heading = ({ level = 2, text }: HeadingOptions): ArticleBlock => ({
   kind: 'heading',
   level,
   text,
@@ -14,10 +24,10 @@ const code: ArticleBlock = { code: 'a', kind: 'code', language: 'css' };
 describe('placeBlocks', () => {
   it('gives a heading an id from its text, and numbers a repeat (article D13)', () => {
     const body = [
-      heading('Me, Myself And UI'),
-      heading('You’re So Vain'),
-      heading('Recap'),
-      heading('Recap'),
+      heading({ text: 'Me, Myself And UI' }),
+      heading({ text: 'You’re So Vain' }),
+      heading({ text: 'Recap' }),
+      heading({ text: 'Recap' }),
     ];
 
     expect(placeBlocks({ body }).map(({ id }) => id)).toEqual([
@@ -29,14 +39,57 @@ describe('placeBlocks', () => {
   });
 
   it('counts each kind on its own (article D18)', () => {
-    const body = [code, heading('One'), code];
+    const body = [code, heading({ text: 'One' }), code];
 
     expect(placeBlocks({ body }).map(({ count }) => count)).toEqual([1, 1, 2]);
   });
 
+  it("gives a note its change and its update's date (article D28)", () => {
+    const notes = placeBlocks(updatedArticle).flatMap(({ block }) =>
+      block.kind === 'note' ? [block.note] : [],
+    );
+
+    expect(notes).toEqual([
+      { change: changeWithCode, codeCount: 1, date: '2026-12-14' },
+      { change: changeWithoutCode, date: '2026-12-14' },
+    ]);
+  });
+
+  it("counts a note's code with the article's other code, in reading order (article D18)", () => {
+    const counts = placeBlocks(updatedArticle).flatMap(({ block, count }) =>
+      block.kind === 'code' ? [count] : [],
+    );
+
+    expect(counts).toEqual([2, 3]);
+  });
+
+  it('refuses a note whose change is in no update (article D28)', () => {
+    expect(() =>
+      placeBlocks({
+        ...updatedArticle,
+        body: [{ changeId: 'missing', kind: 'note' }],
+      }),
+    ).toThrow('missing');
+    expect(() =>
+      placeBlocks({ body: [{ changeId: 'missing', kind: 'note' }] }),
+    ).toThrow('missing');
+  });
+
+  it('refuses two notes that show the same change (article D28, D30)', () => {
+    expect(() =>
+      placeBlocks({
+        ...updatedArticle,
+        body: [
+          { changeId: 'clamp-support', kind: 'note' },
+          { changeId: 'clamp-support', kind: 'note' },
+        ],
+      }),
+    ).toThrow('clamp-support');
+  });
+
   it('gives every block of every article a unique id', () => {
-    for (const { body } of articles) {
-      const ids = placeBlocks({ body }).map(({ id }) => id);
+    for (const { body, updates } of articles) {
+      const ids = placeBlocks({ body, updates }).map(({ id }) => id);
 
       expect(ids).not.toContain('');
       expect(new Set(ids).size).toBe(ids.length);
@@ -47,10 +100,10 @@ describe('placeBlocks', () => {
 describe('getContents', () => {
   it('lists the h2s only', () => {
     const body = [
-      heading('One'),
-      heading('Part', 3),
-      heading('Two'),
-      heading('Three'),
+      heading({ text: 'One' }),
+      heading({ level: 3, text: 'Part' }),
+      heading({ text: 'Two' }),
+      heading({ text: 'Three' }),
     ];
 
     expect(getContents({ body })).toEqual([
@@ -61,7 +114,11 @@ describe('getContents', () => {
   });
 
   it('is empty with fewer than three (article D4)', () => {
-    expect(getContents({ body: [heading('One'), heading('Two')] })).toEqual([]);
+    expect(
+      getContents({
+        body: [heading({ text: 'One' }), heading({ text: 'Two' })],
+      }),
+    ).toEqual([]);
   });
 });
 

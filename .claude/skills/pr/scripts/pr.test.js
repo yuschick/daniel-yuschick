@@ -19,10 +19,13 @@ import {
   buildCommands,
   checkHandoff,
   decideGuard,
+  findOpenPr,
   findWorkCommit,
   isLogOnlyCommit,
+  isOutbound,
   lastApproved,
   logConformance,
+  planUpdate,
   readyPath,
   renderBody,
   shellQuote,
@@ -256,6 +259,133 @@ describe('the commands', () => {
   });
 });
 
+describe('a PR that is already open', () => {
+  const options = {
+    gh: 'gh',
+    branch: 'spec/chip',
+    base: 'main',
+    title: 'T',
+    draft: true,
+    bodyPath: 'b.md',
+  };
+  const first = { title: 'T1', body: 'One\n\nTwo\n' };
+  const next = { title: 'T2', body: 'Three\n' };
+
+  it('finds this branch’s PR, not a fork’s', () => {
+    const commands = [];
+    const own = { number: 5, isCrossRepository: false };
+    const found = findOpenPr({
+      ...options,
+      run: (command) => (
+        commands.push(command),
+        {
+          status: 0,
+          output: JSON.stringify([{ number: 4, isCrossRepository: true }, own]),
+        }
+      ),
+    });
+    assert.deepEqual(found, { pr: own, warning: null });
+    assert.match(commands[0], /--head 'spec\/chip' --base 'main'/);
+    assert.deepEqual(
+      findOpenPr({ ...options, run: () => ({ status: 0, output: '[]' }) }),
+      { pr: null, warning: null },
+    );
+  });
+
+  it('warns when GitHub can’t be asked', () => {
+    const { pr, warning } = findOpenPr({
+      ...options,
+      run: () => ({ status: 1, output: 'no network' }),
+    });
+    assert.equal(pr, null);
+    assert.match(warning ?? '', /no network/);
+  });
+
+  it('updates only what /pr wrote, and keeps a person’s edits', () => {
+    assert.deepEqual(
+      planUpdate({
+        open: { title: 'T1', body: 'One\r\n\r\nTwo' },
+        next,
+        rendered: [first],
+      }),
+      { update: ['title', 'body'], keep: [] },
+    );
+    assert.deepEqual(
+      planUpdate({
+        open: { title: 'T1', body: 'Edited' },
+        next,
+        rendered: [first],
+      }),
+      { update: ['title'], keep: ['body'] },
+    );
+    assert.deepEqual(planUpdate({ open: next, next, rendered: [] }), {
+      update: [],
+      keep: [],
+    });
+  });
+
+  it('is pushed to and edited, never opened again', () => {
+    assert.deepEqual(
+      buildCommands({
+        ...options,
+        existing: { number: 5, update: ['title', 'body'] },
+      }),
+      [
+        'git push -u origin spec/chip',
+        "gh pr edit 5 --title 'T' --body-file b.md",
+      ],
+    );
+    assert.deepEqual(
+      buildCommands({ ...options, existing: { number: 5, update: [] } }),
+      ['git push -u origin spec/chip'],
+    );
+  });
+});
+
+describe('telling a push or a PR from a mention of one', () => {
+  for (const command of [
+    'grep -n "pr edit\\|pr create" -r .claude/skills; gh pr view 321',
+    "rg 'git push' docs | head",
+    "python3 - <<'EOF'\np='notes.md'\ns=open(p).read()\ns+=\"prints `gh pr create` even when it's open\"\nopen(p,'w').write(s)\nEOF",
+    "cat >> notes.md <<'EOF'\ngit push failed\nEOF",
+    `git commit -m "$(cat <<'EOF'\nfix: stop "gh pr create"\n\nIt's printed (twice).\nEOF\n)"`,
+    'git commit -m "fix: don\'t print \\`gh pr create\\` twice"',
+    'git stash push -m wip',
+    'ls # then git push',
+  ]) {
+    it(`mentions: ${command.split('\n')[0]}`, () => {
+      assert.equal(isOutbound(command), false);
+    });
+  }
+
+  for (const command of [
+    'git push',
+    'git -C ../other push',
+    'CI=1 git push',
+    'time git push',
+    'cd ../other && git push -u origin x',
+    'if git push; then echo done; fi',
+    '(git push)',
+    'echo "$(git push)"',
+    'url=$(gh pr create --fill)',
+    'echo `git push`',
+    "bash -c 'git push'",
+    "eval 'gh pr create --fill'",
+    "bash <<'EOF'\ngit push\nEOF",
+    "cat <<'EOF' | sh\ngit push\nEOF",
+    "cat <<'EOF'\nnote\nEOF\ngit push",
+    'cat <<EOF\n$(git push)\nEOF',
+    "node -e \"require('child_process').execSync('git push')\"",
+    'git "push"',
+    'echo "unclosed git push',
+    'echo "5\\" x" && git push && echo "6\\" y"',
+  ]) {
+    it(`runs: ${command.split('\n').join(' ⏎ ')}`, () => {
+      assert.equal(isOutbound(command), true);
+    });
+  }
+});
+
 describe('the guard', () => {
   const commands = buildCommands({
     gh: 'gh',
@@ -349,6 +479,7 @@ describe('the guard, as Claude Code runs it', () => {
     );
     assert.equal(run('git push -u origin spec/chip'), '');
     assert.equal(run('ls'), '');
+    assert.equal(run('grep -rn "gh pr create" .claude'), '');
     assert.match(readFileSync(path, 'utf8'), /spec\/chip/);
   });
 

@@ -20,13 +20,13 @@ import {
   checkEditedFile,
   decideTool,
   isExpectedCommand,
-  parseCommand,
   parseImplementPrompt,
 } from './implement-hooks.js';
 import {
   readReport,
   readReportFromTranscript,
 } from '../../_shared/scripts/check-review.js';
+import { parseCommand } from '../../_shared/scripts/shell.js';
 import {
   classifyPath,
   componentHome,
@@ -175,6 +175,7 @@ describe('shell commands', () => {
     'node .claude/skills/pr/scripts/prepare-pr.js --footer "attribution"',
     'grep -n token packages/react/specs/chip/chip.md > /dev/null',
     '/opt/homebrew/bin/gh pr create --draft --title a',
+    "gh pr edit 5 --title 'a' --body-file node_modules/.cache/skills/implement/chip/pr-body.md",
     'sed -n 1,40p packages/react/specs/chip/chip.md',
     "sed -n '10p;$p' packages/react/specs/chip/chip.md",
     'grep -n token packages/react/specs/chip/chip.md | sed -n 1,5p',
@@ -238,6 +239,8 @@ describe('shell commands', () => {
     'find . -delete',
     'find . -exec rm {} ;',
     'gh pr ready',
+    'gh pr edit 5 --title a',
+    'gh pr edit 5 --body-file notes.md',
     'gh pr merge',
     'gh api repos',
   ]) {
@@ -778,6 +781,7 @@ describe('hook decisions', () => {
       'git push -u origin implement/chip',
       'gh pr create --draft --title a',
       '/opt/homebrew/bin/gh pr create --draft --title a',
+      'gh pr edit 5 --body-file node_modules/.cache/skills/implement/chip/pr-body.md',
     ]) {
       const { decision, reason } = decide(
         'Bash',

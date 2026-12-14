@@ -9,6 +9,6 @@ export interface ItemListProps {
   align?: 'start' | 'stretch';
   /** The `<li>` elements, one per item, each with a stable `key`. */
   children: ReactNode;
-  /** The smallest readable width of one item: `narrow` 16rem, `medium` 18rem, `wide` 24rem. */
-  minItemSize: 'medium' | 'narrow' | 'wide';
+  /** The smallest readable width of one item: `medium` 18rem, `wide` 24rem. */
+  minItemSize: 'medium' | 'wide';
 }

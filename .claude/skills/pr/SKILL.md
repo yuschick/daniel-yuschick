@@ -1,9 +1,9 @@
 ---
 name: pr
-description: Verify the current branch the way the skill that handed it off requires, then push it and open its pull request from the handoff and the repo's template. The only skill that pushes; it never approves or merges. Run only when the approver invokes /pr.
+description: Verify the current branch the way the skill that handed it off requires, then push it and open its pull request, or update the one already open, from the handoff and the repo's template. The only skill that pushes; it never approves or merges. Run only when the approver invokes /pr.
 disable-model-invocation: true
 argument-hint: ''
-allowed-tools: Bash(node .claude/skills/pr/scripts/*) Bash(git status *) Bash(git log *) Bash(git branch --show-current) Bash(git push -u origin *) Bash(gh pr create *) Bash(/opt/homebrew/bin/gh pr create *) Edit(node_modules/.cache/skills/**)
+allowed-tools: Bash(node .claude/skills/pr/scripts/*) Bash(git status *) Bash(git log *) Bash(git branch --show-current) Bash(git push -u origin *) Bash(gh pr create *) Bash(/opt/homebrew/bin/gh pr create *) Bash(gh pr edit * --body-file node_modules/.cache/skills/*) Bash(/opt/homebrew/bin/gh pr edit * --body-file node_modules/.cache/skills/*) Edit(node_modules/.cache/skills/**)
 hooks:
   PreToolUse:
     - matcher: 'Bash'
@@ -62,13 +62,18 @@ Then:
 
 ## 2. Push and open
 
-Run each `RUN:` line exactly as printed, one at a time: the push, then the PR. The guard denies any other push or PR, and any change to those commands.
+Run each `RUN:` line exactly as printed, one at a time: the push, then the PR. The guard denies any other push or new PR, and any change to those commands, such as a `cd` in front or a pipe after.
+
+When the branch already has an open PR, the script prints two more kinds of line:
+
+- **`UPDATES: <url>`**: the push updates that PR, so no new one is opened. A `gh pr edit` line follows only if its title or body needs to change.
+- **`KEPT:`**: someone edited the title or body on GitHub, so `/pr` leaves it alone. Say so when you report the URL, with what the new version would have changed, and let the approver decide.
 
 Report the PR URL and stop. Next: a human review and merge.
 
 ## Limits
 
 - On an `implement/*` branch in a session where `/implement` ran, its hooks also judge these commands. They expect `prepare-pr.js`, so it runs without a prompt.
-- The guard judges shell commands that push or open a PR. It can't see a push made outside this session.
+- The guard judges shell commands that push or open a PR, and lets one that only mentions them run, such as a search or a note. It can't see a push made outside this session or inside a script file, and it doesn't judge `gh pr edit`.
 - A record commit touches only `<paths.evalsLog>`, so the gates, the scope check and `/tidy`'s spec-only check leave it out. Squash-merging keeps one record per PR.
 - The rendered body is the handoff's prose. `/pr` proves the branch is ready, not that its description is accurate; the human review does that.

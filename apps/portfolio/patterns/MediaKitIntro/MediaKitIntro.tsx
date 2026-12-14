@@ -2,7 +2,6 @@ import { BioCard } from '@portfolio-patterns/BioCard';
 import { ContentSection } from '@portfolio-patterns/ContentSection';
 import { HeadshotCard } from '@portfolio-patterns/HeadshotCard';
 import { LogoMarkCard } from '@portfolio-patterns/LogoMarkCard';
-import { PageAside } from '@portfolio-patterns/PageAside';
 import { PageIntro } from '@portfolio-patterns/PageIntro';
 import { PageLayout } from '@portfolio-patterns/PageLayout';
 import { Profiles } from '@portfolio-patterns/Profiles';
@@ -24,16 +23,7 @@ export const MediaKitIntro = function MediaKitIntro({
 
   return (
     <PageLayout
-      aside={
-        <PageAside
-          description={profiles.description}
-          id={profiles.id}
-          size="s"
-          title={profiles.title}
-        >
-          <Profiles items={profiles.items} />
-        </PageAside>
-      }
+      aside={<Profiles {...profiles} />}
       asideSize="s"
       mainSize="fill"
     >

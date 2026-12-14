@@ -1,5 +1,5 @@
-import type { BookEntry } from '@portfolio-content/books';
+import type { BookContent } from '@portfolio-content/books';
 
 export interface BookFeatureProps {
-  book: BookEntry;
+  book: BookContent;
 }

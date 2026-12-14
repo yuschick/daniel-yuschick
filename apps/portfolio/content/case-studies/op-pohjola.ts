@@ -40,7 +40,7 @@ export const opPohjola = {
     ],
     atAGlance: {
       platforms: ['Web', 'Android', 'iOS'],
-      teamSize: '10-14',
+      teamSize: '10–14',
       technologies: [
         'React',
         'TypeScript',
@@ -51,7 +51,7 @@ export const opPohjola = {
         'Zeroheight MCP',
         'Storybook',
       ],
-      timeline: '01.2026-12.2026',
+      timeline: '01.2026–12.2026',
     },
     challenge: [
       [

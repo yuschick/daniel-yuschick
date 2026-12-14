@@ -1,6 +1,0 @@
-@layer dy.react {
-  /* PageLayout decides when its column is narrow, so every page agrees */
-  .contact-call {
-    display: var(--page-layout-display-action, block);
-  }
-}

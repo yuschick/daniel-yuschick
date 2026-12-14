@@ -5,7 +5,7 @@ import type { StaticImageData } from 'next/image';
 export type HeroAction = SiteLink;
 
 export interface HeroContent {
-  /** "Let's talk", then "Book me to speak": the first is filled, the second outlined. */
+  /** "Let's talk", then "Invite me to speak": the first is filled, the second outlined. */
   actions: [HeroAction, HeroAction];
   /** The status line beside the dot. */
   availability: string;

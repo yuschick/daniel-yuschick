@@ -56,7 +56,7 @@ describe('submitContactMessage', () => {
       method: 'POST',
     });
     expect(sentBody()).toEqual({
-      from: 'onboarding@resend.dev',
+      from: 'Portfolio Contact <onboarding@resend.dev>',
       [REPLY_TO]: VALUES.email,
       subject: 'Portfolio: Speaking',
       text: VALUES.message,
@@ -68,7 +68,9 @@ describe('submitContactMessage', () => {
     vi.stubEnv('CONTACT_FROM', 'contact@example.com');
     await submit();
 
-    expect(sentBody()).toMatchObject({ from: 'contact@example.com' });
+    expect(sentBody()).toMatchObject({
+      from: 'Portfolio Contact <contact@example.com>',
+    });
   });
 
   it('trims what it sends (D11)', async () => {
@@ -95,6 +97,16 @@ describe('submitContactMessage', () => {
       expected: { email: errors.email.malformed },
       overrides: { email: 'romero@example.com,ana@example.com' },
       problem: 'two addresses',
+    },
+    {
+      expected: { email: errors.email.malformed },
+      overrides: { email: 'romero@example.com\r\nBcc: ana@example.com' },
+      problem: 'a line break that could add a header',
+    },
+    {
+      expected: { email: errors.email.malformed },
+      overrides: { email: 'romero\u0000@example.com' },
+      problem: 'a control character',
     },
     {
       expected: { email: errors.email.malformed },

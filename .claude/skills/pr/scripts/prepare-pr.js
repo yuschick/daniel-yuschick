@@ -12,8 +12,10 @@ import {
   buildCommands,
   checkHandoff,
   findGh,
+  findOpenPr,
   findWorkCommit,
   logConformance,
+  planUpdate,
   readyPath,
   renderBody,
   verifyBranch,
@@ -119,24 +121,33 @@ if (!branch || branch === project.defaultBranch) {
   } else {
     const bodyPath = `${directory}/pr-body.md`;
     mkdirSync(resolve(directory), { recursive: true });
-    writeFileSync(
-      resolve(bodyPath),
-      renderBody({
-        template: readFileSync(resolve(project.paths.prTemplate), 'utf8'),
-        body: pr.body,
-        footer: values.footer,
-      }),
-    );
+    const body = renderBody({
+      template: readFileSync(resolve(project.paths.prTemplate), 'utf8'),
+      body: pr.body,
+      footer: values.footer,
+    });
+    writeFileSync(resolve(bodyPath), body);
+
+    const gh = findGh();
+    const { pr: open, warning } = findOpenPr({ gh, branch, base: pr.base });
+    if (warning) console.log(`WARN: ${warning}`);
+    const path = resolve(readyPath(branch));
+    const rendered = existsSync(path)
+      ? (JSON.parse(readFileSync(path, 'utf8')).rendered ?? [])
+      : [];
+    const next = { title: pr.title, body };
+    const plan = open ? planUpdate({ open, next, rendered }) : null;
     const commands = buildCommands({
-      gh: findGh(),
+      gh,
       branch,
       base: pr.base,
       title: pr.title,
       draft: pr.draft,
       bodyPath,
+      existing: open && plan ? { number: open.number, ...plan } : null,
     });
     writeFileSync(
-      resolve(readyPath(branch)),
+      path,
       JSON.stringify(
         {
           branch,
@@ -145,6 +156,7 @@ if (!branch || branch === project.defaultBranch) {
           draft: pr.draft,
           title: pr.title,
           commands,
+          rendered: [...rendered, next],
           verifiedAt: new Date().toISOString(),
         },
         null,
@@ -154,7 +166,13 @@ if (!branch || branch === project.defaultBranch) {
     console.log(
       [
         `READY: ${pr.title}`,
-        `Into ${pr.base}${pr.draft ? ', as a draft' : ''}. Body: ${bodyPath}`,
+        `Into ${pr.base}${pr.draft && !open ? ', as a draft' : ''}. Body: ${bodyPath}`,
+        ...(open ? [`UPDATES: ${open.url}`] : []),
+        ...(plan && plan.keep.length > 0
+          ? [
+              `KEPT: the PR's ${plan.keep.join(' and ')}, which /pr didn't write. Compare with ${bodyPath}.`,
+            ]
+          : []),
         ...commands.map((command) => `RUN: ${command}`),
       ].join('\n'),
     );

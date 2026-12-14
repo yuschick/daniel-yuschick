@@ -1,4 +1,5 @@
-import type { ArticleEntry } from './articles';
+import { getDateModified } from './articles';
+import type { ArticleEntry, ArticlePublication } from './articles';
 import { site } from './site';
 import { writing } from './writing';
 
@@ -25,7 +26,24 @@ export const articlePage = {
     watch: 'Watch on YouTube',
   },
   tools: { copyLink: 'Copy link', markdown: 'View as Markdown' },
+  /** An update's words: "Updated 14 Dec 2026", and its sources' label (article D27, D29). */
+  update: { sources: 'Sources', updated: 'Updated' },
 } as const;
+
+export interface UpdateMissingFromOriginalOptions {
+  publication: Pick<ArticlePublication, 'name'>;
+}
+
+/**
+ * Says the publication's original doesn't have the update (article D27).
+ *
+ * @returns The sentence, such as "The original on Smashing Magazine doesn’t have this update."
+ */
+export function updateMissingFromOriginal({
+  publication,
+}: UpdateMissingFromOriginalOptions): string {
+  return `The original on ${publication.name} doesn’t have this update.`;
+}
 
 export interface ArticleUrlOptions {
   article: Pick<ArticleEntry, 'href' | 'publication'>;
@@ -69,6 +87,7 @@ export function articleStructuredData({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     author: { '@type': 'Person', name: site.name, url: site.url },
+    dateModified: getDateModified(article),
     datePublished: article.date,
     description: article.summary,
     headline: article.title,

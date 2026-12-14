@@ -6,7 +6,7 @@ import styles from './Section.module.css';
 import type { SectionProps } from './Section.types';
 
 /**
- * The band a content section sits in: a full-bleed `<section>` labelled by
+ * The band a content section sits in: a full-bleed `<section>` labeled by
  * its own `h2`, with one block rhythm for every section (home-shell D13). It
  * renders its SectionHeader from its own props, so the heading's id and the
  * section's `aria-labelledby` can't drift, and an inverse header on a brand

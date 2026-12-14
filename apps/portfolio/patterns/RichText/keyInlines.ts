@@ -11,7 +11,7 @@ export interface KeyInlinesOptions {
 }
 
 /**
- * Gives each run of text a React key from its content, as Prose does.
+ * Gives each run of text a React key from its content, not its array index.
  *
  * @returns The runs, in order, each with its key.
  */

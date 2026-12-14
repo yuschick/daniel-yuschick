@@ -1,5 +1,4 @@
 import {
-  articleCanonicalUrl,
   articlePage,
   articleStructuredData,
 } from '@portfolio-content/article-page';
@@ -14,12 +13,12 @@ import {
   getLatestRecording,
   talks,
 } from '@portfolio-content/events';
-import { markdownPages } from '@portfolio-markdown/pages';
 import { ArticleLayout } from '@portfolio-patterns/ArticleLayout';
 import { ArticlePager } from '@portfolio-patterns/ArticlePager';
 import { PageMain } from '@portfolio-patterns/PageMain';
 import { Section } from '@portfolio-patterns/Section';
 import { TalkFeature } from '@portfolio-patterns/TalkFeature';
+import { pageMetadata } from '@portfolio-utils/pageMetadata';
 import type { Metadata } from 'next';
 
 /** Any slug without a file is a 404, so `params.slug` is always a known one. */
@@ -48,17 +47,8 @@ export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle({ slug });
 
-  return {
-    alternates: {
-      canonical: articleCanonicalUrl({ article }),
-      types: { 'text/markdown': `${article.href}.md` },
-    },
-    description: article.summary,
-    // The registry's title, so the string has one source
-    title: markdownPages[`writing/${slug}`].title,
-  };
+  return pageMetadata({ slug: `writing/${slug}` });
 }
 
 /**

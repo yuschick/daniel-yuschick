@@ -24,14 +24,7 @@ export const AboutIntro = function AboutIntro({ about }: AboutIntroProps) {
           >
             <Materials items={about.materials.items} />
           </PageAside>
-          <PageAside
-            description={about.profiles.description}
-            id={about.profiles.id}
-            size="s"
-            title={about.profiles.title}
-          >
-            <Profiles items={about.profiles.items} />
-          </PageAside>
+          <Profiles {...about.profiles} />
         </>
       }
       asideSize="s"

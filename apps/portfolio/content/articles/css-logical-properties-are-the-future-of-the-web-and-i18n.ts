@@ -14,7 +14,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "I can't remember how many years ago it was, but during my first interview for a Frontend position, I was asked to sketch out the CSS box model. I outlined the margins, borders, and padding and even denoted each side with its physical description–left, right, top and bottom.",
+          text: 'I can’t remember how many years ago it was, but during my first interview for a Frontend position, I was asked to sketch out the CSS box model. I outlined the margins, borders, and padding and even denoted each side with its physical description–left, right, top and bottom.',
         },
       ],
     },
@@ -55,7 +55,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "If we're going to adjust our fundamental approach to writing and visualizing CSS, it's fair to ask why.",
+          text: 'If we’re going to adjust our fundamental approach to writing and visualizing CSS, it’s fair to ask why.',
         },
       ],
     },
@@ -73,7 +73,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "But in the pursuit of supporting more and more devices, what happens if one of those devices isn't in English? Or French? Or any other language that flows from top to bottom, left to right?",
+          text: 'But in the pursuit of supporting more and more devices, what happens if one of those devices isn’t in English? Or French? Or any other language that flows from top to bottom, left to right?',
         },
       ],
     },
@@ -83,7 +83,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         [
           {
             kind: 'text',
-            text: "Building inclusive products doesn't mean supporting devices, but supporting the people using them.",
+            text: 'Building inclusive products doesn’t mean supporting devices, but supporting the people using them.',
           },
         ],
       ],
@@ -93,7 +93,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "Looking at Hebrew specifically, a language written and read from right to left, there're plenty of styling challenges in handling this minor variation. Instances of ",
+          text: 'Looking at Hebrew specifically, a language written and read from right to left, there’re plenty of styling challenges in handling this minor variation. Instances of ',
         },
         {
           kind: 'code',
@@ -176,7 +176,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: ", it's likely because the text should be positioned where the content is expected to ",
+          text: ', it’s likely because the text should be positioned where the content is expected to ',
         },
         {
           kind: 'emphasis',
@@ -184,7 +184,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: ". Only, as mentioned, content doesn't always start at the left. So what would be ideal is something like ",
+          text: '. Only, as mentioned, content doesn’t always start at the left. So what would be ideal is something like ',
         },
         {
           kind: 'code',
@@ -201,7 +201,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "And that's exactly what CSS Logical Properties do.",
+          text: 'And that’s exactly what CSS Logical Properties do.',
         },
       ],
     },
@@ -215,7 +215,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "We're likely familiar with how the web is broken into two main axes– X and Y. While this hasn't changed, the naming conventions have.",
+          text: 'We’re likely familiar with how the web is broken into two main axes– X and Y. While this hasn’t changed, the naming conventions have.',
         },
       ],
     },
@@ -240,7 +240,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: "-axis. But before breaking down individual property comparisons, let's dig a little deeper into understanding the ",
+          text: '-axis. But before breaking down individual property comparisons, let’s dig a little deeper into understanding the ',
         },
         {
           kind: 'strong',
@@ -591,7 +591,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: " axis is where changes to the page can become dramatic. It's one thing to define the ",
+          text: ' axis is where changes to the page can become dramatic. It’s one thing to define the ',
         },
         {
           kind: 'code',
@@ -616,7 +616,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "For this, maybe it'll help to show the graphic first.",
+          text: 'For this, maybe it’ll help to show the graphic first.',
         },
       ],
     },
@@ -733,7 +733,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: " shifts to vertical? The vertical flow will place the text above the image, while the image's margin is still on its left.",
+          text: ' shifts to vertical? The vertical flow will place the text above the image, while the image’s margin is still on its left.',
         },
       ],
     },
@@ -742,7 +742,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "The image doesn't need a margin on its left side, but a margin at the ",
+          text: 'The image doesn’t need a margin on its left side, but a margin at the ',
         },
         {
           kind: 'code',
@@ -1118,7 +1118,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "All the queries add to the amount of code, for sure. However, for my personal project like this, I don't mind the trade off.",
+          text: 'All the queries add to the amount of code, for sure. However, for my personal project like this, I don’t mind the trade off.',
         },
       ],
     },
@@ -1145,7 +1145,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
         },
         {
           kind: 'text',
-          text: " and linear gradient values are not able to be defined with logical values. The former can be seen in the image of my personal site's header.",
+          text: ' and linear gradient values are not able to be defined with logical values. The former can be seen in the image of my personal site’s header.',
         },
       ],
     },
@@ -1159,7 +1159,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "Additionally, using logical properties doesn't overwrite physical ones. Let's look at an element with padding and an absolute position.",
+          text: 'Additionally, using logical properties doesn’t overwrite physical ones. Let’s look at an element with padding and an absolute position.',
         },
       ],
     },
@@ -1292,7 +1292,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "Is this getting to be a lot of CSS to write? Sure. And again, probably not an ideal approach at this time for professional products with multiple developers having to read this. However, for the use case of my own site, and to experiment with the features, I'm comfortable with it.",
+          text: 'Is this getting to be a lot of CSS to write? Sure. And again, probably not an ideal approach at this time for professional products with multiple developers having to read this. However, for the use case of my own site, and to experiment with the features, I’m comfortable with it.',
         },
       ],
     },
@@ -1355,7 +1355,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "In this example, this style would apply a padding to all four sides of the element. But how does CSS know if those are physical or logical values? It doesn't. As of now, it would render with physical properties.",
+          text: 'In this example, this style would apply a padding to all four sides of the element. But how does CSS know if those are physical or logical values? It doesn’t. As of now, it would render with physical properties.',
         },
       ],
     },
@@ -1383,7 +1383,15 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "Now, just because the traditional `padding shorthand doesn't work with logical properties yet, doesn't mean there aren't some logical shorthand alternatives already.",
+          text: 'Now, just because the traditional ',
+        },
+        {
+          kind: 'code',
+          text: 'padding',
+        },
+        {
+          kind: 'text',
+          text: ' shorthand doesn’t work with logical properties yet, doesn’t mean there aren’t some logical shorthand alternatives already.',
         },
       ],
     },
@@ -1472,7 +1480,7 @@ export const cssLogicalPropertiesAreTheFutureOfTheWebAndI18n = {
       text: [
         {
           kind: 'text',
-          text: "I never thought such a fundamental piece of web development could change, but I was wrong, and I'm so excited that I was.",
+          text: 'I never thought such a fundamental piece of web development could change, but I was wrong, and I’m so excited that I was.',
         },
       ],
     },

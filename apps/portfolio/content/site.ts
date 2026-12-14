@@ -41,7 +41,7 @@ export const INTRO_CALL_HREF = 'https://cal.com/daniel-yuschick-frzuw9/30min';
 export const RSS_HREF = '/rss.xml';
 
 export const site = {
-  cta: { label: "Let's talk", href: CONTACT_HREF },
+  cta: { label: 'Let’s talk', href: CONTACT_HREF },
   description:
     'Design systems lead, architect and engineer. Speaker, author and mentor.',
   footer: {
@@ -53,7 +53,7 @@ export const site = {
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danielyuschick' },
       { label: 'GitHub', href: 'https://github.com/yuschick' },
     ],
-    quote: '"I live my life one hot chocolate at a time."',
+    quote: '“I live my life one hot chocolate at a time.”',
   },
   name: 'Daniel Yuschick',
   navigation: [

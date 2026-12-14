@@ -1,7 +1,6 @@
 import { labels, sections } from '@portfolio-content/home';
 import { work } from '@portfolio-content/work';
-import { BulletList } from '@portfolio-patterns/BulletList';
-import { Disclosure } from '@portfolio-patterns/Disclosure';
+import { KeyPoints } from '@portfolio-patterns/KeyPoints';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -18,12 +17,7 @@ function renderWorkCards() {
       {workCaseStudies.map(({ keyPoints, ...caseStudy }) => (
         <li key={caseStudy.href}>
           <CaseStudyCard caseStudy={caseStudy}>
-            <Disclosure
-              context={caseStudy.organization}
-              summary={labels.keyPoints}
-            >
-              <BulletList items={keyPoints} />
-            </Disclosure>
+            <KeyPoints context={caseStudy.organization} items={keyPoints} />
           </CaseStudyCard>
         </li>
       ))}

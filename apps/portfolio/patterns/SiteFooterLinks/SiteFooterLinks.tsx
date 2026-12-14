@@ -1,11 +1,10 @@
 'use client';
 
 import { site } from '@portfolio-content/site';
-import { isCurrentPage, isOtherSite, Link } from '@portfolio-patterns/Link';
+import { isCurrentPage, Link, linkIcon } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { usePathname } from 'next/navigation';
 
-import { ArrowUpRightIcon } from '@dy/icons/react';
 import { Anchor } from '@dy/react';
 
 import styles from './SiteFooterLinks.module.css';
@@ -31,10 +30,7 @@ export const SiteFooterLinks = function SiteFooterLinks() {
               }
               as={Link}
               href={link.href}
-              // Intentionally `undefined` for this site's links: only another site gets the arrow (home-shell D10).
-              iconTrailing={
-                isOtherSite(link.href) ? ArrowUpRightIcon : undefined
-              }
+              iconTrailing={linkIcon({ href: link.href })}
               intent="subtle"
               size="s"
               variant="ghost"

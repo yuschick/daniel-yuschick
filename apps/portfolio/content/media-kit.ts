@@ -27,7 +27,7 @@ export interface MediaKitContent extends PageIntroContent {
  */
 export const mediaKit = {
   eyebrow: 'Media kit',
-  lede: "Photos, bios and logos for your event page, publication or promo post. They're free to use as they are.",
+  lede: 'Photos, bios and logos for your event page, publication or promo post. They’re free to use as they are.',
   title: 'Could have been an email',
   headshots: {
     description:
@@ -60,12 +60,12 @@ export const mediaKit = {
     items: [
       {
         copyLabel: 'Copy short bio',
-        text: "Daniel Yuschick is a Design Systems Architect who thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. Also a fiction author, he brings a storyteller's lens to his work.",
+        text: 'Daniel Yuschick is a Design Systems Architect who thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. Also a fiction author, he brings a storyteller’s lens to his work.',
         title: 'Short bio',
       },
       {
         copyLabel: 'Copy regular bio',
-        text: "Daniel Yuschick thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. As a Design Systems Architect, he is dedicated to bridging the gaps between design, code, and people, while mentoring through Helsinki-based non-profits Codebar and Hive Helsinki. Also a fiction author, Daniel brings a storyteller's lens to his work, balanced with a love for great chocolate and beautiful tattoos.",
+        text: 'Daniel Yuschick thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. As a Design Systems Architect, he is dedicated to bridging the gaps between design, code, and people, while mentoring through Helsinki-based non-profits Codebar and Hive Helsinki. Also a fiction author, Daniel brings a storyteller’s lens to his work, balanced with a love for great chocolate and beautiful tattoos.',
         title: 'Regular bio',
       },
     ],

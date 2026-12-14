@@ -12,8 +12,11 @@ import {
 
 const RESEND_URL = 'https://api.resend.com/emails';
 
-/** Resend's shared sender, until a domain is verified (contact D12). */
-const SHARED_SENDER = 'onboarding@resend.dev';
+/** The name an inbox shows. Without one it shows the address's, "onboarding" (contact D12). */
+const SENDER_NAME = 'Portfolio Contact';
+
+/** Resend's shared address, until a domain is verified (contact D12). */
+const SHARED_ADDRESS = 'onboarding@resend.dev';
 
 /** Resend's name for where a reply goes. */
 const REPLY_TO = 'reply_to';
@@ -25,8 +28,8 @@ const TIMEOUT_MS = 10_000;
 const EMAIL_LENGTH_MAX = 254;
 const MESSAGE_LENGTH_MAX = 10_000;
 
-/** One address, with none of the characters that could add a second. */
-const EMAIL_PATTERN = /^[^\s"(),:;<>@]+@[^\s"(),:;<>@]+$/;
+/** One address, with no control characters, and none that could add a second. */
+const EMAIL_PATTERN = /^[^\s\p{Cc}"(),:;<>@]+@[^\s\p{Cc}"(),:;<>@]+$/u;
 
 export interface SubmitContactMessageOptions {
   formData: FormData;
@@ -83,7 +86,7 @@ async function sendEmail({
   try {
     const response = await fetch(RESEND_URL, {
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM ?? SHARED_SENDER,
+        from: `${SENDER_NAME} <${process.env.CONTACT_FROM ?? SHARED_ADDRESS}>`,
         [REPLY_TO]: email,
         subject: `Portfolio: ${subjectLabel}`,
         // Plain text, so nothing a visitor types can be markup

@@ -271,7 +271,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
       },
       {
         image: {
-          alt: "A one-year timeline for a design system's major version release cycle. The year is broken into blocks for planning and scoping, design and development, release candidate feedback, testing and documentation, and finally, release. The timeline also lists high-level goals for each block.",
+          alt: 'A one-year timeline for a design system’s major version release cycle. The year is broken into blocks for planning and scoping, design and development, release candidate feedback, testing and documentation, and finally, release. The timeline also lists high-level goals for each block.',
           caption:
             'A one-year release cycle broken into phases for planning, developing, testing, documenting, and releasing.',
           src: oneYearReleaseCycleImage,
@@ -583,7 +583,7 @@ export const refactoringTrustDebtInYourDesignSystemThroughPredictableReleaseCycl
           },
           {
             kind: 'emphasis',
-            text: ", zeroheight's design systems conference, on October 22, 2026.",
+            text: ', zeroheight’s design systems conference, on October 22, 2026.',
           },
         ],
       },

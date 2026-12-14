@@ -24,7 +24,7 @@ export interface WritingContent {
   publishedIn: { label: string; logos: BrandLogo[] };
 }
 
-/** Writing's copy, exactly as typed in Figma, apostrophes included. */
+/** Writing's copy, as typed in Figma. */
 export const writing = {
   articles: {
     description: describeArticles({ articles }),

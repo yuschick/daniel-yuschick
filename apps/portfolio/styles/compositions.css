@@ -131,7 +131,7 @@
     & > .full-bleed {
       display: grid;
       grid-column: full;
-      /* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognise; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */
+      /* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognize; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */
       grid-template-columns: subgrid;
 
       & > * {

@@ -22,7 +22,7 @@ export interface WorkContent {
 const { 'open-source': homeOpenSource } = sections;
 
 /**
- * Work's copy, exactly as typed in Figma, apostrophes included. The case
+ * Work's copy, as typed in Figma. The case
  * studies are their own files' (work D2, amended) and the plugins are Home's
  * (D8), so each has one source.
  */

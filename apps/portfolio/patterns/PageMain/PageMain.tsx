@@ -18,7 +18,7 @@ export const PageMain = function PageMain({
   return (
     // base.css stretches main's row to this band, so the mark sits at main's end
     <div
-      className={cx('page-grid', styles['page-main'])}
+      className={styles['page-main']}
       data-color-scheme={colorScheme}
       data-page-main=""
     >
@@ -27,7 +27,7 @@ export const PageMain = function PageMain({
           <BrandMark />
         </div>
       )}
-      {children}
+      <div className={cx('page-grid', styles.content)}>{children}</div>
     </div>
   );
 };

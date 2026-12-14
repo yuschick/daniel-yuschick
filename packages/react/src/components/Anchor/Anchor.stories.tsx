@@ -875,6 +875,39 @@ export const InlineTarget: Story = {
 };
 
 /**
+ * A flex or grid parent turns the inline form into a block, where its target
+ * padding would take up space. A negative margin takes it back, so focus, which
+ * removes the padding, moves nothing around the link.
+ */
+export const InlineInFlexContainer: Story = {
+  render: ({ href, onClick }) => (
+    <div data-testid="container" style={{ display: 'flex' }}>
+      <Anchor href={href} onClick={onClick} variant="inline">
+        Anchor
+      </Anchor>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const anchor = canvas.getByRole('link');
+    const container = canvas.getByTestId('container');
+    const heightAtRest = container.offsetHeight;
+
+    await expect(
+      Number.parseFloat(
+        readStyle({ cssProperty: 'padding-block-start', element: anchor }),
+      ),
+    ).toBeGreaterThan(0);
+
+    await userEvent.tab();
+    await expect(anchor).toHaveFocus();
+    await expect(
+      readStyle({ cssProperty: 'padding-block-start', element: anchor }),
+    ).toBe('0px');
+    await expect(container.offsetHeight).toBe(heightAtRest);
+  },
+};
+
+/**
  * Tab reaches the link and Enter activates it through the native element. Space
  * does not, as on every native link.
  */

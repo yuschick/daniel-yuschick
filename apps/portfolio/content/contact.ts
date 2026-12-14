@@ -33,7 +33,7 @@ const introCallLink = {
   label: 'book an intro call',
 } as const;
 
-/** Contact's copy, exactly as typed in Figma, curly apostrophes included (contact, Content). */
+/** Contact's copy, as typed in Figma (contact, Content). */
 export const contact = {
   call: {
     action: { href: INTRO_CALL_HREF, label: 'Book an intro call' },

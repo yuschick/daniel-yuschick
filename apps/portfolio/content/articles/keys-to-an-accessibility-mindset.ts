@@ -54,7 +54,7 @@ export const keysToAnAccessibilityMindset = {
       text: [
         {
           kind: 'text',
-          text: 'It may sound too simple, but we can break web accessibility down into four core principles—Perceivable, Operable, Understandable and Robust. These principles, known as POUR, are the perfect starting point for learning about how to approach accessibility.',
+          text: 'It may sound too simple, but we can break web accessibility down into four core principles — Perceivable, Operable, Understandable and Robust. These principles, known as POUR, are the perfect starting point for learning about how to approach accessibility.',
         },
       ],
     },
@@ -894,7 +894,7 @@ export const keysToAnAccessibilityMindset = {
       text: [
         {
           kind: 'text',
-          text: 'But what happens when the design requires more than the native HTML element can support? This is a common problem with progress bars and select menus. But when functional markup cannot meet the design requirements, we must shift from an operable approach to a perceivable one—markup must communicate as clearly as design.',
+          text: 'But what happens when the design requires more than the native HTML element can support? This is a common problem with progress bars and select menus. But when functional markup cannot meet the design requirements, we must shift from an operable approach to a perceivable one — markup must communicate as clearly as design.',
         },
       ],
     },

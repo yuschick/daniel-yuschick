@@ -5,7 +5,7 @@
   }
 
   /*
-   * A transparent border, which Figma doesn't draw but forced colours paints,
+   * A transparent border, which Figma doesn't draw but forced colors paints,
    * so the ticket keeps its edge there (CSS-08, speaking D13).
    */
 
@@ -30,9 +30,9 @@
 
   /*
    * The date stub, at Figma's 200px in the row (Token gaps 2), its day and
-   * month centred at every width. Only it is divided from the rest, by a
+   * month centered at every width. Only it is divided from the rest, by a
    * dashed rule: inline-end in the row, block-end in the column. A border,
-   * so it stays visible in forced colours.
+   * so it stays visible in forced colors.
    */
 
   .date {
@@ -85,7 +85,7 @@
   }
 
   /*
-   * The links keep their own widths: at the inline end in the row, centred
+   * The links keep their own widths: at the inline end in the row, centered
    * in the column (Figma's narrow variant).
    */
 

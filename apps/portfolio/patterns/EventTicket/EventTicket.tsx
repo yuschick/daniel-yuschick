@@ -1,4 +1,5 @@
 import { eventLabels, visitLinkName } from '@portfolio-content/events';
+import { Eyebrow } from '@portfolio-patterns/Eyebrow';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
@@ -50,14 +51,9 @@ export const EventTicket = function EventTicket({
           </Typography>
         </time>
         <div className={cx('stack', styles.cell, styles.event)}>
-          <Typography
-            casing="uppercase"
-            intent="subtle"
-            size="s"
-            weight="strong"
-          >
+          <Eyebrow intent="subtle">
             {event.name} · {event.location} · {format}
-          </Typography>
+          </Eyebrow>
           <Heading as="h3" intent="strong" size="s">
             {talk.title}
           </Heading>

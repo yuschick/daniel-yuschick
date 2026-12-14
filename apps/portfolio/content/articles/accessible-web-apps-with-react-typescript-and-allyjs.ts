@@ -11,7 +11,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "Accessibility is an aspect of web development that is often overlooked. I would argue that it is as vital as overall performance and code reusability. We justify our endless pursuit of better performance and responsive design by citing the users, but ultimately these pursuits are done with the user's device in mind, not the user themselves and their potential disabilities or restrictions.",
+          text: 'Accessibility is an aspect of web development that is often overlooked. I would argue that it is as vital as overall performance and code reusability. We justify our endless pursuit of better performance and responsive design by citing the users, but ultimately these pursuits are done with the user’s device in mind, not the user themselves and their potential disabilities or restrictions.',
         },
       ],
     },
@@ -61,7 +61,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "There're a lot of considerations to take in terms of communicating to the user about the dialog itself, ensuring ease of access to its content, and returning to the dialog's trigger upon close.",
+          text: 'There’re a lot of considerations to take in terms of communicating to the user about the dialog itself, ensuring ease of access to its content, and returning to the dialog’s trigger upon close.',
         },
       ],
     },
@@ -103,7 +103,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "Before getting into the use of Ally.js, let's take a look at the initial setup of the project. The project can be ",
+          text: 'Before getting into the use of Ally.js, let’s take a look at the initial setup of the project. The project can be ',
         },
         {
           href: 'https://github.com/yuschick/AllyJS-React-TypeScript-demo',
@@ -156,7 +156,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "With the project created, let's go ahead and take a look at the package file and project scaffolding I am using for this demo.",
+          text: 'With the project created, let’s go ahead and take a look at the package file and project scaffolding I am using for this demo.',
         },
       ],
     },
@@ -189,7 +189,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "Let's install it via our terminal.",
+          text: 'Let’s install it via our terminal.',
         },
       ],
     },
@@ -203,7 +203,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "For now, let's leave ",
+          text: 'For now, let’s leave ',
         },
         {
           kind: 'code',
@@ -250,7 +250,7 @@ export const accessibleWebAppsWithReactTypescriptAndAllyjs = {
       text: [
         {
           kind: 'text',
-          text: "Let's first define the state and toggle method.",
+          text: 'Let’s first define the state and toggle method.',
         },
       ],
     },
@@ -345,7 +345,7 @@ class App extends React.Component<{}, AppState> {
       text: [
         {
           kind: 'text',
-          text: "Don't worry much about the styles and class names at this point. These elements can be styled as you see fit. However, feel free to ",
+          text: 'Don’t worry much about the styles and class names at this point. These elements can be styled as you see fit. However, feel free to ',
         },
         {
           href: 'https://github.com/yuschick/AllyJS-React-TypeScript-demo',
@@ -376,7 +376,7 @@ class App extends React.Component<{}, AppState> {
         {
           href: 'https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en',
           kind: 'link',
-          label: "React's Developer Tools",
+          label: 'React’s Developer Tools',
         },
         {
           kind: 'text',
@@ -389,7 +389,7 @@ class App extends React.Component<{}, AppState> {
       text: [
         {
           kind: 'text',
-          text: "So let's now have the dialog window toggle as well with the button. For this let's create a new ",
+          text: 'So let’s now have the dialog window toggle as well with the button. For this let’s create a new ',
         },
         {
           kind: 'code',
@@ -411,7 +411,7 @@ class App extends React.Component<{}, AppState> {
       text: [
         {
           kind: 'text',
-          text: "Let's look at the structure of our ",
+          text: 'Let’s look at the structure of our ',
         },
         {
           kind: 'code',
@@ -493,7 +493,7 @@ class Dialog extends React.Component<Props> {
         },
         {
           kind: 'text',
-          text: " interface. This will allow us to pass in the dialog's title and description, two important pieces for accessibility. We will also pass in a ",
+          text: ' interface. This will allow us to pass in the dialog’s title and description, two important pieces for accessibility. We will also pass in a ',
         },
         {
           kind: 'code',
@@ -582,7 +582,7 @@ class Dialog extends React.Component<Props> {
       text: [
         {
           kind: 'text',
-          text: "Now, let's tie this together with the ",
+          text: 'Now, let’s tie this together with the ',
         },
         {
           kind: 'code',
@@ -612,7 +612,7 @@ class Dialog extends React.Component<Props> {
         },
         {
           kind: 'text',
-          text: " container, let's add a check inside of the ",
+          text: ' container, let’s add a check inside of the ',
         },
         {
           kind: 'code',
@@ -698,7 +698,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "What we've done here is add the methods ",
+          text: 'What we’ve done here is add the methods ',
         },
         {
           kind: 'code',
@@ -797,7 +797,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "Now, we should have the ability to open and close our dialog. So let's take a look at what problems exist in terms of accessibility and how we can address them using Ally.js.",
+          text: 'Now, we should have the ability to open and close our dialog. So let’s take a look at what problems exist in terms of accessibility and how we can address them using Ally.js.',
         },
       ],
     },
@@ -809,7 +809,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "Using only your keyboard, open the dialog window and try to enter text into the form. You'll notice that you must tab through the entire document to reach the elements within the dialog. This is a less-than-ideal experience. When the dialog opens, our focus should be the dialog — not the content behind it. So let's look at our first use of Ally.js to begin remedying this issue.",
+          text: 'Using only your keyboard, open the dialog window and try to enter text into the form. You’ll notice that you must tab through the entire document to reach the elements within the dialog. This is a less-than-ideal experience. When the dialog opens, our focus should be the dialog — not the content behind it. So let’s look at our first use of Ally.js to begin remedying this issue.',
         },
       ],
     },
@@ -848,7 +848,7 @@ render() {
         },
         {
           kind: 'text',
-          text: " acts as a mask that lays over the page blocking interaction from the mouse. However, elements behind this mask are still accessible via keyboard, which should be disallowed. To do this the first Ally module we'll incorporate is ",
+          text: ' acts as a mask that lays over the page blocking interaction from the mouse. However, elements behind this mask are still accessible via keyboard, which should be disallowed. To do this the first Ally module we’ll incorporate is ',
         },
         {
           kind: 'code',
@@ -865,7 +865,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "Unfortunately, implementing Ally.js into a project with TypeScript isn't as straightforward as other libraries. This is due to Ally.js not providing a dedicated set of TypeScript definitions. But no worries, as we can declare our own modules via TypeScript's ",
+          text: 'Unfortunately, implementing Ally.js into a project with TypeScript isn’t as straightforward as other libraries. This is due to Ally.js not providing a dedicated set of TypeScript definitions. But no worries, as we can declare our own modules via TypeScript’s ',
         },
         {
           kind: 'code',
@@ -882,7 +882,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "In the original screenshot showing the scaffolding of the project, we see a directory called types. Let's create that and inside create a file called ",
+          text: 'In the original screenshot showing the scaffolding of the project, we see a directory called types. Let’s create that and inside create a file called ',
         },
         {
           kind: 'code',
@@ -899,7 +899,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "Inside of this file let's declare our first Ally.js modules.",
+          text: 'Inside of this file let’s declare our first Ally.js modules.',
         },
       ],
     },
@@ -913,7 +913,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "With this module now declared in our global types file, let's head back into the ",
+          text: 'With this module now declared in our global types file, let’s head back into the ',
         },
         {
           kind: 'code',
@@ -935,7 +935,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "We will be adding all the accessibility functionality for the Dialog to its component to keep it self-contained. Let's first import our newly declared module at the top of the file.",
+          text: 'We will be adding all the accessibility functionality for the Dialog to its component to keep it self-contained. Let’s first import our newly declared module at the top of the file.',
         },
       ],
     },
@@ -958,7 +958,7 @@ render() {
       text: [
         {
           kind: 'text',
-          text: "So let's use the ",
+          text: 'So let’s use the ',
         },
         {
           kind: 'code',
@@ -1062,7 +1062,7 @@ class Dialog extends React.Component<Props, {}> {
         },
         {
           kind: 'text',
-          text: " import, we're able to tell Ally.js to disable everything in the document except for our ",
+          text: ' import, we’re able to tell Ally.js to disable everything in the document except for our ',
         },
         {
           kind: 'code',
@@ -1079,7 +1079,7 @@ class Dialog extends React.Component<Props, {}> {
       text: [
         {
           kind: 'text',
-          text: 'Lastly, whenever the component unmounts we want to remove this behaviour. So inside of the ',
+          text: 'Lastly, whenever the component unmounts we want to remove this behavior. So inside of the ',
         },
         {
           kind: 'code',
@@ -1136,7 +1136,7 @@ when/key`,
       text: [
         {
           kind: 'text',
-          text: "Let's update the ",
+          text: 'Let’s update the ',
         },
         {
           kind: 'code',
@@ -1183,7 +1183,7 @@ import Key from 'ally.js/when/key';`,
       text: [
         {
           kind: 'text',
-          text: "After disabling the document with the exception of our dialog, we now need to restrict tabbing access further. Currently, upon tabbing to the last element in the dialog, pressing tab again will begin moving focus to the browser's UI (such as the address bar). Instead, we want to leverage ",
+          text: 'After disabling the document with the exception of our dialog, we now need to restrict tabbing access further. Currently, upon tabbing to the last element in the dialog, pressing tab again will begin moving focus to the browser’s UI (such as the address bar). Instead, we want to leverage ',
         },
         {
           kind: 'code',
@@ -1232,7 +1232,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: " module. Let's create a ",
+          text: ' module. Let’s create a ',
         },
         {
           kind: 'code',
@@ -1264,7 +1264,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: ' this behaviour, again, when the component unmounts.',
+          text: ' this behavior, again, when the component unmounts.',
         },
       ],
     },
@@ -1282,7 +1282,7 @@ import Key from 'ally.js/when/key';`,
       text: [
         {
           kind: 'text',
-          text: "Now, wouldn't it be nice if the first element of our dialog was already focused upon opening?",
+          text: 'Now, wouldn’t it be nice if the first element of our dialog was already focused upon opening?',
         },
       ],
     },
@@ -1466,7 +1466,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: " it on unmount. And like that, we're now able to easily close our dialog via the keyboard without necessarily having to tab to a specific close button.",
+          text: ' it on unmount. And like that, we’re now able to easily close our dialog via the keyboard without necessarily having to tab to a specific close button.',
         },
       ],
     },
@@ -1483,7 +1483,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: "), upon closing the dialog window, the user's focus should return to the element that triggered it. In this case, the Show Dialog button in the ",
+          text: '), upon closing the dialog window, the user’s focus should return to the element that triggered it. In this case, the Show Dialog button in the ',
         },
         {
           kind: 'code',
@@ -1491,7 +1491,7 @@ import Key from 'ally.js/when/key';`,
         },
         {
           kind: 'text',
-          text: " container. This isn't built into Ally.js but a recommended best practice that, as you'll see, can be added in with little hassle.",
+          text: ' container. This isn’t built into Ally.js but a recommended best practice that, as you’ll see, can be added in with little hassle.',
         },
       ],
     },
@@ -1573,7 +1573,7 @@ import Key from 'ally.js/when/key';`,
         [
           {
             kind: 'text',
-            text: "It's important to do this before we disable the entire document or else document.activeElement will return null.",
+            text: 'It’s important to do this before we disable the entire document or else document.activeElement will return null.',
           },
         ],
       ],
