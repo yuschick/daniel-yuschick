@@ -47,6 +47,9 @@
 }
 ```
 
-- `changedOn` is a year, month or day, as precise as the source, or `null`.
+- `changedOn` is a year, month or day, as precise as the source, or `null`. When a source only dates the versions either side of a change, use `{ "after": "2022-06-28", "by": "2024-02-29" }`; `after` is optional.
+- A source can also be MDN's compat data: `{ "compat": "css.types.color.contrast-color", "support": { "edge": "147" } }`, or `"support": null` when the data has no such feature.
+- An `unchanged` entry takes `sources` too.
+- An `edited` decision keeps the wording it replaced in `before`.
 - `significance` is `significant` for a changed API or support status, and `minor` otherwise.
 - `questions` holds anything for the approver that isn't a finding, such as an original error.

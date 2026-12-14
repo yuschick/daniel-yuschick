@@ -40,8 +40,8 @@ const ENTITIES = {
   quot: '"',
 };
 
-/** Text as a reader compares it: no markup, plain quotes, single spaces. */
-export function readable(html) {
+/** A page's text: no markup and plain quotes, with its line breaks kept. */
+function plainText(html) {
   return html
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]*>/g, '')
@@ -51,9 +51,22 @@ export function readable(html) {
     .replace(/&#(\d+);/g, (_match, code) => String.fromCodePoint(Number(code)))
     .replace(/&([a-z]+);/g, (match, name) => ENTITIES[name] ?? match)
     .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/[“”]/g, '"');
+}
+
+/** Text as a reader compares it: no markup, plain quotes, single spaces. */
+export function readable(html) {
+  return plainText(html).replace(/\s+/g, ' ').trim();
+}
+
+/** The same text with a line for each block, so a reviewer can search it. */
+export function readableLines(html) {
+  const blocks = /<\/?(?:dd|div|dt|h[1-6]|li|p|pre|section|td|tr)\b[^>]*>/gi;
+  return plainText(html.replace(/\s+/g, ' ').replace(blocks, '\n'))
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length > 0)
+    .join('\n');
 }
 
 /** Whether a page says a quote. The quote is plain text, so it keeps its tags. */

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 import { articleSlug, ledgerPath, loadArticle } from './article.js';
+import { describeChangedOn, describeSource } from './ledger.js';
 
 const slug = articleSlug();
 const read = (file) => JSON.parse(readFileSync(ledgerPath(slug, file), 'utf8'));
@@ -28,7 +29,7 @@ for (const finding of findings) {
     finding;
   lines.push(
     '',
-    `## ${id} · ${significance} · ${changedOn ?? 'no date'}`,
+    `## ${id} · ${significance} · ${describeChangedOn(changedOn)}`,
     '',
     change,
     '',
@@ -41,7 +42,7 @@ for (const finding of findings) {
     '',
     'The sources say:',
     '',
-    ...sources.map(({ quote, url }) => `- “${quote}” (${url})`),
+    ...sources.map((source) => `- ${describeSource(source)}`),
     '',
     `Review: ${review ? `${review.verdict}. ${review.reason}` : 'not run'}`,
     `Decision: ${decision ? `${decision.verdict}. ${decision.note ?? ''}`.trim() : 'waiting'}`,

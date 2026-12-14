@@ -3,7 +3,12 @@ import { describe, it } from 'node:test';
 
 import { articleSlug, blockText, loadArticle } from './article.js';
 import { compatSummary, findKeys } from './compat.js';
-import { applyReview, checkClaims, checkFindings } from './ledger.js';
+import {
+  applyReview,
+  checkClaims,
+  checkFindings,
+  coldFindings,
+} from './ledger.js';
 import { fetchPage, isSource, pageSays } from './sources.js';
 
 const article = {
@@ -90,6 +95,53 @@ describe('checkFindings', () => {
       assert.notEqual(errors.length, 0);
     });
   }
+});
+
+describe('a compat source', () => {
+  const key = 'css.types.color.contrast-color';
+  const check = (source) =>
+    checkFindings({
+      findings: findings({ sources: [source] }),
+      ledger: ledger(),
+    }).length;
+
+  it('passes a version or an absence the data confirms', () => {
+    assert.equal(check({ compat: key, support: { edge: '147' } }), 0);
+    const oldKey = 'css.types.color.color-contrast';
+    assert.equal(check({ compat: oldKey, support: null }), 0);
+  });
+
+  it('catches a version or an absence it doesn’t', () => {
+    assert.equal(check({ compat: key, support: { edge: '99' } }), 1);
+    assert.equal(check({ compat: key, support: null }), 1);
+    assert.equal(check({ compat: key }), 1);
+    assert.equal(check({ compat: 'css.nope', support: { edge: '1' } }), 1);
+  });
+});
+
+describe('changedOn', () => {
+  const check = (changedOn) =>
+    checkFindings({ findings: findings({ changedOn }), ledger: ledger() })
+      .length;
+
+  it('takes a date or a range, in order', () => {
+    assert.equal(check({ by: '2024-02-29' }), 0);
+    assert.equal(check({ after: '2022-06-28', by: '2024-02-29' }), 0);
+    assert.equal(check({ after: '2024-02-29', by: '2022-06-28' }), 1);
+    assert.equal(check({ after: '2022-06-28' }), 1);
+  });
+});
+
+describe('coldFindings', () => {
+  it('hides earlier verdicts and decisions from the reviewer', () => {
+    const file = findings({
+      decision: { verdict: 'accepted' },
+      earlierReviews: [{ verdict: 'refuted' }],
+      review: { verdict: 'refuted' },
+    });
+    const cold = JSON.stringify(coldFindings(file));
+    assert.doesNotMatch(cold, /accepted|refuted/);
+  });
 });
 
 describe('sources', () => {

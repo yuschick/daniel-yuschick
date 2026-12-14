@@ -1,5 +1,5 @@
 import { blockText } from './article.js';
-import { compatEntry } from './compat.js';
+import { compatEntry, compatSummary } from './compat.js';
 import { isSource } from './sources.js';
 
 export const CLAIM_KINDS = ['support', 'api', 'behavior', 'standard', 'link'];
@@ -8,7 +8,55 @@ export const VERDICTS = ['upheld', 'refuted', 'uncertain'];
 export const DECISIONS = ['accepted', 'edited', 'rejected'];
 
 const DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
+
+/** A date, or the dates of the drafts or releases either side of a change. */
+function isChangedOn(value) {
+  if (value === null) return true;
+  if (typeof value === 'string') return DATE.test(value);
+  const { after, by } = value;
+  return (
+    DATE.test(by) && (after === undefined || (DATE.test(after) && after < by))
+  );
+}
+
+/** A change's date, in words. */
+export function describeChangedOn(value) {
+  if (value === null) return 'no date';
+  if (typeof value === 'string') return value;
+  return value.after
+    ? `after ${value.after}, by ${value.by}`
+    : `by ${value.by}`;
+}
+
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+
+/**
+ * What's wrong with one source. It's a page and its exact words, or a feature
+ * in MDN's compat data and what the data says of it: the version each browser
+ * first supported it in, or `null` when the data doesn't have the feature.
+ */
+function checkSource({ compat, quote, support, url }) {
+  if (compat === undefined) {
+    return [
+      ...(isSource(url) ? [] : [`${url} isn’t an allowed source.`]),
+      ...(isText(quote) ? [] : [`${url} has no quote.`]),
+    ];
+  }
+  const summary = compatSummary(compat);
+  if (support === null) {
+    return summary ? [`MDN does have data for ${compat}.`] : [];
+  }
+  const versions = Object.entries(support ?? {});
+  if (versions.length === 0) return [`${compat} says nothing.`];
+  return versions
+    .filter(
+      ([browser, version]) => summary?.browsers[browser]?.version !== version,
+    )
+    .map(
+      ([browser, version]) =>
+        `MDN’s data doesn’t give ${compat} as ${browser} ${version}.`,
+    );
+}
 
 /** The text a claim quotes: a block of the body, or a field around it. */
 function placeText(article, block) {
@@ -72,25 +120,27 @@ export function checkFindings({ findings: file, ledger }) {
   for (const id of [...found, ...unchanged]) {
     if (!claimIds.includes(id)) errors.push(`${id}: not in the ledger.`);
   }
-  for (const { claim, reason } of file.unchanged) {
+  for (const { claim, reason, sources = [] } of file.unchanged) {
     if (!isText(reason)) errors.push(`${claim}: unchanged, with no reason.`);
+    for (const error of sources.flatMap(checkSource)) {
+      errors.push(`${claim}: ${error}`);
+    }
   }
   for (const finding of file.findings) {
     const { change, changedOn, claims, decision, id, review } = finding;
     if (claims.length === 0) errors.push(`${id}: about no claim.`);
     if (!isText(change)) errors.push(`${id}: doesn’t say what changed.`);
-    if (changedOn !== null && !DATE.test(changedOn)) {
+    if (!isChangedOn(changedOn)) {
       errors.push(
-        `${id}: changedOn is a date, or null when no source gives one.`,
+        `${id}: changedOn is a date, { after, by }, or null when no source gives one.`,
       );
     }
     if (!SIGNIFICANCE.includes(finding.significance)) {
       errors.push(`${id}: unknown significance.`);
     }
     if (finding.sources.length === 0) errors.push(`${id}: has no source.`);
-    for (const { quote, url } of finding.sources) {
-      if (!isSource(url)) errors.push(`${id}: ${url} isn’t an allowed source.`);
-      if (!isText(quote)) errors.push(`${id}: ${url} has no quote.`);
+    for (const error of finding.sources.flatMap(checkSource)) {
+      errors.push(`${id}: ${error}`);
     }
     if (review && !VERDICTS.includes(review.verdict)) {
       errors.push(`${id}: unknown review verdict.`);
@@ -119,6 +169,10 @@ export function applyReview({ findings: file, review }) {
       }
       return {
         ...item,
+        // Every round is kept, so a verdict can be weighed against the decision
+        ...(item.review && {
+          earlierReviews: [...(item.earlierReviews ?? []), item.review],
+        }),
         review: { verdict: entry.verdict, reason: entry.reason },
       };
     });
@@ -129,4 +183,40 @@ export function applyReview({ findings: file, review }) {
     missed: review.missed,
   };
   return { errors, findings };
+}
+
+/** The findings as a cold reviewer sees them: no verdicts and no decisions. */
+export function coldFindings({ findings, unchanged }) {
+  return {
+    findings: findings.map(
+      ({ change, changedOn, claims, id, significance, sources }) => ({
+        id,
+        claims,
+        change,
+        changedOn,
+        significance,
+        sources,
+      }),
+    ),
+    unchanged: unchanged.map(({ claim, reason, sources = [] }) => ({
+      claim,
+      reason,
+      sources,
+    })),
+  };
+}
+
+/** Every source in a findings file, with the finding or claim it's for. */
+export function allSources({ findings, unchanged }) {
+  return [...findings, ...unchanged].flatMap(({ claim, id, sources = [] }) =>
+    sources.map((source) => ({ ...source, for: id ?? claim })),
+  );
+}
+
+/** One source, in words. */
+export function describeSource({ compat, quote, support, url }) {
+  if (compat === undefined) return `“${quote}” (${url})`;
+  if (support === null) return `MDN’s compat data has no ${compat}.`;
+  const versions = Object.entries(support).map((entry) => entry.join(' '));
+  return `MDN’s compat data: ${compat} in ${versions.join(', ')}.`;
 }
