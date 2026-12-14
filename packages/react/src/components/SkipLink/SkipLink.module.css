@@ -1,0 +1,43 @@
+@layer dy.react {
+  /*
+   * Always fixed, so it takes no space or gap in the layout around it, and
+   * showing it moves nothing (D3, D4).
+   */
+
+  .skip-link {
+    --skip-link-clip-path: none;
+    --skip-link-overflow: visible;
+    --skip-link-size-block: auto;
+    --skip-link-size-inline: auto;
+    --skip-link-white-space: normal;
+
+    block-size: var(--skip-link-size-block);
+    clip-path: var(--skip-link-clip-path);
+    display: flex;
+    flex-wrap: nowrap;
+    inline-size: var(--skip-link-size-inline);
+    inset-block-start: var(--dy-space-xs);
+    inset-inline-start: var(--dy-space-xs);
+    /* The same space at the inline end, so a long label's ring stays on screen (D4). */
+    max-inline-size: calc(100% - 2 * var(--dy-space-xs));
+    overflow: var(--skip-link-overflow);
+    position: fixed;
+    white-space: var(--skip-link-white-space);
+    /* Above a sticky header at 1. There's no layer token (D5). */
+    z-index: 2;
+
+    /*
+     * Clipped, never `display: none` or `visibility: hidden`, which would take
+     * the link out of the tab order (D3). `:active` keeps it under the pointer
+     * in Safari, which takes focus off a link that's pressed (D6).
+     */
+
+    &:not(:focus-within, :active) {
+      --skip-link-clip-path: inset(50%);
+      --skip-link-overflow: clip;
+      --skip-link-size-block: var(--dy-border-width-default);
+      --skip-link-size-inline: var(--dy-border-width-default);
+      --skip-link-white-space: nowrap;
+    }
+  }
+}
