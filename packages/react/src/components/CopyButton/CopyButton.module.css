@@ -1,0 +1,67 @@
+@layer dy.react {
+  button:has(.labels) {
+    /*
+     * The sweep's containing block and stacking context, so it's painted over
+     * the Button's fill and under its icon and label. Button sets neither
+     * property, and none of its custom properties are read or set here (D1).
+     */
+    isolation: isolate;
+    position: relative;
+  }
+
+  .labels {
+    --copy-button-opacity-action: 1;
+    --copy-button-opacity-copied: 0;
+
+    display: grid;
+    justify-items: center;
+
+    &[data-copied='true'] {
+      --copy-button-opacity-action: 0;
+      --copy-button-opacity-copied: 1;
+    }
+
+    /* One cell for both, as large as the larger, so the button keeps its size (D3). */
+    & .action,
+    & .copied {
+      grid-area: 1 / 1;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity var(--dy-motion-duration-fast)
+          var(--dy-motion-easing-standard);
+      }
+    }
+
+    & .action {
+      opacity: var(--copy-button-opacity-action);
+    }
+
+    & .copied {
+      opacity: var(--copy-button-opacity-copied);
+    }
+  }
+
+  .sweep {
+    --copy-button-display-sweep: none;
+
+    background-color: var(--dy-color-surface-action-subtle-active);
+    /* Follows the inside of the Button's border (D2) */
+    border-radius: calc(
+      var(--dy-border-radius-rounded) - var(--dy-border-width-default)
+    );
+    display: var(--copy-button-display-sweep);
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+
+    /* Empties toward the inline start in both directions (D2) */
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+
+    /* Forced colors would repaint its fill over the button's (CSS-08, D2) */
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      --copy-button-display-sweep: block;
+    }
+  }
+}
