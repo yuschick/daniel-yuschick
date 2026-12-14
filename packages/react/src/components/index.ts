@@ -24,6 +24,12 @@ export type {
 } from './Card';
 export { CopyButton } from './CopyButton';
 export type { CopyButtonProps } from './CopyButton';
+export { Disclosure, useDisclosure } from './Disclosure';
+export type {
+  DisclosureProps,
+  UseDisclosureOptions,
+  UseDisclosureReturn,
+} from './Disclosure';
 export { Drawer, useDrawer } from './Drawer';
 export type {
   DrawerMode,
