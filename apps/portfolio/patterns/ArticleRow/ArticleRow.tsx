@@ -1,12 +1,11 @@
 import { tagLabels } from '@portfolio-content/articles';
 import { labels } from '@portfolio-content/home';
 import { readingTime, writingLabels } from '@portfolio-content/writing';
-import { Badge } from '@portfolio-patterns/Badge';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
 import { cx } from '@portfolio-utils/cx';
 import { formatDate } from '@portfolio-utils/formatDate';
 
-import { Anchor, Heading, Typography } from '@dy/react';
+import { Anchor, Badge, Heading, Typography } from '@dy/react';
 
 import styles from './ArticleRow.module.css';
 import type { ArticleRowProps } from './ArticleRow.types';
