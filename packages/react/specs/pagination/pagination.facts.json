@@ -1,0 +1,2556 @@
+{
+  "hash": "b929528a",
+  "payload": {
+    "source": {
+      "id": "560:31517",
+      "name": "Pagination",
+      "type": "COMPONENT_SET"
+    },
+    "description": "Links between the pages of a list. Built as Pagination in @dy/react.\nPURPOSE: Moves through a long list, such as the article archive, one page at a time. It&#39;s links only, so it works without JavaScript and every page has an address to share.\nCOMPOSITION: A row under a border/subtle divider, with space/l above it: the previous link, the page numbers, and the next link. Previous and next are Anchor subtle outlined s with an arrow. Page numbers are Anchor subtle ghost s, and the current one is strong filled s. Side columns of equal width keep the numbers centered.\nPROPS: currentPage (number, from 1), pageCount (number), getHref (({ page }) =&gt; string), aria-label (string, required: such as &quot;Articles pages&quot;), linkAs (the link element, such as the router&#39;s Link; default &quot;a&quot;), previousText (string, default &quot;Previous&quot;) and nextText (string, default &quot;Next&quot;). The portfolio passes &quot;Newer&quot; and &quot;Older&quot;. With one page or none it renders nothing.\nTRUNCATION: After the Pagination in Daniel&#39;s Posti design system. When the numbers don&#39;t all fit, some collapse into an ellipsis:\n- The first page, the last page and the current page always show.\n- Between the first and last, a window of consecutive pages is centered on the current one and shifts when it reaches either end, so the number of slots stays the same from page to page and the row doesn&#39;t jump.\n- Each ellipsis takes one slot. An ellipsis never stands for a single page: show that page instead.\n- The number of slots is how many fit: (the row&#39;s inline size, minus previous and next) divided by the width of one page link plus its gap, where wider numbers need wider links. At least 5 slots.\n- The server and the first render use 7 slots. A ResizeObserver then adjusts them to the container, so without JavaScript it&#39;s 7.\n- Examples with 12 pages and 7 slots: page 2 gives 1 2 3 4 5 ... 12; page 6 gives 1 ... 5 6 7 ... 12; page 11 gives 1 ... 8 9 10 11 12. These are the truncation variants: end, both and start. truncation=none is when they all fit.\n- The range is a pure function of currentPage, pageCount and the slot count, in its own module with unit tests for the edges: the first and last page, one page skipped, and pageCount equal to the slots.\n- truncation is NOT a prop.\nLAYOUT (Figma only: width is NOT a prop). Below a 30rem container the numbers become a status, &quot;Page 2 of 12&quot;, between the two links. It has no truncation.\nFIRST AND LAST PAGE: the missing link is left out, not disabled, and its column stays empty so the numbers don&#39;t move. hasPrevious and hasNext are Figma-only switches for this.\nACCESSIBILITY: nav named by aria-label, holding an ordered list. Each page link is named &quot;Page 3&quot;, and the current one has aria-current=&quot;page&quot;. rel is prev and next. The ellipsis is aria-hidden in a list item with visually hidden text, &quot;Skipped pages 2 to 4&quot;, and it isn&#39;t a control. The layout that isn&#39;t shown is display: none, so nothing is read twice. Every link is at least 24px (2.5.8). After a page change the document title includes the page number, which is the app&#39;s job.\nCODE GENERATION NOTES: ONE Pagination component. No onPageChange, isDisabled, page size or jump-to-page input until something needs them.",
+    "properties": {
+      "hasPrevious#598:281": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "hasNext#598:284": {
+        "type": "BOOLEAN",
+        "defaultValue": true
+      },
+      "width": {
+        "type": "VARIANT",
+        "defaultValue": "wide",
+        "variantOptions": ["wide", "narrow"]
+      },
+      "truncation": {
+        "type": "VARIANT",
+        "defaultValue": "none",
+        "variantOptions": ["none", "end", "both", "start"]
+      }
+    },
+    "axes": ["width", "truncation"],
+    "variantCount": 5,
+    "coverage": {
+      "walked": 155,
+      "summarized": 107,
+      "hidden": 48,
+      "insideHidden": 106,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "width=wide, truncation=none",
+        "type": "COMPONENT",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:1280",
+              "narrow": "raw:342"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:SPACE_BETWEEN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/subtle"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "raw:1"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)",
+        "name": "Previous slot (empty on page 1)",
+        "type": "FRAME",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:120",
+              "narrow": "raw:90"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")",
+        "name": "Previous (a rel=\"prev\")",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "hasPrevious#598:281"
+        },
+        "mainComponent": "intent=subtle, variant=outlined, size=s, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/default"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)",
+        "name": "Pages (ol)",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a aria-current=page)",
+        "name": "Page 1 (a aria-current=page)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=filled, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a aria-current=page)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/on-action"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a)",
+        "name": "Page 2 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot",
+        "name": "Next slot",
+        "type": "FRAME",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:120",
+              "narrow": "raw:90"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MAX"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")",
+        "name": "Next (a rel=\"next\")",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "hasNext#598:284"
+        },
+        "mainComponent": "intent=subtle, variant=outlined, size=s, state=default",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/default"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/default"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")/2:Icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "arrow-right",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")/2:Icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 5,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:9.333333015441895"
+          },
+          {
+            "field": "height",
+            "value": "raw:9.333333015441895"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/subtle/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Status (Page 1 of 2)",
+        "name": "Status (Page 1 of 2)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=subtle",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Status (Page 1 of 2)/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/subtle"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")/0:Icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "arrow-left",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")/0:Icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:9.333333015441895"
+          },
+          {
+            "field": "height",
+            "value": "raw:9.333333015441895"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/subtle/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a)",
+        "name": "Page 1 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a aria-current=\"page\")",
+        "name": "Page 2 (a aria-current=\"page\")",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=filled, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a aria-current=\"page\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/on-action"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 3 (a)",
+        "name": "Page 3 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 3 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 4 (a)",
+        "name": "Page 4 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 4 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 5 (a)",
+        "name": "Page 5 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 5 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Skipped pages (li)",
+        "name": "Skipped pages (li)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Skipped pages (li)/0:Ellipsis (aria-hidden)",
+        "name": "Ellipsis (aria-hidden)",
+        "type": "TEXT",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/subtle"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/6:Page 12 (a)",
+        "name": "Page 12 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/6:Page 12 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 3,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Skipped pages (li)",
+        "name": "Skipped pages (li)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Skipped pages (li)/0:Ellipsis (aria-hidden)",
+        "name": "Ellipsis (aria-hidden)",
+        "type": "TEXT",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/subtle"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 5 (a)",
+        "name": "Page 5 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 5 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 6 (a aria-current=\"page\")",
+        "name": "Page 6 (a aria-current=\"page\")",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=filled, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 6 (a aria-current=\"page\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/on-action"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 7 (a)",
+        "name": "Page 7 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 7 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 8 (a)",
+        "name": "Page 8 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 8 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 9 (a)",
+        "name": "Page 9 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 9 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 10 (a)",
+        "name": "Page 10 (a)",
+        "type": "INSTANCE",
+        "mainComponent": "intent=subtle, variant=ghost, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 10 (a)/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/subtle/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Page 11 (a aria-current=\"page\")",
+        "name": "Page 11 (a aria-current=\"page\")",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=filled, size=s, state=default",
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Page 11 (a aria-current=\"page\")/1:Anchor",
+        "name": "Anchor",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 1,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/on-action"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")",
+        "name": "Previous (a rel=\"prev\")",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "hasPrevious#598:281"
+        },
+        "mainComponent": "intent=subtle, variant=outlined, size=s, state=default",
+        "hiddenInVariants": 2
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a aria-current=page)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a aria-current=page)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/2:Next slot/0:Next (a rel=\"next\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 5
+      },
+      {
+        "path": "root/0:Previous slot (empty on page 1)/0:Previous (a rel=\"prev\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 3
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 3
+      },
+      {
+        "path": "root/1:Pages (ol)/0:Page 1 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 3
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a aria-current=\"page\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/1:Page 2 (a aria-current=\"page\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 3 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 3 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 4 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 4 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 5 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 5 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/6:Page 12 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 3
+      },
+      {
+        "path": "root/1:Pages (ol)/6:Page 12 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 3
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 5 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 5 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 6 (a aria-current=\"page\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 6 (a aria-current=\"page\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 7 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 7 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 8 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/2:Page 8 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 9 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/3:Page 9 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 10 (a)/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/4:Page 10 (a)/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Page 11 (a aria-current=\"page\")/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      },
+      {
+        "path": "root/1:Pages (ol)/5:Page 11 (a aria-current=\"page\")/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,747 @@
+{
+  "hash": "3a6d9d0b",
+  "payload": {
+    "source": {
+      "id": "572:37908",
+      "name": "CodeBlock",
+      "type": "COMPONENT_SET"
+    },
+    "description": "A block of code with its language and a copy button. Built as CodeBlock in @dy/react.\nPURPOSE: Code that stands by itself in an article or in documentation. For code inside a sentence use a code element.\nCOMPOSITION: surface/sunken container, border/subtle border, border-radius/rounded-container. The header holds the language (Typography s strong) and a ghost CopyButton over a border/subtle divider. The code sits in a ScrollRegion in the code/s type style with space/m padding, so long lines scroll inside the block.\nPROPS: code (string, required: copied exactly as written), aria-label (string, required), languageText (string, required: such as &quot;TSX&quot;) and lines (CodeToken[][], optional: the highlighted code). Without lines it renders code as plain text.\nHIGHLIGHTING: not part of the component. The consumer runs the highlighter of its choice (the portfolio uses shiki while the page is built) and passes lines: one array per line of { role, text }. role is comment | keyword | name | plain | punctuation | string, and each has its own token, color/text/code/{role}; plain is text/default. Comments are also italic. That keeps the highlighter out of the library and the browser.\nLAYOUT (Figma only: width is NOT a prop). wide and narrow show the same block at two widths. It fills its container.\nSTATES: copied is CopyButton&#39;s. focus is the ScrollRegion&#39;s ring, drawn when the code is wider than the block. Neither is a prop.\nACCESSIBILITY: A figure named by aria-label. The same name goes to the ScrollRegion and to the copy button (&quot;Copy: TSX code 3&quot;), so it must be unique on the page. pre has translate=&quot;no&quot;. Color never carries meaning by itself here: the code reads the same without it.\nCODE GENERATION NOTES: figure &gt; header &gt; (span, CopyButton), then ScrollRegion &gt; pre &gt; code. One text node per line break, so a selection copies the code as written. font-variant-ligatures: none. No line numbers, file names or line highlighting until an article needs them.",
+    "properties": {
+      "width": {
+        "type": "VARIANT",
+        "defaultValue": "wide",
+        "variantOptions": ["wide", "narrow"]
+      },
+      "state": {
+        "type": "VARIANT",
+        "defaultValue": "default",
+        "variantOptions": ["default", "copied", "focus"]
+      }
+    },
+    "axes": ["width", "state"],
+    "variantCount": 6,
+    "coverage": {
+      "walked": 80,
+      "summarized": 74,
+      "hidden": 6,
+      "insideHidden": 12,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "width=wide, state=default",
+        "type": "COMPONENT",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:600",
+              "narrow": "raw:342"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/sunken"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/subtle"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "raw:1"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header",
+        "name": "Header",
+        "type": "FRAME",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:SPACE_BETWEEN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/subtle"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "raw:0"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:Language (figcaption)",
+        "name": "Language (figcaption)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=strong, casing=default, intent=subtle",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/0:Language (figcaption)/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/subtle"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton",
+        "name": "CopyButton",
+        "type": "INSTANCE",
+        "mainComponent": "variant=ghost, state=default",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button",
+        "name": "Button",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=ghost, size=s, state=default",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "minWidth",
+            "value": "raw:96"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button/0:Icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "copy",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button/0:Icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:13.333333015441895"
+          },
+          {
+            "field": "height",
+            "value": "raw:13.333333015441895"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button/1:Button",
+        "name": "Button",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/strong/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/1:ScrollRegion › pre",
+        "name": "ScrollRegion › pre",
+        "type": "FRAME",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "dependsOn": ["state"],
+            "values": {
+              "default": "none",
+              "copied": "none",
+              "focus": "token:dy/color/border/focus"
+            }
+          },
+          {
+            "field": "strokeWidth",
+            "dependsOn": ["state"],
+            "values": {
+              "default": "none",
+              "copied": "none",
+              "focus": "raw:2"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/1:ScrollRegion › pre/0:Code (code)",
+        "name": "Code (code)",
+        "type": "TEXT",
+        "visibleInVariants": 6,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "raw:mixed"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/0:Countdown sweep (aria-hidden)",
+        "name": "Countdown sweep (aria-hidden)",
+        "type": "RECTANGLE",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:0"
+          },
+          {
+            "field": "y",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/action/subtle/active"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button",
+        "name": "Button",
+        "type": "INSTANCE",
+        "mainComponent": "intent=strong, variant=ghost, size=s, state=default",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "minHeight",
+            "value": "token:dy/size/component/s"
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:CENTER"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/xs"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button/0:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconLeading#6660:112"
+        },
+        "mainComponent": "size=s",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "height",
+            "value": "token:dy/size/icon/s"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button/0:Icon/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "check",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:16"
+          },
+          {
+            "field": "height",
+            "value": "raw:16"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button/0:Icon/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:10.666666984558105"
+          },
+          {
+            "field": "height",
+            "value": "raw:7.333333492279053"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/action/strong/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button/1:Button",
+        "name": "Button",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#6660:114"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/action/strong/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "path": "root/0:Header/1:CopyButton/0:Button/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 4
+      },
+      {
+        "path": "root/0:Header/1:CopyButton/1:Button/2:Icon",
+        "name": "Icon",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "iconTrailing#6660:113"
+        },
+        "mainComponent": "size=s",
+        "hiddenInVariants": 2
+      }
+    ]
+  }
+}
