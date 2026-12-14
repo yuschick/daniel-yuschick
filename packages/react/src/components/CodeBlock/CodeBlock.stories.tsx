@@ -865,6 +865,33 @@ export const Layout: Story = {
   },
 };
 
+/**
+ * In a right-to-left container the header is mirrored: the language is at the
+ * right with the wider space beside it, and the copy button is at the left.
+ */
+export const RightToLeft: Story = {
+  render: (args) => (
+    <div dir="rtl">
+      <CodeBlock {...args} />
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const { button, header, language } = readParts(canvas.getByRole('figure'));
+    const measure = (token: string) =>
+      measureToken({ container: canvasElement, token });
+
+    await expect(readPixels(header, 'padding-inline-start')).toBe(
+      measure('--dy-space-m'),
+    );
+    await expect(readPixels(header, 'padding-inline-end')).toBe(
+      measure('--dy-space-xs'),
+    );
+    await expect(language.getBoundingClientRect().left).toBeGreaterThan(
+      button.getBoundingClientRect().right,
+    );
+  },
+};
+
 const figureRef = createRef<HTMLElement>();
 
 /**

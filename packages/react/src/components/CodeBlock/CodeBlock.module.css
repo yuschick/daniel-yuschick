@@ -9,6 +9,9 @@
   }
 
   .header {
+    --code-block-space-padding-header: var(--dy-space-2xs) var(--dy-space-xs)
+      var(--dy-space-2xs) var(--dy-space-m);
+
     align-items: center;
     border-block-end: var(--dy-border-width-default) solid
       var(--dy-color-border-subtle);
@@ -16,8 +19,13 @@
     flex-wrap: wrap;
     gap: var(--dy-space-m);
     justify-content: space-between;
-    padding-block: var(--dy-space-2xs);
-    padding-inline: var(--dy-space-m) var(--dy-space-xs);
+    padding: var(--code-block-space-padding-header);
+
+    /* The shorthand's inline values are physical, so they're mirrored here (D11) */
+    &:dir(rtl) {
+      --code-block-space-padding-header: var(--dy-space-2xs) var(--dy-space-m)
+        var(--dy-space-2xs) var(--dy-space-xs);
+    }
   }
 
   .body {
