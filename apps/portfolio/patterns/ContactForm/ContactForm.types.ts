@@ -5,6 +5,7 @@ import type {
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import type {
   ChangeEvent,
+  Ref,
   RefObject,
   SubmitEventHandler,
   SyntheticEvent,
@@ -62,6 +63,14 @@ export interface ContactFormProps {
   /** The subject the page's URL chose, which also turns the hint on (contact D6, D7). */
   initialSubject?: ContactSubject;
   subjects: Record<ContactSubject, ContactSubjectContent>;
+}
+
+export interface ContactNoticeProps {
+  content: ContactNoticeContent;
+  /** Whether it went wrong or well. */
+  intent: 'negative' | 'positive';
+  /** Lets the form move focus to the notice that replaces it (contact D10). */
+  ref?: Ref<HTMLDivElement>;
 }
 
 /** Any of the form's controls. */
