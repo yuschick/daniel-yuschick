@@ -6,9 +6,11 @@ import {
   writingLabels,
 } from '@portfolio-content/writing';
 import { ArticleRow } from '@portfolio-patterns/ArticleRow';
-import { Pagination } from '@portfolio-patterns/Pagination';
+import { Link } from '@portfolio-patterns/Link';
 import { Section } from '@portfolio-patterns/Section';
 import { ViewTop } from '@portfolio-patterns/ViewTop';
+
+import { Pagination } from '@dy/react';
 
 import type { ArticleArchiveProps } from './ArticleArchive.types';
 
@@ -32,9 +34,10 @@ export const ArticleArchive = function ArticleArchive({
         <Pagination
           currentPage={page}
           getHref={articlesPageHref}
-          label={writingLabels.pagination}
-          newerLabel={writingLabels.newer}
-          olderLabel={writingLabels.older}
+          aria-label={writingLabels.pagination}
+          previousText={writingLabels.newer}
+          nextText={writingLabels.older}
+          linkAs={Link}
           pageCount={ARTICLES_PAGE_COUNT}
         />
       </Section>
