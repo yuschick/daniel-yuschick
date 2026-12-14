@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import { blockText } from './article.js';
 import { compatEntry, compatSummary } from './compat.js';
 import { isSource } from './sources.js';
@@ -168,11 +170,56 @@ export function checkFindings({ findings: file, ledger }) {
   return errors;
 }
 
-/** Adds a reviewer's verdicts to the findings, or says which are missing. */
+/** How many rounds one check gets before the approver settles what's left. */
+export const REVIEW_ROUNDS = 2;
+
+/** The parts of a finding or an unchanged claim that a review judges. */
+function reviewedText({
+  change,
+  changedOn,
+  claim,
+  claims,
+  reason,
+  significance,
+  sources = [],
+}) {
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        change,
+        changedOn,
+        claim,
+        claims,
+        reason,
+        significance,
+        sources,
+      }),
+    )
+    .digest('hex')
+    .slice(0, 16);
+}
+
+/** Whether an item still needs a review: it has none, it changed, or it failed. */
+export function needsReview(item) {
+  return (
+    item.review?.verdict !== 'upheld' || item.review.of !== reviewedText(item)
+  );
+}
+
+/** How many review rounds this check has had. */
+export function roundsUsed({ asOf, rounds = [] }) {
+  return rounds.filter((round) => round.asOf === asOf).length;
+}
+
+/**
+ * Adds a reviewer's verdicts to the items that needed one, or says which are
+ * missing. The others keep the review they have.
+ */
 export function applyReview({ findings: file, review }) {
   const errors = [];
   const withVerdicts = (items, verdicts, key) =>
     items.map((item) => {
+      if (!needsReview(item)) return item;
       const found = verdicts.filter((entry) => entry[key] === item[key]);
       const [entry] = found;
       if (
@@ -189,7 +236,11 @@ export function applyReview({ findings: file, review }) {
         ...(item.review && {
           earlierReviews: [...(item.earlierReviews ?? []), item.review],
         }),
-        review: { verdict: entry.verdict, reason: entry.reason },
+        review: {
+          verdict: entry.verdict,
+          reason: entry.reason,
+          of: reviewedText(item),
+        },
       };
     });
   const findings = {
@@ -197,28 +248,30 @@ export function applyReview({ findings: file, review }) {
     findings: withVerdicts(file.findings, review.findings, 'id'),
     unchanged: withVerdicts(file.unchanged, review.unchanged, 'claim'),
     missed: review.missed,
+    rounds: [...(file.rounds ?? []), { asOf: file.asOf }],
   };
   return { errors, findings };
 }
 
-/** The findings as a cold reviewer sees them: no verdicts and no decisions. */
+/**
+ * What a cold reviewer judges: only the items that need a review, with no
+ * verdicts and no decisions.
+ */
 export function coldFindings({ findings, unchanged }) {
   return {
-    findings: findings.map(
-      ({ change, changedOn, claims, id, significance, sources }) => ({
+    findings: findings
+      .filter(needsReview)
+      .map(({ change, changedOn, claims, id, significance, sources }) => ({
         id,
         claims,
         change,
         changedOn,
         significance,
         sources,
-      }),
-    ),
-    unchanged: unchanged.map(({ claim, reason, sources = [] }) => ({
-      claim,
-      reason,
-      sources,
-    })),
+      })),
+    unchanged: unchanged
+      .filter(needsReview)
+      .map(({ claim, reason, sources = [] }) => ({ claim, reason, sources })),
   };
 }
 

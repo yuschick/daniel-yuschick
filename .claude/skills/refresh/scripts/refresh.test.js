@@ -2,13 +2,21 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { articleSlug, blockText, loadArticle } from './article.js';
+import {
+  FULL_CHECK_DAYS,
+  mainText,
+  reasonsToCheck,
+  takeSnapshot,
+} from './changes.js';
 import { compatSummary, findKeys } from './compat.js';
 import {
   applyReview,
   checkClaims,
   checkFindings,
   coldFindings,
+  roundsUsed,
 } from './ledger.js';
+import { summarizeRun } from './runs.js';
 import { fetchPage, isSource, pageSays } from './sources.js';
 
 const article = {
@@ -223,6 +231,33 @@ describe('applyReview', () => {
     assert.equal(result.findings.findings[0].review.verdict, 'refuted');
   });
 
+  it('keeps an upheld review, and asks again once the finding changes', () => {
+    const review = {
+      findings: [{ id: 'F1', verdict: 'upheld', reason: 'It holds.' }],
+      unchanged: [{ claim: 'C9', verdict: 'upheld', reason: 'It holds.' }],
+      missed: [],
+    };
+    const { findings: upheld } = applyReview({ findings: findings(), review });
+    assert.deepEqual(coldFindings(upheld), { findings: [], unchanged: [] });
+
+    const [first] = upheld.findings;
+    const reworded = {
+      ...upheld,
+      findings: [{ ...first, change: 'Something else changed.' }],
+    };
+    const cold = coldFindings(reworded);
+    assert.deepEqual(
+      [cold.findings.map(({ id }) => id), cold.unchanged],
+      [['F1'], []],
+    );
+  });
+
+  it('counts the rounds of this check only', () => {
+    const rounds = [{ asOf: '2026-11-01' }, { asOf: '2026-12-01' }];
+    assert.equal(roundsUsed({ asOf: '2026-12-01', rounds }), 1);
+    assert.equal(roundsUsed({ asOf: '2026-12-01' }), 0);
+  });
+
   it('catches a finding the reviewer skipped', () => {
     const review = {
       findings: [],
@@ -231,6 +266,87 @@ describe('applyReview', () => {
     };
     const { errors } = applyReview({ findings: findings(), review });
     assert.equal(errors.length, 1);
+  });
+});
+
+describe('what changed since the last check', () => {
+  const key = 'css.types.color.color-mix';
+  const url = 'https://www.w3.org/TR/';
+  const snapshot = (page, checkedAt = '2026-12-01') =>
+    takeSnapshot({
+      article,
+      checkedAt,
+      findings: findings(),
+      ledger: ledger({ compat: [key] }),
+      load: async () => page,
+    });
+  const reasons = async (page, now = '2026-12-14') =>
+    reasonsToCheck({
+      before: await snapshot('<main>Old</main>'),
+      after: await snapshot(page, now),
+      now,
+    });
+
+  it('skips an article when only a page’s menus changed', async () => {
+    assert.deepEqual(await reasons('<nav>New</nav><main>Old</main>'), []);
+    assert.equal(mainText('<nav>New</nav><main>Old</main>'), 'Old');
+  });
+
+  it('checks an article when a page it cites changed', async () => {
+    const found = await reasons('<main>New</main>');
+    assert.deepEqual(found, [`The page changed: ${url}`]);
+  });
+
+  it('checks an article when its support data changed', async () => {
+    const before = await snapshot('Old');
+    const after = { ...before, compat: { [key]: 'another' } };
+    const found = reasonsToCheck({ after, before, now: '2026-12-14' });
+    assert.deepEqual(found, [`The support data changed: ${key}`]);
+  });
+
+  it('checks an article that’s new or overdue', async () => {
+    const after = await snapshot('Old');
+    assert.equal(reasonsToCheck({ after, now: '2026-12-14' }).length, 1);
+    const later = new Date(
+      Date.parse('2026-12-01') + FULL_CHECK_DAYS * 24 * 60 * 60 * 1000,
+    );
+    const now = later.toISOString().slice(0, 10);
+    assert.equal((await reasons('<main>Old</main>', now)).length, 1);
+  });
+});
+
+describe('summarizeRun', () => {
+  const result = {
+    duration_ms: 1500,
+    modelUsage: {
+      sonnet: {
+        cacheCreationInputTokens: 10,
+        cacheReadInputTokens: 100,
+        inputTokens: 2,
+        outputTokens: 5,
+      },
+    },
+    num_turns: 3,
+    total_cost_usd: 0.5,
+  };
+  const summarize = (changes) =>
+    summarizeRun({
+      findings: findings(),
+      kind: 'check',
+      result,
+      slug: 'an-article',
+      ...changes,
+    });
+
+  it('keeps cached tokens apart from new ones', () => {
+    const { models, seconds } = summarize();
+    assert.deepEqual(models.sonnet, { new: 12, cached: 100, output: 5 });
+    assert.equal(seconds, 2);
+  });
+
+  it('refuses anything but a run’s result', () => {
+    assert.throws(() => summarize({ result: {} }), /claude -p/);
+    assert.throws(() => summarize({ kind: 'other' }), /Unknown kind/);
   });
 });
 

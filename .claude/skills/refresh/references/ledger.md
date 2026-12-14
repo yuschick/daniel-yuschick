@@ -13,7 +13,7 @@
       "quote": "The article’s exact words",
       "kind": "support",
       "claim": "What they claim, in one sentence.",
-      "compat": ["css.types.color.contrast-color"]
+      "compat": ["css.types.color.color-mix"]
     }
   ]
 }
@@ -47,8 +47,8 @@
 }
 ```
 
-- `changedOn` is a year, month or day, as precise as the source, or `null`. When a source only dates the versions either side of a change, use `{ "after": "2022-06-28", "by": "2024-02-29" }`; `after` is optional.
-- A source can also be MDN's compat data: `{ "compat": "css.types.color.contrast-color", "support": { "edge": "147" } }`, or `"support": null` when the data has no such feature.
+- `changedOn` is a year, month or day, as precise as the source, or `null`. When a source only dates the versions either side of a change, use `{ "after": "2023-03-01", "by": "2023-09-01" }`; `after` is optional.
+- A source can also be MDN's compat data: `{ "compat": "css.types.color.color-mix", "support": { "edge": "111" } }`, or `"support": null` when the data has no such feature.
 - An `unchanged` entry takes `sources` too.
 - An `edited` decision keeps the wording it replaced in `before`.
 - `significance` is `significant` for a changed API or support status, and `minor` otherwise.

@@ -4,7 +4,12 @@ import path from 'node:path';
 import { project } from '../../_shared/scripts/project.js';
 import { articleSlug, ledgerPath, loadArticle } from './article.js';
 import { compatSummary } from './compat.js';
-import { allSources, coldFindings } from './ledger.js';
+import {
+  REVIEW_ROUNDS,
+  allSources,
+  coldFindings,
+  roundsUsed,
+} from './ledger.js';
 import { fetchPage, readableLines } from './sources.js';
 
 // The reviewer gets the whole text of every cited page as a file, because its
@@ -18,7 +23,20 @@ const write = (file, text) => {
 };
 
 const findings = read('findings.json');
-const sources = allSources(findings);
+const cold = coldFindings(findings);
+
+if (cold.findings.length + cold.unchanged.length === 0) {
+  console.log('REVIEW: NOTHING NEW');
+  process.exit(0);
+}
+if (roundsUsed(findings) >= REVIEW_ROUNDS) {
+  console.error(
+    `This check has had its ${REVIEW_ROUNDS} reviews. The approver settles what’s left.`,
+  );
+  process.exit(1);
+}
+
+const sources = allSources(cold);
 const { date } = await loadArticle(slug);
 
 rmSync(folder, { force: true, recursive: true });
@@ -40,7 +58,7 @@ The article was published on ${date}.
 
 Article: ${path.resolve(project.articles.content, `${slug}.ts`)}
 Claims: ${path.resolve(ledgerPath(slug, 'claims.json'))}
-Findings: ${write('findings.json', JSON.stringify(coldFindings(findings), null, 2))}
+Findings: ${write('findings.json', JSON.stringify(cold, null, 2))}
 MDN compat data: ${write('compat.json', JSON.stringify(compat, null, 2))}
 
 The full text of each cited page, saved by a script just now:

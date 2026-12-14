@@ -40,4 +40,4 @@ End with one JSON block and nothing after it:
 }
 ```
 
-`verdict` is `upheld`, `refuted` or `uncertain`. Every finding and every unchanged claim needs one, with a reason naming the evidence you read. `missed` is empty when nothing was.
+`verdict` is `upheld`, `refuted` or `uncertain`. Every finding and every unchanged claim in the file you were given needs one, with a reason naming the evidence you read. `missed` is empty when nothing was.
