@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T18:42:05.718Z",
+  "createdAt": "2026-12-14T18:51:19.469Z",
   "source": {
     "kind": "pr",
     "branch": "refactor/portfolio-audit",
-    "commit": "19d0501534179c25d76d410c2211980c2cece5d6",
+    "commit": "a226ef1e99b707ac208fb29e8712f2f9e002ad78",
     "isDirty": false
   },
   "ruleset": {
@@ -23,7 +23,7 @@
         "apps/portfolio"
       ],
       "files": 492,
-      "lines": 37971,
+      "lines": 37982,
       "conformance": {
         "rate": 1,
         "passed": 22,
