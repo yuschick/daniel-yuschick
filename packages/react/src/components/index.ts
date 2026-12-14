@@ -22,6 +22,8 @@ export type {
   CardProps,
   CardTitleProps,
 } from './Card';
+export { CopyButton } from './CopyButton';
+export type { CopyButtonProps } from './CopyButton';
 export { Drawer, useDrawer } from './Drawer';
 export type {
   DrawerMode,
