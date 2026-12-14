@@ -39,7 +39,6 @@ export const ArticleBlock = function ArticleBlock({
   block,
   count,
   id,
-  note,
 }: ArticleBlockProps) {
   switch (block.kind) {
     case 'code':
@@ -99,17 +98,13 @@ export const ArticleBlock = function ArticleBlock({
         </div>
       );
     case 'note':
-      if (note === undefined) {
-        return null;
-      }
-
-      return note.codeCount === undefined ? (
-        <ArticleNote change={note.change} date={note.date} />
+      return block.note.codeCount === undefined ? (
+        <ArticleNote change={block.note.change} date={block.note.date} />
       ) : (
         <ArticleNote
-          change={note.change}
-          codeLabel={`${languageLabel(note.change.code)} code ${String(note.codeCount)}`}
-          date={note.date}
+          change={block.note.change}
+          codeLabel={`${languageLabel(block.note.change.code)} code ${String(block.note.codeCount)}`}
+          date={block.note.date}
         />
       );
     case 'paragraph':

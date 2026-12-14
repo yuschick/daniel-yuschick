@@ -35,15 +35,25 @@ function placeNote({ change, countCode, date }: PlaceNoteOptions): PlacedNote {
     : { change: { ...rest, code }, codeCount: countCode(), date };
 }
 
+/** A note block, with the change it shows found in the article's updates. */
+export type PlacedNoteBlock = Extract<ArticleBlock, { kind: 'note' }> & {
+  note: PlacedNote;
+};
+
+/**
+ * A body block as placed: a note always carries its change, so a note
+ * can't render without one, and no other kind can carry one (TS-08).
+ */
+export type PlacedArticleBlock =
+  Exclude<ArticleBlock, { kind: 'note' }> | PlacedNoteBlock;
+
 /** A body block with what its page needs to place it. */
 export interface PlacedBlock {
-  block: ArticleBlock;
+  block: PlacedArticleBlock;
   /** Its place among the article's blocks of its kind, from 1. */
   count: number;
   /** A heading's `id`, or the block's kind and count. Unique in the article. */
   id: string;
-  /** A note's change, found in the article's updates. */
-  note?: PlacedNote;
 }
 
 export interface PlaceBlocksOptions {
@@ -114,10 +124,12 @@ export function placeBlocks({
       shownChanges.add(block.changeId);
 
       return {
-        block,
+        block: {
+          ...block,
+          note: placeNote({ ...found, countCode: () => countKind('code') }),
+        },
         count,
         id: `note-block-${String(count)}`,
-        note: placeNote({ ...found, countCode: () => countKind('code') }),
       };
     }
 

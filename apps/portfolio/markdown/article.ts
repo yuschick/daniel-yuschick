@@ -118,7 +118,7 @@ function updateBlocks({ publication, updates }: ArticleEntry): string[] {
 }
 
 /** One block of the body, as Markdown blocks (article D25). */
-function bodyBlocks({ block, note }: PlacedBlock): string[] {
+function bodyBlocks({ block }: PlacedBlock): string[] {
   switch (block.kind) {
     case 'code':
       return [codeFence({ language: block.language, text: block.code })];
@@ -137,7 +137,7 @@ function bodyBlocks({ block, note }: PlacedBlock): string[] {
     case 'list':
       return [listMarkdown(block)];
     case 'note':
-      return note === undefined ? [] : noteBlocks(note);
+      return noteBlocks(block.note);
     case 'paragraph':
       return [richText({ text: block.text })];
     case 'quote':

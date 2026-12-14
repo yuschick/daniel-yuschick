@@ -40,8 +40,8 @@ describe('placeBlocks', () => {
   });
 
   it("gives a note its change and its update's date (article D28)", () => {
-    const notes = placeBlocks(updatedArticle).flatMap(({ note }) =>
-      note ? [note] : [],
+    const notes = placeBlocks(updatedArticle).flatMap(({ block }) =>
+      block.kind === 'note' ? [block.note] : [],
     );
 
     expect(notes).toEqual([

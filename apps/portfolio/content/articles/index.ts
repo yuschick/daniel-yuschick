@@ -2,8 +2,10 @@ export { getContents, placeBlocks } from './articleBlocks';
 export type {
   ContentsItem,
   PlaceBlocksOptions,
+  PlacedArticleBlock,
   PlacedBlock,
   PlacedNote,
+  PlacedNoteBlock,
 } from './articleBlocks';
 export { getDateModified, getLatestUpdate } from './updates';
 export type { GetLatestUpdateOptions } from './updates';
