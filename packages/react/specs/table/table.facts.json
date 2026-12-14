@@ -1,0 +1,1014 @@
+{
+  "hash": "31b45867",
+  "payload": {
+    "source": {
+      "id": "572:38266",
+      "name": "Table",
+      "type": "COMPONENT_SET"
+    },
+    "description": "A data table with the system&#39;s type, stripes and scrolling. Built as a compound component in @dy/react: Table, Table.Head, Table.Body, Table.Row, Table.ColumnHeader, Table.RowHeader and Table.Cell.\nPURPOSE: Comparing values across rows and columns. Not for layout, and not for a simple list of terms.\nCOMPOSITION: &lt;Table aria-label=&quot;...&quot;&gt;&lt;Table.Head&gt;&lt;Table.Row&gt;&lt;Table.ColumnHeader&gt;...&lt;/Table.ColumnHeader&gt;&lt;/Table.Row&gt;&lt;/Table.Head&gt;&lt;Table.Body&gt;&lt;Table.Row&gt;&lt;Table.RowHeader&gt;...&lt;/Table.RowHeader&gt;&lt;Table.Cell&gt;...&lt;/Table.Cell&gt;&lt;/Table.Row&gt;&lt;/Table.Body&gt;&lt;/Table&gt;. Each part renders its native element: thead, tbody, tr, th scope=&quot;col&quot;, th scope=&quot;row&quot; and td. Table draws the border/subtle frame with border-radius/rounded-container and puts the table in a ScrollRegion.\nLOOK: text body/s. The head row is surface/sunken with strong text. Even body rows are surface/raised. Cell padding is space/s block and space/m inline. Cells align to the start and to the baseline. Row headers don&#39;t wrap.\nPROPS: Table takes aria-label (string, required) and children. The parts take children. Native attributes, such as colSpan on a cell, and refs pass through. scope is fixed by the part.\nLAYOUT (Figma only: width is NOT a prop). The table is at least 34rem wide, so on a narrow screen it keeps its columns and scrolls sideways.\nUSAGE: Give each row a Table.RowHeader when its first cell names the row, which is nearly always. Keep to one head row.\nACCESSIBILITY: Real table elements, so a screen reader can say where a cell sits. aria-label names the table, and the ScrollRegion while it scrolls. The stripes are decoration. Never change the display value of a table element, which can drop its semantics.\nCODE GENERATION NOTES: One file per part (RX-08). The names ColumnHeader and RowHeader follow the ARIA roles of the cells they render. The stripes come from :nth-child(even) in the body, never from a prop. No sorting, selection, caption or footer until a page needs one.",
+    "properties": {
+      "width": {
+        "type": "VARIANT",
+        "defaultValue": "wide",
+        "variantOptions": ["wide", "narrow"]
+      }
+    },
+    "axes": ["width"],
+    "variantCount": 2,
+    "coverage": {
+      "walked": 44,
+      "summarized": 44,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "width=wide",
+        "type": "COMPONENT",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:600",
+              "narrow": "raw:342"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/border/subtle"
+          },
+          {
+            "field": "strokeWidth",
+            "value": "raw:1"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table",
+        "name": "ScrollRegion › table",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "none",
+              "narrow": "raw:600"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/0:Table.Head (thead) › Table.Row (tr)",
+        "name": "Table.Head (thead) › Table.Row (tr)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/sunken"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/0:Table.Head (thead) › Table.Row (tr)/0:Table.ColumnHeader (th scope=\"col\")",
+        "name": "Table.ColumnHeader (th scope=\"col\")",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:190",
+              "narrow": "raw:208"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/0:Table.Head (thead) › Table.Row (tr)/0:Table.ColumnHeader (th scope=\"col\")/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/0:Table.Head (thead) › Table.Row (tr)/1:Table.ColumnHeader (th scope=\"col\")",
+        "name": "Table.ColumnHeader (th scope=\"col\")",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/0:Table.Head (thead) › Table.Row (tr)/1:Table.ColumnHeader (th scope=\"col\")/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/s-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/1:Table.Row (tr)",
+        "name": "Table.Row (tr)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/1:Table.Row (tr)/0:Table.RowHeader (th scope=\"row\")",
+        "name": "Table.RowHeader (th scope=\"row\")",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:190",
+              "narrow": "raw:208"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/1:Table.Row (tr)/0:Table.RowHeader (th scope=\"row\")/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/code"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "token:dy/font/size/body/s",
+              "narrow": "token:dy/compact/font/size/body/s"
+            }
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:code/s",
+              "narrow": "raw:compact/code/s"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/1:Table.Row (tr)/1:Table.Cell (td)",
+        "name": "Table.Cell (td)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/1:Table.Row (tr)/1:Table.Cell (td)/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/2:Table.Row (tr, striped)",
+        "name": "Table.Row (tr, striped)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "fill",
+            "value": "token:dy/color/surface/raised"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/2:Table.Row (tr, striped)/0:Table.RowHeader (th scope=\"row\")",
+        "name": "Table.RowHeader (th scope=\"row\")",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:190",
+              "narrow": "raw:208"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/2:Table.Row (tr, striped)/0:Table.RowHeader (th scope=\"row\")/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/code"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "token:dy/font/size/body/s",
+              "narrow": "token:dy/compact/font/size/body/s"
+            }
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:code/s",
+              "narrow": "raw:compact/code/s"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/2:Table.Row (tr, striped)/1:Table.Cell (td)",
+        "name": "Table.Cell (td)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/2:Table.Row (tr, striped)/1:Table.Cell (td)/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/3:Table.Row (tr)",
+        "name": "Table.Row (tr)",
+        "type": "FRAME",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:HORIZONTAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "token:dy/space/s"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "token:dy/space/m"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/3:Table.Row (tr)/0:Table.RowHeader (th scope=\"row\")",
+        "name": "Table.RowHeader (th scope=\"row\")",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:190",
+              "narrow": "raw:208"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/3:Table.Row (tr)/0:Table.RowHeader (th scope=\"row\")/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/code"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "token:dy/font/size/body/s",
+              "narrow": "token:dy/compact/font/size/body/s"
+            }
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:code/s",
+              "narrow": "raw:compact/code/s"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/3:Table.Row (tr)/1:Table.Cell (td)",
+        "name": "Table.Cell (td)",
+        "type": "INSTANCE",
+        "mainComponent": "size=s, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/0:ScrollRegion › table/3:Table.Row (tr)/1:Table.Cell (td)/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 2,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/s"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}

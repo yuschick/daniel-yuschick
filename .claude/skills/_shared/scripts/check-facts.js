@@ -16,12 +16,31 @@ const STRUCTURAL_FIELDS = new Set([
 
 const ZERO_VALUE = /^raw:(0|\{"unit":"[A-Z]+","value":0\})$/;
 
+// Figma has no modes, so a narrow variant binds `dy/compact/<path>`, the 390px
+// end of a fluid token. The token build folds both ends into one clamp() under
+// the usual name, so that name is the one code uses at every width.
+const COMPACT_PREFIX = /^dy\/compact\//;
+
 /**
  * @param {string} tokenName A Figma variable name, e.g. dy/space/xs
  * @returns {string} Its name in the token manifest, e.g. dy-space-xs
  */
 export function toManifestName(tokenName) {
-  return tokenName.replaceAll('/', '-');
+  return tokenName.replace(COMPACT_PREFIX, 'dy/').replaceAll('/', '-');
+}
+
+/**
+ * A compact variable only counts when the token it's an end of is fluid:
+ * otherwise the narrow value it draws never reaches the CSS.
+ *
+ * @param {string} tokenName A Figma variable name
+ * @param {{ tokens: Record<string, any> }} manifest
+ */
+function isShipped(tokenName, manifest) {
+  const token = manifest.tokens[toManifestName(tokenName)];
+  return COMPACT_PREFIX.test(tokenName)
+    ? token?.fluid !== undefined
+    : token !== undefined;
 }
 
 function* factValues(layer) {
@@ -83,7 +102,7 @@ export function checkFacts({ facts, manifest }) {
       for (const part of value.split(' + ')) {
         if (part.startsWith('token:')) {
           const tokenName = part.slice('token:'.length);
-          if (!(toManifestName(tokenName) in manifest.tokens)) {
+          if (!isShipped(tokenName, manifest)) {
             errors.push(
               `${location}: token ${tokenName} doesn't exist in ${project.packages.tokens}.`,
             );
