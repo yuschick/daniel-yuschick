@@ -1,8 +1,9 @@
 'use client';
 
-import { useAnnouncer } from '@portfolio-patterns/Announcer';
 import { linkName } from '@portfolio-patterns/Link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useAnnouncer } from '@dy/react';
 
 import type {
   UseCopyButtonOptions,

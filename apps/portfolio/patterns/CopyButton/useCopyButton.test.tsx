@@ -1,6 +1,7 @@
-import { Announcer } from '@portfolio-patterns/Announcer';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Announcer } from '@dy/react';
 
 import { CopyButton } from './CopyButton';
 import type { CopyButtonProps } from './CopyButton.types';

@@ -1,7 +1,6 @@
 'use client';
 
 import { isContactSubject } from '@portfolio-content/contact-subjects';
-import { useAnnouncer } from '@portfolio-patterns/Announcer';
 import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import {
   type ChangeEvent,
@@ -14,6 +13,8 @@ import {
   useState,
   useTransition,
 } from 'react';
+
+import { useAnnouncer } from '@dy/react';
 
 import {
   CONTACT_FIELDS,

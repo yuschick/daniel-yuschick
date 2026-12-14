@@ -3,9 +3,10 @@ import {
   articles,
   getArticle,
 } from '@portfolio-content/articles';
-import { Announcer } from '@portfolio-patterns/Announcer';
 import { render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { Announcer } from '@dy/react';
 
 import { ArticleBody } from './ArticleBody';
 
