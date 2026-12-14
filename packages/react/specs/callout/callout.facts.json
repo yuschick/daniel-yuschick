@@ -1,0 +1,454 @@
+{
+  "hash": "908bdbce",
+  "payload": {
+    "source": {
+      "id": "598:99781",
+      "name": "Callout",
+      "type": "COMPONENT_SET"
+    },
+    "description": "A message set apart from the text around it: an article update, a note, or the result of an action. Built as Callout in @dy/react. Replaces the app&#39;s Notice and the old UpdateNote.\nPURPOSE: Status or side information that belongs beside the content, not in a dialog. intent says what kind: notice (information, such as an article update), attention (something to be careful about), positive (it worked), negative (it went wrong).\nCOMPOSITION: A rounded container with the intent&#39;s strong border and its subtle surface. The inline start holds an angled panel in the strong color, cut at the brand&#39;s 18.2deg, with the intent&#39;s icon on it. The rest is the Content slot. The text color is text/default, and Callout adds no type of its own.\nLAYOUT (Figma only: width is NOT a prop). A container query on the Callout switches it, as Blockquote does. wide: the panel is 104px across at its block start and as tall as the container, and the content starts 120px in (the panel plus space/m). narrow (container below 30rem): the panel is a strip 48px tall and 120px across, above the content. The icon aligns with the first line of text in the wide layout and is centered in the strip in the narrow one.\nPROPS: intent (notice | attention | positive | negative; default notice) and children. Nothing else: no title, icon, size, variant or dismiss prop. Native div attributes and ref pass through.\nICONS: set by intent, never a prop: info, triangle-alert, check, circle-alert. Icon xl in text/on-action.\nUSAGE: Keep it to a short title and a sentence or two. A title is a Typography with weight strong, or a Heading when it starts a section. Links inside are Anchor variant inline. One Callout per topic: several in a row stop standing out. Don&#39;t use it for form errors (Field has errorMessage) or for quotes (Blockquote).\nACCESSIBILITY: Renders a div with no role. The icon and the panel are decorative (aria-hidden), so the text must carry the meaning by itself: write &quot;Your message didn&#39;t send&quot;, not just &quot;Problem&quot; (A11Y-08). Callout has no live role, because a live region has to exist before its content (A11Y-12): whatever renders it after an action announces it through useAnnouncer or moves focus to it. To move focus, pass role=&quot;group&quot;, aria-labelledby and tabIndex={-1} with the ref, as ContactForm does. It shows the standard focus ring on :focus-visible. In forced colors the border keeps the shape and the panel&#39;s fill is dropped, so the icon uses the text color.\nCODE GENERATION NOTES: ONE Callout component; intent selects a class that sets custom properties from surface/{intent}/strong, surface/{intent}/subtle and border/{intent}. The panel is a skewed pseudo-element or aria-hidden span (skewX(-18.2deg), transform-origin top) clipped by the container with overflow: clip, the same construction as Blockquote. Never an SVG. Use logical properties. Radius border-radius/rounded-container, padding space/m block and space/l inline end (wide), space/l (narrow). All color pairs are already checked by the token build.",
+    "properties": {
+      "Content#598:250": {
+        "type": "SLOT",
+        "description": null,
+        "preferredValues": []
+      },
+      "intent": {
+        "type": "VARIANT",
+        "defaultValue": "notice",
+        "variantOptions": ["notice", "attention", "positive", "negative"]
+      },
+      "width": {
+        "type": "VARIANT",
+        "defaultValue": "wide",
+        "variantOptions": ["wide", "narrow"]
+      }
+    },
+    "axes": ["intent", "width"],
+    "variantCount": 8,
+    "coverage": {
+      "walked": 80,
+      "summarized": 80,
+      "hidden": 0,
+      "insideHidden": 0,
+      "insideIllustrations": 0
+    },
+    "summarized": [
+      {
+        "path": "root",
+        "name": "intent=notice, width=wide",
+        "type": "COMPONENT",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:640",
+              "narrow": "raw:342"
+            }
+          },
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "token:dy/space/m",
+              "narrow": "raw:64"
+            }
+          },
+          {
+            "field": "paddingRight",
+            "value": "token:dy/space/l"
+          },
+          {
+            "field": "paddingBottom",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "token:dy/space/m",
+              "narrow": "token:dy/space/l"
+            }
+          },
+          {
+            "field": "paddingLeft",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:120",
+              "narrow": "token:dy/space/l"
+            }
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "radius",
+            "value": "token:dy/border-radius/rounded-container"
+          },
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "notice": "token:dy/color/surface/notice/subtle",
+              "attention": "token:dy/color/surface/attention/subtle",
+              "positive": "token:dy/color/surface/positive/subtle",
+              "negative": "token:dy/color/surface/negative/subtle"
+            }
+          },
+          {
+            "field": "stroke",
+            "dependsOn": ["intent"],
+            "values": {
+              "notice": "token:dy/color/border/notice",
+              "attention": "token:dy/color/border/attention",
+              "positive": "token:dy/color/border/positive",
+              "negative": "token:dy/color/border/negative"
+            }
+          },
+          {
+            "field": "strokeWidth",
+            "value": "token:dy/border-width/default"
+          }
+        ]
+      },
+      {
+        "path": "root/0:Angled panel (aria-hidden)",
+        "name": "Angled panel (aria-hidden)",
+        "type": "VECTOR",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:0"
+          },
+          {
+            "field": "y",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "dependsOn": ["intent"],
+            "values": {
+              "notice": "token:dy/color/surface/notice/strong",
+              "attention": "token:dy/color/surface/attention/strong",
+              "positive": "token:dy/color/surface/positive/strong",
+              "negative": "token:dy/color/surface/negative/strong"
+            }
+          }
+        ]
+      },
+      {
+        "path": "root/1:Icon (aria-hidden)",
+        "name": "Icon (aria-hidden)",
+        "type": "INSTANCE",
+        "mainComponent": "size=xl",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "x",
+            "value": "raw:24"
+          },
+          {
+            "field": "y",
+            "dependsOn": ["width"],
+            "values": {
+              "wide": "raw:16",
+              "narrow": "raw:8"
+            }
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Icon (aria-hidden)/0:Glyph",
+        "name": "Glyph",
+        "type": "INSTANCE",
+        "references": {
+          "mainComponent": "icon#259:0"
+        },
+        "mainComponent": "circle-alert",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "width",
+            "value": "raw:32"
+          },
+          {
+            "field": "height",
+            "value": "raw:32"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Icon (aria-hidden)/0:Glyph/0:Vector",
+        "name": "Vector",
+        "type": "VECTOR",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "width",
+            "dependsOn": ["intent"],
+            "values": {
+              "notice": "raw:26.666667938232422",
+              "attention": "raw:26.68792724609375",
+              "positive": "raw:21.33333396911621",
+              "negative": "raw:26.666667938232422"
+            }
+          },
+          {
+            "field": "height",
+            "dependsOn": ["intent"],
+            "values": {
+              "notice": "raw:26.666667938232422",
+              "attention": "raw:24.01863670349121",
+              "positive": "raw:14.666666984558105",
+              "negative": "raw:26.666667938232422"
+            }
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          },
+          {
+            "field": "stroke",
+            "value": "token:dy/color/text/on-action"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content",
+        "name": "Content",
+        "type": "SLOT",
+        "references": {
+          "slotContentId": "Content#598:250"
+        },
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "token:dy/space/2xs"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Typography",
+        "name": "Typography",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=strong, casing=default, intent=neutral",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/0:Typography/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/semi-bold"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m-strong"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/1:Typography",
+        "name": "Typography",
+        "type": "INSTANCE",
+        "mainComponent": "size=m, weight=default, casing=default, intent=neutral",
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "layoutMode",
+            "value": "raw:VERTICAL"
+          },
+          {
+            "field": "alignPrimary",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "alignCounter",
+            "value": "raw:MIN"
+          },
+          {
+            "field": "paddingTop",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingRight",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingBottom",
+            "value": "raw:0"
+          },
+          {
+            "field": "paddingLeft",
+            "value": "raw:0"
+          },
+          {
+            "field": "itemSpacing",
+            "value": "raw:0"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/2:Content/1:Typography/0:Label",
+        "name": "Label",
+        "type": "TEXT",
+        "references": {
+          "characters": "children#344:0"
+        },
+        "visibleInVariants": 8,
+        "facts": [
+          {
+            "field": "fill",
+            "value": "token:dy/color/text/default"
+          },
+          {
+            "field": "fontFamily",
+            "value": "token:dy/font/family/body"
+          },
+          {
+            "field": "fontStyle",
+            "value": "token:dy/font/weight/regular"
+          },
+          {
+            "field": "fontSize",
+            "value": "token:dy/font/size/body/m"
+          },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
+          {
+            "field": "letterSpacing",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
+          },
+          {
+            "field": "textStyle",
+            "value": "raw:body/m"
+          }
+        ]
+      }
+    ],
+    "hidden": []
+  }
+}
