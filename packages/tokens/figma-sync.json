@@ -3,12 +3,12 @@
   "collections": {
     "EffectStyles": {
       "name": "Effects",
-      "fingerprint": "f665f143",
+      "fingerprint": "4d3fd3a6",
       "files": ["effects.json"]
     },
     "VariableCollectionId:112:407": {
       "name": "Portfolio Color",
-      "fingerprint": "5a0703fa",
+      "fingerprint": "3a540097",
       "files": ["color.dark.json"]
     },
     "VariableCollectionId:389:1970": {
@@ -21,9 +21,14 @@
       "fingerprint": "9ac98b6a",
       "files": ["foundation.json"]
     },
+    "VariableCollectionId:595:79931": {
+      "name": "Portfolio Light",
+      "fingerprint": "f1f2536d",
+      "files": ["light.json"]
+    },
     "VariableCollectionId:107:440": {
       "name": "Portfolio Primitives",
-      "fingerprint": "85c44023",
+      "fingerprint": "61c77242",
       "files": ["primitives.json"]
     },
     "VariableCollectionId:114:414": {
@@ -38,7 +43,7 @@
     },
     "VariableCollectionId:111:452": {
       "name": "Portfolio Theme",
-      "fingerprint": "148d59a9",
+      "fingerprint": "c63e0d31",
       "files": ["theme.rhubarb.json"]
     },
     "VariableCollectionId:114:419": {
