@@ -25,9 +25,9 @@
   }
 
   /*
-   * The collapse (SiteHeader, Collapse): the wide row needs a 45.17rem
-   * container (measured), so it collapses below 46rem, a viewport of about
-   * 50rem. Between Popover's 48rem panel fill (popover/D4) and that, the
+   * The collapse (SiteHeader, Collapse): the wide row needs a 53.63rem
+   * container (measured), so it collapses below 54.5rem, a viewport of about
+   * 59rem. Between Popover's 48rem panel fill (popover/D4) and that, the
    * menu's panel opens anchored at the trigger instead of filling (Daniel,
    * 2026-12-07). Raw, because @container can't read custom properties.
    * display: none also leaves the hidden copy out of the accessibility tree.
@@ -36,14 +36,20 @@
 
   .actions {
     --cluster-space: var(--dy-space-xl);
+  }
 
-    @container (width < 46rem) {
+  .controls {
+    --cluster-space: var(--dy-space-xs);
+  }
+
+  .wide {
+    @container (width < 54.5rem) {
       display: none;
     }
   }
 
-  .menu {
-    @container (width >= 46rem) {
+  .narrow {
+    @container (width >= 54.5rem) {
       display: none;
     }
   }

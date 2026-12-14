@@ -3,8 +3,9 @@
  * for each app. Patterns and components in dy.react always win over these.
  *
  * The page sits on the page surface with the text color that pairs with it.
- * The theme is dark-only for now, so color-scheme tells the browser that its
- * own defaults (scrollbars, unstyled controls) must be dark-mode ones too.
+ * color-scheme picks every token's light or dark value, and the browser's own
+ * defaults (scrollbars, unstyled controls) with it. It follows the device,
+ * until ThemeToggle pins a theme on the root (home-shell D20).
  */
 @layer dy.base {
   :root {
@@ -26,7 +27,7 @@
       var(--dy-space-layout-section-block) + var(--dy-space-2xl)
     );
 
-    color-scheme: dark;
+    color-scheme: light dark;
     /* A focused or linked-to element never hides under the header (2.4.11) */
     scroll-padding-block-start: var(--site-header-space-scroll-offset);
 
@@ -36,6 +37,25 @@
         scroll-behavior: smooth;
       }
     }
+  }
+
+  /* A theme pinned on the root by ThemeToggle, or on one part of a page */
+  [data-color-scheme='dark'] {
+    color-scheme: dark;
+  }
+
+  [data-color-scheme='light'] {
+    color-scheme: light;
+  }
+
+  /*
+   * Inside a pinned part, the surface and text color are its own theme's. It
+   * would otherwise inherit body's color, already resolved to the page's.
+   */
+
+  [data-color-scheme]:not(:root) {
+    background-color: var(--dy-color-surface-page);
+    color: var(--dy-color-text-default);
   }
 
   /*
