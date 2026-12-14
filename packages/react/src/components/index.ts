@@ -83,6 +83,8 @@ export type {
   TableRowHeaderProps,
   TableRowProps,
 } from './Table';
+export { TextField } from './TextField';
+export type { TextFieldProps, TextFieldType } from './TextField';
 export { Typography } from './Typography';
 export type {
   TypographyCasing,
