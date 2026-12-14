@@ -188,6 +188,22 @@
       ]
     },
     {
+      "name": "moon",
+      "figma": {
+        "id": "598:98249",
+        "key": "5942651653b7f474dc6e1cc10d25e10d90a8960c"
+      },
+      "description": "Lucide \"moon\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          }
+        ]
+      ]
+    },
+    {
       "name": "newspaper",
       "figma": {
         "id": "358:17343",
@@ -214,7 +230,23 @@
         [
           "path",
           {
-            "d": "m15 5 4 4m2.174-2.188a2.819 2.819 0 1 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83L2.02 21.356a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+            "d": "m15 5 4 4m2.174-2.188a2.819 2.819 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83L2.02 21.356a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "sun",
+      "figma": {
+        "id": "598:98260",
+        "key": "aaf7b98dbb2da6c80bf6b3ce1144993c700ab01c"
+      },
+      "description": "Lucide \"sun\" (lucide-static v1.61.0; ISC, or MIT where Lucide derives it from Feather — see @dy/icons LICENSE). 24×24 grid, 2px stroke, round caps and joins. Glyph only: use it through the Icon component's icon property.",
+      "nodes": [
+        [
+          "path",
+          {
+            "d": "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
           }
         ]
       ]
