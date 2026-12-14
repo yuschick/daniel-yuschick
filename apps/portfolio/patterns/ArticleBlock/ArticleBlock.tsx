@@ -103,7 +103,7 @@ export const ArticleBlock = function ArticleBlock({
       ) : (
         <ArticleNote
           change={block.note.change}
-          codeLabel={`${languageLabel(block.note.change.code)} code ${String(block.note.codeCount)}`}
+          codeAriaLabel={`${languageLabel(block.note.change.code)} code ${String(block.note.codeCount)}`}
           date={block.note.date}
         />
       );

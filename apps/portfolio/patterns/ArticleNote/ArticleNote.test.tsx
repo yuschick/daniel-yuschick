@@ -65,7 +65,7 @@ describe('ArticleNote', () => {
     renderNote(
       <ArticleNote
         change={changeWithCode}
-        codeLabel="CSS code 2"
+        codeAriaLabel="CSS code 2"
         date="2026-12-14"
       />,
     );

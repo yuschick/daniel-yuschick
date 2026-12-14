@@ -10,7 +10,7 @@ interface ArticleNoteWithCodeProps {
    * What names the change's code and its copy button, counted with the
    * article's other code, such as "CSS code 3" (article D18).
    */
-  codeLabel: string;
+  codeAriaLabel: string;
   /** An ISO 8601 date: its update's. */
   date: string;
 }
@@ -18,7 +18,7 @@ interface ArticleNoteWithCodeProps {
 /** A change with no code, so there's nothing to name. */
 interface ArticleNoteWithoutCodeProps {
   change: ArticleChangeWithoutCode;
-  codeLabel?: never;
+  codeAriaLabel?: never;
   /** An ISO 8601 date: its update's. */
   date: string;
 }

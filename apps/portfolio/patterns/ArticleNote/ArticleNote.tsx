@@ -64,9 +64,9 @@ export const ArticleNote = function ArticleNote(props: ArticleNoteProps) {
           )}
         </Callout>
       </div>
-      {props.codeLabel !== undefined && (
+      {props.codeAriaLabel !== undefined && (
         <CodeBlock
-          aria-label={props.codeLabel}
+          aria-label={props.codeAriaLabel}
           code={props.change.code.code}
           languageText={languageLabel(props.change.code)}
           lines={highlightCode(props.change.code)}
