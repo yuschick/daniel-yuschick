@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-14T18:57:09.073Z",
+  "createdAt": "2026-12-14T19:03:40.403Z",
   "source": {
     "kind": "pr",
     "branch": "refactor/portfolio-audit",
-    "commit": "7bcdded6d27e91985cd374fd694b26ad8f397769",
+    "commit": "7a605a1e8c4164f1e5bf6cc2481ae05624aea08f",
     "isDirty": false
   },
   "ruleset": {
