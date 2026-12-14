@@ -218,7 +218,7 @@ A section's title block: the `h2`, an accent rule, a description and an optional
 
 Nothing here is invented. Where Figma has no token, the code leaves the effect out until one exists.
 
-1. **Header translucency.** There's no translucent page surface, so the header is opaque `--dy-color-surface-page` (as Figma's final header is).
+1. **Header translucency.** There's no translucent page surface, so the header is opaque `--dy-color-surface-page` (as Figma's header is since 2026-12-14; translucency, blur and a shadow may come later as polish, Daniel).
 2. **Backdrop blur amount.** There's no blur token, so there's no `backdrop-filter` until one exists.
 3. **Accent rule length.** `4rem` is a raw length on `inline-size`, which the shared Stylelint config allows. It's a content-driven size, like D4's thresholds.
 4. **Section block-start padding.** No one token equals it, so it's a `calc()` of two (see Section). A dedicated layout token would replace the `calc()`.

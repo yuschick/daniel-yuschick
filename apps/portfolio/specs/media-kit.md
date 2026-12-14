@@ -155,7 +155,7 @@ The root layout wraps `<body>`'s children in `<Announcer>` (D9). The build amend
 - **Bios** (`id: 'bios'`): "Bios", "Written in the third person. Use either one as it is."
   1. "Short bio", "Copy short bio": "Daniel Yuschick is a Design Systems Architect who thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. Also a fiction author, he brings a storyteller's lens to his work."
   2. "Regular bio", "Copy regular bio": "Daniel Yuschick thrives at the intersection of design and development, specializing in turning design intent into accessible, AI-ready design systems that teams actually want to use. As a Design Systems Architect, he is dedicated to bridging the gaps between design, code, and people, while mentoring through Helsinki-based non-profits Codebar and Hive Helsinki. Also a fiction author, Daniel brings a storyteller's lens to his work, balanced with a love for great chocolate and beautiful tattoos."
-- **Logo mark** (`id: 'logo-mark'`): "Logo mark", "SVG files that scale to any size, in two colours."
+- **Logo mark** (`id: 'logo-mark'`): "Logo mark", "SVG files that scale to any size, in two colors."
   1. "For light backgrounds", `daniel-yuschick--logo--mark.svg`, `background: 'light'`.
   2. "For dark backgrounds", `daniel-yuschick--logo--mark--on-dark.svg`, `background: 'dark'`.
 - **Pronouns and profiles** (`id: 'pronouns-and-profiles'`): "Pronouns and profiles", "How to refer to me, and where to find me." (generalized to read on About too, about D17; Daniel, 2026-12-12)
@@ -186,8 +186,6 @@ The aside's 320px is PageAside `s`'s existing gap (about Token gaps 1), and the 
 ## Accepted differences
 
 - **The logo mark's preview size.** The tile's padding is `--dy-space-2xl`, so the mark is about 144px tall where Figma draws 56px. Stylelint allows only space tokens on padding, and no token is large enough (D11, Token gaps 1). Accepted (Daniel, 2026-12-10).
-- **The aside's heading size.** At 1440, "Pronouns and profiles" renders at the main sections' `h2` size and wraps as "Pronouns / and profiles", where Figma draws it smaller. It comes from the shared PageAside and SectionHeader, which About, Speaking and Media kit all use, one component across the app. Accepted for now on that condition; a fix belongs in PageAside, once for every page (Daniel, 2026-12-10).
-- **The footer at 390.** SiteFooter stacks the mark above the quote, where the narrow frame puts them side by side. SiteFooter is the shared shell, outside this build's scope, so a fix belongs there, once for every page (home-shell, single site shell).
 
 ## Done when
 

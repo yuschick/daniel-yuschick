@@ -179,12 +179,9 @@ The page's intro band (D4, D9). New. Props: `intro: WorkContent['intro']`.
 
 ## Accepted differences
 
-- **The cards in the desktop frame.** Figma's 1440 frame renders each case study card's instance at a fixed 278px inside its 415px list item, so its outcomes overlap "Read the case study" and the closed "TL;DR" summary is clipped. The page renders each card at its content's height, with every part visible, as the mobile frame and the component draw it. The frame's card height is a Figma artefact, not the design (Daniel, 2026-12-10 alignment notes, D7).
-- **CaseStudyCard's role and outcomes.** The role now takes the frames' highlight (home-sections, CaseStudyCard, amended 2026-12-12), though at `size="s" weight="strong"` where they draw it at `m`, regular. The outcomes are `size="s" intent="highlight"` where the frames draw them larger and neutral, though no case study has any now. Accepted (Daniel, 2026-12-11).
+- **CaseStudyCard's outcomes** are `size="s" intent="highlight"` where the component draws them larger and neutral, though no case study has any now. Accepted (Daniel, 2026-12-11).
 - **PluginCard's cover height.** Card.Media is always 16:9 (card D10), so each cover is about 340px tall at 1440 and 180px at 390, where the frames draw about 225px and 120px, as on Home. Accepted (Daniel, 2026-12-11; media-kit D16's model).
-- **The footer at 390.** SiteFooter stacks the mark above the quote, where the narrow frame puts them side by side. It's the shared shell, so a fix belongs there, once for every page (media-kit, Accepted differences). Accepted (Daniel, 2026-12-11).
-- **Card titles, PluginCard's downloads line and the brand band's decoration.** Each card's `h3` renders about 1.2x larger than the frames draw it, PluginCard's downloads line is semi-bold where they draw it regular, and the brand band shows Section's diagonal slants where the 390 frame draws vertical stripes. All three come from patterns shared with Home, built as Home's are, and what matters is that Card.Media holds 16:9 (card D10). Accepted (Daniel, 2026-12-11).
-- **The h1 in the desktop frame.** The 1440 frame's h1 reads "Systems / teams use", with a gap where "actually" belongs. That's a Figma rendering glitch: the page renders "Systems teams actually use", as the 390 frame and Content give it. Accepted (Daniel, 2026-12-11).
+- **The brand band's decoration** is Section's diagonal slants where the 390 frame draws vertical stripes. It comes from a pattern shared with Home. Accepted (Daniel, 2026-12-11).
 - **OP Pohjola's open disclosure at 390.** The mobile frame draws OP Pohjola's key points open, to show the panel. The page loads with every disclosure closed (D6). The capture's OP Pohjola card is shorter by its panel, and the cards below it sit higher.
 
 ## Done when

@@ -149,7 +149,7 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 ## Token gaps
 
-1. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors.
+1. **Syntax color roles.** CodeBlock borrows the brand, highlight, notice, subtle and default text colors. Figma has `dy/color/text/code/*` roles since 2026-12-14; CodeBlock takes them once they are synced.
 2. **A display size between 32px and 72px** for long titles. The longest has 80 characters. The `h1` is `l` on every article for now.
 3. **Raw lengths.** The containers' thresholds, the quote's and the photo's angle (18.2deg, the hero's) and the indicator's width are content-driven (home-shell D4).
 
@@ -157,13 +157,11 @@ CodeBlock, ScrollRegion, DataTable and the rest are app patterns, with APIs that
 
 The frames were aligned with the build on 2026-12-13: the sticky aside, the 912px column, the talk panel, and no contents on a phone.
 
-- **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller. Code text is larger there too (Daniel, 2026-12-13).
+- **Component sizes on a phone.** "Watch on YouTube" is Anchor's `l` and the pager's titles are Typography's `m` at every width, where the 390 frame draws them one step smaller (Daniel, 2026-12-13).
 - **Shared patterns' spacing:** the code header is 48px tall, not 44px, with a wider gap by Copy's icon. The space in the talk band, its description's color, the space under the pager and the footer are Section's and the site shell's, as on every page (Daniel, 2026-12-13).
 - **The TL;DR is closed on load,** where the frames draw it open (Daniel, 2026-12-13).
 - **Brand bands use Section's one centered brand mark,** where the 390 frame draws vertical stripes (Daniel, 2026-12-13).
 - **The frames show part of the article.** They hold a sample of the real text, so the built page is longer, and its contents list has the same seven sections.
-- **"On this page" is PageAside's own title size,** larger than drawn, as on every other page.
-- **Code lines are 21px apart, not 24px.** No line height token gives 24px at this size.
 
 ## Done when
 
