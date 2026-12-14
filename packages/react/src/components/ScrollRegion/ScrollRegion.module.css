@@ -1,0 +1,28 @@
+@layer dy.react {
+  .scroll-region {
+    --scroll-region-border-radius: 0;
+    --scroll-region-outline-style: none;
+
+    border-radius: var(--scroll-region-border-radius);
+    outline: var(--dy-border-width-focus) var(--scroll-region-outline-style)
+      var(--dy-color-border-focus);
+    /* Inside the edge, since the container around it clips (D5) */
+    outline-offset: calc(-1 * var(--dy-border-width-focus));
+    /* Not overflow-inline, which isn't widely available yet (D4) */
+    overflow: auto;
+
+    &:focus-visible {
+      --scroll-region-border-radius: var(--dy-border-radius-rounded-container);
+      --scroll-region-outline-style: solid;
+    }
+  }
+
+  .content {
+    /*
+     * As wide as the region, or as its content when that can't get any
+     * narrower. So its own width changes when the content outgrows the region,
+     * which is what the ResizeObserver sees (D3).
+     */
+    min-inline-size: min-content;
+  }
+}
