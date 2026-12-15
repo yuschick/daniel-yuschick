@@ -2,6 +2,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { defineMain } from '@storybook/react-vite/node';
+import remarkGfm from 'remark-gfm';
 import { mergeConfig } from 'vite';
 
 // The folder holding @dy/fonts' CSS and font files, found through its exports.
@@ -31,7 +32,13 @@ export default defineMain({
     '../../../packages/react/src/**/*.stories.@(ts|tsx)',
   ],
   addons: [
-    '@storybook/addon-docs',
+    {
+      name: '@storybook/addon-docs',
+      // MDX 3 leaves out GitHub's Markdown extensions, so tables need this.
+      options: {
+        mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } },
+      },
+    },
     '@storybook/addon-a11y',
     '@storybook/addon-vitest',
   ],

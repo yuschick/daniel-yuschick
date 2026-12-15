@@ -33,6 +33,7 @@
     "playwright": "1.64.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "remark-gfm": "4.0.1",
     "storybook": "11.0.5",
     "stylelint": "17.16.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
