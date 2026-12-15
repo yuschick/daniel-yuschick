@@ -16,7 +16,7 @@ export interface BrowserCommands {
 }
 
 /**
- * Returns the browser controls defined in `packages/storybook/.storybook/browserCommands.mjs`.
+ * Returns the browser controls defined in `apps/docs/.storybook/browserCommands.mjs`.
  *
  * @returns The commands during a Vitest run, or `undefined` in the Storybook UI, where only a real browser's own settings apply.
  */

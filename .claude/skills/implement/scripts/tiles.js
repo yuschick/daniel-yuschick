@@ -18,7 +18,7 @@ export const visualDirectory = (page) => `${componentPaths(page).cache}/visual`;
 
 /** Playwright belongs to the Storybook package, so it's resolved from there. */
 export function loadChromium() {
-  const require = createRequire(resolve('packages/storybook/package.json'));
+  const require = createRequire(resolve('apps/docs/package.json'));
   return require('playwright').chromium;
 }
 

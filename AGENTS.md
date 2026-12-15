@@ -28,9 +28,8 @@ Run all of them after every change and report failures plainly, naming what ran.
 | Path                   | Holds                                                                                                                                                                               |
 | :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/portfolio`       | The portfolio site                                                                                                                                                                  |
-| `apps/docs`            | Design system documentation                                                                                                                                                         |
+| `apps/docs`            | `@dy/storybook`: the design system docs site, one Storybook for every package; stories run as tests                                                                                 |
 | `packages/react`       | `@dy/react`, the component library (single entry point, `index.ts`)                                                                                                                 |
-| `packages/storybook`   | `@dy/storybook`: one Storybook for every package; stories run as tests                                                                                                              |
 | `packages/tokens`      | `@dy/tokens`: tokens synced from Figma, built to CSS                                                                                                                                |
 | `packages/icons`       | `@dy/icons`: Lucide icons synced from Figma, built to SVG files and React components                                                                                                |
 | `packages/fonts`       | `@dy/fonts`: self-hosted typefaces as `@font-face` CSS and WOFF2                                                                                                                    |

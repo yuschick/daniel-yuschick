@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { extname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const STATIC_ROOT = resolve('packages/storybook/storybook-static');
+const STATIC_ROOT = resolve('apps/docs/storybook-static');
 const CONTENT_TYPES = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -20,7 +20,7 @@ if (!values.story || !values.output) {
 }
 
 // Playwright belongs to @dy/storybook, so resolve it from there.
-const require = createRequire(resolve('packages/storybook/package.json'));
+const require = createRequire(resolve('apps/docs/package.json'));
 const { chromium } = require('playwright');
 
 const server = createServer((request, response) => {

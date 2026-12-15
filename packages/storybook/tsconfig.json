@@ -1,8 +1,0 @@
-{
-  "extends": "@dy/configs/typescript/react-library.json",
-  "compilerOptions": {
-    "noEmit": true
-  },
-  "include": [".storybook/*.ts", "src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["node_modules", "storybook-static"]
-}

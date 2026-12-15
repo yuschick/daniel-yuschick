@@ -43,10 +43,10 @@ export default defineConfig({
       provider: 'v8',
       // The stories render @dy/react's source, so that's what they cover
       allowExternal: true,
-      include: ['../react/src/**/*.{ts,tsx}'],
+      include: ['../../packages/react/src/**/*.{ts,tsx}'],
       exclude: [
-        '../react/src/**/*.test.{ts,tsx}',
-        '../react/src/**/*.stories.tsx',
+        '../../packages/react/src/**/*.test.{ts,tsx}',
+        '../../packages/react/src/**/*.stories.tsx',
       ],
       reporter: ['text-summary'],
     },

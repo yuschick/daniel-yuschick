@@ -27,8 +27,8 @@ const config: StorybookConfig = {
   // Foundations pages document the system across packages, so they live here.
   stories: [
     '../src/**/*.mdx',
-    '../../react/src/**/*.mdx',
-    '../../react/src/**/*.stories.@(ts|tsx)',
+    '../../../packages/react/src/**/*.mdx',
+    '../../../packages/react/src/**/*.stories.@(ts|tsx)',
   ],
   addons: [
     '@storybook/addon-docs',
