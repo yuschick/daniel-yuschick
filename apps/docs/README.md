@@ -1,6 +1,6 @@
 # `@dy/storybook`
 
-The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It runs on Storybook 11 with `react-docgen`, because TypeScript 7 has no compiler API for Storybook's newer props reader. It does own the Foundations pages, which document the system across packages.
+The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It runs on Storybook 11, which reads props with react-component-meta. That needs TypeScript's compiler API, which TypeScript 7 doesn't have, so this package installs TypeScript 6 as `typescript` for Storybook and keeps `tsc` on TypeScript 7 through `@typescript/native`. It does own the Foundations pages, which document the system across packages.
 
 | Script  | Runs                                                 |
 | :------ | :--------------------------------------------------- |
