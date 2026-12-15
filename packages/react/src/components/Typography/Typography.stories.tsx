@@ -527,6 +527,7 @@ export const Intents = meta.story({
  * color and casing, which is how text keeps the surrounding type (D14).
  */
 export const Nested = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Typography
@@ -596,6 +597,7 @@ export const Nested = meta.story({
  * italic. Each keeps its own implicit role (D13).
  */
 export const StrongAndEmphasis = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Typography>
       Ship it{' '}
@@ -651,6 +653,7 @@ export const StrongAndEmphasis = meta.story({
  * text around it.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-testid="container" style={{ inlineSize: '480px' }}>
       <Typography data-testid="block">{TEXT}</Typography>
@@ -688,6 +691,7 @@ export const Layout = meta.story({
  * after it, and the text carries no `tabindex`.
  */
 export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -708,6 +712,7 @@ export const NotFocusable = meta.story({
  * `aria-describedby`, merge onto the root.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: {
     'aria-describedby': 'typography-description',
     id: 'intro',
@@ -745,6 +750,7 @@ export const NativeAttributes = meta.story({
  * A ref given to Typography reaches the rendered element.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => {
     const typographyRef = (element: HTMLElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -768,6 +774,7 @@ export const ForwardedRef = meta.story({
  * Typography sets no system color of its own.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: {
     intent: 'highlight',
   },
@@ -803,6 +810,7 @@ export const ForcedColors = meta.story({
  * browser zoom.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {SIZES.map((size) => (
@@ -871,6 +879,7 @@ export const TextResize = meta.story({
  * only when they'd overflow, and text wraps with `text-wrap: pretty`.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -983,6 +992,7 @@ export const Reflow = meta.story({
  * the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-xs)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

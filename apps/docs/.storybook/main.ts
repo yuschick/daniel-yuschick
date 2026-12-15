@@ -62,12 +62,18 @@ export default defineMain({
       build: { cssTarget },
       resolve: { tsconfigPaths: true },
     }),
+  // Stories that check behavior or an edge case, rather than show a choice a
+  // consumer makes (FS-07). They run as tests and stay one filter click away
+  // in the sidebar, but leave the docs pages to the stories worth reading.
+  tags: {
+    'test-only': { defaultFilterSelection: 'exclude', hideFromAutodocs: true },
+  },
   // Storybook reads the order statically, so it must stay an inline literal.
   storySorts: [
     {
       method: 'alphabetical',
       order: [
-        'Daniel Yuschick',
+        'Introduction',
         'Foundations',
         'Components',
         ['*', ['Documentation', '*']],
@@ -75,6 +81,9 @@ export default defineMain({
         ['*', ['Documentation', '*']],
         'Providers',
         ['*', ['Documentation', '*']],
+        'AI',
+        'Internal',
+        ['*', ['*', ['Documentation', '*']]],
         '*',
       ],
     },

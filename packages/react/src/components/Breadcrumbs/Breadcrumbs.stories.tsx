@@ -417,6 +417,7 @@ export const Default = meta.story({
  * row. Each `<li>` holds one element and no role of its own.
  */
 export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const { items, list, nav } = readTrail({ canvasElement });
     const readList = (cssProperty: string) =>
@@ -474,6 +475,7 @@ export const EndsWithLink = meta.story({
  * color.
  */
 export const Separators = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Breadcrumbs>
@@ -520,6 +522,7 @@ export const Separators = meta.story({
  * The link, the current page and the slash all take their type from the `<li>`.
  */
 export const Type = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const { items } = readTrail({ canvasElement });
     const link = canvas.getByRole('link', { name: 'Work' });
@@ -549,6 +552,7 @@ export const Type = meta.story({
  * nothing. Each link's target is still at least 24px tall.
  */
 export const RowHeight = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Typography casing="uppercase" size="s" weight="strong">
@@ -604,6 +608,7 @@ export const CustomName = meta.story({
  * hears it.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: function Keyboard() {
     const [handleClick] = useState(() =>
       fn((event: React.MouseEvent<HTMLLIElement>) => {
@@ -698,6 +703,7 @@ const currentItemRef = createRef<HTMLLIElement>();
  * reaches the link.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Breadcrumbs data-analytics="trail" id="trail" ref={navRef}>
       <Breadcrumbs.Item
@@ -736,6 +742,7 @@ export const NativeAttributes = meta.story({
  * sunken. Axe checks the contrast of its text on every one.
  */
 export const ColorSchemes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -773,6 +780,7 @@ export const ColorSchemes = meta.story({
  * text spacing and at twice the root font size too.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-testid="container" style={{ inlineSize: '320px' }}>
       <Breadcrumbs aria-label="Long trail">
@@ -886,6 +894,7 @@ export const Reflow = meta.story({
  * each slash is on its other side.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div dir="rtl" lang="ar">
       <Breadcrumbs aria-label="مسار التنقل">
@@ -915,6 +924,7 @@ export const RightToLeft = meta.story({
  * from the current page.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Work' });
     const current = canvas.getByText('Posti');
@@ -954,6 +964,7 @@ export const ForcedColors = meta.story({
  * rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -987,6 +998,7 @@ export const Conformance = meta.story({
  * own stories check them.
  */
 export const ItemConformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(ITEM_CONFORMANCE_CASES).map((axes) => {

@@ -572,6 +572,7 @@ export const Intents = meta.story({
  * message, with the icon centered in it.
  */
 export const ContainerWidths = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {[WIDE_WIDTH, NARROW_WIDTH].map((inlineSize) => (
@@ -653,6 +654,7 @@ export const ContainerWidths = meta.story({
  * doesn't shrink to nothing, although the browser ignores its content's width.
  */
 export const InFlexRow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="row"
@@ -689,6 +691,7 @@ export const InFlexRow = meta.story({
  * text.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       dir="rtl"
@@ -746,6 +749,7 @@ export const RightToLeft = meta.story({
  * text color, whatever its parent's is.
  */
 export const PlainText = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{
@@ -839,6 +843,7 @@ export const HeadingAndLink = meta.story({
  * goes past it, from the button before it to the button after it.
  */
 export const MovesFocus = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const internalResultRef = useRef<HTMLDivElement>(null);
     return (
@@ -917,6 +922,7 @@ export const MovesFocus = meta.story({
  * the root `<div>`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Callout
@@ -946,6 +952,7 @@ export const NativeAttributes = meta.story({
  * A ref given to Callout reaches the root `<div>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const calloutRef = (element: HTMLDivElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -966,6 +973,7 @@ export const ForwardedRef = meta.story({
  * background's.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => <Callout {...args} data-testid="forced-colors" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('forced-colors');
@@ -1007,6 +1015,7 @@ export const ForcedColors = meta.story({
  * the icon stays inside the panel before and after.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ inlineSize: '640px' }}>
       <Callout {...args} data-testid="text-resize" />
@@ -1043,6 +1052,7 @@ export const TextResize = meta.story({
  * long sentence and one long unbroken word both wrap inside the Callout.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-text-spacing="true" style={{ inlineSize: '320px' }}>
       <Callout data-testid="reflow">
@@ -1083,6 +1093,7 @@ export const Reflow = meta.story({
  * rest of the layout, and the behavior, rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

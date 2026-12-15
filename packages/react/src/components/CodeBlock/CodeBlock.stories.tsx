@@ -553,6 +553,7 @@ export const CopiesCode = meta.story({
  * right arrow key scrolls it there.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: ({ languageText }) => (
     <div style={{ ...STACK_STYLE, maxInlineSize: '20rem' }}>
       <CodeBlock
@@ -616,6 +617,7 @@ export const Keyboard = meta.story({
  * the body clips, inside the block's rounded corners.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   args: { code: LONG_CODE },
   play: async ({ canvas, canvasElement }) => {
     const figure = canvas.getByRole('figure');
@@ -663,6 +665,7 @@ export const FocusRing = meta.story({
  * Each block stays as wide as its container and scrolls its own code.
  */
 export const LongLines = meta.story({
+  tags: ['test-only'],
   render: ({ languageText }) => (
     <div data-text-spacing="true" style={STACK_STYLE}>
       <style>{TEXT_SPACING}</style>
@@ -714,6 +717,7 @@ export const LongLines = meta.story({
  * copy button moves to a row of its own, at the inline start.
  */
 export const LongLanguage = meta.story({
+  tags: ['test-only'],
   args: {
     languageText: 'TypeScript with embedded GraphQL queries and fragments',
   },
@@ -747,6 +751,7 @@ export const LongLanguage = meta.story({
  * border and the divider stay, because they're real borders.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   play: async ({ canvas }) => {
     const figure = canvas.getByRole('figure');
@@ -791,6 +796,7 @@ export const ForcedColors = meta.story({
  * `<code>` that never wraps.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-testid="container">
       <CodeBlock {...args} />
@@ -889,6 +895,7 @@ export const Layout = meta.story({
  * code still reads left to right, from the left edge, as it's written.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div dir="rtl">
       <CodeBlock {...args} />
@@ -929,6 +936,7 @@ const figureRef = createRef<HTMLElement>();
  * `ref`, `onClick` and other native attributes reach the `<figure>`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -964,6 +972,7 @@ export const NativeAttributes = meta.story({
  * behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   render: (args) => (
     <>

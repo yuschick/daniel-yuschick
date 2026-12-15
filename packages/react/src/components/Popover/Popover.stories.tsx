@@ -622,6 +622,7 @@ export const Default = meta.story({
  * trigger's name stays the same when open.
  */
 export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const trigger = readTrigger(canvasElement);
     const panel = readPanel(canvasElement);
@@ -661,6 +662,7 @@ export const Semantics = meta.story({
  * it and returns focus to the trigger, and Space opens it again.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvasElement, step }) => {
     const commands = getBrowserCommands();
     const trigger = readTrigger(canvasElement);
@@ -712,6 +714,7 @@ export const Keyboard = meta.story({
  * popover closes it too. Each close calls `onIsOpenChange(false)`.
  */
 export const LightDismiss = meta.story({
+  tags: ['test-only'],
   // The page content comes first, so the open panel below the trigger doesn't
   // cover what the outside clicks land on.
   render: (args) => (
@@ -825,6 +828,7 @@ export const StartsOpen = meta.story({
  * open, the glyph swaps, and `onIsOpenChange` reports it open.
  */
 export const OpenedBeforeHydration = meta.story({
+  tags: ['test-only'],
   render: () => <div data-testid="hydration-host" />,
   play: async ({ args, canvasElement, step }) => {
     const host = within(canvasElement).getByTestId('hydration-host');
@@ -950,6 +954,7 @@ export const Controlled = meta.story({
  * asks to open once, and the panel goes back to closed.
  */
 export const ControlledRefusesOpen = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Popover isOpen={false} onIsOpenChange={args.onIsOpenChange}>
       {PARTS}
@@ -974,6 +979,7 @@ export const ControlledRefusesOpen = meta.story({
  * and the panel is shown again.
  */
 export const ControlledRefusesClose = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Popover isOpen onIsOpenChange={args.onIsOpenChange}>
       {PARTS}
@@ -1195,6 +1201,7 @@ export const Placements = meta.story({
  * trigger, while `left` stays anchored beside it.
  */
 export const Fill = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ height: 480, width: 320 })],
   render: () => (
     <div style={{ blockSize: '100vh', display: 'grid', placeItems: 'center' }}>
@@ -1264,6 +1271,7 @@ export const Fill = meta.story({
  * inline end opens before it, each keeping its gap.
  */
 export const Flip = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ height: 480, width: 1024 })],
   render: () => (
     <>
@@ -1331,6 +1339,7 @@ export const Flip = meta.story({
  * `left` is the inline start, so it opens on the trigger's right.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ dir: 'rtl', height: 480, width: 1024 })],
   render: () => (
     <div style={{ blockSize: '100vh', display: 'grid', placeItems: 'center' }}>
@@ -1385,6 +1394,7 @@ export const RightToLeft = meta.story({
  * cut off, and its links stay reachable.
  */
 export const LongContent = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ css: TEXT_SPACING_CSS, height: 480, width: 320 })],
   render: () => (
     <Popover>
@@ -1433,6 +1443,7 @@ export const LongContent = meta.story({
  * `overflow: auto`.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true, placement: 'right-start' },
   play: async ({ canvasElement }) => {
     const panel = readPanel(canvasElement);
@@ -1458,6 +1469,7 @@ export const Layout = meta.story({
  * edge.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1483,6 +1495,7 @@ export const ForcedColors = meta.story({
  * or animation, whatever the motion preference.
  */
 export const NoMotion = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const panel = readPanel(canvasElement);
@@ -1504,6 +1517,7 @@ export const NoMotion = meta.story({
  * `id`, `popover` and `role` can't be set.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Popover data-testid="popover" id="site-menu" title="Site menu">
       <Popover.Trigger render={renderMenuTrigger} />
@@ -1550,6 +1564,7 @@ export const NativeAttributes = meta.story({
  * `Popover.Content` reaches the panel.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Popover
       ref={(element) => {
@@ -1587,6 +1602,7 @@ export const ForwardedRef = meta.story({
  * Popover throws an error naming Popover.
  */
 export const ChildValidation = meta.story({
+  tags: ['test-only'],
   play: async ({ step }) => {
     const trigger = VALIDATION_TRIGGER;
     const content = VALIDATION_CONTENT;
@@ -1627,6 +1643,7 @@ export const ChildValidation = meta.story({
  * Layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

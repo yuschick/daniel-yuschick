@@ -303,6 +303,7 @@ export const LevelAndSize = meta.story({
  * them. The text keeps its source case in the DOM.
  */
 export const Typography = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{
@@ -406,6 +407,7 @@ export const Intents = meta.story({
  * container in normal flow, and hugs its text in a flex parent.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <div data-testid="flow" style={{ inlineSize: '480px' }}>
@@ -441,6 +443,7 @@ export const Layout = meta.story({
  * after it, and the heading carries no `tabindex`.
  */
 export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -463,6 +466,7 @@ export const NotFocusable = meta.story({
  * `aria-labelledby` or an in-page link.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: {
     'aria-describedby': 'heading-description',
     id: 'services',
@@ -492,6 +496,7 @@ export const NativeAttributes = meta.story({
  * A ref given to the Heading reaches the rendered heading element.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const headingRef = (element: HTMLHeadingElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -511,6 +516,7 @@ export const ForwardedRef = meta.story({
  * Heading sets no system color of its own.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -543,6 +549,7 @@ export const ForcedColors = meta.story({
  * meets WCAG 1.4.4 under full browser zoom (D12).
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {HEADING_SIZES.map((size) => (
@@ -606,6 +613,7 @@ export const TextResize = meta.story({
  * headings wrap into balanced lines.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="container"
@@ -685,6 +693,7 @@ export const Reflow = meta.story({
  * stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

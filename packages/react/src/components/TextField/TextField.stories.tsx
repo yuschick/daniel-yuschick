@@ -525,6 +525,7 @@ export const WithDescriptionAndError = meta.story({
  * its text.
  */
 export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -548,6 +549,7 @@ export const FormattedError = meta.story({
  * neither renders, and the field is valid.
  */
 export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <TextField description="" errorMessage="" label="Empty" />
@@ -649,6 +651,7 @@ export const Controlled = meta.story({
  * once per character, and the field goes back to `value` each time.
  */
 export const ControlledRefusesChange = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
   argTypes: Uncontrolled.input.argTypes,
   render: ({ onChange }) => (
@@ -670,6 +673,7 @@ export const ControlledRefusesChange = meta.story({
  * only its parent changes it.
  */
 export const FormReset = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [country, setCountry] = useState('Finland');
     return (
@@ -713,6 +717,7 @@ export const FormReset = meta.story({
  * and moves focus to the first invalid field.
  */
 export const NativeValidation = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [errors, setErrors] = useState({ email: '', name: '' });
     const handleInvalid = (event: React.InvalidEvent<HTMLInputElement>) => {
@@ -775,6 +780,7 @@ export const NativeValidation = meta.story({
  * A click on the label moves focus to the control.
  */
 export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
 
@@ -791,6 +797,7 @@ export const LabelClick = meta.story({
  * offset as every component's, and the negative border stays.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -867,6 +874,7 @@ export const ReadOnly = meta.story({
  * negative border, so hover never hides the error.
  */
 export const Hover = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <TextField id="text-field-hover-valid" label="Valid" />
@@ -915,6 +923,7 @@ export const Hover = meta.story({
  * color.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -959,6 +968,7 @@ export const ForcedColors = meta.story({
  * and at least 44px tall, and a value longer than it scrolls inside.
  */
 export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -1069,6 +1079,7 @@ const inputRef = createRef<HTMLInputElement>();
  * around it.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <TextField
       ref={inputRef}
@@ -1110,6 +1121,7 @@ export const NativeAttributes = meta.story({
  * Layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <div

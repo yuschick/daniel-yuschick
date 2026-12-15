@@ -581,6 +581,7 @@ export const Narrow = meta.story({
  * its parent, so the table scrolls inside it and the page doesn't.
  */
 export const NarrowFlexParent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ display: 'flex', inlineSize: '320px' }}>
       <Table {...args} />
@@ -596,6 +597,7 @@ export const NarrowFlexParent = meta.story({
  * its parent, so the table scrolls inside it and the page doesn't.
  */
 export const NarrowGridParent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ display: 'grid', inlineSize: '320px' }}>
       <Table {...args} />
@@ -740,6 +742,7 @@ export const LinkInCell = meta.story({
  * cell wraps, and their first lines sit on the same baseline.
  */
 export const LongContent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ inlineSize: '640px' }}>
       <Table {...args}>
@@ -779,6 +782,7 @@ export const LongContent = meta.story({
  * grow with the text, so nothing is cut off, and the page doesn't scroll.
  */
 export const TextSpacing = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <style>{TEXT_SPACING}</style>
@@ -814,6 +818,7 @@ export const TextSpacing = meta.story({
  * width all grow. Nothing is cut off, and the table scrolls inside its frame.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ inlineSize: '640px' }}>
       <Table {...args} />
@@ -860,6 +865,7 @@ export const TextResize = meta.story({
  * starts there, and a narrow table scrolls toward the left.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" dir="rtl" style={{ inlineSize: '320px' }}>
       <Table {...args} />
@@ -895,6 +901,7 @@ export const RightToLeft = meta.story({
  * keeps its solid 1px border, and the column headers stay heavier than the rest.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="">
       <Table {...args} />
@@ -932,6 +939,7 @@ export const ForcedColors = meta.story({
  * and its text starts at the start.
  */
 export const Look = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="">
       <Table {...args} />
@@ -991,6 +999,7 @@ export const Look = meta.story({
  * every part, and the consumer's own handler runs. The frame takes nothing.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -1096,6 +1105,7 @@ export const NativeAttributes = meta.story({
  * rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

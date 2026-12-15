@@ -314,6 +314,7 @@ export const LabelledBy = meta.story({
  * button's name is its label alone, and it draws in the button's own color.
  */
 export const DecorativeIcon = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Close' });
     const icon = readIcon(button);
@@ -464,6 +465,7 @@ export const Sizes = meta.story({
  * the root font size, here from 16px to 20px.
  */
 export const TextResizing = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Close' });
     const icon = readIcon(button);
@@ -489,6 +491,7 @@ export const TextResizing = meta.story({
  * row it keeps its size instead of shrinking.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div>
       <IconButton {...args} />
@@ -543,6 +546,7 @@ export const Layout = meta.story({
  * `outlined` variant, whose icon color changes on hover and press.
  */
 export const IconStates = meta.story({
+  tags: ['test-only'],
   args: { variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
@@ -612,6 +616,7 @@ export const IconStates = meta.story({
  * the button is unavailable. An enabled button calls every handler once.
  */
 export const DisabledPointerHandlers = meta.story({
+  tags: ['test-only'],
   args: {
     onClickCapture: fn(),
     onDoubleClick: fn(),
@@ -673,6 +678,7 @@ export const DisabledPointerHandlers = meta.story({
  * element's own behavior, each calling `onClick` once. A pointer click does too.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvas, step }) => {
     const button = canvas.getByRole('button', { name: 'Close' });
 
@@ -763,6 +769,7 @@ export const Disabled = meta.story({
  * and an operable button still calls `onClick`.
  */
 export const DisabledResolution = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <IconButton {...args} aria-label="disabled" disabled />
@@ -805,6 +812,7 @@ export const DisabledResolution = meta.story({
  * with what the button computes, here `aria-disabled`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { isDisabled: true, name: 'dismiss', type: 'submit', value: 'banner' },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Close' });
@@ -821,6 +829,7 @@ export const NativeAttributes = meta.story({
  * carries its computed `type`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const buttonRef = (element: HTMLButtonElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -841,6 +850,7 @@ export const ForwardedRef = meta.story({
  * uses `box-shadow`.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-l)' }}>
       <IconButton {...args} aria-label="Enabled" />
@@ -882,6 +892,7 @@ export const FocusRing = meta.story({
  * disabled button doesn't react to hover or press.
  */
 export const StatePrecedence = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <IconButton {...args} aria-label="Enabled" data-precedence="enabled" />
@@ -945,6 +956,7 @@ export const StatePrecedence = meta.story({
  * on the browser's defaults, and keeps its border and its focus outline.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {ICON_BUTTON_VARIANTS.map((variant) => (
@@ -1042,6 +1054,7 @@ export const ForcedColors = meta.story({
  * State colors transition only for people who haven't asked for reduced motion.
  */
 export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1076,6 +1089,7 @@ export const ReducedMotion = meta.story({
  * icon's color in each state. Layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-s)' }}

@@ -514,6 +514,7 @@ export const AriaLabel = meta.story({
  * falls back to the `aria-label`.
  */
 export const TitleFallback = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <Drawer
@@ -637,6 +638,7 @@ export const Placements = meta.story({
  * right, with the close button and the rounded corners following it.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Drawer defaultIsOpen dir="rtl" placement="left" title="القائمة">
       {args.children}
@@ -661,6 +663,7 @@ export const RightToLeft = meta.story({
  * doesn't. Focus returns to the trigger when it closes.
  */
 export const Dismissal = meta.story({
+  tags: ['test-only'],
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     const handleIsOpenChange = (nextIsOpen: boolean) => {
@@ -926,6 +929,7 @@ export const Persistent = meta.story({
  * element, focus stays there.
  */
 export const FocusReturn = meta.story({
+  tags: ['test-only'],
   render: function Render(args) {
     const [openMode, setOpenMode] = useState<DrawerMode | null>(null);
     return (
@@ -1009,6 +1013,7 @@ export const FocusReturn = meta.story({
  * element without calling the callback, and the lock follows the new mode.
  */
 export const ScrollLock = meta.story({
+  tags: ['test-only'],
   render: function Render(args) {
     const [mode, setMode] = useState<DrawerMode>('temporary');
     const [isOpen, setIsOpen] = useState(true);
@@ -1072,6 +1077,7 @@ export const ScrollLock = meta.story({
  * content, and the drawer stays between 264px and 396px where that fits.
  */
 export const EdgeStrip = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [loadedCount, setLoadedCount] = useState(0);
     return (
@@ -1128,6 +1134,7 @@ export const EdgeStrip = meta.story({
  * header row stays pinned at its top.
  */
 export const LongContent = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [isLoaded, setIsLoaded] = useState(false);
     return (
@@ -1207,6 +1214,7 @@ export const LongContent = meta.story({
  * border and with no shadow. Its text color is a token in both modes.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       {DRAWER_MODES.map((mode) => (
@@ -1275,6 +1283,7 @@ export const Layout = meta.story({
  * it's out of the tab order and the accessibility tree.
  */
 export const Closed = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: false },
   play: async () => {
     await waitFor(() =>
@@ -1298,6 +1307,7 @@ export const Closed = meta.story({
  * The two modes fill with different surfaces.
  */
 export const Backdrop = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <Drawer defaultIsOpen title="temporary">
@@ -1334,6 +1344,7 @@ export const Backdrop = meta.story({
  * color, so the drawer's edge still shows.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async () => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1357,6 +1368,7 @@ export const ForcedColors = meta.story({
  * whatever the motion preference.
  */
 export const NoMotion = meta.story({
+  tags: ['test-only'],
   play: async () => {
     const dialog = await page().findByRole('dialog', { name: 'Menu' });
 
@@ -1375,6 +1387,7 @@ export const NoMotion = meta.story({
  * the drawer. `className` and `style` aren't accepted.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Drawer
       data-testid="drawer"
@@ -1412,6 +1425,7 @@ export const NativeAttributes = meta.story({
  * A ref given to the drawer reaches the rendered root, here the `<dialog>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Drawer
       ref={(element: HTMLElement | null) => {
@@ -1437,6 +1451,7 @@ export const ForwardedRef = meta.story({
  * behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div ref={conformanceTargetRef}>
       {/* Every drawer sits in the top layer, so this text gives the story's

@@ -312,6 +312,7 @@ export const Default = meta.story({
  * main content.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: LABEL });
     await userEvent.tab();
@@ -334,6 +335,7 @@ export const Keyboard = meta.story({
  * scroll position.
  */
 export const AboveStickyHeader = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <SkipLink />
@@ -386,6 +388,7 @@ export const AboveStickyHeader = meta.story({
  * moves nothing.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-column=""
@@ -490,6 +493,7 @@ export const AsComponent = meta.story({
  * top. It wraps, and its focus ring stays inside the viewport on every side.
  */
 export const LongLabel = meta.story({
+  tags: ['test-only'],
   args: { children: LONG_LABEL },
   globals: { viewport: { isRotated: false, value: 'mobile1' } },
   decorators: [
@@ -544,6 +548,7 @@ export const LongLabel = meta.story({
  * right edge of the viewport.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   decorators: [
     (Story) => (
       <div dir="rtl">
@@ -571,6 +576,7 @@ export const RightToLeft = meta.story({
  * for the click to land.
  */
 export const PressedWithoutFocus = meta.story({
+  tags: ['test-only'],
   decorators: [
     (Story) => (
       <div data-pressed="">
@@ -604,6 +610,7 @@ const linkRef = createRef<HTMLAnchorElement>();
  * nothing but its class.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -642,6 +649,7 @@ export const NativeAttributes = meta.story({
  * other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

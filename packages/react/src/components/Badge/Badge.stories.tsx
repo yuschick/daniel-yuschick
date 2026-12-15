@@ -306,6 +306,7 @@ export const InSentence = meta.story({
  * spacing, casing and height are the same as a Badge's on its own (D4).
  */
 export const InsideUppercase = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Typography casing="uppercase" size="l">
@@ -360,6 +361,7 @@ export const InsideUppercase = meta.story({
  * after it.
  */
 export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -380,6 +382,7 @@ export const NotFocusable = meta.story({
  * `lang` here.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Badge
@@ -408,6 +411,7 @@ export const NativeAttributes = meta.story({
  * A ref given to Badge reaches the `<span>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => {
     const badgeRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -427,6 +431,7 @@ export const ForwardedRef = meta.story({
  * Then the border becomes a visible system color, so the pill keeps an edge.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const root = canvas.getByText(TEXT);
     const readBorderColor = () =>
@@ -454,6 +459,7 @@ export const ForcedColors = meta.story({
  * When the root font size doubles, the text grows and the pill grows with it.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const root = canvas.getByText(TEXT);
     const measure = () => ({
@@ -495,6 +501,7 @@ export const TextResize = meta.story({
  * is a mistake in real use: keep to one or two words.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -560,6 +567,7 @@ export const Reflow = meta.story({
  * other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-xs)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

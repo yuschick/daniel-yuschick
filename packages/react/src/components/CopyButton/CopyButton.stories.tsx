@@ -496,6 +496,7 @@ export const Variants = meta.story({
  * and announces it. It's still the same button, with the same size and focus.
  */
 export const CopyWithMouse = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
 
@@ -512,6 +513,7 @@ export const CopyWithMouse = meta.story({
  * as a mouse.
  */
 export const CopyWithEnter = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     await userEvent.tab();
@@ -532,6 +534,7 @@ export const CopyWithEnter = meta.story({
  * as a mouse.
  */
 export const CopyWithSpace = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     await userEvent.tab();
@@ -553,6 +556,7 @@ export const CopyWithSpace = meta.story({
  * again.
  */
 export const CopyAgain = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const writeText = createWriteText();
@@ -598,6 +602,7 @@ export const CopyAgain = meta.story({
  * failure is announced.
  */
 export const Refused = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const before = button.outerHTML;
@@ -624,6 +629,7 @@ export const Refused = meta.story({
  * doesn't change at all, and the failure is announced.
  */
 export const NoClipboard = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const before = button.outerHTML;
@@ -703,6 +709,7 @@ export const Names = meta.story({
  * button is as wide as the wider one and keeps its size through a copy.
  */
 export const KeepsItsSize = meta.story({
+  tags: ['test-only'],
   render: ({ text }) => (
     <div style={ROW_STYLE}>
       <CopyButton text={text}>Go</CopyButton>
@@ -736,6 +743,7 @@ export const KeepsItsSize = meta.story({
  * it. It empties toward the inline start over the five seconds.
  */
 export const Sweep = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={ROW_STYLE}>
       {COPY_BUTTON_VARIANTS.map((variant) => (
@@ -825,6 +833,7 @@ export const Sweep = meta.story({
  * toward the inline start, which is the right there.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   args: { children: 'نسخ السيرة' },
   render: (args) => (
     <div dir="rtl" lang="ar">
@@ -850,6 +859,7 @@ export const RightToLeft = meta.story({
  * "Copied" still appear, at once.
  */
 export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const { action, copied } = readParts(button);
@@ -885,6 +895,7 @@ export const ReducedMotion = meta.story({
  * the button in a color of its own. The check and "Copied" still appear.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const commands = getBrowserCommands();
@@ -911,6 +922,7 @@ export const ForcedColors = meta.story({
  * the button keeps that height, with "Copied" on the first line.
  */
 export const LongLabelWithTextSpacing = meta.story({
+  tags: ['test-only'],
   args: {
     children: 'Copy the alternative text of the photograph at the top',
   },
@@ -959,6 +971,7 @@ const buttonRef = createRef<HTMLButtonElement>();
  * refuses this copy, and `onClick` is still called.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -1001,6 +1014,7 @@ export const NativeAttributes = meta.story({
  * which tokens render where; behavior rests on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ text }) => (
     <div style={ROW_STYLE}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

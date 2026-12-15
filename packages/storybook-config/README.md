@@ -2,10 +2,10 @@
 
 The Storybook preview every story in the monorepo is written against. It holds the one `definePreview` call (CSF 4) and the theme Storybook's UI and docs pages share.
 
-| Export                         | Holds                                                                                            |
-| :----------------------------- | :----------------------------------------------------------------------------------------------- |
-| `@dy/storybook-config/preview` | `preview`: the addons, the autodocs tag and the parameters every story gets, such as axe testing |
-| `@dy/storybook-config/theme`   | `theme`: Storybook's UI theme, read from the token manifest                                      |
+| Export                         | Holds                                                                                                                                                 |
+| :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@dy/storybook-config/preview` | `preview`: the addons, globals and parameters every story gets, such as axe testing. `previewAnnotations`: the same, for the docs app's config folder |
+| `@dy/storybook-config/theme`   | `themes`: Storybook's light and dark themes, read from the token manifest, and the `colorScheme` global's name                                        |
 
 ## Why it's its own package
 
@@ -17,7 +17,7 @@ A CSF 4 story builds its meta and stories from the preview it imports (`preview.
           └──── apps/docs ────┘
 ```
 
-`apps/docs/.storybook/preview.ts` re-exports `preview` as the config folder's default export, after importing the global CSS. Like any app that uses `@dy/react`, the docs app supplies that CSS. Nothing here imports `@dy/react`, so the arrows never loop.
+`apps/docs/.storybook/preview.ts` builds the config folder's preview from `previewAnnotations`, after importing the global CSS, and adds the project's tags, which Storybook only reads from that file. Like any app that uses `@dy/react`, the docs app supplies that CSS. Nothing here imports `@dy/react`, so the arrows never loop.
 
 Stories import it by name:
 
@@ -30,3 +30,7 @@ export const Default = meta.story({});
 ```
 
 Storybook recognizes a CSF 4 story by an import path ending in `/preview`, so keep the export's name.
+
+## Light and dark
+
+Both themes are Storybook's native ones, built with `create()`. Storybook has no switch between them, so the docs app's toolbar adds one, which sets the `colorScheme` global. Here, `colorScheme.ts` follows that global on Storybook's channel and sets `color-scheme` on the preview's root, which flips every token, and `ThemedDocsContainer` gives docs pages the matching theme. Tests have no toolbar, so they always run in `DEFAULT_COLOR_SCHEME`.

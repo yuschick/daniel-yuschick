@@ -535,6 +535,7 @@ export const Default = meta.story({
  * document while closed.
  */
 export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const { chevron, label, panel, root, summary } =
       readDisclosure(canvasElement);
@@ -568,6 +569,7 @@ export const Semantics = meta.story({
  * it, with focus staying on the summary. The browser does all of it.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvasElement, step }) => {
     const { root, summary } = readDisclosure(canvasElement);
 
@@ -681,6 +683,7 @@ export const Controlled = meta.story({
  * once, and the panel goes back to closed, each time.
  */
 export const ControlledStaysClosed = meta.story({
+  tags: ['test-only'],
   args: { isOpen: false },
   play: async ({ args, canvasElement }) => {
     const { chevron, root, summary } = readDisclosure(canvasElement);
@@ -755,6 +758,7 @@ const openRef = createRef<HTMLDetailsElement>();
  * it as it does about a click, so `onIsOpenChange` fires once for each change.
  */
 export const OpenThroughRef = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Disclosure
       onIsOpenChange={args.onIsOpenChange}
@@ -812,6 +816,7 @@ const HydratedDisclosure = ({
  * `onIsOpenChange` reports it once.
  */
 export const ToggledBeforeHydration = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-host="" style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <div />
@@ -868,6 +873,7 @@ export const ToggledBeforeHydration = meta.story({
  * the edge still reaches the summary and toggles the panel.
  */
 export const BottomEdge = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Disclosure summaryText={LABEL}>{PANEL}</Disclosure>
@@ -938,6 +944,7 @@ export const SummaryAriaLabel = meta.story({
  * first one open.
  */
 export const Independent = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Disclosure data-testid="first" summaryText="Key points">
@@ -1006,6 +1013,7 @@ export const Nested = meta.story({
  * zero, and the Disclosure fills its container.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {[false, true].map((isOpen) => (
@@ -1087,6 +1095,7 @@ export const Layout = meta.story({
  * it is at rest. The pointer over the panel changes nothing.
  */
 export const Hover = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1121,6 +1130,7 @@ export const Hover = meta.story({
  * them, and moves nothing. There's no ring at rest.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const { label, summary } = readDisclosure(canvasElement);
     const read = (cssProperty: string) =>
@@ -1148,6 +1158,7 @@ export const FocusRing = meta.story({
  * different things: the chevron, the fill and the ring.
  */
 export const StatesCombine = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1176,6 +1187,7 @@ export const StatesCombine = meta.story({
  * around it, and the chevron and the focus ring stay.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1212,6 +1224,7 @@ export const ForcedColors = meta.story({
  * motion. With it, the chevron turns at once.
  */
 export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1247,6 +1260,7 @@ export const ReducedMotion = meta.story({
  * holds with the page's text at twice its size.
  */
 export const LongLabels = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-container=""
@@ -1337,6 +1351,7 @@ export const LongLabels = meta.story({
  * changes with the mode, and axe checks its contrast in both.
  */
 export const ColorSchemes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -1392,6 +1407,7 @@ const attributesRef = createRef<HTMLDetailsElement>();
  * `onToggle` runs as well as the component's own, after it.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { id: 'posti', onToggle: fn() },
   argTypes: {
     id: createArgType({
@@ -1438,6 +1454,7 @@ export const NativeAttributes = meta.story({
  * layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{

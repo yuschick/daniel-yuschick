@@ -189,6 +189,7 @@ export const Named = meta.story({
  * with no role and no `aria-label` attribute at all.
  */
 export const BlankLabel = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <Icon {...args} aria-label="" data-testid="empty" />
@@ -272,6 +273,7 @@ export const Sizes = meta.story({
  * the svg fills it.
  */
 export const InheritSize = meta.story({
+  tags: ['test-only'],
   args: { size: 'inherit' },
   render: (args) => (
     <>
@@ -349,6 +351,7 @@ export const Glyphs = meta.story({
  * and never shrinks.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <p>
       Text before <Icon {...args} data-testid="icon" /> text after
@@ -370,6 +373,7 @@ export const Layout = meta.story({
  * stroke follows the parent.
  */
 export const InheritsColor = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <p data-testid="parent" style={{ color: 'var(--dy-color-text-strong)' }}>
       <Icon {...args} data-testid="icon" />
@@ -394,6 +398,7 @@ export const InheritsColor = meta.story({
  * to the control after it, and neither the root nor the svg has a `tabindex`.
  */
 export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -421,6 +426,7 @@ export const NotFocusable = meta.story({
  * and nothing transitions or animates.
  */
 export const Static = meta.story({
+  tags: ['test-only'],
   render: (args) => <Icon {...args} data-static="true" />,
   play: async ({ canvasElement, step }) => {
     const root = canvasElement.querySelector('[data-static="true"]');
@@ -471,6 +477,7 @@ export const Static = meta.story({
  * `aria-describedby`, merge onto the root.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: {
     'aria-describedby': 'icon-description',
     'aria-label': LABEL,
@@ -500,6 +507,7 @@ export const NativeAttributes = meta.story({
  * A ref given to the Icon reaches the rendered root `<span>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const iconRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -519,6 +527,7 @@ export const ForwardedRef = meta.story({
  * Icon sets no system color of its own.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => <Icon {...args} data-testid="icon" />,
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
@@ -552,6 +561,7 @@ export const ForcedColors = meta.story({
  * in `rem`.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => <Icon {...args} data-testid="icon" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('icon');
@@ -580,6 +590,7 @@ export const TextResize = meta.story({
  * stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-m)' }}

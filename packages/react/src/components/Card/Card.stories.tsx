@@ -518,6 +518,7 @@ export const Default = meta.story({
  * link reach the accessibility tree.
  */
 export const Semantics = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Card {...args} data-testid="card">
       <Card.Media>
@@ -774,6 +775,7 @@ export const TitleComposition = meta.story({
  * a part.
  */
 export const FocusOrder = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -820,6 +822,7 @@ export const FocusOrder = meta.story({
  * from the edge, so it lines up either way. Areas are spaced by the gap only.
  */
 export const Padding = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{
@@ -916,6 +919,7 @@ export const Padding = meta.story({
  * block end, so their actions line up.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{
@@ -971,6 +975,7 @@ export const Layout = meta.story({
  * card or its container.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="container"
@@ -1037,6 +1042,7 @@ export const Reflow = meta.story({
  * keeps its own grid area.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <Card
@@ -1114,6 +1120,7 @@ export const NativeAttributes = meta.story({
  * A ref given to the Card or to any part reaches that part's rendered `<div>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const attach = (element: HTMLDivElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1153,6 +1160,7 @@ export const ForwardedRef = meta.story({
  * background is forced to `Canvas`.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => <Card {...args} data-testid="card" />,
   play: async ({ canvas }) => {
     const commands = getBrowserCommands();
@@ -1181,6 +1189,7 @@ export const ForcedColors = meta.story({
  * behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{

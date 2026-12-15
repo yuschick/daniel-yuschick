@@ -826,6 +826,7 @@ export const Default = meta.story({
  * role or tabindex of its own.
  */
 export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const nav = within(canvasElement).getByRole('navigation', {
       name: 'Primary',
@@ -890,6 +891,7 @@ export const LabelledBy = meta.story({
  * key handling of Navigation's own. Enter activates the focused link.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: function Keyboard(args) {
     const [handleClick] = useState(() =>
       fn((event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -971,6 +973,7 @@ export const CurrentPage = meta.story({
  * and both show the current-page visuals, while `/about` isn't.
  */
 export const SeveralCurrent = meta.story({
+  tags: ['test-only'],
   args: { currentPath: '/work/studies/x' },
   render: (args) => (
     <Navigation {...args}>
@@ -1091,6 +1094,7 @@ export const Inline = meta.story({
  * root size.
  */
 export const Compact = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <StoryFrame height={120} width={920}>
@@ -1183,6 +1187,7 @@ export const Stacked = meta.story({
  * `--dy-space-2xs` row gap, so no link overflows.
  */
 export const Wrapping = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <StoryFrame height={240} width={320}>
       <Navigation {...args} />
@@ -1207,6 +1212,7 @@ export const Wrapping = meta.story({
  * instead of overflowing a 320px viewport, and no item is shorter than 44px.
  */
 export const LongLabel = meta.story({
+  tags: ['test-only'],
   render: () => (
     <StoryFrame height={320} width={320}>
       <Navigation aria-label="Primary" currentPath={CURRENT_PATH}>
@@ -1249,6 +1255,7 @@ const UNDERLINE_COLORS = [
  * Stacked items draw no underline.
  */
 export const HoverUnderline = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <Navigation {...args} />
@@ -1330,6 +1337,7 @@ export const HoverUnderline = meta.story({
  * transition only when motion is welcome; with reduced motion they're instant.
  */
 export const Motion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1372,6 +1380,7 @@ export const Motion = meta.story({
  * visible color, so only the current item shows a bar.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1461,6 +1470,7 @@ export const AsComponent = meta.story({
  * `aria-current` or `aria-disabled`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Navigation {...args} data-testid="nav" id="site-nav" title="Site">
       <Navigation.Item
@@ -1504,6 +1514,7 @@ export const NativeAttributes = meta.story({
  * reaches its `<a>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Navigation
       {...args}
@@ -1541,6 +1552,7 @@ export const ForwardedRef = meta.story({
  * error naming Navigation.
  */
 export const ChildValidation = meta.story({
+  tags: ['test-only'],
   play: async ({ step }) => {
     for (const [name, children] of INVALID_CHILDREN) {
       await step(`${name} throws`, async () => {
@@ -1582,6 +1594,7 @@ export const ChildValidation = meta.story({
  * Layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => {
     const renderVariant = (layout: string) => (
       <Navigation
@@ -1643,6 +1656,7 @@ export const Conformance = meta.story({
  * links to the current page.
  */
 export const ItemConformance = meta.story({
+  tags: ['test-only'],
   render: () => {
     const variants = getConformanceVariants(ITEM_CONFORMANCE_CASES);
     const renderVariants = (layout: (typeof ITEM_LAYOUTS)[number]) =>

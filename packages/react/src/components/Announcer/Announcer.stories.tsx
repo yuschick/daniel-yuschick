@@ -178,6 +178,7 @@ export const Default = meta.story({
  * top, and a long message doesn't make the column scroll.
  */
 export const VisuallyHidden = meta.story({
+  tags: ['test-only'],
   args: {
     children: (
       <AnnounceButton
@@ -298,6 +299,7 @@ export const Assertive = meta.story({
  * inert while it's open, and the root's stay empty.
  */
 export const InsideModal = meta.story({
+  tags: ['test-only'],
   args: {
     children: (
       <>
@@ -345,6 +347,7 @@ export const InsideModal = meta.story({
  * labels and sample messages aren't.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const failures = await checkConformance({
       canvasElement,

@@ -679,6 +679,7 @@ export const WithDescriptionAndError = meta.story({
  * its text.
  */
 export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -700,6 +701,7 @@ export const FormattedError = meta.story({
  * neither renders, and the field is valid.
  */
 export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: ({ options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Select description="" errorMessage="" label="Empty" options={options} />
@@ -776,6 +778,7 @@ export const Uncontrolled = meta.story({
  * turns it away. Resetting the form, even twice in a row, keeps it there.
  */
 export const UnknownValue = meta.story({
+  tags: ['test-only'],
   args: { emptyOptionText: 'Choose one' },
   render: ({ emptyOptionText, onChange, options }) => (
     <form
@@ -878,6 +881,7 @@ export const Controlled = meta.story({
  * asks for a change once, and the field goes back to `value`.
  */
 export const ControlledRefusesChange = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
   argTypes: Uncontrolled.input.argTypes,
   render: ({ label, onChange, options }) => (
@@ -905,6 +909,7 @@ export const ControlledRefusesChange = meta.story({
  * with none made.
  */
 export const FormReset = meta.story({
+  tags: ['test-only'],
   render: function Render({ options }) {
     const [subject, setSubject] = useState('speaking');
     return (
@@ -963,6 +968,7 @@ export const FormReset = meta.story({
  * browser's own bubble, sets `errorMessage` and moves focus to the field.
  */
 export const NativeValidation = meta.story({
+  tags: ['test-only'],
   args: { emptyOptionText: 'Choose one' },
   render: function Render({ emptyOptionText, label, options }) {
     const [error, setError] = useState('');
@@ -1004,6 +1010,7 @@ export const NativeValidation = meta.story({
  * A click on the label moves focus to the control.
  */
 export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: LABEL });
 
@@ -1018,6 +1025,7 @@ export const LabelClick = meta.story({
  * is so narrow here that the chevron covers its center, where the test clicks.
  */
 export const ChevronClick = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{
@@ -1072,6 +1080,7 @@ export const ChevronClick = meta.story({
  * Focus is back on the control each time.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
   argTypes: Uncontrolled.input.argTypes,
   render: ({ label, onChange, options }) => (
@@ -1323,6 +1332,7 @@ export const StyledPicker = meta.story({
  * negative border, so hover never hides the error.
  */
 export const Hover = meta.story({
+  tags: ['test-only'],
   render: ({ options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Select id="select-hover-valid" label="Valid" options={options} />
@@ -1377,6 +1387,7 @@ export const Hover = meta.story({
  * its ring.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole<HTMLSelectElement>('combobox', {
@@ -1450,6 +1461,7 @@ export const ForcedColors = meta.story({
  * and a long word wrap too, and the control grows so nothing is cut.
  */
 export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -1523,6 +1535,7 @@ export const NarrowWithTextSpacing = meta.story({
  * the drawing is cut. The chosen option still holds its whole text.
  */
 export const OneLineFallback = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ inlineSize: '320px' }}>
       <style>
@@ -1578,6 +1591,7 @@ const selectRef = createRef<HTMLSelectElement>();
  * around it.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: ({ label, options }) => (
     <Select
       ref={selectRef}
@@ -1617,6 +1631,7 @@ export const NativeAttributes = meta.story({
  * other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ label, options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <div

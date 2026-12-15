@@ -633,6 +633,7 @@ export const SkippedAtStart = meta.story({
 
 /** The same 12 pages in a container wide enough for all of them. */
 export const EveryPageFits = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_EVERY_PAGE)],
   play: async ({ canvasElement }) => {
@@ -651,6 +652,7 @@ export const EveryPageFits = meta.story({
  * from the link it hides.
  */
 export const ContainerChanges = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement, step }) => {
@@ -775,6 +777,7 @@ export const CustomLabels = meta.story({
  * overflows sideways.
  */
 export const LongLabels = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 2,
     nextText: 'Older articles about accessibility and design systems',
@@ -805,6 +808,7 @@ export const LongLabels = meta.story({
  * in that order, goes past the ellipses, and Enter follows a link.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 6,
     // Stays on this page, so the rest of the story can run.
@@ -884,6 +888,7 @@ export const LinkAsComponent = meta.story({
 
 /** A list with one page has nowhere to go, so nothing renders. */
 export const SinglePage = meta.story({
+  tags: ['test-only'],
   args: { pageCount: 1 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -897,6 +902,7 @@ export const SinglePage = meta.story({
  * page, so every link goes to a page that exists, and warns in development.
  */
 export const PageOutOfRange = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 99, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas }) => {
@@ -916,6 +922,7 @@ export const PageOutOfRange = meta.story({
  * overflows sideways.
  */
 export const NarrowWithLargeText = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 2, pageCount: 12 },
   decorators: [inContainer('320px')],
   render: (args) => (
@@ -969,6 +976,7 @@ export const NarrowWithLargeText = meta.story({
  * under it marks the page instead. The other links' bars match the background.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -1018,6 +1026,7 @@ export const ForcedColors = meta.story({
 
 /** In a right-to-left page, the previous link is on the right. */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 2, pageCount: 3 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   render: (args) => (
@@ -1043,6 +1052,7 @@ const navRef = createRef<HTMLElement>();
 
 /** `ref` and the native attributes reach the `<nav>`. */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -1072,6 +1082,7 @@ export const NativeAttributes = meta.story({
  * The pagination shown is the same one once it has been measured.
  */
 export const ServerMarkup = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_EVERY_PAGE)],
   play: async ({ args, canvasElement }) => {
@@ -1098,6 +1109,7 @@ export const ServerMarkup = meta.story({
  * everything in the row.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 3,
     nextText: 'Next',
@@ -1180,6 +1192,7 @@ export const Layout = meta.story({
  * which tokens render where; layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ getHref }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

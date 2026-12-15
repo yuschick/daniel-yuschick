@@ -422,6 +422,7 @@ export const Attribution = meta.story({
  * with no empty `<figcaption>`.
  */
 export const BlankAttribution = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Blockquote {...args} attribution="   " data-testid="blank-attribution" />
   ),
@@ -443,6 +444,7 @@ export const BlankAttribution = meta.story({
  * pulled line has the larger type.
  */
 export const ContainerWidths = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {[WIDE_WIDTH, NARROW_WIDTH].map((inlineSize) =>
@@ -649,6 +651,7 @@ export const Paragraphs = meta.story({
  * rather than split into blocks. Pass `<p>` elements anyway.
  */
 export const PlainText = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '60rem' }}>
       <Blockquote data-testid="plain-text">
@@ -674,6 +677,7 @@ export const PlainText = meta.story({
  * the mode, and axe checks the text's contrast in both.
  */
 export const ColorSchemes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -723,6 +727,7 @@ export const ColorSchemes = meta.story({
  * width.
  */
 export const InFlexRow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="row"
@@ -758,6 +763,7 @@ export const InFlexRow = meta.story({
  * right, and the angle leans the other way, so the panel never reaches the text.
  */
 export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       dir="rtl"
@@ -816,6 +822,7 @@ export const RightToLeft = meta.story({
  * clips what leaves it.
  */
 export const InlineLink = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '20rem' }}>
       <Blockquote data-testid="inline-link">
@@ -855,6 +862,7 @@ export const InlineLink = meta.story({
  * the root, with and without an `attribution`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {USES.map(({ attribution, name }) => (
@@ -891,6 +899,7 @@ export const NativeAttributes = meta.story({
  * A ref given to Blockquote reaches the root, with and without an `attribution`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => {
     const blockquoteRef = (element: HTMLElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -926,6 +935,7 @@ export const ForwardedRef = meta.story({
  * Blockquote keeps an edge.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => <Blockquote {...args} data-testid="forced-colors" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('forced-colors');
@@ -955,6 +965,7 @@ export const ForcedColors = meta.story({
  * the wide layout to the narrow one. Its text grows, and nothing is clipped.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '960px' }}>
       <Blockquote attribution={ATTRIBUTION} data-testid="text-resize">
@@ -993,6 +1004,7 @@ export const TextResize = meta.story({
  * the text and in the attribution.
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-text-spacing="true" style={{ inlineSize: '320px' }}>
       <Blockquote attribution={LONG_WORD} data-testid="reflow">
@@ -1032,6 +1044,7 @@ export const Reflow = meta.story({
  * rest of the layout, and the behavior, rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

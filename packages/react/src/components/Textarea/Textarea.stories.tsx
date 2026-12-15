@@ -515,6 +515,7 @@ export const WithDescriptionAndError = meta.story({
  * its text.
  */
 export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -538,6 +539,7 @@ export const FormattedError = meta.story({
  * neither renders, and the field is valid.
  */
 export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea description="" errorMessage="" label="Empty" />
@@ -639,6 +641,7 @@ export const Controlled = meta.story({
  * once per character, and the field goes back to `value` each time.
  */
 export const ControlledRefusesChange = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
   argTypes: Uncontrolled.input.argTypes,
   render: ({ onChange }) => (
@@ -660,6 +663,7 @@ export const ControlledRefusesChange = meta.story({
  * only its parent changes it.
  */
 export const FormReset = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [notes, setNotes] = useState('Thanks');
     return (
@@ -703,6 +707,7 @@ export const FormReset = meta.story({
  * and moves focus to the first invalid field.
  */
 export const NativeValidation = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [errors, setErrors] = useState({ message: '', notes: '' });
     const handleInvalid = (event: React.InvalidEvent<HTMLTextAreaElement>) => {
@@ -759,6 +764,7 @@ export const NativeValidation = meta.story({
  * A click on the label moves focus to the control.
  */
 export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
 
@@ -776,6 +782,7 @@ export const LabelClick = meta.story({
  * negative border stays.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -848,6 +855,7 @@ export const ReadOnly = meta.story({
  * negative border, so hover never hides the error.
  */
 export const Hover = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea id="textarea-hover-valid" label="Valid" />
@@ -896,6 +904,7 @@ export const Hover = meta.story({
  * color.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -940,6 +949,7 @@ export const ForcedColors = meta.story({
  * and at least 44px tall, and its value wraps too.
  */
 export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -1005,6 +1015,7 @@ export const NarrowWithTextSpacing = meta.story({
  * the styles read from it, so a browser that can't grow the field agrees.
  */
 export const RestingHeight = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea label="Six lines" />
@@ -1094,6 +1105,7 @@ export const Growing = meta.story({
  * than its container.
  */
 export const Resizing = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
     const container = readElement({ node: control.parentElement });
@@ -1120,6 +1132,7 @@ const textareaRef = createRef<HTMLTextAreaElement>();
  * around it.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <Textarea
       ref={textareaRef}
@@ -1160,6 +1173,7 @@ export const NativeAttributes = meta.story({
  * Layout and behavior rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <div

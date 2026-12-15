@@ -399,6 +399,7 @@ export const Surfaces = meta.story({
  * the `full` lockup sets a gap.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {LOCKUPS.flatMap((lockup) =>
@@ -491,6 +492,7 @@ export const InLink = meta.story({
  * it, past both lockups, which carry no `tabindex`.
  */
 export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -519,6 +521,7 @@ export const NotFocusable = meta.story({
  * none of its colors, and nothing transitions or animates.
  */
 export const Static = meta.story({
+  tags: ['test-only'],
   args: { lockup: 'full' },
   render: (args) => <Logo {...args} data-static="true" />,
   play: async ({ canvas, step }) => {
@@ -714,6 +717,7 @@ export const Animated = meta.story({
  * each press, and the count is both the `key` and what turns on `isAnimated`.
  */
 export const AnimatedReplay = meta.story({
+  tags: ['test-only'],
   args: { lockup: 'full' },
   render: function Render(args) {
     const [playCount, setPlayCount] = useState(0);
@@ -779,6 +783,7 @@ export const AnimatedReplay = meta.story({
  * with no dim in its place, because the animation is decoration.
  */
 export const AnimatedReducedMotion = meta.story({
+  tags: ['test-only'],
   args: { isAnimated: true },
   render: (args) => <Logo {...args} data-testid="logo" />,
   play: async ({ canvas }) => {
@@ -820,6 +825,7 @@ export const AnimatedReducedMotion = meta.story({
  * `aria-describedby`, merge onto the root.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: {
     'aria-describedby': 'logo-description',
     id: 'logo',
@@ -846,6 +852,7 @@ export const NativeAttributes = meta.story({
  * A ref given to the Logo reaches the rendered root `<span>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const logoRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -865,6 +872,7 @@ export const ForwardedRef = meta.story({
  * text color, and Logo sets no system color of its own.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { lockup: 'full' },
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
@@ -907,6 +915,7 @@ export const ForcedColors = meta.story({
  * because their tokens are in `rem` and the line height is unitless.
  */
 export const TextResize = meta.story({
+  tags: ['test-only'],
   args: { lockup: 'full' },
   play: async ({ canvas }) => {
     const name = canvas.getByText(NAME);
@@ -958,6 +967,7 @@ export const TextResize = meta.story({
  * clipping, and `l` is the accepted exception (D21).
  */
 export const Reflow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="container"
@@ -1019,6 +1029,7 @@ export const Reflow = meta.story({
  * stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-m)' }}

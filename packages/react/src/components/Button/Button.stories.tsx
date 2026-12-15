@@ -383,6 +383,7 @@ export const Sizes = meta.story({
  * extra height still centers its label.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     const readButtonStyle = (cssProperty: string) =>
@@ -401,6 +402,7 @@ export const Layout = meta.story({
  * word, which breaks rather than overflowing.
  */
 export const LongLabel = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="container"
@@ -450,6 +452,7 @@ export const LongLabel = meta.story({
  * and the markup still contributes to the accessible name.
  */
 export const LabelWithMarkup = meta.story({
+  tags: ['test-only'],
   args: {
     children: (
       <>
@@ -537,6 +540,7 @@ export const IconTrailing = meta.story({
  * and `l` use Icon `l`.
  */
 export const IconSizes = meta.story({
+  tags: ['test-only'],
   args: { iconLeading: DownloadIcon },
   render: (args) => (
     <div
@@ -581,6 +585,7 @@ export const IconSizes = meta.story({
  * its full size and stays vertically centered.
  */
 export const IconWithLongLabel = meta.story({
+  tags: ['test-only'],
   args: { iconLeading: DownloadIcon },
   render: (args) => (
     <div data-testid="container" style={{ inlineSize: '10rem' }}>
@@ -622,6 +627,7 @@ export const IconWithLongLabel = meta.story({
  * the `outlined` variant, whose text color changes on hover and press.
  */
 export const IconStates = meta.story({
+  tags: ['test-only'],
   args: { iconLeading: DownloadIcon, variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
@@ -691,6 +697,7 @@ export const IconStates = meta.story({
  * why the button can't be used. An enabled button calls every handler once.
  */
 export const InoperablePointerHandlers = meta.story({
+  tags: ['test-only'],
   args: {
     onClickCapture: fn(),
     onDoubleClick: fn(),
@@ -762,6 +769,7 @@ export const InoperablePointerHandlers = meta.story({
  * element's own behavior, each calling `onClick` once. A pointer click does too.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvas, step }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
 
@@ -851,6 +859,7 @@ export const Disabled = meta.story({
  * rendered, and an operable button still calls `onClick`.
  */
 export const DisabledResolution = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button {...args} disabled>
@@ -1045,6 +1054,7 @@ export const PendingWithStatus = meta.story({
  * label, so a button with a trailing icon shows it first too.
  */
 export const PendingReplacesIcon = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button iconLeading={DownloadIcon} isPending>
@@ -1079,6 +1089,7 @@ export const PendingReplacesIcon = meta.story({
  * on `m` and `l`. Beside a long label that wraps, it keeps that size.
  */
 export const PendingSizes = meta.story({
+  tags: ['test-only'],
   args: { isPending: true },
   render: (args) => (
     <div
@@ -1151,6 +1162,7 @@ export const PendingSizes = meta.story({
  * and the indicator follows its text.
  */
 export const PendingStates = meta.story({
+  tags: ['test-only'],
   args: { variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
@@ -1258,6 +1270,7 @@ function readStrokeAnimation(stroke: Element) {
  * mark. With reduced motion nothing moves: the strokes dim and return in turn.
  */
 export const PendingMotion = meta.story({
+  tags: ['test-only'],
   args: { isPending: true },
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
@@ -1349,6 +1362,7 @@ export const PendingMotion = meta.story({
  * with what the button computes, here `aria-disabled`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { isDisabled: true, name: 'save', type: 'submit', value: 'draft' },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
@@ -1365,6 +1379,7 @@ export const NativeAttributes = meta.story({
  * carries its computed `type`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const buttonRef = (element: HTMLButtonElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1385,6 +1400,7 @@ export const ForwardedRef = meta.story({
  * uses `box-shadow`.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-l)' }}>
       <Button {...args}>Enabled</Button>
@@ -1431,6 +1447,7 @@ export const FocusRing = meta.story({
  * doesn't react to hover or press.
  */
 export const StatePrecedence = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button {...args} data-precedence="enabled">
@@ -1493,6 +1510,7 @@ export const StatePrecedence = meta.story({
  * browser's defaults, and keeps its border and its focus outline.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {BUTTON_VARIANTS.map((variant) => (
@@ -1583,6 +1601,7 @@ export const ForcedColors = meta.story({
  * State colors transition only for people who haven't asked for reduced motion.
  */
 export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1617,6 +1636,7 @@ export const ReducedMotion = meta.story({
  * rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-s)' }}

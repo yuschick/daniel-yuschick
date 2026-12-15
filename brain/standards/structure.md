@@ -97,8 +97,9 @@ import facts from '../../../specs/button/button.facts.json';
 
 ### FS-07 · Storybook Documentation
 
-- The sidebar order is Daniel Yuschick, Foundations, Components, Hooks, Providers, set once in `.storybook/preview.ts`. Everything beyond that order sorts alphabetically: other groups after these, each group's contents, and each component's stories, with its `Documentation` page first. A public story's `title` **MUST** start with one of these sections (`Components/Button`).
+- The sidebar order is Introduction, Foundations, Components, Hooks, Providers, AI, Internal, set once in `storySorts` in `apps/docs/.storybook/main.ts`. Everything beyond that order sorts alphabetically: other groups after these, each group's contents, and each component's stories, with its `Documentation` page first. A public story's `title` **MUST** start with one of these sections (`Components/Button`).
 - Every component **MUST** have a Documentation page with a props table in addition to its stories. Autodocs is on for every story file, so **MUST NOT** opt out with `!autodocs`.
+- A story that checks behavior or an edge case, rather than showing a choice a consumer makes, **MUST** be tagged `test-only`. It still runs as a test, but it leaves the Documentation page and the sidebar hides it until the filter menu brings it back. Stories that show a prop's values (intents, variants, sizes), a composition, controlled or uncontrolled use, or a state a consumer sets stay visible. `Default` is never `test-only`, and neither is a story a docs page links to.
 - Every story **MUST** have a description, written as a comment directly above its export, and the description **MUST** be true of what the story renders and tests.
 - The first story exported **MUST** be `Default`: the single component in its bare minimum use case and default state. It's the Documentation page's main preview, and the sidebar sorts stories regardless of file order.
 - Props table rows **MUST** be grouped under these categories:
@@ -106,6 +107,14 @@ import facts from '../../../specs/button/button.facts.json';
   - `HTML Attributes`: the native attributes it passes through, from `createAdditionalTableGroups`, plus a `createArgType` row with this category for any native attribute the story meta's `args` set, such as `onClick`.
   - `[SubComponentName] Props`: the props of a core component it composes (e.g. `Button Props` on an `IconButton`).
 - Every prop in the spec's API **MUST** have a row built with `createArgType`. The Type column **MUST** show the type's name, with its values passed as `options` so the row toggles open to list them (`Size`, then `s, m, l`).
+
+```tsx
+/* ✅ Correct: a check that a consumer has no choice in, kept out of the docs page */
+export const DisabledResolution = meta.story({
+  tags: ['test-only'],
+  // ...
+});
+```
 
 ```tsx
 /* ✅ Correct: the named type, with its values behind the toggle */
@@ -133,4 +142,4 @@ argTypes: {
 - [ ] The component folder holds exactly the files in FS-04, one component per file, sub-components as siblings (FS-04)
 - [ ] Component tests are Storybook tests; hooks and utilities have sibling test files (FS-05)
 - [ ] Imports climbing more than one folder use a path alias (FS-06)
-- [ ] The component has a Documentation page; every API prop and meta arg has a `createArgType` row in the right category, with its type's name and values; every story has a true description (FS-07)
+- [ ] The component has a Documentation page; every API prop and meta arg has a `createArgType` row in the right category, with its type's name and values; every story has a true description; stories that only check behavior or an edge case are tagged `test-only` (FS-07)

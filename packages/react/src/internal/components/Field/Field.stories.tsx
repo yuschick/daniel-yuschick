@@ -430,6 +430,7 @@ export const WithDescriptionAndError = meta.story({
  * its text.
  */
 export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -453,6 +454,7 @@ export const FormattedError = meta.story({
  * neither renders, and the field is valid.
  */
 export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Field {...args} description="" errorMessage="" label="Empty" />
@@ -477,6 +479,7 @@ export const EmptyStrings = meta.story({
  * based on it.
  */
 export const GivenId = meta.story({
+  tags: ['test-only'],
   args: { description: DESCRIPTION, errorMessage: ERROR, id: 'contact-email' },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -498,6 +501,7 @@ export const GivenId = meta.story({
  * A click on the label moves focus to the control.
  */
 export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
 
@@ -514,6 +518,7 @@ export const LabelClick = meta.story({
  * border.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   args: { description: DESCRIPTION, errorMessage: ERROR },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
@@ -573,6 +578,7 @@ export const Keyboard = meta.story({
  * negative border, so hover never hides the error.
  */
 export const Hover = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Field {...args} id="hover-valid" label="Valid" />
@@ -622,6 +628,7 @@ export const Hover = meta.story({
  * every border is one color.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -670,6 +677,7 @@ export const ForcedColors = meta.story({
  * 44px tall.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   args: { description: DESCRIPTION, errorMessage: ERROR },
   render: (args) => (
     <div data-testid="container" style={{ inlineSize: '480px' }}>
@@ -737,6 +745,7 @@ export const Layout = meta.story({
  * stays beside the error's first line.
  */
 export const LongContent = meta.story({
+  tags: ['test-only'],
   args: {
     description: `${LONG_TEXT} ${LONG_WORD}`,
     errorMessage: `${LONG_TEXT} ${LONG_WORD}`,
@@ -821,6 +830,7 @@ export const LongContent = meta.story({
  * only for the test.
  */
 export const ControlCustomProperties = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <style>{CONTROL_SIZES}</style>
@@ -852,6 +862,7 @@ export const ControlCustomProperties = meta.story({
  * other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

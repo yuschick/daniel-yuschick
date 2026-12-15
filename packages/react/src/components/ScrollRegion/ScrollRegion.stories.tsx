@@ -263,6 +263,7 @@ export const Default = meta.story({
  * goes straight past it.
  */
 export const ContentFits = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <button type="button">Before</button>
@@ -292,6 +293,7 @@ export const ContentFits = meta.story({
  * button swaps the line, and the region's role, name and tab stop follow.
  */
 export const ContentChanges = meta.story({
+  tags: ['test-only'],
   render: function ContentChanges() {
     const [isLong, setIsLong] = useState(false);
     return (
@@ -328,6 +330,7 @@ export const ContentChanges = meta.story({
  * container changes, and the region notices both times.
  */
 export const ContainerChanges = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-container="">
       <ScrollRegion aria-label={NAME} data-region="">
@@ -401,6 +404,7 @@ export const WrappingTable = meta.story({
  * Tab then goes to the link inside it and on to what follows.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <button type="button">Before</button>
@@ -452,6 +456,7 @@ export const Keyboard = meta.story({
  * Tab still goes to the button after it.
  */
 export const FocusedThenFits = meta.story({
+  tags: ['test-only'],
   render: function FocusedThenFits() {
     const [isLong, setIsLong] = useState(true);
     return (
@@ -498,6 +503,7 @@ export const FocusedThenFits = meta.story({
  * that clips can't cut it off, and rounds its corners. Neither shows at rest.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{
@@ -546,6 +552,7 @@ export const FocusRing = meta.story({
  * below.
  */
 export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-container="" data-text-spacing="true" style={{ inlineSize: 320 }}>
       <style>{TEXT_SPACING}</style>
@@ -576,6 +583,7 @@ export const NarrowWithTextSpacing = meta.story({
  * spacing or border, and its content is as wide as the line it holds.
  */
 export const BlockLayout = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-container="">
       <ScrollRegion aria-label={NAME} data-region="">
@@ -616,6 +624,7 @@ const shortRef = createRef<HTMLDivElement>();
  * overflows or fits.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -669,6 +678,7 @@ export const NativeAttributes = meta.story({
  * it has been measured.
  */
 export const ServerMarkup = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvasElement }) => {
     const server = document.createElement('div');
     server.innerHTML = renderToString(
@@ -691,6 +701,7 @@ export const ServerMarkup = meta.story({
  * other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {

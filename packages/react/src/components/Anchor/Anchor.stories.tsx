@@ -404,6 +404,7 @@ export const Sizes = meta.story({
  * underline, and is the containing block for its hidden text.
  */
 export const Layout = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
     const readAnchorStyle = (cssProperty: string) =>
@@ -424,6 +425,7 @@ export const Layout = meta.story({
  * overflowing.
  */
 export const LongLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       data-testid="container"
@@ -535,6 +537,7 @@ export const Icons = meta.story({
  * and Icon `l` at sizes `m` and `l`.
  */
 export const IconSizes = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       style={{
@@ -584,6 +587,7 @@ export const IconSizes = meta.story({
  * stays vertically centered on the wrapped label.
  */
 export const IconBesideWrappedLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ inlineSize: '12rem' }}>
       <Anchor href={href} iconLeading={DownloadIcon} onClick={onClick}>
@@ -617,6 +621,7 @@ export const IconBesideWrappedLabel = meta.story({
  * so the name is the label alone, plus any new-tab text.
  */
 export const InlineIcons = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p
       data-testid="prose"
@@ -701,6 +706,7 @@ export const InlineIcons = meta.story({
  * trailing icon stays on its last word's line, and a leading icon on its first.
  */
 export const InlineIconStaysWithWord = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ inlineSize: 'min-content' }}>
       <p>
@@ -790,6 +796,7 @@ export const Inline = meta.story({
  * from the surrounding text.
  */
 export const InlineInheritsTypography = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p
       data-testid="prose"
@@ -842,6 +849,7 @@ export const InlineInheritsTypography = meta.story({
  * and a paragraph with the link is exactly as tall as one without it.
  */
 export const InlineTarget = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <>
       <p data-testid="without">A sentence with a word inside it.</p>
@@ -877,6 +885,7 @@ export const InlineTarget = meta.story({
  * removes the padding, moves nothing around the link.
  */
 export const InlineInFlexContainer = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div data-testid="container" style={{ display: 'flex' }}>
       <Anchor href={href} onClick={onClick} variant="inline">
@@ -909,6 +918,7 @@ export const InlineInFlexContainer = meta.story({
  * does not, as on every native link.
  */
 export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvas, step }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
     const onClick = args.onClick;
@@ -966,6 +976,7 @@ export const OpensInNewTab = meta.story({
  * still has its space.
  */
 export const InlineAppendedText = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <>
       <p>
@@ -1025,6 +1036,7 @@ export const Downloads = meta.story({
  * can't enforce.
  */
 export const ConsumerLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor
@@ -1061,6 +1073,7 @@ export const ConsumerLabel = meta.story({
  * Other native attributes reach the `<a>`.
  */
 export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { id: 'native', rel: 'author' },
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
@@ -1155,6 +1168,7 @@ export const AsComponent = meta.story({
  * A ref given to the anchor reaches the rendered `<a>`.
  */
 export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: ({ children, href, onClick }) => {
     const anchorRef = (element: HTMLAnchorElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1178,6 +1192,7 @@ export const ForwardedRef = meta.story({
  * no color. It never uses `box-shadow`.
  */
 export const FocusRing = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-l)' }}>
       <Anchor href={href} onClick={onClick}>
@@ -1223,6 +1238,7 @@ export const FocusRing = meta.story({
  * offset from the text on every side, and the prose doesn't move.
  */
 export const InlineFocusPadding = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p data-testid="prose">
       A sentence with{' '}
@@ -1253,6 +1269,7 @@ export const InlineFocusPadding = meta.story({
  * that is focused and hovered uses the hover thickness.
  */
 export const StatePrecedence = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor data-precedence="default" href={href} onClick={onClick}>
@@ -1333,6 +1350,7 @@ export const StatePrecedence = meta.story({
  * form keeps its border and outline, and the inline form keeps its underline.
  */
 export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {ANCHOR_DEFAULT_VARIANTS.map((variant) => (
@@ -1399,6 +1417,7 @@ export const ForcedColors = meta.story({
  * and underline thickness never animates.
  */
 export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1433,6 +1452,7 @@ export const ReducedMotion = meta.story({
  * rest on the other stories.
  */
 export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-s)' }}
