@@ -12,10 +12,11 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/scroll-region/scroll-region.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { ScrollRegion } from './ScrollRegion';
 import type { ScrollRegionProps } from './ScrollRegion.types';
@@ -181,7 +182,7 @@ const expectRegion = async (root: HTMLElement) => {
   await expect(root).toHaveAttribute('tabindex', '0');
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/ScrollRegion',
   component: ScrollRegion,
   args: {
@@ -235,16 +236,13 @@ import { ScrollRegion } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof ScrollRegion>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * A line of code wider than its container: the region is named by
  * `aria-label`, takes focus and scrolls sideways.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const region = await within(canvasElement).findByRole('region', {
       name: NAME,
@@ -258,13 +256,13 @@ export const Default: Story = {
     await expect(region.scrollLeft).toBe(40);
     region.scrollLeft = 0;
   },
-};
+});
 
 /**
  * Content that fits: a plain `<div>` with no role, name or tab stop, so Tab
  * goes straight past it.
  */
-export const ContentFits: Story = {
+export const ContentFits = meta.story({
   render: () => (
     <>
       <button type="button">Before</button>
@@ -287,13 +285,13 @@ export const ContentFits: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
   },
-};
+});
 
 /**
  * A line of code that grows past the region, then shrinks to fit again. The
  * button swaps the line, and the region's role, name and tab stop follow.
  */
-export const ContentChanges: Story = {
+export const ContentChanges = meta.story({
   render: function ContentChanges() {
     const [isLong, setIsLong] = useState(false);
     return (
@@ -323,13 +321,13 @@ export const ContentChanges: Story = {
     await userEvent.click(swap);
     await expectPlain(root);
   },
-};
+});
 
 /**
  * The same short line in a container that gets narrower, then wider. Only the
  * container changes, and the region notices both times.
  */
-export const ContainerChanges: Story = {
+export const ContainerChanges = meta.story({
   render: () => (
     <div data-container="">
       <ScrollRegion aria-label={NAME} data-region="">
@@ -348,13 +346,13 @@ export const ContainerChanges: Story = {
     container.style.inlineSize = '';
     await expectPlain(root);
   },
-};
+});
 
 /**
  * A table wraps its cells for as long as it can, so the region stays plain,
  * and scrolls only once its columns can't get any narrower.
  */
-export const WrappingTable: Story = {
+export const WrappingTable = meta.story({
   render: () => (
     <div data-container="">
       <ScrollRegion aria-label={NAME} data-region="">
@@ -396,13 +394,13 @@ export const WrappingTable: Story = {
     container.style.inlineSize = '8rem';
     await expectRegion(root);
   },
-};
+});
 
 /**
  * Keyboard use: Tab reaches the region, the right arrow key scrolls it, and
  * Tab then goes to the link inside it and on to what follows.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   render: () => (
     <>
       <button type="button">Before</button>
@@ -446,14 +444,14 @@ export const Keyboard: Story = {
       await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     });
   },
-};
+});
 
 /**
  * A region that has focus when its content starts to fit, here by pressing F.
  * It becomes a plain `<div>` at once and the browser drops focus, but the next
  * Tab still goes to the button after it.
  */
-export const FocusedThenFits: Story = {
+export const FocusedThenFits = meta.story({
   render: function FocusedThenFits() {
     const [isLong, setIsLong] = useState(true);
     return (
@@ -493,13 +491,13 @@ export const FocusedThenFits: Story = {
       );
     }
   },
-};
+});
 
 /**
  * Keyboard focus draws an outline inside the region's edge, so a container
  * that clips can't cut it off, and rounds its corners. Neither shows at rest.
  */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
   render: () => (
     <div
       style={{
@@ -540,14 +538,14 @@ export const FocusRing: Story = {
     );
     await expect(read('box-shadow')).toBe('none');
   },
-};
+});
 
 /**
  * A container 320px wide, with a reader's own text spacing on top. The line
  * scrolls inside the region, the page doesn't, and the text isn't cut off
  * below.
  */
-export const NarrowWithTextSpacing: Story = {
+export const NarrowWithTextSpacing = meta.story({
   render: () => (
     <div data-container="" data-text-spacing="true" style={{ inlineSize: 320 }}>
       <style>{TEXT_SPACING}</style>
@@ -571,13 +569,13 @@ export const NarrowWithTextSpacing: Story = {
     await expect(container.scrollWidth).toBe(container.clientWidth);
     await expect(root.scrollHeight).toBe(root.clientHeight);
   },
-};
+});
 
 /**
  * Two blocks, one inside the other. The region fills its container with no
  * spacing or border, and its content is as wide as the line it holds.
  */
-export const BlockLayout: Story = {
+export const BlockLayout = meta.story({
   render: () => (
     <div data-container="">
       <ScrollRegion aria-label={NAME} data-region="">
@@ -608,7 +606,7 @@ export const BlockLayout: Story = {
     );
     await expect(content.offsetWidth).toBe(root.scrollWidth);
   },
-};
+});
 
 const longRef = createRef<HTMLDivElement>();
 const shortRef = createRef<HTMLDivElement>();
@@ -617,7 +615,7 @@ const shortRef = createRef<HTMLDivElement>();
  * `ref` and the native attributes reach the same `<div>` whether the content
  * overflows or fits.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -663,14 +661,14 @@ export const NativeAttributes: Story = {
     await userEvent.click(short);
     await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 /**
  * What the server sends: the plain `<div>` even for a long line, since only
  * the browser can tell whether it fits. The region shown is the same one once
  * it has been measured.
  */
-export const ServerMarkup: Story = {
+export const ServerMarkup = meta.story({
   play: async ({ args, canvasElement }) => {
     const server = document.createElement('div');
     server.innerHTML = renderToString(
@@ -685,14 +683,14 @@ export const ServerMarkup: Story = {
       await within(canvasElement).findByRole('region', { name: NAME }),
     ).toHaveAttribute('tabindex', '0');
   },
-};
+});
 
 /**
  * Both states Figma draws, at rest and focused, compared with the rendered
  * styles. It proves which tokens render where; layout and behavior rest on the
  * other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -717,4 +715,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

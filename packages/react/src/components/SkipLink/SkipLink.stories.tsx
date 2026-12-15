@@ -14,9 +14,10 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/skip-link/skip-link.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
 import { SkipLink } from './SkipLink';
@@ -186,7 +187,7 @@ const expectShown = async (link: HTMLElement) => {
   await expect(rootRect.height).toBeCloseTo(linkRect.height, 1);
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/SkipLink',
   component: SkipLink,
   argTypes: {
@@ -265,20 +266,17 @@ import { SkipLink } from '@dy/react';
       },
       // Each story renders in its own frame, so the fixed links and the
       // repeated ids don't collide on the Documentation page.
-      story: { iframeHeight: 160, inline: false },
+      story: { iframeHeight: '160px', inline: false },
     },
   },
-} satisfies Meta<typeof SkipLink>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The link with no props, followed by the page's main content. It's hidden
  * until Tab reaches it, shows in the corner of the viewport, and hides again
  * when Tab moves on.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, step }) => {
     const link = canvas.getByRole('link', { name: LABEL });
 
@@ -306,14 +304,14 @@ export const Default: Story = {
       await expectHidden(link);
     });
   },
-};
+});
 
 /**
  * Keyboard use: Tab reaches the link and Enter follows it. Focus moves to
  * `main`, the link hides, and the next Tab goes to the first control in the
  * main content.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: LABEL });
     await userEvent.tab();
@@ -328,14 +326,14 @@ export const Keyboard: Story = {
       canvas.getByRole('button', { name: 'In the main content' }),
     ).toHaveFocus();
   },
-};
+});
 
 /**
  * The link above a sticky header with a `z-index` of `1`, on a page that
  * scrolls. It's drawn on top of the header, and stays in the corner at any
  * scroll position.
  */
-export const AboveStickyHeader: Story = {
+export const AboveStickyHeader = meta.story({
   render: () => (
     <>
       <SkipLink />
@@ -380,14 +378,14 @@ export const AboveStickyHeader: Story = {
     await expectOnTop();
     window.scrollTo(0, 0);
   },
-};
+});
 
 /**
  * The root is a flex row of one Anchor, with no spacing of its own. It's out of
  * flow in both states, so it adds no gap to the column it's in, and showing it
  * moves nothing.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: () => (
     <div
       data-column=""
@@ -436,13 +434,13 @@ export const Layout: Story = {
     await expect(read('position')).toBe('fixed');
     await expectUnmoved();
   },
-};
+});
 
 /**
  * Its own destination and label, for a page whose main content has another
  * `id`. The label is the accessible name, and Enter goes to that target.
  */
-export const CustomTarget: Story = {
+export const CustomTarget = meta.story({
   args: { children: 'Skip to results', href: '#results' },
   render: (args) => (
     <>
@@ -464,13 +462,13 @@ export const CustomTarget: Story = {
     );
     await expectHidden(link);
   },
-};
+});
 
 /**
  * With `as` set to a component, that component is the link. It gets the same
  * look, label and `href` as the native `<a>`, and hides and shows the same way.
  */
-export const AsComponent: Story = {
+export const AsComponent = meta.story({
   args: { as: StandInLink },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: LABEL });
@@ -485,13 +483,13 @@ export const AsComponent: Story = {
     await expect(link).toHaveFocus();
     await expectShown(link);
   },
-};
+});
 
 /**
  * A long label in a viewport 320px wide, with a reader's own text spacing on
  * top. It wraps, and its focus ring stays inside the viewport on every side.
  */
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   args: { children: LONG_LABEL },
   globals: { viewport: { isRotated: false, value: 'mobile1' } },
   decorators: [
@@ -539,13 +537,13 @@ export const LongLabel: Story = {
       await expect(window.innerWidth).toBe(320);
     }
   },
-};
+});
 
 /**
  * In a right-to-left page the link shows at the inline start, which is the
  * right edge of the viewport.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   decorators: [
     (Story) => (
       <div dir="rtl">
@@ -565,14 +563,14 @@ export const RightToLeft: Story = {
       1,
     );
   },
-};
+});
 
 /**
  * The link stays shown while it's pressed, even without focus. Safari takes
  * focus off a link when the mouse goes down on it, and the link has to be there
  * for the click to land.
  */
-export const PressedWithoutFocus: Story = {
+export const PressedWithoutFocus = meta.story({
   decorators: [
     (Story) => (
       <div data-pressed="">
@@ -597,7 +595,7 @@ export const PressedWithoutFocus: Story = {
       await commands.forcePseudoState(root, []);
     }
   },
-};
+});
 
 const linkRef = createRef<HTMLAnchorElement>();
 
@@ -605,7 +603,7 @@ const linkRef = createRef<HTMLAnchorElement>();
  * `ref` and the native attributes reach the `<a>`, and the root `<div>` takes
  * nothing but its class.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -636,14 +634,14 @@ export const NativeAttributes: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
-};
+});
 
 /**
  * The link as Figma draws it, focused and shown, compared with the rendered
  * styles. It proves which tokens render where; layout and behavior rest on the
  * other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -679,4 +677,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

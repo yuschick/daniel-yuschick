@@ -14,8 +14,9 @@ import {
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/typography/typography.facts.json';
 import { SIZES } from '@package-types/common';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Typography } from './Typography';
 import {
@@ -141,7 +142,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
   },
 });
 
-const meta: Meta<typeof Typography> = {
+const meta = preview.meta({
   title: 'Components/Typography',
   component: Typography,
   args: {
@@ -225,17 +226,14 @@ import { Typography } from '@dy/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Typography>;
+});
 
 /**
  * Typography in its bare minimum use and default state: a `<p>` at size `m`,
  * with the `default` weight and casing and the `neutral` intent. It renders one
  * native paragraph holding its text, with no wrapper, `role` or `tabindex`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const root = canvas.getByRole('paragraph');
 
@@ -245,7 +243,7 @@ export const Default: Story = {
     await expect(root).not.toHaveAttribute('role');
     await expect(root).not.toHaveAttribute('tabindex');
   },
-};
+});
 
 /**
  * Every element `as` allows, each in a valid context: `dt` and `dd` in a
@@ -253,7 +251,7 @@ export const Default: Story = {
  * Each renders its native tag with no added `role`, exposing its implicit role
  * where it has one.
  */
-export const Elements: Story = {
+export const Elements = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Typography data-testid="p">A paragraph</Typography>
@@ -299,13 +297,13 @@ export const Elements: Story = {
       );
     }
   },
-};
+});
 
 /**
  * `as="time"` always carries its required `dateTime`, rendered as the
  * element's `datetime` attribute, so the date is machine-readable.
  */
-export const DateTime: Story = {
+export const DateTime = meta.story({
   args: {
     as: 'time',
     children: '4 December 2026',
@@ -317,13 +315,13 @@ export const DateTime: Story = {
     await expect(root.tagName).toBe('TIME');
     await expect(root).toHaveAttribute('datetime', DATE_TIME);
   },
-};
+});
 
 /**
  * Every size on the body scale, each larger than the one before it, all with
  * the default line height of 1.5.
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {SIZES.map((size) => (
@@ -370,13 +368,13 @@ export const Sizes: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Every weight: `light`, `default` and `strong` render the light, regular and
  * semi-bold weights. The weight adds no semantics: each is still a `<p>`.
  */
-export const Weights: Story = {
+export const Weights = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {TYPOGRAPHY_WEIGHTS.map((weight) => (
@@ -408,7 +406,7 @@ export const Weights: Story = {
       );
     }
   },
-};
+});
 
 /**
  * Both casings, inside a parent that sets its own letter spacing and text
@@ -416,7 +414,7 @@ export const Weights: Story = {
  * spacing; `default` sets no transform and no letter spacing explicitly, so the
  * parent's never reaches it. The text keeps its source case in the DOM.
  */
-export const Casings: Story = {
+export const Casings = meta.story({
   render: () => (
     <div
       style={{
@@ -461,7 +459,7 @@ export const Casings: Story = {
       );
     }
   },
-};
+});
 
 /**
  * Every intent on each surface it has a contrast pair on: `neutral`, `subtle`
@@ -469,7 +467,7 @@ export const Casings: Story = {
  * `highlight` on page, raised and sunken. Typography has no fill, so axe checks
  * its contrast against each surface.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: () => (
     <div style={{ display: 'grid' }}>
       {TYPOGRAPHY_INTENTS.flatMap((intent) =>
@@ -520,7 +518,7 @@ export const Intents: Story = {
       }
     }
   },
-};
+});
 
 /**
  * A Typography nested in another sets its own type: with no props of its own,
@@ -528,7 +526,7 @@ export const Intents: Story = {
  * not the outer's. A native `<em>` beside it inherits the outer's size, weight,
  * color and casing, which is how text keeps the surrounding type (D14).
  */
-export const Nested: Story = {
+export const Nested = meta.story({
   render: () => (
     <>
       <Typography
@@ -590,14 +588,14 @@ export const Nested: Story = {
       readStyle({ cssProperty: 'font-style', element: nested }),
     ).toBe('italic');
   },
-};
+});
 
 /**
  * `weight` is independent of `as`: `as="strong"` paired with `weight="strong"`
  * renders semi-bold, and `as="em"` keeps the default weight and its native
  * italic. Each keeps its own implicit role (D13).
  */
-export const StrongAndEmphasis: Story = {
+export const StrongAndEmphasis = meta.story({
   render: () => (
     <Typography>
       Ship it{' '}
@@ -645,14 +643,14 @@ export const StrongAndEmphasis: Story = {
       readStyle({ cssProperty: 'font-style', element: emphasis }),
     ).toBe('italic');
   },
-};
+});
 
 /**
  * The root keeps its element's native display, with no padding, margin or set
  * width: a `<p>` fills its container, and a `<span>` flows inline with the
  * text around it.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: () => (
     <div data-testid="container" style={{ inlineSize: '480px' }}>
       <Typography data-testid="block">{TEXT}</Typography>
@@ -683,13 +681,13 @@ export const Layout: Story = {
       1,
     );
   },
-};
+});
 
 /**
  * Typography isn't focusable. Tab moves from the button before it to the button
  * after it, and the text carries no `tabindex`.
  */
-export const NotFocusable: Story = {
+export const NotFocusable = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -703,13 +701,13 @@ export const NotFocusable: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     await expect(canvas.getByTestId('root')).not.toHaveAttribute('tabindex');
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `title`, `lang` and
  * `aria-describedby`, merge onto the root.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: {
     'aria-describedby': 'typography-description',
     id: 'intro',
@@ -741,12 +739,12 @@ export const NativeAttributes: Story = {
       'typography-description',
     );
   },
-};
+});
 
 /**
  * A ref given to Typography reaches the rendered element.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: () => {
     const typographyRef = (element: HTMLElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -763,13 +761,13 @@ export const ForwardedRef: Story = {
     await expect(root.tagName).toBe('P');
     await expect(root).toHaveAttribute('data-ref-attached', 'true');
   },
-};
+});
 
 /**
  * In forced-colors mode, the text color follows the system text color, and
  * Typography sets no system color of its own.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   args: {
     intent: 'highlight',
   },
@@ -794,7 +792,7 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * When the root font size doubles, every size grows, and its line height and
@@ -804,7 +802,7 @@ export const ForcedColors: Story = {
  * font size, and the token build's 2.5 ratio cap meets WCAG 1.4.4 under full
  * browser zoom.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {SIZES.map((size) => (
@@ -864,7 +862,7 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * At 320px wide, with all four WCAG 1.4.12 text-spacing overrides applied, every
@@ -872,7 +870,7 @@ export const TextResize: Story = {
  * a multi-line figcaption without overflowing its container. Long words break
  * only when they'd overflow, and text wraps with `text-wrap: pretty`.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
   render: () => (
     <div
       data-testid="container"
@@ -977,14 +975,14 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout, nesting and behavior rest on
  * the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-xs)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1024,4 +1022,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

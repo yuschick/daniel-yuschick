@@ -1,7 +1,7 @@
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { StorybookConfig } from '@storybook/react-vite';
+import { defineMain } from '@storybook/react-vite/node';
 import { mergeConfig } from 'vite';
 
 // The folder holding @dy/fonts' CSS and font files, found through its exports.
@@ -20,7 +20,7 @@ const cssTarget = [
   'ios17.5',
 ];
 
-const config: StorybookConfig = {
+export default defineMain({
   framework: '@storybook/react-vite',
   // One instance documents every package. Stories are read from source, so a
   // package's own tsconfig paths and CSS Modules apply, not its built output.
@@ -69,6 +69,4 @@ const config: StorybookConfig = {
       ],
     },
   ],
-};
-
-export default config;
+});

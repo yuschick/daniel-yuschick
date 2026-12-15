@@ -18,8 +18,9 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/field/field.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Field } from './Field';
 import type { FieldControlProps, FieldProps } from './Field.types';
@@ -206,7 +207,7 @@ const readParts = (control: HTMLElement) => {
   };
 };
 
-const meta: Meta<typeof Field> = {
+const meta = preview.meta({
   title: 'Internal/Components/Field',
   component: Field,
   args: {
@@ -276,17 +277,14 @@ import { Field } from '@package-internal/components/Field';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Field>;
+});
 
 /**
  * Field in its bare minimum use and default state: a label above one required
  * control, with no description and no error. The label is the control's name,
  * and nothing describes it or marks it invalid.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
     const { error, header, root } = readParts(control);
@@ -303,14 +301,14 @@ export const Default: Story = {
     await expect(root.tagName).toBe('DIV');
     await expect(root).not.toHaveAttribute('role');
   },
-};
+});
 
 /**
  * An optional field says "(optional)" inside its label, so it's part of the
  * control's name, and the control isn't required. The marker is regular weight,
  * in the subtle text color.
  */
-export const Optional: Story = {
+export const Optional = meta.story({
   args: { isOptional: true },
   play: async ({ canvas, canvasElement }) => {
     const control = canvas.getByRole('textbox', { name: OPTIONAL_NAME });
@@ -331,13 +329,13 @@ export const Optional: Story = {
       }),
     );
   },
-};
+});
 
 /**
  * A description sits between the label and the control, and describes the
  * control to assistive technology. The field is still valid.
  */
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   args: { description: DESCRIPTION },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -352,14 +350,14 @@ export const WithDescription: Story = {
       description.getBoundingClientRect().bottom,
     ).toBeLessThanOrEqual(control.getBoundingClientRect().top);
   },
-};
+});
 
 /**
  * An error message makes the field invalid and describes the control. It's an
  * icon and text, so color never carries it alone, and the icon is hidden from
  * assistive technology.
  */
-export const WithError: Story = {
+export const WithError = meta.story({
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -377,13 +375,13 @@ export const WithError: Story = {
       control.getBoundingClientRect().bottom,
     );
   },
-};
+});
 
 /**
  * With both, the control's description is the hint first and then the error, in
  * light and dark mode.
  */
-export const WithDescriptionAndError: Story = {
+export const WithDescriptionAndError = meta.story({
   render: (args) => (
     <div style={{ display: 'grid' }}>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -425,13 +423,13 @@ export const WithDescriptionAndError: Story = {
       COLOR_SCHEMES.length,
     );
   },
-};
+});
 
 /**
  * An error can hold formatting, such as a `<strong>`. Assistive technology reads
  * its text.
  */
-export const FormattedError: Story = {
+export const FormattedError = meta.story({
   args: {
     errorMessage: (
       <>
@@ -448,13 +446,13 @@ export const FormattedError: Story = {
       'Enter an email with an @ in it',
     );
   },
-};
+});
 
 /**
  * A description and an error that are empty, or only spaces, count as left out:
  * neither renders, and the field is valid.
  */
-export const EmptyStrings: Story = {
+export const EmptyStrings = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Field {...args} description="" errorMessage="" label="Empty" />
@@ -472,13 +470,13 @@ export const EmptyStrings: Story = {
       await expect(root.children).toHaveLength(2);
     }
   },
-};
+});
 
 /**
  * A given `id` is the control's, and the description's and the error's ids are
  * based on it.
  */
-export const GivenId: Story = {
+export const GivenId = meta.story({
   args: { description: DESCRIPTION, errorMessage: ERROR, id: 'contact-email' },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -494,12 +492,12 @@ export const GivenId: Story = {
     );
     await expect(readParts(control).error).toHaveTextContent(ERROR);
   },
-};
+});
 
 /**
  * A click on the label moves focus to the control.
  */
-export const LabelClick: Story = {
+export const LabelClick = meta.story({
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
 
@@ -507,7 +505,7 @@ export const LabelClick: Story = {
     await userEvent.click(canvas.getByText(LABEL));
     await expect(control).toHaveFocus();
   },
-};
+});
 
 /**
  * Tab reaches the control and nothing else in the field. Assistive technology is
@@ -515,7 +513,7 @@ export const LabelClick: Story = {
  * around it. The ring has the same offset as every component's, and changes no
  * border.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   args: { description: DESCRIPTION, errorMessage: ERROR },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
@@ -568,13 +566,13 @@ export const Keyboard: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     await expect(readOutline()).toBe('none');
   },
-};
+});
 
 /**
  * On hover, the control's border gets stronger. An invalid control keeps its
  * negative border, so hover never hides the error.
  */
-export const Hover: Story = {
+export const Hover = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Field {...args} id="hover-valid" label="Valid" />
@@ -616,14 +614,14 @@ export const Hover: Story = {
       }
     }
   },
-};
+});
 
 /**
  * In forced colors, the control keeps its border and its focus ring, and the
  * icon has its message's color. The message and icon still show the error when
  * every border is one color.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -663,7 +661,7 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * The field fills its container, with the reset's zero margins: all the space
@@ -671,7 +669,7 @@ export const ForcedColors: Story = {
  * a line height of 1.5, the control's text is 16px or more, and it's at least
  * 44px tall.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   args: { description: DESCRIPTION, errorMessage: ERROR },
   render: (args) => (
     <div data-testid="container" style={{ inlineSize: '480px' }}>
@@ -730,7 +728,7 @@ export const Layout: Story = {
       0,
     );
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
@@ -738,7 +736,7 @@ export const Layout: Story = {
  * default text size and at 200%. Nothing is wider than the field, and the icon
  * stays beside the error's first line.
  */
-export const LongContent: Story = {
+export const LongContent = meta.story({
   args: {
     description: `${LONG_TEXT} ${LONG_WORD}`,
     errorMessage: `${LONG_TEXT} ${LONG_WORD}`,
@@ -814,7 +812,7 @@ export const LongContent: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * A control that differs sets a custom property in its own CSS, and Field's
@@ -822,7 +820,7 @@ export const LongContent: Story = {
  * the inline end. The padding at the inline start never changes. These sizes are
  * only for the test.
  */
-export const ControlCustomProperties: Story = {
+export const ControlCustomProperties = meta.story({
   render: (args) => (
     <>
       <style>{CONTROL_SIZES}</style>
@@ -846,14 +844,14 @@ export const ControlCustomProperties: Story = {
       measureToken({ container: canvasElement, token: '--dy-space-m' }),
     );
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout, nesting and behavior rest on the
  * other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -877,4 +875,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

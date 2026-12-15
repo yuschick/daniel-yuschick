@@ -19,7 +19,6 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/callout/callout.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef } from 'react';
 import { expect, userEvent } from 'storybook/test';
 
@@ -29,6 +28,7 @@ import {
   InfoIcon,
   TriangleAlertIcon,
 } from '@dy/icons/react';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
 import { Heading } from '../Heading';
@@ -342,7 +342,7 @@ const expectNarrowLayout = async (root: HTMLElement) => {
   ).toBeCloseTo(remToPixels(7.5), 1);
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Callout',
   component: Callout,
   args: {
@@ -443,10 +443,7 @@ Callout fills its parent and switches layout on its own width: the panel is besi
       },
     },
   },
-} satisfies Meta<typeof Callout>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Callout in its bare minimum use and default state: the `notice` intent in the
@@ -454,7 +451,7 @@ type Story = StoryObj<typeof meta>;
  * role, name, `tabindex` or `aria-live`, and its panel and icon are hidden from
  * assistive technology. The sentence is a small space below the title.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div style={{ inlineSize: '40rem' }}>
       <Callout {...args} data-testid="default" />
@@ -500,14 +497,14 @@ export const Default: Story = {
     await expectWideLayout(root);
     await expectIconInsidePanel(root);
   },
-};
+});
 
 /**
  * Every intent, in light and dark mode, with text that says what each one is.
  * Each has its own fill, and its own icon on a panel the color of its border.
  * axe checks the text's contrast.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: () => (
     <>
       <div style={{ display: 'none' }}>
@@ -566,7 +563,7 @@ export const Intents: Story = {
       await expect(fills.size).toBe(CALLOUT_INTENTS.length);
     }
   },
-};
+});
 
 /**
  * One Callout in a 31rem container and one in a 29rem container, either side of
@@ -574,7 +571,7 @@ export const Intents: Story = {
  * message and as tall as the Callout. In the narrow one it's a strip above the
  * message, with the icon centered in it.
  */
-export const ContainerWidths: Story = {
+export const ContainerWidths = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {[WIDE_WIDTH, NARROW_WIDTH].map((inlineSize) => (
@@ -649,13 +646,13 @@ export const ContainerWidths: Story = {
       await expectIconInsidePanel(root);
     }
   },
-};
+});
 
 /**
  * Beside another item in a flex row, a Callout fills the space that's left. It
  * doesn't shrink to nothing, although the browser ignores its content's width.
  */
-export const InFlexRow: Story = {
+export const InFlexRow = meta.story({
   render: () => (
     <div
       data-testid="row"
@@ -684,14 +681,14 @@ export const InFlexRow: Story = {
     );
     await expectTextInside(root);
   },
-};
+});
 
 /**
  * In a right-to-left page, in both layouts, the panel and the icon are on the
  * right, and the panel's edge leans the other way, so it never reaches the
  * text.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div
       dir="rtl"
@@ -741,14 +738,14 @@ export const RightToLeft: Story = {
       await expectTextInside(root);
     }
   },
-};
+});
 
 /**
  * Text passed straight to a Callout stays one line, with its link and its
  * emphasis in the sentence rather than split into blocks. It takes the default
  * text color, whatever its parent's is.
  */
-export const PlainText: Story = {
+export const PlainText = meta.story({
   render: () => (
     <div
       style={{
@@ -789,14 +786,14 @@ export const PlainText: Story = {
       }),
     );
   },
-};
+});
 
 /**
  * A section's note: its title is a Heading, and the link is an inline Anchor. A
  * keyboard reaches the link and never the Callout, and the link's focus ring
  * has room inside the Callout, which clips what leaves it.
  */
-export const HeadingAndLink: Story = {
+export const HeadingAndLink = meta.story({
   render: () => (
     <div style={{ inlineSize: '40rem' }}>
       <Callout data-testid="heading-and-link" intent="attention">
@@ -834,14 +831,14 @@ export const HeadingAndLink: Story = {
     await expect(linkRect.top - ring).toBeGreaterThan(inner.top);
     await expect(linkRect.bottom + ring).toBeLessThan(inner.bottom);
   },
-};
+});
 
 /**
  * After an action, focus moves to the Callout through its `ref`. It's a group
  * named by its title, with the standard focus ring. It's never a tab stop: Tab
  * goes past it, from the button before it to the button after it.
  */
-export const MovesFocus: Story = {
+export const MovesFocus = meta.story({
   render: function Render() {
     const internalResultRef = useRef<HTMLDivElement>(null);
     return (
@@ -913,13 +910,13 @@ export const MovesFocus: Story = {
     await expect(after).toHaveFocus();
     await expect(readOutlineStyle()).toBe('none');
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `lang` and `aria-describedby`, reach
  * the root `<div>`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   render: () => (
     <>
       <Callout
@@ -943,12 +940,12 @@ export const NativeAttributes: Story = {
       'callout-description',
     );
   },
-};
+});
 
 /**
  * A ref given to Callout reaches the root `<div>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => {
     const calloutRef = (element: HTMLDivElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -961,14 +958,14 @@ export const ForwardedRef: Story = {
       'true',
     );
   },
-};
+});
 
 /**
  * Forced colors replace both fills, so the panel disappears. The border still
  * draws the box, and the icon still shows, in a color that isn't the
  * background's.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   render: (args) => <Callout {...args} data-testid="forced-colors" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('forced-colors');
@@ -1002,14 +999,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * When the root font size doubles, a Callout in a 640px container goes from the
  * wide layout to the narrow one and grows with its text. Nothing is clipped, and
  * the icon stays inside the panel before and after.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
   render: (args) => (
     <div style={{ inlineSize: '640px' }}>
       <Callout {...args} data-testid="text-resize" />
@@ -1039,13 +1036,13 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
  * long sentence and one long unbroken word both wrap inside the Callout.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
   render: () => (
     <div data-text-spacing="true" style={{ inlineSize: '320px' }}>
       <Callout data-testid="reflow">
@@ -1078,14 +1075,14 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * The variants Figma's facts describe, in containers of Figma's two widths,
  * compared with the rendered styles. It proves which tokens render where. The
  * rest of the layout, and the behavior, rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1116,4 +1113,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { preview } from '@dy/storybook-config/preview';
+
 import { FocusScope } from './FocusScope';
 
-const meta: Meta<typeof FocusScope> = {
+const meta = preview.meta({
   title: 'Internal/Components/FocusScope',
   component: FocusScope,
   argTypes: {
@@ -28,10 +29,7 @@ import { FocusScope } from '@package-internal/components/FocusScope';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof FocusScope>;
+});
 
 const TRIGGER_BTN = 'trigger-btn';
 const CLOSE_BTN = 'close-btn';
@@ -145,7 +143,7 @@ function NestedStory() {
  * Demonstrates basic return focus behavior.
  * Clicking the trigger opens an overlay; closing it restores focus to the trigger.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: () => <DefaultStory />,
   parameters: {
     docs: {
@@ -167,13 +165,13 @@ export const Default: Story = {
       await waitFor(() => expect(triggerBtn).toHaveFocus());
     });
   },
-};
+});
 
 /**
  * Demonstrates focus restoration across nested overlays.
  * Closing the inner overlay restores focus to its trigger, and closing the outer restores to the original trigger.
  */
-export const Nested: Story = {
+export const Nested = meta.story({
   render: () => <NestedStory />,
   parameters: {
     docs: {
@@ -218,4 +216,4 @@ export const Nested: Story = {
       },
     );
   },
-};
+});

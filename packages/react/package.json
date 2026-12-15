@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@dy/configs": "workspace:*",
+    "@dy/storybook-config": "workspace:*",
     "@dy/test-runner": "workspace:*",
     "@storybook/addon-docs": "11.0.5",
     "@storybook/react-vite": "11.0.5",

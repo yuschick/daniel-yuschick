@@ -1,10 +1,11 @@
 import { createArgType, readStyle } from '@package-internal/utils/storybook';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { VisuallyHidden } from './VisuallyHidden';
 
-const meta: Meta<typeof VisuallyHidden> = {
+const meta = preview.meta({
   title: 'Internal/Components/VisuallyHidden',
   component: VisuallyHidden,
   argTypes: {
@@ -27,15 +28,12 @@ import { VisuallyHidden } from '@package-internal/components/VisuallyHidden';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof VisuallyHidden>;
+});
 
 /**
  * The text adds to the parent's accessible name and takes no space.
  */
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: ' (opens in new tab)' },
   render: (args) => (
     <a href="#destination" style={{ position: 'relative' }}>
@@ -58,4 +56,4 @@ export const Default: Story = {
     await expect(readHiddenStyle('clip-path')).not.toBe('none');
     await expect(hiddenText.offsetWidth).toBeLessThanOrEqual(1);
   },
-};
+});

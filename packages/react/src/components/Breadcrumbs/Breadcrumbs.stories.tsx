@@ -15,9 +15,10 @@ import {
 } from '@package-internal/utils/storybook';
 import itemFacts from '@package-specs/breadcrumbs/breadcrumbs-item.facts.json';
 import facts from '@package-specs/breadcrumbs/breadcrumbs.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
 import { Typography } from '../Typography';
@@ -322,7 +323,7 @@ const PART_ARG_TYPES = {
   }),
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Breadcrumbs',
   component: Breadcrumbs,
   args: {
@@ -383,16 +384,13 @@ import { Breadcrumbs } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof Breadcrumbs>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The trail in its bare minimum use: a link to Work, then the current page,
  * Posti. Only the link is underlined, because the two can share a color.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const { items } = readTrail({ canvasElement });
     const link = canvas.getByRole('link', { name: 'Work' });
@@ -411,14 +409,14 @@ export const Default: Story = {
       readStyle({ cssProperty: 'text-decoration-line', element: current }),
     ).toBe('none');
   },
-};
+});
 
 /**
  * The parts and their semantics: a `<nav>` landmark named "Breadcrumb", with no
  * class, holding an `<ol role="list">` that lays out its `<li>`s in a wrapping
  * row. Each `<li>` holds one element and no role of its own.
  */
-export const Semantics: Story = {
+export const Semantics = meta.story({
   play: async ({ canvasElement }) => {
     const { items, list, nav } = readTrail({ canvasElement });
     const readList = (cssProperty: string) =>
@@ -446,13 +444,13 @@ export const Semantics: Story = {
       ).toBe('anywhere');
     }
   },
-};
+});
 
 /**
  * A trail that ends with a link, for a page whose title right below already
  * says its name. Nothing is marked as the current page.
  */
-export const EndsWithLink: Story = {
+export const EndsWithLink = meta.story({
   args: {
     children: [
       <Breadcrumbs.Item key="writing" href="/writing">
@@ -467,7 +465,7 @@ export const EndsWithLink: Story = {
     await expect(canvas.getAllByRole('link')).toHaveLength(2);
     await expect(canvasElement.querySelector('[aria-current]')).toBeNull();
   },
-};
+});
 
 /**
  * A trail four levels deep. A slash comes before every item but the first, with
@@ -475,7 +473,7 @@ export const EndsWithLink: Story = {
  * is empty, so each link's name is its label alone. The line below shows the same
  * color.
  */
-export const Separators: Story = {
+export const Separators = meta.story({
   render: () => (
     <>
       <Breadcrumbs>
@@ -515,13 +513,13 @@ export const Separators: Story = {
       await expect(canvas.getByRole('link', { name })).toBeVisible();
     }
   },
-};
+});
 
 /**
  * Labels are written in sentence case, and CSS uppercases and spaces them out.
  * The link, the current page and the slash all take their type from the `<li>`.
  */
-export const Type: Story = {
+export const Type = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const { items } = readTrail({ canvasElement });
     const link = canvas.getByRole('link', { name: 'Work' });
@@ -543,14 +541,14 @@ export const Type: Story = {
       );
     }
   },
-};
+});
 
 /**
  * A trail is exactly as tall as the uppercase eyebrow it stands in for, whether
  * it ends with a link or the current page, so swapping one for the other moves
  * nothing. Each link's target is still at least 24px tall.
  */
-export const RowHeight: Story = {
+export const RowHeight = meta.story({
   render: () => (
     <>
       <Typography casing="uppercase" size="s" weight="strong">
@@ -582,13 +580,13 @@ export const RowHeight: Story = {
       );
     }
   },
-};
+});
 
 /**
  * On a page in another language, `aria-label` gives the landmark a translated
  * name.
  */
-export const CustomName: Story = {
+export const CustomName = meta.story({
   args: { 'aria-label': 'Murupolku' },
   play: async ({ canvas, canvasElement }) => {
     await expect(
@@ -598,14 +596,14 @@ export const CustomName: Story = {
       canvas.queryByRole('navigation', { name: DEFAULT_NAME }),
     ).toBeNull();
   },
-};
+});
 
 /**
  * Tab reaches each link in order and skips the current page, which isn't
  * focusable. Enter activates the focused link, and a click handler on its item
  * hears it.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   render: function Keyboard() {
     const [handleClick] = useState(() =>
       fn((event: React.MouseEvent<HTMLLIElement>) => {
@@ -650,14 +648,14 @@ export const Keyboard: Story = {
       await expect(items[0]).not.toHaveAttribute('data-activated');
     });
   },
-};
+});
 
 /**
  * With `as` set to a component, such as a router's link, that component renders
  * the link. It looks the same and gets the same `href` and label, and the
  * current page doesn't use it.
  */
-export const AsRouterLink: Story = {
+export const AsRouterLink = meta.story({
   render: () => (
     <>
       <Breadcrumbs aria-label="Router link">
@@ -688,7 +686,7 @@ export const AsRouterLink: Story = {
     await expect(routerLink).toHaveAttribute('href', '/work');
     await expect(routerLink.className).toBe(nativeLink.className);
   },
-};
+});
 
 const navRef = createRef<HTMLElement>();
 const linkItemRef = createRef<HTMLLIElement>();
@@ -699,7 +697,7 @@ const currentItemRef = createRef<HTMLLIElement>();
  * `<li>` from each item, whether it's a link or the current page. None of them
  * reaches the link.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   render: () => (
     <Breadcrumbs data-analytics="trail" id="trail" ref={navRef}>
       <Breadcrumbs.Item
@@ -731,13 +729,13 @@ export const NativeAttributes: Story = {
     await expect(link).not.toHaveAttribute('id');
     await expect(link).not.toHaveAttribute('data-analytics');
   },
-};
+});
 
 /**
  * The trail in light and dark mode, on each surface it's for: page, raised and
  * sunken. Axe checks the contrast of its text on every one.
  */
-export const ColorSchemes: Story = {
+export const ColorSchemes = meta.story({
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -766,7 +764,7 @@ export const ColorSchemes: Story = {
     await expect(colors).toHaveLength(6);
     await expect(new Set(colors).size).toBe(COLOR_SCHEMES.length);
   },
-};
+});
 
 /**
  * Trails in a container 320px wide: one with many long steps, and two with a
@@ -774,7 +772,7 @@ export const ColorSchemes: Story = {
  * onto new rows, the word breaks, and nothing overflows, with a reader's own
  * text spacing and at twice the root font size too.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
   render: () => (
     <div data-testid="container" style={{ inlineSize: '320px' }}>
       <Breadcrumbs aria-label="Long trail">
@@ -881,13 +879,13 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * In a right-to-left page the trail runs from the right, and the space after
  * each slash is on its other side.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: () => (
     <div dir="rtl" lang="ar">
       <Breadcrumbs aria-label="مسار التنقل">
@@ -909,14 +907,14 @@ export const RightToLeft: Story = {
       `${String(measureToken({ container: canvasElement, token: '--dy-space-xs' }))}px`,
     );
   },
-};
+});
 
 /**
  * In forced colors the browser gives links and text its own colors. The link
  * keeps its underline and, when focused, its ring, so it still stands apart
  * from the current page.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Work' });
     const current = canvas.getByText('Posti');
@@ -948,14 +946,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * The trail Figma draws, a link and the current page, compared with the
  * rendered styles. It proves which tokens render where; layout and behavior
  * rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -981,14 +979,14 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});
 
 /**
  * Both kinds of item Figma draws, a link and the current page, compared with the
  * rendered styles. The link's colors, underline and ring are Anchor's, so its
  * own stories check them.
  */
-export const ItemConformance: Story = {
+export const ItemConformance = meta.story({
   render: () => (
     <>
       {getConformanceVariants(ITEM_CONFORMANCE_CASES).map((axes) => {
@@ -1026,4 +1024,4 @@ export const ItemConformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

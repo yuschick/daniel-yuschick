@@ -22,11 +22,12 @@ import type {
 } from '@package-internal/utils/storybook';
 import itemFacts from '@package-specs/navigation/navigation-item.facts.json';
 import facts from '@package-specs/navigation/navigation.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Fragment, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
 import { Popover } from '../Popover';
@@ -733,7 +734,7 @@ const PART_ARG_TYPES = {
   }),
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Navigation',
   component: Navigation,
   args: {
@@ -798,16 +799,13 @@ import { Navigation } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof Navigation>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The navigation in its bare minimum use: a `<nav>` named Primary with four
  * page links, on the Work page, so Work is marked as the current page.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const nav = canvas.getByRole('navigation', { name: 'Primary' });
@@ -819,7 +817,7 @@ export const Default: Story = {
       within(nav).getByRole('link', { name: 'About' }),
     ).not.toHaveAttribute('aria-current');
   },
-};
+});
 
 /**
  * The parts and their semantics: a `<nav>` landmark named by `aria-label`,
@@ -827,7 +825,7 @@ export const Default: Story = {
  * a native link to its `href`, holding its label in one `<span>`, with no
  * role or tabindex of its own.
  */
-export const Semantics: Story = {
+export const Semantics = meta.story({
   play: async ({ canvasElement }) => {
     const nav = within(canvasElement).getByRole('navigation', {
       name: 'Primary',
@@ -859,13 +857,13 @@ export const Semantics: Story = {
       await expect(readLabel(link)).toHaveTextContent(label);
     }
   },
-};
+});
 
 /**
  * The landmark can be named by another element's text through
  * `aria-labelledby` instead of `aria-label`.
  */
-export const LabelledBy: Story = {
+export const LabelledBy = meta.story({
   render: () => (
     <>
       <h2 id="site-sections">Site sections</h2>
@@ -885,13 +883,13 @@ export const LabelledBy: Story = {
       LINKS.length,
     );
   },
-};
+});
 
 /**
  * Tab reaches every link in order and then leaves the navigation, with no
  * key handling of Navigation's own. Enter activates the focused link.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   render: function Keyboard(args) {
     const [handleClick] = useState(() =>
       fn((event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -933,7 +931,7 @@ export const Keyboard: Story = {
       ).not.toHaveAttribute('data-activated');
     });
   },
-};
+});
 
 /**
  * `aria-current` flows from `currentPath` to each item: `"page"` on an exact
@@ -941,7 +939,7 @@ export const Keyboard: Story = {
  * `/work`, for `/` on any other page, or for an absolute, relative or
  * hash-only `href`. The query, hash and trailing slash are ignored.
  */
-export const CurrentPage: Story = {
+export const CurrentPage = meta.story({
   render: () => (
     <>
       {CURRENT_CASES.map(({ currentPath, href, name }) => (
@@ -965,14 +963,14 @@ export const CurrentPage: Story = {
       });
     }
   },
-};
+});
 
 /**
  * More than one item can be current: on `/work/studies/x`, `/work` and
  * `/work/studies` are both sections the page is under, so both are marked
  * and both show the current-page visuals, while `/about` isn't.
  */
-export const SeveralCurrent: Story = {
+export const SeveralCurrent = meta.story({
   args: { currentPath: '/work/studies/x' },
   render: (args) => (
     <Navigation {...args}>
@@ -1003,7 +1001,7 @@ export const SeveralCurrent: Story = {
       readStyle({ cssProperty: 'background-color', element: about }),
     ).toBe(TRANSPARENT);
   },
-};
+});
 
 /**
  * In a viewport of 58rem or more, the list is a centered row with a
@@ -1012,7 +1010,7 @@ export const SeveralCurrent: Story = {
  * and is rounded on every corner, except the current item's squared block-end
  * corners.
  */
-export const Inline: Story = {
+export const Inline = meta.story({
   render: (args) => (
     <StoryFrame height={120} width={1024}>
       <Navigation {...args} />
@@ -1085,14 +1083,14 @@ export const Inline: Story = {
       ).toBe(0);
     }
   },
-};
+});
 
 /**
  * Below a 58rem viewport, the row's column gap tightens to `--dy-space-2xs`:
  * a 920px viewport is compact and a 936px one isn't, at the default 16px
  * root size.
  */
-export const Compact: Story = {
+export const Compact = meta.story({
   render: (args) => (
     <>
       <StoryFrame height={120} width={920}>
@@ -1117,7 +1115,7 @@ export const Compact: Story = {
       readPixels({ cssProperty: 'column-gap', element: readList(wide) }),
     ).toBe(measureToken({ container: wide, token: '--dy-space-xl' }));
   },
-};
+});
 
 /**
  * Inside a popover, such as a Popover's content, the list is a column with a
@@ -1125,7 +1123,7 @@ export const Compact: Story = {
  * label to the start, carries its bar on the inline start, and has square
  * inline-start and rounded inline-end corners, current or not.
  */
-export const Stacked: Story = {
+export const Stacked = meta.story({
   render: (args) => (
     <InPopover>
       <Navigation {...args} />
@@ -1178,13 +1176,13 @@ export const Stacked: Story = {
       }
     }
   },
-};
+});
 
 /**
  * In a 320px viewport the inline row wraps onto more rows, with a
  * `--dy-space-2xs` row gap, so no link overflows.
  */
-export const Wrapping: Story = {
+export const Wrapping = meta.story({
   render: (args) => (
     <StoryFrame height={240} width={320}>
       <Navigation {...args} />
@@ -1202,13 +1200,13 @@ export const Wrapping: Story = {
       measureToken({ container: frameBody, token: '--dy-space-2xs' }),
     );
   },
-};
+});
 
 /**
  * A long label wraps, breaking even a long word, so the item grows taller
  * instead of overflowing a 320px viewport, and no item is shorter than 44px.
  */
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   render: () => (
     <StoryFrame height={320} width={320}>
       <Navigation aria-label="Primary" currentPath={CURRENT_PATH}>
@@ -1236,7 +1234,7 @@ export const LongLabel: Story = {
       measureToken({ container: frameBody, token: '--dy-size-component-m' }),
     );
   },
-};
+});
 
 /** Each inline item's underline color: strong at rest, primary when current (D16). */
 const UNDERLINE_COLORS = [
@@ -1250,7 +1248,7 @@ const UNDERLINE_COLORS = [
  * `--dy-color-border-primary` on the current item, scaled to nothing at rest.
  * Stacked items draw no underline.
  */
-export const HoverUnderline: Story = {
+export const HoverUnderline = meta.story({
   render: (args) => (
     <>
       <Navigation {...args} />
@@ -1325,13 +1323,13 @@ export const HoverUnderline: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * Color, background and border changes, and the underline's growth,
  * transition only when motion is welcome; with reduced motion they're instant.
  */
-export const Motion: Story = {
+export const Motion = meta.story({
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1366,14 +1364,14 @@ export const Motion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * In forced-colors mode the browser repaints every border. A resting item's
  * bar matches its other borders, and the current item's bar is a different,
  * visible color, so only the current item shows a bar.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1407,14 +1405,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * With `as` set to a component, such as a router's link, that component is
  * the item's root: it gets the same classes, `href`, derived `aria-current`,
  * attributes, ref and label as the item's own `<a>`.
  */
-export const AsComponent: Story = {
+export const AsComponent = meta.story({
   render: (args) => (
     <Navigation {...args}>
       <Navigation.Item href="/about">About</Navigation.Item>
@@ -1452,7 +1450,7 @@ export const AsComponent: Story = {
       canvasElement.querySelectorAll('[data-stand-in]'),
     ).toHaveLength(1);
   },
-};
+});
 
 /**
  * Native attributes merge onto the `<nav>` and each item's `<a>`, beside the
@@ -1462,7 +1460,7 @@ export const AsComponent: Story = {
  * `aria-labelledby`. An item doesn't accept `className`, `style`,
  * `aria-current` or `aria-disabled`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   render: (args) => (
     <Navigation {...args} data-testid="nav" id="site-nav" title="Site">
       <Navigation.Item
@@ -1499,13 +1497,13 @@ export const NativeAttributes: Story = {
     await userEvent.keyboard('a');
     await expect(item).toHaveAttribute('data-last-key', 'a');
   },
-};
+});
 
 /**
  * A ref given to Navigation reaches its `<nav>`, and one given to an item
  * reaches its `<a>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => (
     <Navigation
       {...args}
@@ -1534,7 +1532,7 @@ export const ForwardedRef: Story = {
     // The ref reaches the finished root, not a bare element.
     await expect(item).toHaveAttribute('aria-current', 'page');
   },
-};
+});
 
 /**
  * Navigation takes only `Navigation.Item` elements. Text, a number, a
@@ -1542,7 +1540,7 @@ export const ForwardedRef: Story = {
  * `null` and booleans are skipped. An item outside a Navigation throws an
  * error naming Navigation.
  */
-export const ChildValidation: Story = {
+export const ChildValidation = meta.story({
   play: async ({ step }) => {
     for (const [name, children] of INVALID_CHILDREN) {
       await step(`${name} throws`, async () => {
@@ -1575,7 +1573,7 @@ export const ChildValidation: Story = {
       ).toThrow('Navigation');
     });
   },
-};
+});
 
 /**
  * Every variant of Navigation's facts, compared with the rendered styles: the
@@ -1583,7 +1581,7 @@ export const ChildValidation: Story = {
  * stacked column in an open Popover. It proves which tokens render where.
  * Layout and behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: () => {
     const renderVariant = (layout: string) => (
       <Navigation
@@ -1636,7 +1634,7 @@ export const Conformance: Story = {
 
     await expect(failures).toEqual([]);
   },
-};
+});
 
 /**
  * Every variant of `Navigation.Item`'s facts, each forced into its state,
@@ -1644,7 +1642,7 @@ export const Conformance: Story = {
  * stacked items in a Navigation inside an open Popover. A current variant
  * links to the current page.
  */
-export const ItemConformance: Story = {
+export const ItemConformance = meta.story({
   render: () => {
     const variants = getConformanceVariants(ITEM_CONFORMANCE_CASES);
     const renderVariants = (layout: (typeof ITEM_LAYOUTS)[number]) =>
@@ -1697,4 +1695,4 @@ export const ItemConformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

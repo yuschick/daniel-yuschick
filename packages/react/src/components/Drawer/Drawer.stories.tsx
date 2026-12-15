@@ -15,9 +15,10 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/drawer/drawer.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Drawer } from './Drawer';
 import { DRAWER_MODES } from './Drawer.types';
@@ -341,7 +342,7 @@ const REJECTS_STORE_AND_STATE: StoreAndStateProps extends DrawerProps
 const REJECTS_CLASS_NAME: 'className' extends keyof DrawerProps ? false : true =
   true;
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Drawer',
   component: Drawer,
   args: {
@@ -450,20 +451,17 @@ const drawer = useDrawer();
       },
       // Each story renders in its own frame, so a modal drawer can't make the
       // Documentation page inert.
-      story: { iframeHeight: 480, inline: false },
+      story: { iframeHeight: '480px', inline: false },
     },
   },
-} satisfies Meta<typeof Drawer>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The drawer in its bare minimum use, opened with `defaultIsOpen`: a
  * `temporary` modal `<dialog>` on the `right`, portalled into `document.body`,
  * named by its `h2` title. Focus moves to the close button, named `Close`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ args }) => {
     const dialog = await page().findByRole('dialog', { name: 'Menu' });
     const { closeButton, content } = readParts(dialog);
@@ -482,14 +480,14 @@ export const Default: Story = {
     ).toBeVisible();
     await expect(args.onIsOpenChange).not.toHaveBeenCalled();
   },
-};
+});
 
 /**
  * Without a `title`, the `aria-label` names the drawer and no heading renders.
  * The lone close button sits on the viewport edge: the end of the row for
  * `right`. A drawer with no name fails type-checking.
  */
-export const AriaLabel: Story = {
+export const AriaLabel = meta.story({
   render: (args) => (
     <Drawer aria-label="Site menu" defaultIsOpen>
       {args.children}
@@ -508,14 +506,14 @@ export const AriaLabel: Story = {
       readStyle({ cssProperty: 'justify-content', element: header }),
     ).toBe('flex-end');
   },
-};
+});
 
 /**
  * A non-empty `title` names the drawer through `aria-labelledby` even with an
  * `aria-label`, and an empty or whitespace-only `title` renders no heading and
  * falls back to the `aria-label`.
  */
-export const TitleFallback: Story = {
+export const TitleFallback = meta.story({
   render: (args) => (
     <>
       <Drawer
@@ -548,7 +546,7 @@ export const TitleFallback: Story = {
     await expect(within(untitled).queryByRole('heading')).toBeNull();
     await expect(untitled).not.toHaveAttribute('aria-labelledby');
   },
-};
+});
 
 /**
  * `right` pins the drawer to the inline end with the close button last in the
@@ -556,7 +554,7 @@ export const TitleFallback: Story = {
  * viewport edge and the DOM order matches the visual order. Only the two
  * corners away from that edge are rounded.
  */
-export const Placements: Story = {
+export const Placements = meta.story({
   render: (args) => (
     <>
       {DRAWER_PLACEMENTS.map((placement) => (
@@ -632,13 +630,13 @@ export const Placements: Story = {
       ).toBe('flex-start');
     });
   },
-};
+});
 
 /**
  * In a right-to-left page, `left` is the inline start, so it renders on the
  * right, with the close button and the rounded corners following it.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
   render: (args) => (
     <Drawer defaultIsOpen dir="rtl" placement="left" title="القائمة">
       {args.children}
@@ -654,7 +652,7 @@ export const RightToLeft: Story = {
       dialogRect.left + dialogRect.width / 2,
     );
   },
-};
+});
 
 /**
  * A `temporary` drawer is a native modal: the page is inert and can't take
@@ -662,11 +660,11 @@ export const RightToLeft: Story = {
  * `onIsOpenChange(false)` once, and a click on the drawer's own padding
  * doesn't. Focus returns to the trigger when it closes.
  */
-export const Dismissal: Story = {
+export const Dismissal = meta.story({
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     const handleIsOpenChange = (nextIsOpen: boolean) => {
-      args.onIsOpenChange?.(nextIsOpen);
+      args.onIsOpenChange(nextIsOpen);
       setIsOpen(nextIsOpen);
     };
     return (
@@ -755,14 +753,14 @@ export const Dismissal: Story = {
       },
     );
   },
-};
+});
 
 /**
  * The DOM follows `isOpen` alone. A controlled drawer whose callback changes
  * nothing stays open after Escape and after the browser's own `close`, and
  * the close button still calls the callback exactly once.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: (args) => (
     <Drawer isOpen title="Menu" onIsOpenChange={args.onIsOpenChange}>
       {args.children}
@@ -799,13 +797,13 @@ export const Controlled: Story = {
       await expect(dialog).toHaveAttribute('open');
     });
   },
-};
+});
 
 /**
  * A store from `useDrawer` takes precedence over local state, so a trigger
  * elsewhere on the page opens the drawer and the close button closes it.
  */
-export const Store: Story = {
+export const Store = meta.story({
   render: function Render(args) {
     const drawer = useDrawer({ onIsOpenChange: args.onIsOpenChange });
     return (
@@ -835,7 +833,7 @@ export const Store: Story = {
     );
     await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
   },
-};
+});
 
 /**
  * A `persistent` drawer is an `<aside popover="manual">` in the top layer over
@@ -844,12 +842,12 @@ export const Store: Story = {
  * leaves it: there's no trap. Clicking the page and pressing Escape on the
  * page leave it open, and Escape from inside closes it and returns focus.
  */
-export const Persistent: Story = {
+export const Persistent = meta.story({
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     const [clicks, setClicks] = useState(0);
     const handleIsOpenChange = (nextIsOpen: boolean) => {
-      args.onIsOpenChange?.(nextIsOpen);
+      args.onIsOpenChange(nextIsOpen);
       setIsOpen(nextIsOpen);
     };
     return (
@@ -920,14 +918,14 @@ export const Persistent: Story = {
       await waitFor(() => expect(trigger).toHaveFocus());
     });
   },
-};
+});
 
 /**
  * Focus returns to the opener when the drawer closes with focus inside, in
  * both modes. When a `persistent` drawer closes while focus is on a page
  * element, focus stays there.
  */
-export const FocusReturn: Story = {
+export const FocusReturn = meta.story({
   render: function Render(args) {
     const [openMode, setOpenMode] = useState<DrawerMode | null>(null);
     return (
@@ -1003,14 +1001,14 @@ export const FocusReturn: Story = {
       await expect(pageButton).toHaveFocus();
     });
   },
-};
+});
 
 /**
  * An open `temporary` drawer locks page scroll and unlocks it when it closes;
  * a `persistent` drawer never locks it. Changing `mode` while open swaps the
  * element without calling the callback, and the lock follows the new mode.
  */
-export const ScrollLock: Story = {
+export const ScrollLock = meta.story({
   render: function Render(args) {
     const [mode, setMode] = useState<DrawerMode>('temporary');
     const [isOpen, setIsOpen] = useState(true);
@@ -1020,7 +1018,7 @@ export const ScrollLock: Story = {
         mode={mode}
         title="Menu"
         onIsOpenChange={(nextIsOpen) => {
-          args.onIsOpenChange?.(nextIsOpen);
+          args.onIsOpenChange(nextIsOpen);
           setIsOpen(nextIsOpen);
         }}
       >
@@ -1066,14 +1064,14 @@ export const ScrollLock: Story = {
       await waitFor(() => expect(overflow()).toBe(''));
     });
   },
-};
+});
 
 /**
  * In a 320px and a 1280px viewport, at least 44px of the viewport stays
  * between the drawer's outer edge and the opposite edge, whatever the
  * content, and the drawer stays between 264px and 396px where that fits.
  */
-export const EdgeStrip: Story = {
+export const EdgeStrip = meta.story({
   render: function Render() {
     const [loadedCount, setLoadedCount] = useState(0);
     return (
@@ -1121,7 +1119,7 @@ export const EdgeStrip: Story = {
       );
     }
   },
-};
+});
 
 /**
  * In a 320px viewport with WCAG 1.4.12 text-spacing overrides, a long single
@@ -1129,7 +1127,7 @@ export const EdgeStrip: Story = {
  * button out. Content taller than the viewport scrolls the root while the
  * header row stays pinned at its top.
  */
-export const LongContent: Story = {
+export const LongContent = meta.story({
   render: function Render() {
     const [isLoaded, setIsLoaded] = useState(false);
     return (
@@ -1201,14 +1199,14 @@ export const LongContent: Story = {
       ).toBe(readStyle({ cssProperty: 'background-color', element: dialog }));
     });
   },
-};
+});
 
 /**
  * The root is fixed to the viewport edge, a column of the header row and the
  * content with the Figma paddings and gap, `100dvb` tall, in a transparent
  * border and with no shadow. Its text color is a token in both modes.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: (args) => (
     <>
       {DRAWER_MODES.map((mode) => (
@@ -1270,13 +1268,13 @@ export const Layout: Story = {
       });
     }
   },
-};
+});
 
 /**
  * Closed, the drawer stays in the DOM with the browser's `display: none`, so
  * it's out of the tab order and the accessibility tree.
  */
-export const Closed: Story = {
+export const Closed = meta.story({
   args: { defaultIsOpen: false },
   play: async () => {
     await waitFor(() =>
@@ -1293,13 +1291,13 @@ export const Closed: Story = {
     await expect(page().queryByRole('dialog')).toBeNull();
     await expect(page().queryByRole('button', { name: 'Close' })).toBeNull();
   },
-};
+});
 
 /**
  * Only `temporary` has a backdrop: a blurred, translucent fill over the page.
  * The two modes fill with different surfaces.
  */
-export const Backdrop: Story = {
+export const Backdrop = meta.story({
   render: (args) => (
     <>
       <Drawer defaultIsOpen title="temporary">
@@ -1329,13 +1327,13 @@ export const Backdrop: Story = {
       readStyle({ cssProperty: 'background-color', element: dialog }),
     ).not.toBe(readStyle({ cssProperty: 'background-color', element: aside }));
   },
-};
+});
 
 /**
  * In forced-colors mode, the transparent border becomes a visible system
  * color, so the drawer's edge still shows.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   play: async () => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1352,13 +1350,13 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * Drawer has no motion: it opens and closes with no transition or animation,
  * whatever the motion preference.
  */
-export const NoMotion: Story = {
+export const NoMotion = meta.story({
   play: async () => {
     const dialog = await page().findByRole('dialog', { name: 'Menu' });
 
@@ -1369,14 +1367,14 @@ export const NoMotion: Story = {
       readStyle({ cssProperty: 'animation-name', element: dialog }),
     ).toBe('none');
   },
-};
+});
 
 /**
  * `id`, `data-*` and handlers merge onto the root, with Drawer's own Escape
  * handling first, and `htmlTitle` lands on the native `title` without naming
  * the drawer. `className` and `style` aren't accepted.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   render: (args) => (
     <Drawer
       data-testid="drawer"
@@ -1408,12 +1406,12 @@ export const NativeAttributes: Story = {
     await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
     await expect(aside).toHaveAttribute('data-last-key', 'Escape');
   },
-};
+});
 
 /**
  * A ref given to the drawer reaches the rendered root, here the `<dialog>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => (
     <Drawer
       ref={(element: HTMLElement | null) => {
@@ -1430,7 +1428,7 @@ export const ForwardedRef: Story = {
 
     await expect(dialog).toHaveAttribute('data-ref-attached', 'true');
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, open and rendered into the canvas,
@@ -1438,7 +1436,7 @@ export const ForwardedRef: Story = {
  * including the title's type and the close glyph's color. Layout and
  * behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div ref={conformanceTargetRef}>
       {/* Every drawer sits in the top layer, so this text gives the story's
@@ -1483,4 +1481,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

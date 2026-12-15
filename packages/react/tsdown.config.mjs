@@ -6,7 +6,7 @@ export default defineConfig({
   platform: 'browser',
   unbundle: true,
   dts: true,
-  tsconfig: 'tsconfig.json',
+  tsconfig: 'tsconfig.build.json',
   clean: true,
   css: { inject: true },
   deps: { neverBundle: ['react', 'react-dom'] },

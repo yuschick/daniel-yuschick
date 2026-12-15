@@ -1,0 +1,27 @@
+{
+  "name": "@dy/storybook-config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./preview": "./src/preview.ts",
+    "./theme": "./src/theme.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dy/tokens": "workspace:*",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/react-vite": "11.0.5",
+    "storybook": "11.0.5"
+  },
+  "devDependencies": {
+    "@dy/configs": "workspace:*",
+    "@types/react": "19.2.18",
+    "eslint": "10.12.0",
+    "typescript": "7.0.2"
+  }
+}

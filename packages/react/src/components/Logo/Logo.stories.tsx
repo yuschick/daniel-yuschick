@@ -13,9 +13,10 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/logo/logo.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Logo } from './Logo';
 import { LOCKUPS } from './Logo.types';
@@ -153,7 +154,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
   },
 });
 
-const meta: Meta<typeof Logo> = {
+const meta = preview.meta({
   title: 'Components/Logo',
   component: Logo,
   argTypes: {
@@ -214,10 +215,7 @@ const [playCount, setPlayCount] = useState(0);
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Logo>;
+});
 
 /**
  * The Logo in its bare minimum use and default state: the `mark` lockup at `m`.
@@ -226,7 +224,7 @@ type Story = StoryObj<typeof Logo>;
  * SVG keeps the 119:194 viewBox, sets no fixed dimensions, and fills its four
  * paths with `currentColor`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const mark = canvas.getByRole('img', { name: NAME });
     const root = mark.parentElement;
@@ -247,14 +245,14 @@ export const Default: Story = {
     await expect(root).not.toHaveAttribute('role');
     await expect(root).not.toHaveAttribute('tabindex');
   },
-};
+});
 
 /**
  * Both lockups. The `full` lockup hides its SVG with `aria-hidden` and follows
  * it with the name, written `Daniel Yuschick` in the source and uppercased only
  * by `text-transform`, so it's read once, as a name and not as letters.
  */
-export const Lockups: Story = {
+export const Lockups = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {LOCKUPS.map((lockup) => (
@@ -298,13 +296,13 @@ export const Lockups: Story = {
       await expect(container.querySelector('[role="img"]')).toBeNull();
     });
   },
-};
+});
 
 /**
  * Every size of both lockups, each taller than the one below it. The SVG's width
  * follows the 119:194 viewBox at every size.
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {LOCKUPS.map((lockup) => (
@@ -350,7 +348,7 @@ export const Sizes: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Both lockups on each surface Logo is placed on: page, raised, sunken and
@@ -358,7 +356,7 @@ export const Sizes: Story = {
  * the name's contrast on each one. `contrast-pairs.json` proves the mark and the
  * name in every color mode (D7).
  */
-export const Surfaces: Story = {
+export const Surfaces = meta.story({
   render: (args) => (
     <div style={{ display: 'grid' }}>
       {Object.entries(LOGO_SURFACES).map(([surface, backgroundColor]) => (
@@ -393,14 +391,14 @@ export const Surfaces: Story = {
       await expect(container).toHaveTextContent(NAME);
     }
   },
-};
+});
 
 /**
  * The root lays out as `inline-flex`, vertically centered, and hugs the SVG, so
  * its height is the SVG's. The SVG never shrinks, and the name never wraps. Only
  * the `full` lockup sets a gap.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {LOCKUPS.flatMap((lockup) =>
@@ -454,13 +452,13 @@ export const Layout: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Inside a link, each lockup gives the link its name, Daniel Yuschick. Inline,
  * the Logo centers on the surrounding text instead of sitting on its baseline.
  */
-export const InLink: Story = {
+export const InLink = meta.story({
   render: (args) => (
     <p>
       Text before{' '}
@@ -486,13 +484,13 @@ export const InLink: Story = {
       ).toBe('middle');
     }
   },
-};
+});
 
 /**
  * Logo isn't focusable. Tab moves from the control before it to the control after
  * it, past both lockups, which carry no `tabindex`.
  */
-export const NotFocusable: Story = {
+export const NotFocusable = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -514,13 +512,13 @@ export const NotFocusable: Story = {
       await expect(root.querySelector('[tabindex]')).toBeNull();
     }
   },
-};
+});
 
 /**
  * Without `isAnimated`, Logo is static. Forcing hover, focus and active changes
  * none of its colors, and nothing transitions or animates.
  */
-export const Static: Story = {
+export const Static = meta.story({
   args: { lockup: 'full' },
   render: (args) => <Logo {...args} data-static="true" />,
   play: async ({ canvas, step }) => {
@@ -565,14 +563,14 @@ export const Static: Story = {
       }
     });
   },
-};
+});
 
 /**
  * `isAnimated` plays the mark's animation once, for about two seconds. The
  * strokes slide along their slant in one continuous motion, three times through,
  * and settle where they began. The name and the Logo's size don't change.
  */
-export const Animated: Story = {
+export const Animated = meta.story({
   args: { isAnimated: true },
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
@@ -709,13 +707,13 @@ export const Animated: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * Changing the Logo's `key` replays the animation from the start. Play counts
  * each press, and the count is both the `key` and what turns on `isAnimated`.
  */
-export const AnimatedReplay: Story = {
+export const AnimatedReplay = meta.story({
   args: { lockup: 'full' },
   render: function Render(args) {
     const [playCount, setPlayCount] = useState(0);
@@ -774,13 +772,13 @@ export const AnimatedReplay: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * With reduced motion, `isAnimated` plays nothing and shows the resting mark,
  * with no dim in its place, because the animation is decoration.
  */
-export const AnimatedReducedMotion: Story = {
+export const AnimatedReducedMotion = meta.story({
   args: { isAnimated: true },
   render: (args) => <Logo {...args} data-testid="logo" />,
   play: async ({ canvas }) => {
@@ -815,13 +813,13 @@ export const AnimatedReducedMotion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `title`, `data-*` and
  * `aria-describedby`, merge onto the root.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: {
     'aria-describedby': 'logo-description',
     id: 'logo',
@@ -842,12 +840,12 @@ export const NativeAttributes: Story = {
     await expect(root).toHaveAttribute('aria-describedby', 'logo-description');
     await expect(canvas.getByRole('img', { name: NAME })).toBeInTheDocument();
   },
-};
+});
 
 /**
  * A ref given to the Logo reaches the rendered root `<span>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => {
     const logoRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -860,13 +858,13 @@ export const ForwardedRef: Story = {
     await expect(root?.tagName).toBe('SPAN');
     await expect(root).toHaveAttribute('data-ref-attached', 'true');
   },
-};
+});
 
 /**
  * In forced-colors mode, the name and the mark's paths both follow the system
  * text color, and Logo sets no system color of its own.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   args: { lockup: 'full' },
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
@@ -902,13 +900,13 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * Under 200% text zoom, the mark, the gap and the name all scale together,
  * because their tokens are in `rem` and the line height is unitless.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
   args: { lockup: 'full' },
   play: async ({ canvas }) => {
     const name = canvas.getByText(NAME);
@@ -952,14 +950,14 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * At 320px wide, every size of the full lockup fits. With the WCAG 1.4.12
  * text-spacing overrides applied, `s` and `m` still fit on one line without
  * clipping, and `l` is the accepted exception (D21).
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
   render: (args) => (
     <div
       data-testid="container"
@@ -1013,14 +1011,14 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout and behavior rest on the other
  * stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-m)' }}
@@ -1055,4 +1053,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

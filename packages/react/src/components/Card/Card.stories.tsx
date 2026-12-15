@@ -13,8 +13,9 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/card/card.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
 import { Button } from '../Button';
@@ -419,7 +420,7 @@ const PART_ARG_TYPES = {
   }),
 };
 
-const meta: Meta<typeof Card> = {
+const meta = preview.meta({
   title: 'Components/Card',
   component: Card,
   args: {
@@ -478,10 +479,7 @@ import { Anchor, Card, Heading } from '@dy/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Card>;
+});
 
 /**
  * The Card in its bare minimum use: `Card.Title`, `Card.Content` and
@@ -489,7 +487,7 @@ type Story = StoryObj<typeof Card>;
  * part `<div>`s in order, each in its named grid area, with no role and no
  * `tabindex`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => <Card {...args} data-testid="card" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('card');
@@ -511,7 +509,7 @@ export const Default: Story = {
       canvas.getByRole('link', { name: 'Watch the talk' }),
     ).toBeVisible();
   },
-};
+});
 
 /**
  * A Card with every part, rendered directly in the story root, outside any
@@ -519,7 +517,7 @@ export const Default: Story = {
  * landmark, article or group of its own: only its content's heading, text and
  * link reach the accessibility tree.
  */
-export const Semantics: Story = {
+export const Semantics = meta.story({
   render: (args) => (
     <Card {...args} data-testid="card">
       <Card.Media>
@@ -552,14 +550,14 @@ export const Semantics: Story = {
       await expect(canvas.queryByRole(role)).toBeNull();
     }
   },
-};
+});
 
 /**
  * A Card with `Card.Media` holding an `<img>` with a real text alternative.
  * The frame is 16 / 9 at any width, its corners are rounded and clipped, and
  * the image fills it with the default `cover`.
  */
-export const WithMedia: Story = {
+export const WithMedia = meta.story({
   render: (args) => (
     <div style={{ inlineSize: '400px' }}>
       <Card {...args} data-testid="card">
@@ -587,7 +585,7 @@ export const WithMedia: Story = {
     );
     await expect(media).not.toHaveAttribute('style');
   },
-};
+});
 
 /**
  * Both `objectFit` values on the same wide image. `cover` fills the frame and
@@ -595,7 +593,7 @@ export const WithMedia: Story = {
  * it because Media has no fill. The `contain` image is decorative, so its
  * `alt` is empty and it leaves the accessibility tree.
  */
-export const MediaObjectFit: Story = {
+export const MediaObjectFit = meta.story({
   render: (args) => (
     <div
       style={{
@@ -640,14 +638,14 @@ export const MediaObjectFit: Story = {
     }
     await expect(canvas.getAllByRole('img')).toHaveLength(1);
   },
-};
+});
 
 /**
  * Card.Media accepts an `<img>`, a `<picture>` or a captioned `<video>`. Each
  * fills the 16 / 9 frame: the `<picture>` becomes a block, and its `<img>`
  * takes the frame's size and `object-fit`.
  */
-export const MediaElements: Story = {
+export const MediaElements = meta.story({
   render: (args) => (
     <div
       style={{
@@ -722,14 +720,14 @@ export const MediaElements: Story = {
       'block',
     );
   },
-};
+});
 
 /**
  * A `Card.Title` holding an eyebrow, a Heading and a subtitle, stacked with a
  * gap the way a Stack would. The heading's role and level come from the
  * Heading, and the card's text reads in source order.
  */
-export const TitleComposition: Story = {
+export const TitleComposition = meta.story({
   render: (args) => (
     <Card {...args} data-testid="card">
       <Card.Title>
@@ -767,7 +765,7 @@ export const TitleComposition: Story = {
       order,
     );
   },
-};
+});
 
 /**
  * Card isn't focusable. With an Anchor in `Card.Title` and a Button in
@@ -775,7 +773,7 @@ export const TitleComposition: Story = {
  * then the Button, then the control after it, and never stops on the Card or
  * a part.
  */
-export const FocusOrder: Story = {
+export const FocusOrder = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -813,7 +811,7 @@ export const FocusOrder: Story = {
       await expect(element).not.toHaveAttribute('tabindex');
     }
   },
-};
+});
 
 /**
  * Padding sits only against the card's edge. Without Media, the content is
@@ -821,7 +819,7 @@ export const FocusOrder: Story = {
  * `--dy-space-xs` (8px), and the content sits `xs` + `--dy-space-l` (32px)
  * from the edge, so it lines up either way. Areas are spaced by the gap only.
  */
-export const Padding: Story = {
+export const Padding = meta.story({
   render: (args) => (
     <div
       style={{
@@ -910,14 +908,14 @@ export const Padding: Story = {
       );
     }
   },
-};
+});
 
 /**
  * Three cards with content of different lengths, in a grid row. They stretch
  * to the row's height, and Content's `1fr` row pins each card's Actions to its
  * block end, so their actions line up.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: (args) => (
     <div
       style={{
@@ -964,7 +962,7 @@ export const Layout: Story = {
       shortBody.getBoundingClientRect().height,
     );
   },
-};
+});
 
 /**
  * At 320px wide, with the WCAG 1.4.12 text-spacing overrides applied, a card
@@ -972,7 +970,7 @@ export const Layout: Story = {
  * The root's inherited `overflow-wrap` wraps it, and nothing overflows the
  * card or its container.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
   render: (args) => (
     <div
       data-testid="container"
@@ -1031,14 +1029,14 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `title`, `data-*` and
  * `aria-describedby`, merge onto the root of the Card and of every part, which
  * keeps its own grid area.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   render: (args) => (
     <>
       <Card
@@ -1110,12 +1108,12 @@ export const NativeAttributes: Story = {
       );
     }
   },
-};
+});
 
 /**
  * A ref given to the Card or to any part reaches that part's rendered `<div>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => {
     const attach = (element: HTMLDivElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1147,14 +1145,14 @@ export const ForwardedRef: Story = {
       await expect(element).toHaveAttribute('data-ref-attached', 'true');
     }
   },
-};
+});
 
 /**
  * In forced-colors mode, Card sets no system colors, and its border keeps its
  * `solid` style and 1px width, so the card's edge stays visible when its
  * background is forced to `Canvas`.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   render: (args) => <Card {...args} data-testid="card" />,
   play: async ({ canvas }) => {
     const commands = getBrowserCommands();
@@ -1175,14 +1173,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, without and with Media, compared with
  * the rendered styles. It proves which tokens render where. Layout and
  * behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div
       style={{
@@ -1218,4 +1216,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

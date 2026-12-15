@@ -13,7 +13,6 @@ import {
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/icon/icon.facts.json';
 import { SIZES } from '@package-types/common';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
 import {
@@ -22,6 +21,7 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
 } from '@dy/icons/react';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Icon } from './Icon';
 
@@ -81,7 +81,7 @@ const CONFORMANCE_CASES = {
   ),
 };
 
-const meta: Meta<typeof Icon> = {
+const meta = preview.meta({
   title: 'Components/Icon',
   component: Icon,
   args: { icon: ChevronDownIcon },
@@ -133,10 +133,7 @@ import { DownloadIcon } from '@dy/icons/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Icon>;
+});
 
 /**
  * The Icon in its bare minimum use and default state: a decorative
@@ -145,7 +142,7 @@ type Story = StoryObj<typeof Icon>;
  * `@dy/icons` defaults: the 24×24 viewBox, a `currentColor` stroke,
  * `aria-hidden` and `focusable="false"`, with no `<title>` or `<desc>`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector('span');
     const glyph = root?.firstElementChild;
@@ -164,14 +161,14 @@ export const Default: Story = {
     await expect(glyph).toHaveAttribute('focusable', 'false');
     await expect(glyph.querySelector('title, desc')).toBeNull();
   },
-};
+});
 
 /**
  * A named Icon: an `aria-label` gives the root the `img` role and that name,
  * trimmed, with no `aria-hidden`. The svg inside stays hidden, so the name is
  * announced once.
  */
-export const Named: Story = {
+export const Named = meta.story({
   args: { 'aria-label': `  ${LABEL}  `, icon: DownloadIcon },
   play: async ({ canvas }) => {
     const root = canvas.getByRole('img', { name: LABEL });
@@ -185,13 +182,13 @@ export const Named: Story = {
     );
     await expect(canvas.getAllByRole('img')).toHaveLength(1);
   },
-};
+});
 
 /**
  * An empty or whitespace-only `aria-label` leaves the Icon decorative: hidden,
  * with no role and no `aria-label` attribute at all.
  */
-export const BlankLabel: Story = {
+export const BlankLabel = meta.story({
   render: (args) => (
     <>
       <Icon {...args} aria-label="" data-testid="empty" />
@@ -208,13 +205,13 @@ export const BlankLabel: Story = {
     }
     await expect(canvas.queryAllByRole('img')).toHaveLength(0);
   },
-};
+});
 
 /**
  * A named Icon with a `title`: the `aria-label` stays its accessible name, and
  * the `title` becomes its accessible description.
  */
-export const NamedWithTitle: Story = {
+export const NamedWithTitle = meta.story({
   args: {
     'aria-label': LABEL,
     icon: DownloadIcon,
@@ -227,13 +224,13 @@ export const NamedWithTitle: Story = {
     await expect(root).toHaveAccessibleName(LABEL);
     await expect(root).toHaveAccessibleDescription('Download the report');
   },
-};
+});
 
 /**
  * Every size, each square and larger than the one before it. The svg fills its
  * root at every size.
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div
       style={{
@@ -265,7 +262,7 @@ export const Sizes: Story = {
       previousSize = rootBox.width;
     }
   },
-};
+});
 
 /**
  * `size="inherit"` sizes the Icon `1em` square, at two font sizes that are
@@ -274,7 +271,7 @@ export const Sizes: Story = {
  * way the Icon is exactly as tall and as wide as its parent's font size, and
  * the svg fills it.
  */
-export const InheritSize: Story = {
+export const InheritSize = meta.story({
   args: { size: 'inherit' },
   render: (args) => (
     <>
@@ -317,13 +314,13 @@ export const InheritSize: Story = {
 
     await expect(sizes[1]).toBeGreaterThan(sizes[0] ?? 0);
   },
-};
+});
 
 /**
  * Different glyphs render in the same box: the glyph is whichever icon
  * component is passed.
  */
-export const Glyphs: Story = {
+export const Glyphs = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-m)' }}>
       {[ArrowRightIcon, ChevronDownIcon, DownloadIcon, ExternalLinkIcon].map(
@@ -345,13 +342,13 @@ export const Glyphs: Story = {
     await expect(roots).toHaveLength(4);
     await expect(new Set(shapes).size).toBe(4);
   },
-};
+});
 
 /**
  * The root lays out as `inline-flex`, centered on the line in running text,
  * and never shrinks.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   render: (args) => (
     <p>
       Text before <Icon {...args} data-testid="icon" /> text after
@@ -366,13 +363,13 @@ export const Layout: Story = {
     await expect(readRootStyle('vertical-align')).toBe('middle');
     await expect(readRootStyle('flex-shrink')).toBe('0');
   },
-};
+});
 
 /**
  * Icon sets no color: inside a parent with a different text color, the glyph's
  * stroke follows the parent.
  */
-export const InheritsColor: Story = {
+export const InheritsColor = meta.story({
   render: (args) => (
     <p data-testid="parent" style={{ color: 'var(--dy-color-text-strong)' }}>
       <Icon {...args} data-testid="icon" />
@@ -390,13 +387,13 @@ export const InheritsColor: Story = {
       parentColor,
     );
   },
-};
+});
 
 /**
  * Icon isn't focusable, even when named. Tab moves from the control before it
  * to the control after it, and neither the root nor the svg has a `tabindex`.
  */
-export const NotFocusable: Story = {
+export const NotFocusable = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -417,13 +414,13 @@ export const NotFocusable: Story = {
       await expect(root.querySelector('[tabindex]')).toBeNull();
     }
   },
-};
+});
 
 /**
  * Icon is static. Forcing hover, focus and active changes none of its colors,
  * and nothing transitions or animates.
  */
-export const Static: Story = {
+export const Static = meta.story({
   render: (args) => <Icon {...args} data-static="true" />,
   play: async ({ canvasElement, step }) => {
     const root = canvasElement.querySelector('[data-static="true"]');
@@ -467,13 +464,13 @@ export const Static: Story = {
       }
     });
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `title`, `data-*` and
  * `aria-describedby`, merge onto the root.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: {
     'aria-describedby': 'icon-description',
     'aria-label': LABEL,
@@ -497,12 +494,12 @@ export const NativeAttributes: Story = {
     await expect(root).toHaveAttribute('aria-describedby', 'icon-description');
     await expect(root).toHaveAccessibleDescription('Saves the report as a PDF');
   },
-};
+});
 
 /**
  * A ref given to the Icon reaches the rendered root `<span>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => {
     const iconRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -515,13 +512,13 @@ export const ForwardedRef: Story = {
     await expect(root.tagName).toBe('SPAN');
     await expect(root).toHaveAttribute('data-ref-attached', 'true');
   },
-};
+});
 
 /**
  * In forced-colors mode, the glyph's stroke follows the system text color, and
  * Icon sets no system color of its own.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   render: (args) => <Icon {...args} data-testid="icon" />,
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
@@ -548,13 +545,13 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * Under 200% text zoom, the Icon doubles in size, because its size tokens are
  * in `rem`.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
   render: (args) => <Icon {...args} data-testid="icon" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('icon');
@@ -575,14 +572,14 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout and behavior rest on the other
  * stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-m)' }}
@@ -612,4 +609,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

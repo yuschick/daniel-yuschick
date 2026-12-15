@@ -15,12 +15,12 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/button/button.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { ArrowRightIcon, DownloadIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from './Button';
 import type { ButtonProps } from './Button.types';
@@ -116,7 +116,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
   },
 });
 
-const meta: Meta<typeof Button> = {
+const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
   args: {
@@ -229,17 +229,14 @@ Set \`isPending\` while the action is in progress, and change the label to say s
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Button>;
+});
 
 /**
  * The button in its bare minimum use and default state: `brand`, `filled` and
  * `m`, with a label and nothing else. It renders one native `<button>` of type
  * `button`, whose only child is the label's `<span>`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
 
@@ -252,12 +249,12 @@ export const Default: Story = {
     await expect(button.firstElementChild?.tagName).toBe('SPAN');
     await expect(button.firstElementChild).toHaveTextContent('Button');
   },
-};
+});
 
 /**
  * Every intent at the `filled` variant. Each one renders its own fill.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {BUTTON_INTENTS.map((intent) => (
@@ -277,14 +274,14 @@ export const Intents: Story = {
 
     await expect(new Set(fills).size).toBe(BUTTON_INTENTS.length);
   },
-};
+});
 
 /**
  * Every variant at `brand` intent. Filled is a solid fill, outlined has a
  * visible border and no fill at rest, and ghost has neither. All three keep a
  * border, and where Figma has none, it's transparent.
  */
-export const Variants: Story = {
+export const Variants = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {BUTTON_VARIANTS.map((variant) => (
@@ -328,7 +325,7 @@ export const Variants: Story = {
     await expect(readFill('outlined')).toBe(TRANSPARENT);
     await expect(readFill('ghost')).toBe(TRANSPARENT);
   },
-};
+});
 
 /**
  * Every size, at the block size its minimum height, its label line and its
@@ -336,7 +333,7 @@ export const Variants: Story = {
  * `m` 44px and `l` 56px; label sizes are fluid, so `s` and `l` shift by a pixel
  * or two across viewports. The label's line height is 1.5 times its font size.
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div
       style={{
@@ -379,13 +376,13 @@ export const Sizes: Story = {
     await expect(heights.get('s')).toBeLessThan(heights.get('m') ?? 0);
     await expect(heights.get('m')).toBeLessThan(heights.get('l') ?? 0);
   },
-};
+});
 
 /**
  * The button lays out as `inline-flex`, centered on both axes, so a button with
  * extra height still centers its label.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     const readButtonStyle = (cssProperty: string) =>
@@ -396,14 +393,14 @@ export const Layout: Story = {
     await expect(readButtonStyle('justify-content')).toBe('center');
     await expect(readButtonStyle('text-align')).toBe('center');
   },
-};
+});
 
 /**
  * Long labels in a narrow container. The first wraps, centered, so the button
  * grows past its minimum height instead of clipping. The second is one unbroken
  * word, which breaks rather than overflowing.
  */
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
   render: (args) => (
     <div
       data-testid="container"
@@ -446,13 +443,13 @@ export const LongLabel: Story = {
       await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
     }
   },
-};
+});
 
 /**
  * A label with inline markup stays a single flex item, so it wraps as a sentence,
  * and the markup still contributes to the accessible name.
  */
-export const LabelWithMarkup: Story = {
+export const LabelWithMarkup = meta.story({
   args: {
     children: (
       <>
@@ -466,7 +463,7 @@ export const LabelWithMarkup: Story = {
     await expect(button.children).toHaveLength(1);
     await expect(button.firstElementChild?.tagName).toBe('SPAN');
   },
-};
+});
 
 interface BothIconsProps {
   children: string;
@@ -494,7 +491,7 @@ function readIconButtonParts(button: HTMLElement) {
  * The Icon is hidden from assistive technology, so the label alone names the
  * button, and it draws in the button's own text color.
  */
-export const IconLeading: Story = {
+export const IconLeading = meta.story({
   args: { children: 'Download', iconLeading: DownloadIcon },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Download' });
@@ -513,13 +510,13 @@ export const IconLeading: Story = {
       readStyle({ cssProperty: 'color', element: button }),
     );
   },
-};
+});
 
 /**
  * `iconTrailing` renders the decorative Icon after the label instead. A button
  * has at most one icon, and setting both props fails type-checking.
  */
-export const IconTrailing: Story = {
+export const IconTrailing = meta.story({
   args: { children: 'Continue', iconTrailing: ArrowRightIcon },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Continue' });
@@ -533,13 +530,13 @@ export const IconTrailing: Story = {
       icon.getBoundingClientRect().left - label.getBoundingClientRect().right,
     ).toBeGreaterThan(0);
   },
-};
+});
 
 /**
  * Each button size picks its Icon size: Button `s` uses Icon `s`, and Button `m`
  * and `l` use Icon `l`.
  */
-export const IconSizes: Story = {
+export const IconSizes = meta.story({
   args: { iconLeading: DownloadIcon },
   render: (args) => (
     <div
@@ -577,13 +574,13 @@ export const IconSizes: Story = {
       await expect(icon.offsetHeight).toBe(expected);
     }
   },
-};
+});
 
 /**
  * A long label beside an icon wraps next to it, centered, while the icon keeps
  * its full size and stays vertically centered.
  */
-export const IconWithLongLabel: Story = {
+export const IconWithLongLabel = meta.story({
   args: { iconLeading: DownloadIcon },
   render: (args) => (
     <div data-testid="container" style={{ inlineSize: '10rem' }}>
@@ -617,14 +614,14 @@ export const IconWithLongLabel: Story = {
     await expect(button.offsetWidth).toBeLessThanOrEqual(container.clientWidth);
     await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
   },
-};
+});
 
 /**
  * The icon follows the button's text color in every state: at rest, on hover
  * and press, when disabled, and when disabled in forced-colors mode. It uses
  * the `outlined` variant, whose text color changes on hover and press.
  */
-export const IconStates: Story = {
+export const IconStates = meta.story({
   args: { iconLeading: DownloadIcon, variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
@@ -685,7 +682,7 @@ export const IconStates: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * While disabled or pending, a press never reaches the consumer's click capture,
@@ -693,7 +690,7 @@ export const IconStates: Story = {
  * stays native, and move and enter handlers still fire, so a tooltip can explain
  * why the button can't be used. An enabled button calls every handler once.
  */
-export const InoperablePointerHandlers: Story = {
+export const InoperablePointerHandlers = meta.story({
   args: {
     onClickCapture: fn(),
     onDoubleClick: fn(),
@@ -758,13 +755,13 @@ export const InoperablePointerHandlers: Story = {
       await expect(args.onDoubleClick).toHaveBeenCalledOnce();
     });
   },
-};
+});
 
 /**
  * Tab reaches the button, and Enter and Space activate it through the native
  * element's own behavior, each calling `onClick` once. A pointer click does too.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
   play: async ({ args, canvas, step }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
 
@@ -788,7 +785,7 @@ export const Keyboard: Story = {
       await expect(args.onClick).toHaveBeenCalledTimes(3);
     });
   },
-};
+});
 
 /**
  * `isDisabled` keeps the button focusable and announced as disabled, with
@@ -796,7 +793,7 @@ export const Keyboard: Story = {
  * Enter, Space and a pointer never reach `onClick`, and a click stops propagating
  * and has its default prevented.
  */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { isDisabled: true },
   render: (args) => (
     <form data-testid="form">
@@ -846,14 +843,14 @@ export const Disabled: Story = {
       document.removeEventListener('click', handleDocumentClick);
     }
   },
-};
+});
 
 /**
  * Disabled resolves from `isDisabled`, then `disabled`, then `aria-disabled`, and
  * the first defined value wins, even when `false`. The native attribute is never
  * rendered, and an operable button still calls `onClick`.
  */
-export const DisabledResolution: Story = {
+export const DisabledResolution = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button {...args} disabled>
@@ -887,7 +884,7 @@ export const DisabledResolution: Story = {
     }
     await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 /** Reads a pending button's indicator and label, and its four strokes in order. */
 function readPendingButtonParts(button: HTMLElement) {
@@ -907,7 +904,7 @@ function readPendingButtonParts(button: HTMLElement) {
  * Enter, Space, a pointer, and Enter in a field of its form all do nothing. It
  * keeps the cursor of an operable button, because it's busy, not unavailable.
  */
-export const Pending: Story = {
+export const Pending = meta.story({
   args: { children: 'Sending…', isPending: true },
   render: (args) => (
     <form data-testid="form">
@@ -985,7 +982,7 @@ export const Pending: Story = {
       document.removeEventListener('click', handleDocumentClick);
     }
   },
-};
+});
 
 /** How long the PendingWithStatus example pretends to send for. */
 const SENDING_MS = 2000;
@@ -996,12 +993,12 @@ const SENDING_MS = 2000;
  * the page announces the result in a live region that was already there. The
  * button itself announces nothing.
  */
-export const PendingWithStatus: Story = {
+export const PendingWithStatus = meta.story({
   render: function Render(args) {
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
     const isSending = status === 'sending';
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-      args.onClick?.(event);
+      args.onClick(event);
       setStatus('sending');
       setTimeout(() => {
         setStatus('sent');
@@ -1041,13 +1038,13 @@ export const PendingWithStatus: Story = {
       await expect(button).toHaveFocus();
     });
   },
-};
+});
 
 /**
  * The pending indicator takes the place of either icon, and always leads the
  * label, so a button with a trailing icon shows it first too.
  */
-export const PendingReplacesIcon: Story = {
+export const PendingReplacesIcon = meta.story({
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button iconLeading={DownloadIcon} isPending>
@@ -1075,13 +1072,13 @@ export const PendingReplacesIcon: Story = {
       );
     }
   },
-};
+});
 
 /**
  * The indicator is the size of the icon it replaces: `s` on Button `s`, and `l`
  * on `m` and `l`. Beside a long label that wraps, it keeps that size.
  */
-export const PendingSizes: Story = {
+export const PendingSizes = meta.story({
   args: { isPending: true },
   render: (args) => (
     <div
@@ -1145,7 +1142,7 @@ export const PendingSizes: Story = {
       await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
     });
   },
-};
+});
 
 /**
  * A pending button looks like an operable one at rest, and doesn't react to
@@ -1153,7 +1150,7 @@ export const PendingSizes: Story = {
  * forced-colors mode it also matches the operable button, with no `GrayText`,
  * and the indicator follows its text.
  */
-export const PendingStates: Story = {
+export const PendingStates = meta.story({
   args: { variant: 'outlined' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
@@ -1226,7 +1223,7 @@ export const PendingStates: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /** One stroke's animation, paused so a story can read any point of its loop. */
 function readStrokeAnimation(stroke: Element) {
@@ -1260,7 +1257,7 @@ function readStrokeAnimation(stroke: Element) {
  * before, with a copy arriving where each began, then they rest as the whole
  * mark. With reduced motion nothing moves: the strokes dim and return in turn.
  */
-export const PendingMotion: Story = {
+export const PendingMotion = meta.story({
   args: { isPending: true },
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
@@ -1345,13 +1342,13 @@ export const PendingMotion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * A consumer can override `type` and pass other native attributes, which merge
  * with what the button computes, here `aria-disabled`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
   args: { isDisabled: true, name: 'save', type: 'submit', value: 'draft' },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
@@ -1361,13 +1358,13 @@ export const NativeAttributes: Story = {
     await expect(button).toHaveAttribute('name', 'save');
     await expect(button).toHaveAttribute('value', 'draft');
   },
-};
+});
 
 /**
  * A ref given to the button reaches the rendered `<button>`, the element that
  * carries its computed `type`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
   render: (args) => {
     const buttonRef = (element: HTMLButtonElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1380,14 +1377,14 @@ export const ForwardedRef: Story = {
     await expect(button).toHaveAttribute('data-ref-attached', 'true');
     await expect(button).toHaveAttribute('type', 'button');
   },
-};
+});
 
 /**
  * Keyboard focus adds the outline, offset from the border edge, and changes no
  * other color. It shows on disabled and pending buttons too, and none of them
  * uses `box-shadow`.
  */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-l)' }}>
       <Button {...args}>Enabled</Button>
@@ -1427,13 +1424,13 @@ export const FocusRing: Story = {
       });
     }
   },
-};
+});
 
 /**
  * Active overrides hover, and disabled overrides both, so a disabled button
  * doesn't react to hover or press.
  */
-export const StatePrecedence: Story = {
+export const StatePrecedence = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Button {...args} data-precedence="enabled">
@@ -1488,14 +1485,14 @@ export const StatePrecedence: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * In forced-colors mode, a disabled button uses `GrayText` for its text and border
  * and `Canvas` for its surface. An enabled button of each variant relies on the
  * browser's defaults, and keeps its border and its focus outline.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {BUTTON_VARIANTS.map((variant) => (
@@ -1580,12 +1577,12 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * State colors transition only for people who haven't asked for reduced motion.
  */
-export const ReducedMotion: Story = {
+export const ReducedMotion = meta.story({
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1612,14 +1609,14 @@ export const ReducedMotion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, each forced into its state, compared with
  * the rendered styles. It proves which tokens render where. Layout and behavior
  * rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
   render: (args) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-s)' }}
@@ -1663,4 +1660,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});
