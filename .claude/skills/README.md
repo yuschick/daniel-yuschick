@@ -17,6 +17,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 /retro:  after any session or PR
 /tidy:   whenever records start to stack up
 /refresh: when a published article may be out of date
+/patch:   when Dependabot raises a security alert
 ```
 
 | Skill          | Does                                                                                             | Takes                     | Ends at                                              | Next                 |
@@ -30,6 +31,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 | `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                          | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
 | `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded           | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
 | `/refresh`     | Checks a published article against primary sources and adds a sourced update beside the original | `--article <slug>`        | a committed `refresh/<slug>` branch                  | `/pr`                |
+| `/patch`       | Fixes one package's open Dependabot alerts in the lockfile, behind the gates and a cold review   | `--package <name>`        | a committed `patch/<package>` branch                 | `/pr`                |
 
 `/tickets` (splitting large work into issues) and `/grill` (specifying work that doesn't start in Figma) are deliberately out of scope for now.
 
@@ -40,7 +42,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 - Short, lowercase, one word where possible: a verb (`implement`, `review`) or the thing the step produces (`spec`, `pr`, `retro`).
 - No project prefix. A plugin namespaces its skills (`<plugin>:spec`) when they're installed elsewhere.
 - Subagents are named for what they review: `<artifact>-reviewer` (`spec-reviewer`, `component-reviewer`).
-- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`, `refresh/<slug>`. `/review` and `/pr` create no branches.
+- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`, `refresh/<slug>`, `patch/<package>`. `/review` and `/pr` create no branches.
 
 ### One step per command
 
@@ -78,9 +80,10 @@ Everything specific to this repo lives in [`project.json`](project.json), and no
 - `paths`: the components package and folder, its barrels and public entry, the internal components' folder and barrel, the type registry, specs, standards, the tokens package and manifest, the icons package, the PR template, and the project paths a review is pinned to
 - `pages`: the app `/implement` builds pages in, its package name, its page specs, the theme its Figma frames are drawn in, the code folders a page build may change, and the settings that prompt the approver
 - `articles`: where the articles and their ledgers are, and the articles `/refresh` never checks
+- `patch`: where `/patch` logs its runs, and how many days old a release must be before it's installed
 - `tokens.prefix` and `rules.domains`, which the checks build their patterns from
 - `commands`: building the tokens, building the icons, and the verify commands
-- `reviewers`: which agent reviews which artifact: a spec, a component, a page (`pattern`) or an article's findings (`finding`)
+- `reviewers`: which agent reviews which artifact: a spec, a component, a page (`pattern`), an article's findings (`finding`) or a dependency fix (`dependency`)
 
 [`_shared/scripts/project.js`](_shared/scripts/project.js) loads it and stops with a message naming any missing or malformed field, so scripts read `project.<field>` and never a literal.
 

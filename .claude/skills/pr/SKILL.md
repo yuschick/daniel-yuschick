@@ -46,6 +46,7 @@ It reads `node_modules/.cache/skills/<branch>/handoff.json` and checks it was wr
 | `/sync-icons`  | `<commands.buildIcons>`                                                                                         |
 | `/retro`       | `<commands.verify>`                                                                                             |
 | `/tidy`        | Only spec Markdown changed, each changed spec is ready, and formatting                                          |
+| `/patch`       | `check-patch.js --pr`: the gates passed on this exact fix, and no installed version is in an open alert's range |
 | `/refresh`     | `check-update.js`: the author's text is unchanged and the update matches its findings, then `<commands.verify>` |
 | No handoff     | `<commands.verify>`, on a title and body drafted from the commits                                               |
 

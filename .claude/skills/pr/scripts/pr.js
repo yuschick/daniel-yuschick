@@ -42,6 +42,7 @@ export const readyPath = (branch) => `${handoffDirectory(branch)}/ready.json`;
 /** Each skill's branch prefix, so a handoff can't claim another skill's work. */
 const BRANCH_PREFIX = {
   implement: 'implement/',
+  patch: 'patch/',
   refresh: 'refresh/',
   retro: 'retro/',
   spec: 'spec/',
@@ -160,6 +161,16 @@ export async function verifyBranch({
   }
   if (skill === 'sync-icons') {
     return [shellCheck('icons', project.commands.buildIcons, run)];
+  }
+  // The gates ran on this exact fix in /patch, so they aren't run twice.
+  if (skill === 'patch') {
+    return [
+      shellCheck(
+        'patch',
+        'node .claude/skills/patch/scripts/check-patch.js --pr',
+        run,
+      ),
+    ];
   }
   if (skill === 'tidy') {
     return [
