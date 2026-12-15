@@ -40,6 +40,11 @@ const HOOKS = resolve(
 );
 const REPO_ROOT = resolve(dirname(HOOKS), '../../../..');
 
+// The hooks resolve paths from the repo root, where they always run, so the
+// tests do too, wherever they're started from (an editor runs a test file
+// from its own folder).
+process.chdir(REPO_ROOT);
+
 describe('what a build may touch', () => {
   for (const [path, expected] of [
     ['packages/react/src/components/Chip/Chip.tsx', 'allow'],
