@@ -1,0 +1,31 @@
+[
+  {
+    "package": "picomatch",
+    "session": "ecafbd11-9fad-4a5b-99a9-06f90b87c788",
+    "startedAt": "2026-12-15T08:48:03.433Z",
+    "outcome": "fixed",
+    "severity": "high",
+    "alerts": [205, 204],
+    "from": ["2.3.1"],
+    "to": ["2.3.2"],
+    "alsoChanged": 0,
+    "reviewRequired": false,
+    "checkAttempts": 1,
+    "reviewRounds": 0,
+    "reviewVerdicts": [],
+    "gateAttempts": 1,
+    "gateSeconds": 220,
+    "blocked": null,
+    "isInteractive": true,
+    "seconds": 245,
+    "turns": 3,
+    "listCostUSD": 0.6458,
+    "models": {
+      "claude-sonnet-5-5": {
+        "new": 143157,
+        "cached": 343498,
+        "output": 453
+      }
+    }
+  }
+]
