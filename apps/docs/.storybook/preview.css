@@ -118,3 +118,18 @@
   position: absolute;
   white-space: nowrap;
 }
+
+/*
+ * Links in the docs take the system's link colors. Storybook's own blue is
+ * the theme's colorSecondary, the focus color, which is verified at 3:1 for
+ * borders but not at 4.5:1 for text (A11Y-08).
+ */
+.sbdocs-content a:not(.sb-unstyled a) {
+  color: var(--dy-color-text-link-default);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--dy-color-text-link-hover);
+    }
+  }
+}
