@@ -8,6 +8,7 @@ import { SiteFooter } from '@portfolio-patterns/SiteFooter';
 import { SiteHeader } from '@portfolio-patterns/SiteHeader';
 import { COLOR_SCHEME_SCRIPT } from '@portfolio-utils/colorScheme';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
@@ -68,6 +69,7 @@ export default function RootLayout({
           <SiteFooter />
         </Announcer>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
