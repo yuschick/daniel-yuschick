@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "slug": "a-deep-dive-into-css-individual-transform-properties",
+  "claims": [
+    {
+      "id": "C1",
+      "block": "summary",
+      "quote": "The individual rotate, scale and translate properties versus the legacy transform functions.",
+      "kind": "api",
+      "claim": "rotate, scale and translate are individual properties alongside transform.",
+      "compat": [
+        "css.properties.rotate",
+        "css.properties.scale",
+        "css.properties.translate"
+      ]
+    },
+    {
+      "id": "C2",
+      "block": "keyPoints",
+      "quote": "The rotate, scale and translate properties each change without redeclaring the rest.",
+      "kind": "behavior",
+      "claim": "Each individual property can change independently."
+    },
+    {
+      "id": "C3",
+      "block": "keyPoints",
+      "quote": "They always apply in the same order: translate, then rotate, then scale.",
+      "kind": "behavior",
+      "claim": "Individual properties apply as translate, rotate, scale."
+    },
+    {
+      "id": "C4",
+      "block": "keyPoints",
+      "quote": "They perform just as well as the transform property.",
+      "kind": "behavior",
+      "claim": "Performance equals transform."
+    },
+    {
+      "id": "C5",
+      "block": "keyPoints",
+      "quote": "Where they aren’t supported, @supports can fall back to transform.",
+      "kind": "api",
+      "claim": "@supports can feature-detect them for a fallback.",
+      "compat": ["css.at-rules.supports"]
+    },
+    {
+      "id": "C6",
+      "block": 26,
+      "quote": "CSS has introduced three new individual transform properties: rotate, scale, and translate.",
+      "kind": "api",
+      "claim": "The three properties are rotate, scale and translate.",
+      "compat": [
+        "css.properties.rotate",
+        "css.properties.scale",
+        "css.properties.translate"
+      ]
+    },
+    {
+      "id": "C7",
+      "block": 30,
+      "quote": "1. translate 2. rotate 3. scale.",
+      "kind": "behavior",
+      "claim": "Order is translate, rotate, scale."
+    },
+    {
+      "id": "C8",
+      "block": 37,
+      "quote": "the remaining transform functions have not been given the same priority.",
+      "kind": "standard",
+      "claim": "No other transform functions have individual properties."
+    },
+    {
+      "id": "C9",
+      "block": 42,
+      "quote": "the rotate, scale, and translate properties all function as transforms that still adhere to any transform-origin values",
+      "kind": "behavior",
+      "claim": "They honor transform-origin."
+    },
+    {
+      "id": "C10",
+      "block": 47,
+      "quote": "when using the individual rotate property, a unit or CSS keyword must be defined.",
+      "kind": "behavior",
+      "claim": "rotate: 0 without a unit is invalid."
+    },
+    {
+      "id": "C11",
+      "block": 50,
+      "quote": "the individual transform properties also work together with the will-change property.",
+      "kind": "behavior",
+      "claim": "They work with will-change.",
+      "compat": ["css.properties.will-change"]
+    },
+    {
+      "id": "C12",
+      "block": 53,
+      "quote": "The use of individual transform properties is just as efficient as the original transform property.",
+      "kind": "behavior",
+      "claim": "Equivalent efficiency."
+    },
+    {
+      "id": "C13",
+      "block": 55,
+      "quote": "being introduced to Chrome and Edge in v104, Safari 14.1, and Firefox 103.",
+      "kind": "support",
+      "claim": "Support began in Chrome/Edge 104, Safari 14.1, Firefox 103.",
+      "compat": [
+        "css.properties.rotate",
+        "css.properties.scale",
+        "css.properties.translate"
+      ]
+    },
+    {
+      "id": "C14",
+      "block": 58,
+      "quote": "@supports not (scale: 1) {",
+      "kind": "api",
+      "claim": "@supports not (scale: 1) detects missing support.",
+      "compat": ["css.at-rules.supports"]
+    },
+    {
+      "id": "C15",
+      "block": 69,
+      "quote": "Finer-grained control over CSS transforms with individual transform properties - Bramus & L. David Baron",
+      "kind": "link",
+      "claim": "The web.dev article link is live."
+    },
+    {
+      "id": "C16",
+      "block": 69,
+      "quote": "CSS individual transform properties - Antoine Quint",
+      "kind": "link",
+      "claim": "The WebKit blog link is live."
+    }
+  ]
+}

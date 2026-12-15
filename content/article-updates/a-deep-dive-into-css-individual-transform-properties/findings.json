@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "slug": "a-deep-dive-into-css-individual-transform-properties",
+  "asOf": "2026-12-15",
+  "findings": [
+    {
+      "id": "F1",
+      "claims": ["C13"],
+      "change": "MDN now lists rotate, scale and translate as Baseline Widely available, available across browsers since August 2022, so a fallback is only for browsers older than that.",
+      "changedOn": null,
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate",
+          "quote": "Baseline Widely available This feature is well established and works across many devices and browser versions. It's been available across browsers since August 2022."
+        }
+      ],
+      "review": {
+        "verdict": "refuted",
+        "reason": "The finding's only source, the MDN rotate page (page-1.txt line 136-138), does say \"Baseline Widely available ... available across browsers since August 2022\". But the page covers rotate alone. The change sentence claims the same for rotate, scale and translate, and the scale and translate pages aren't cited. compat.json is empty ({}), so it can't fill that gap. The clause \"so a fallback is only for browsers older than that\" is the finding's own inference. Nothing on the page says anything about fallbacks. One unsupported sentence refutes the finding, so this does. Even read charitably, the article's claim C13 isn't made wrong. Chrome/Edge 104, Safari 14.1 and Firefox 103 are the correct first versions, and the article's \"support in at least the latest version of all major browsers\" was true when it was published. The Baseline label only restates August 2022 as a date, so it doesn't contradict the article. The article's own advice that fallbacks suit older browsers still stands. changedOn is null, and MDN gives no date for when the label was applied.",
+        "of": "9f7ab37eb56a8f37"
+      },
+      "changeIds": [],
+      "decision": null,
+      "earlierReviews": [
+        {
+          "verdict": "uncertain",
+          "reason": "The MDN rotate page shows Baseline Widely available since August 2022, which supports the change itself and the fallback sentence. No source supports changedOn 2025: the MDN page has no 2025 date, and compat.json gives only everywhereSince 2022-08-05. The Baseline label would need a source dating when Widely available was reached.",
+          "of": "ebd70228079a805f"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "claims": ["C13"],
+      "change": "Firefox has supported the individual rotate, scale and translate properties since version 72, not 103.",
+      "changedOn": null,
+      "significance": "minor",
+      "sources": [
+        {
+          "compat": "css.properties.rotate",
+          "support": {
+            "firefox": "72"
+          }
+        },
+        {
+          "url": "https://web.dev/css-individual-transform-properties/",
+          "quote": "By doing so, Chrome joins Firefox and Safari which already support these properties."
+        }
+      ],
+      "review": null,
+      "changeIds": ["firefox-72"],
+      "decision": {
+        "verdict": "accepted",
+        "note": "Not a change since publication but an error in the original, which Daniel asked to correct (2026-12-15)."
+      }
+    }
+  ],
+  "unchanged": [
+    {
+      "claim": "C1",
+      "reason": "The three properties still sit alongside transform.",
+      "sources": [
+        {
+          "compat": "css.properties.rotate",
+          "support": {
+            "chrome": "104",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows rotate, scale and translate still standard-track, not deprecated.",
+        "of": "96adf424ef5e9e17"
+      }
+    },
+    {
+      "claim": "C2",
+      "reason": "MDN still describes them as independent of the transform property.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate",
+          "quote": "allows you to specify rotation transforms individually and independently of the transform property"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The MDN rotate page still says the properties work independently of transform.",
+        "of": "b10b13e1bdf56168"
+      }
+    },
+    {
+      "claim": "C3",
+      "reason": "The CSS Transforms 2 draft still computes translate, then rotate, then scale.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-transforms-2/",
+          "quote": "Translate by the computed X, Y, and Z values of translate. Rotate by the computed <angle> about the specified axis of rotate. Scale by the computed X, Y, and Z values of scale."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The CSS Transforms 2 draft (page-2.txt) still computes translate, then rotate, then scale.",
+        "of": "4c4378949c0672df"
+      }
+    },
+    {
+      "claim": "C4",
+      "reason": "No primary source reports a performance difference.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "None of the four cited pages reports a performance difference.",
+        "of": "2e154ab25d7aa799"
+      }
+    },
+    {
+      "claim": "C5",
+      "reason": "@supports detection is still how a fallback is written.",
+      "sources": [
+        {
+          "compat": "css.at-rules.supports",
+          "support": {
+            "chrome": "28",
+            "safari": "9"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows @supports unchanged, supported everywhere since 2015.",
+        "of": "add3a12b7ec55076"
+      }
+    },
+    {
+      "claim": "C6",
+      "reason": "The same three properties exist, and none was added.",
+      "sources": [
+        {
+          "compat": "css.properties.scale",
+          "support": {
+            "chrome": "104",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows the same three properties, and no others were added.",
+        "of": "59e62edc26f5b186"
+      }
+    },
+    {
+      "claim": "C7",
+      "reason": "The order is unchanged in the CSS Transforms 2 draft.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-transforms-2/",
+          "quote": "Translate by the computed X, Y, and Z values of translate. Rotate by the computed <angle> about the specified axis of rotate."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The CSS Transforms 2 draft keeps the translate, rotate, scale order.",
+        "of": "4aed55d928219ed2"
+      }
+    },
+    {
+      "claim": "C8",
+      "reason": "web.dev still says not all transform functions have a matching property.",
+      "sources": [
+        {
+          "url": "https://web.dev/css-individual-transform-properties/",
+          "quote": "Not all transformation functions have a matching individual property, for example skewX() and matrix()."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "web.dev still says not all transform functions have a matching individual property.",
+        "of": "6cf2039be5548018"
+      }
+    },
+    {
+      "claim": "C9",
+      "reason": "The CSS Transforms 2 draft still computes the matrix from transform-origin, translate, rotate and scale.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-transforms-2/",
+          "quote": "The transformation matrix is computed from the transform, transform-origin, translate, rotate, scale, and offset properties as follows"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The CSS Transforms 2 draft still builds the matrix from transform-origin, translate, rotate and scale.",
+        "of": "2253cb1d942c1249"
+      }
+    },
+    {
+      "claim": "C10",
+      "reason": "No primary source says a unitless 0 is now accepted by rotate.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "The draft's unitless-zero allowance is limited to the legacy 3D functions (page-2.txt line 455), and nothing shows rotate now accepts a bare 0.",
+        "of": "4c86d8c0077173c4"
+      }
+    },
+    {
+      "claim": "C11",
+      "reason": "will-change support is unchanged.",
+      "sources": [
+        {
+          "compat": "css.properties.will-change",
+          "support": {
+            "chrome": "36",
+            "safari": "9.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows will-change support unchanged.",
+        "of": "117a39673a2080b7"
+      }
+    },
+    {
+      "claim": "C12",
+      "reason": "No primary source reports a performance difference.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "No source reports a performance difference.",
+        "of": "f9cad9787ef1ed90"
+      }
+    },
+    {
+      "claim": "C14",
+      "reason": "@supports not (scale: 1) is still valid, and scale is still a supported property.",
+      "sources": [
+        {
+          "compat": "css.properties.scale",
+          "support": {
+            "chrome": "104",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows scale and @supports still supported, so the check is still valid.",
+        "of": "15c555e52d07485a"
+      }
+    },
+    {
+      "claim": "C15",
+      "reason": "The web.dev page still exists at that address.",
+      "sources": [
+        {
+          "url": "https://web.dev/css-individual-transform-properties/",
+          "quote": "Not all transformation functions have a matching individual property"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The web.dev page was fetched and exists.",
+        "of": "37475f63a42e9ece"
+      }
+    },
+    {
+      "claim": "C16",
+      "reason": "The WebKit post still exists at that address.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/11420/css-individual-transform-properties/",
+          "quote": "individual transform properties"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The WebKit post was fetched and exists.",
+        "of": "3cbe79399b86acc5"
+      }
+    }
+  ],
+  "questions": [],
+  "missed": [],
+  "rounds": [
+    {
+      "asOf": "2026-12-15"
+    },
+    {
+      "asOf": "2026-12-15"
+    }
+  ]
+}
