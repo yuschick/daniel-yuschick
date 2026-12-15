@@ -1,46 +1,47 @@
 import { parseArgs } from 'node:util';
 
 import {
-  LOCKFILE,
   changedFiles,
-  isFixFile,
   isRecordFile,
+  itemArgument,
   readState,
   writeState,
 } from './patch.js';
 
 /*
- ** Ends a run that can't fix its package safely, such as a patched version
- ** only a new major of a parent allows. The attempt is undone first, so the
- ** branch records the run and the question, and nothing else.
+ ** Ends a run that can't fix its item safely, such as a patched version only
+ ** a new major of a parent allows. The attempt is undone first, so the branch
+ ** records the run and the question, and nothing else.
  */
 
 const { values } = parseArgs({
+  strict: false,
   options: {
-    package: { type: 'string' },
     reason: { type: 'string' },
     question: { type: 'string' },
   },
 });
-if (!values.package || !values.reason) {
+const item = itemArgument();
+if (typeof values.reason !== 'string') {
   console.error(
-    'Usage: park.js --package <name> --reason "<why>" [--question "<for the approver>"]',
+    'Usage: park.js --package <name> | --alert <number> --reason "<why>" [--question "<for the approver>"]',
   );
   process.exit(1);
 }
 
-const leftover = changedFiles().filter(
-  (file) => isFixFile(file) && !isRecordFile(file),
-);
+const leftover = changedFiles().filter((file) => !isRecordFile(file));
 if (leftover.length > 0) {
   console.error(
-    `Undo the attempt first: git restore ${leftover.join(' ')} (${LOCKFILE} must match the default branch).`,
+    `Undo the attempt first: git restore --source=origin/main --staged --worktree -- ${leftover.join(' ')}`,
   );
   process.exit(1);
 }
 
-const state = readState(values.package);
+const state = readState(item);
 state.outcome = 'blocked';
-state.blocked = { reason: values.reason, question: values.question ?? null };
+state.blocked = {
+  reason: values.reason,
+  question: typeof values.question === 'string' ? values.question : null,
+};
 writeState(state);
-console.log(`PARKED: ${values.package}: ${values.reason}`);
+console.log(`PARKED: ${item}: ${values.reason}`);

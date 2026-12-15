@@ -19,4 +19,4 @@ After each try, run `check-patch.js`. When a try fails, `git restore` the files 
 
 ## What a review is for
 
-`check-patch.js` asks for a cold review when the fix changes a manifest or `pnpm-workspace.yaml`, crosses a major, or changes another package in the lockfile. An in-place update inside a major, with nothing else moving, rests on semver, the gates and CI.
+A dependency fix gets a cold review when it changes a manifest or `pnpm-workspace.yaml`, crosses a major, changes another package in the lockfile, or changes the built site. An in-place update inside a major that leaves the site byte for byte the same rests on the gates, that proof and CI.

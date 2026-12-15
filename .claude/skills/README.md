@@ -17,21 +17,21 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 /retro:  after any session or PR
 /tidy:   whenever records start to stack up
 /refresh: when a published article may be out of date
-/patch:   when Dependabot raises a security alert
+/patch:   when security or quality alerts are open (one PR each)
 ```
 
-| Skill          | Does                                                                                             | Takes                     | Ends at                                              | Next                 |
-| :------------- | :----------------------------------------------------------------------------------------------- | :------------------------ | :--------------------------------------------------- | :------------------- |
-| `/sync-tokens` | Exports Figma variables as DTCG tokens and builds them                                           | optional branch arguments | a committed `tokens/sync-<run-id>` branch            | `/pr`                |
-| `/sync-icons`  | Exports the Figma icon glyphs as a JSON manifest and builds SVG and React icons                  | optional branch arguments | a committed `icons/sync-<run-id>` branch             | `/pr`                |
-| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                                     | a Figma URL               | a committed `spec/<component>` branch                | `/pr`                |
-| `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop        | a component name          | a reviewed, committed `implement/<component>` branch | `/pr`                |
-| `/review`      | One cold review of a component against its approved spec, or of a spec before it merges          | `--component` or `--spec` | a saved report and `result.json`                     | fixes, then `/pr`    |
-| `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                           | a branch                  | an open PR (draft for code)                          | a human merge        |
-| `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                          | a session or `--pr <n>`   | a sorted list of proposals and a park note           | whatever it proposes |
-| `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded           | optional store names      | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
-| `/refresh`     | Checks a published article against primary sources and adds a sourced update beside the original | `--article <slug>`        | a committed `refresh/<slug>` branch                  | `/pr`                |
-| `/patch`       | Fixes one package's open Dependabot alerts in the lockfile, behind the gates and a cold review   | `--package <name>`        | a committed `patch/<package>` branch                 | `/pr`                |
+| Skill          | Does                                                                                                                                           | Takes                             | Ends at                                              | Next                 |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------- | :--------------------------------------------------- | :------------------- |
+| `/sync-tokens` | Exports Figma variables as DTCG tokens and builds them                                                                                         | optional branch arguments         | a committed `tokens/sync-<run-id>` branch            | `/pr`                |
+| `/sync-icons`  | Exports the Figma icon glyphs as a JSON manifest and builds SVG and React icons                                                                | optional branch arguments         | a committed `icons/sync-<run-id>` branch             | `/pr`                |
+| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                                                                                   | a Figma URL                       | a committed `spec/<component>` branch                | `/pr`                |
+| `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop                                                      | a component name                  | a reviewed, committed `implement/<component>` branch | `/pr`                |
+| `/review`      | One cold review of a component against its approved spec, or of a spec before it merges                                                        | `--component` or `--spec`         | a saved report and `result.json`                     | fixes, then `/pr`    |
+| `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                                                                         | a branch                          | an open PR (draft for code)                          | a human merge        |
+| `/retro`       | Looks back on a session or PR and proposes changes to the repo and flow                                                                        | a session or `--pr <n>`           | a sorted list of proposals and a park note           | whatever it proposes |
+| `/tidy`        | Audits memory, spec Decisions and skill caches, and prunes what's landed or superseded                                                         | optional store names              | pruned records, and a `tidy/<date>` branch for specs | `/pr` for specs      |
+| `/refresh`     | Checks a published article against primary sources and adds a sourced update beside the original                                               | `--article <slug>`                | a committed `refresh/<slug>` branch                  | `/pr`                |
+| `/patch`       | Sweeps open Dependabot and code-scanning alerts with parallel workers, each fix gated, compared with main's built site and reviewed when risky | optional `--package` or `--alert` | an open PR per item, and a sweep summary PR          | a human merge        |
 
 `/tickets` (splitting large work into issues) and `/grill` (specifying work that doesn't start in Figma) are deliberately out of scope for now.
 
@@ -42,7 +42,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 - Short, lowercase, one word where possible: a verb (`implement`, `review`) or the thing the step produces (`spec`, `pr`, `retro`).
 - No project prefix. A plugin namespaces its skills (`<plugin>:spec`) when they're installed elsewhere.
 - Subagents are named for what they review: `<artifact>-reviewer` (`spec-reviewer`, `component-reviewer`).
-- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`, `refresh/<slug>`, `patch/<package>`. `/review` and `/pr` create no branches.
+- A skill's branch prefix is its name or its artifact: `spec/<component>`, `implement/<component>`, `tokens/sync-<run-id>`, `icons/sync-<run-id>`, `retro/<date>-<topic>`, `tidy/<date>`, `refresh/<slug>`, `patch/<item>`, `patch/sweep-<id>`. `/review` and `/pr` create no branches.
 
 ### One step per command
 
@@ -58,6 +58,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 ### Only `/pr` goes outside the machine
 
 - Other skills commit locally and never push or open a PR. `/pr` is the only skill allowed to push, open a PR or update one.
+- One exception: `/patch` opens its own PRs, one per item, so a sweep doesn't end in a dozen `/pr` runs. It runs `/pr`'s own `prepare-pr.js`, so each branch is verified the same way, and a guard hook on every `patch/*` branch allows only the push and PR commands that script printed.
 - Approving and merging are human decisions. No skill approves, reviews on GitHub, or merges, and the deny list in [`settings.json`](../settings.json) enforces that.
 - A spec is approved only by being merged into `main`. `/implement` checks that.
 
@@ -83,7 +84,7 @@ Everything specific to this repo lives in [`project.json`](project.json), and no
 - `patch`: where `/patch` logs its runs, and how many days old a release must be before it's installed
 - `tokens.prefix` and `rules.domains`, which the checks build their patterns from
 - `commands`: building the tokens, building the icons, and the verify commands
-- `reviewers`: which agent reviews which artifact: a spec, a component, a page (`pattern`), an article's findings (`finding`) or a dependency fix (`dependency`)
+- `reviewers`: which agent reviews which artifact: a spec, a component, a page (`pattern`), an article's findings (`finding`) or a /patch fix (`patch`)
 
 [`_shared/scripts/project.js`](_shared/scripts/project.js) loads it and stops with a message naming any missing or malformed field, so scripts read `project.<field>` and never a literal.
 
