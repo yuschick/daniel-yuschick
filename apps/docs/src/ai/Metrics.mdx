@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { AtAGlance } from './metrics/AtAGlance';
+import { ByRun } from './metrics/ByRun';
+import { BySkill } from './metrics/BySkill';
+import { ConformanceOverTime } from './metrics/ConformanceOverTime';
+
+<Meta title="AI/Metrics" />
+
+# Metrics
+
+If the agents do the work, the work needs measuring. Every pull request is scored as [`/pr`](?path=/docs/ai-skills-pr--documentation) opens it, and the skills record their own runs: the gates, the review rounds, the prompts and denials their hooks gave and, from now on, what each run cost. This page reads all of it from the repo when the docs build, so it's only ever as current as `main`.
+
+## At a glance
+
+<AtAGlance />
+
+## Conformance over time
+
+Each point is a pull request, in the order it was logged. Rules met is the share of the standards' checkable rules a workspace follows. Escape hatches are the lint and type suppressions it needs to get there. Adoption is how much of an app `@dy/react` renders.
+
+<ConformanceOverTime />
+
+## By skill
+
+A first review that passes means the spec and the build agreed the first time. Time, cost and tokens come from the measured runs: [`/patch`](?path=/docs/ai-skills-patch--documentation) and [`/refresh`](?path=/docs/ai-skills-refresh--documentation) measure themselves, and every other skill's runs are measured from now on.
+
+<BySkill />
+
+## By run
+
+Open a run for everything it recorded. Older runs record less: each skill started keeping a detail when it learned to.
+
+<ByRun />

@@ -5,6 +5,8 @@ import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 import { mergeConfig } from 'vite';
 
+import { metricsPlugin } from './metricsPlugin';
+
 // The folder holding @dy/fonts' CSS and font files, found through its exports.
 const fontsDirectory = dirname(
   fileURLToPath(import.meta.resolve('@dy/fonts/inclusive-sans.css')),
@@ -67,6 +69,8 @@ export default defineMain({
     // `@package-*` aliases work without Storybook knowing about them.
     mergeConfig(viteConfig, {
       build: { cssTarget },
+      // `virtual:dy-metrics`, the summary the AI/Metrics page charts.
+      plugins: [metricsPlugin()],
       resolve: { tsconfigPaths: true },
     }),
   // Stories that check behavior or an edge case, rather than show a choice a
@@ -113,6 +117,7 @@ export default defineMain({
             'Finding Reviewer',
             'Patch Reviewer',
           ],
+          'Metrics',
           'Reporter',
         ],
         'Internal',

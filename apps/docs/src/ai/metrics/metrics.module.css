@@ -1,0 +1,256 @@
+/*
+ * The Metrics page. Like the other doc blocks, it's Storybook's own UI rather
+ * than a component, so it sits in dy.base and renders inside <Unstyled>.
+ * Numbers that line up in columns use tabular figures; standalone ones don't.
+ */
+@layer dy.base {
+  .block {
+    color: var(--dy-color-text-default);
+    display: grid;
+    font: var(--dy-font-size-body-m) / var(--dy-font-line-height-default)
+      var(--dy-font-family-body);
+    gap: var(--dy-space-l);
+    margin-block: var(--dy-space-l);
+  }
+
+  .link {
+    color: var(--dy-color-text-link-default);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--dy-color-text-link-hover);
+      }
+    }
+  }
+
+  .code {
+    font-family: var(--dy-font-family-code);
+    overflow-wrap: anywhere;
+  }
+
+  .note {
+    color: var(--dy-color-text-subtle);
+    margin: 0;
+  }
+
+  /* One row of filters, above everything they scope. */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-m);
+    inline-size: min(100%, 20rem);
+  }
+
+  /* At a glance */
+  .tiles {
+    display: grid;
+    gap: var(--dy-space-m);
+    grid-template-columns: repeat(
+      auto-fit,
+      [tile] minmax(min(100%, 10rem), 1fr)
+    );
+    margin: 0;
+  }
+
+  .tile {
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded-container);
+    display: grid;
+    gap: var(--dy-space-2xs);
+    grid-template-rows: [label] auto [value] auto [detail] 1fr;
+    padding: var(--dy-space-m);
+  }
+
+  .tile-label {
+    color: var(--dy-color-text-subtle);
+    font-size: var(--dy-font-size-body-s);
+  }
+
+  .tile-value {
+    font-size: var(--dy-font-size-display-s);
+    font-weight: var(--dy-font-weight-semi-bold);
+    line-height: var(--dy-font-line-height-tight);
+    margin: 0;
+  }
+
+  .tile-detail {
+    color: var(--dy-color-text-subtle);
+    font-size: var(--dy-font-size-body-s);
+    margin: 0;
+  }
+
+  .meters {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--dy-space-s);
+    list-style-type: '';
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Name, bar and figures in a row; the bar drops under the name when narrow. */
+  .meter {
+    align-items: center;
+    display: grid;
+    gap: var(--dy-space-2xs) var(--dy-space-m);
+    /* Literal area names, which CSS Modules scope (CSS-07's exception). */
+    grid-template-areas: 'name bar figure';
+    grid-template-columns:
+      [name] minmax(8ch, 10ch) [bar] minmax(4rem, 1fr)
+      [figure] auto;
+
+    @container (inline-size < 30rem) {
+      grid-template-areas:
+        'name figure'
+        'bar bar';
+      grid-template-columns: [name] minmax(0, 1fr) [figure] auto;
+    }
+  }
+
+  .meter-name {
+    font-weight: var(--dy-font-weight-semi-bold);
+    grid-area: name;
+  }
+
+  .meter-track {
+    background-color: var(--dy-color-surface-sunken);
+    block-size: var(--dy-space-xs);
+    border-radius: var(--dy-border-radius-pill);
+    display: block;
+    grid-area: bar;
+    overflow: clip;
+  }
+
+  .meter-fill {
+    background-color: var(--dy-color-surface-action-brand-default);
+    block-size: 100%;
+    border-radius: var(--dy-border-radius-pill);
+    display: block;
+  }
+
+  .meter-figure {
+    color: var(--dy-color-text-subtle);
+    font-variant-numeric: tabular-nums;
+    grid-area: figure;
+    text-align: end;
+  }
+
+  /* Charts */
+  .chart {
+    display: grid;
+    font-size: var(--dy-font-size-body-s);
+    font-variant-numeric: tabular-nums;
+    gap: var(--dy-space-s);
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .chart-title {
+    font-size: var(--dy-font-size-body-m);
+    font-weight: var(--dy-font-weight-semi-bold);
+  }
+
+  .tooltip {
+    background-color: var(--dy-color-surface-raised);
+    border: var(--dy-border-width-default) solid var(--dy-color-border-default);
+    border-radius: var(--dy-border-radius-rounded);
+    color: var(--dy-color-text-default);
+    display: grid;
+    font-size: var(--dy-font-size-body-s);
+    gap: var(--dy-space-2xs);
+    max-inline-size: 20rem;
+    padding: var(--dy-space-s) var(--dy-space-m);
+  }
+
+  .tooltip-value {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--dy-font-size-body-m);
+    font-weight: var(--dy-font-weight-semi-bold);
+    gap: var(--dy-space-xs);
+    margin: 0;
+  }
+
+  /* A short stroke of the series color: a line key, not a box. */
+  .tooltip-key {
+    background-color: var(--dy-color-surface-action-brand-default);
+    block-size: var(--dy-border-width-strong);
+    border-radius: var(--dy-border-radius-pill);
+    display: inline-block;
+    inline-size: var(--dy-space-m);
+  }
+
+  .tooltip-label {
+    color: var(--dy-color-text-subtle);
+    font-size: var(--dy-font-size-body-s);
+    font-weight: var(--dy-font-weight-regular);
+  }
+
+  .tooltip-detail {
+    color: var(--dy-color-text-subtle);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* By run */
+  .runs {
+    display: grid;
+    gap: var(--dy-space-s);
+    list-style-type: '';
+    margin: 0;
+    padding: 0;
+  }
+
+  .run {
+    display: grid;
+    gap: var(--dy-space-l);
+    padding-block: var(--dy-space-s);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--dy-space-xs);
+    margin: 0;
+  }
+
+  /* Each term sits beside its value. */
+  .fact {
+    display: grid;
+    gap: var(--dy-space-2xs) var(--dy-space-m);
+    grid-template-columns: [term] minmax(8ch, 10ch) [value] minmax(0, 1fr);
+  }
+
+  .term {
+    color: var(--dy-color-text-subtle);
+    font-weight: var(--dy-font-weight-semi-bold);
+  }
+
+  .value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .part {
+    display: grid;
+    gap: var(--dy-space-s);
+  }
+
+  .subheading {
+    font: var(--dy-font-weight-semi-bold) var(--dy-font-size-body-l) /
+      var(--dy-font-line-height-tight) var(--dy-font-family-heading);
+    margin: 0;
+  }
+
+  .result {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--dy-space-xs);
+  }
+
+  .flagged {
+    margin: 0;
+    padding-inline-start: var(--dy-space-l);
+  }
+}
