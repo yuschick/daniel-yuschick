@@ -11,7 +11,8 @@ import { previewAnnotations } from '@dy/storybook-config/preview';
  * The stories' preview lives in @dy/storybook-config, so the library never
  * depends on this app. Storybook builds the sidebar by parsing this file
  * rather than running it, and only reads tags written here as a literal, so
- * the project's tags live here: autodocs gives every component its
- * Documentation page (FS-07). Everything else comes from the stories' preview.
+ * the shared preview's tags are repeated here: autodocs gives every component
+ * its Documentation page (FS-07). Everything else comes from the stories'
+ * preview.
  */
 export default definePreview({ ...previewAnnotations, tags: ['autodocs'] });

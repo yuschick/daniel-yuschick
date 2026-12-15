@@ -14,6 +14,10 @@ import { ThemedDocsContainer } from './ThemedDocsContainer';
  */
 export const previewAnnotations = {
   addons: [addonDocs(), addonA11y()],
+  // Stories carry the tags of the preview they import, so this must match the
+  // docs app's config folder, which Storybook reads statically. Without it a
+  // docs page finds no primary story, and loses its preview and props table.
+  tags: ['autodocs'],
   // The toolbar's theme toggle sets this global; it has no toolbar of its
   // own. Tests have no toolbar, so they always run in the default scheme.
   globalTypes: {
