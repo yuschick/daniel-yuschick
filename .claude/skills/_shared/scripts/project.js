@@ -56,7 +56,7 @@ const FIELDS = {
   'reviewers.component': isString,
   'reviewers.pattern': isString,
   'reviewers.finding': isString,
-  'reviewers.dependency': isString,
+  'reviewers.patch': isString,
 };
 
 /**

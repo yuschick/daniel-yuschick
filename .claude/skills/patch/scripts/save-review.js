@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import {
   fixHash,
-  packageArgument,
+  itemArgument,
   readState,
   readVerdict,
   stateFolder,
@@ -11,14 +11,14 @@ import {
 } from './patch.js';
 
 /*
- ** Step 4, after the reviewer stops. Records its verdict from the report the
- ** hook saved, never from the session's summary of it.
+ ** Records a reviewer's verdict from the report the hook saved, never from a
+ ** summary of it.
  */
 
-const name = packageArgument();
-const state = readState(name);
+const item = itemArgument();
+const state = readState(item);
 const round = state.reviews.length + 1;
-const file = path.join(stateFolder(name), `review-${round}`, 'report.md');
+const file = path.join(stateFolder(item), `review-${round}`, 'report.md');
 if (!existsSync(file)) {
   console.error(
     `No report for round ${round}. Start the reviewer with the prompt from start-review.js.`,
