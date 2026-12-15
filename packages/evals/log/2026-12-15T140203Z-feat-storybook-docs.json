@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-15T13:48:31.404Z",
+  "createdAt": "2026-12-15T14:02:03.089Z",
   "source": {
     "kind": "pr",
     "branch": "feat/storybook-docs",
-    "commit": "a3c04b12d254152580e9883eb84adae6aaafb07f",
+    "commit": "7e2d36b14ea2916bb326ff6bb57c5508d403fb32",
     "isDirty": false
   },
   "ruleset": {
