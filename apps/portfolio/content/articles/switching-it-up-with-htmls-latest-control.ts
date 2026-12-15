@@ -601,6 +601,10 @@ if (checkForSwitchSupport()) {
       ],
     },
     {
+      changeId: 'checkboxes-can-be-required',
+      kind: 'note',
+    },
+    {
       items: [
         {
           text: [
@@ -769,6 +773,10 @@ if (checkForSwitchSupport()) {
           text: ' Results are utterly mixed, and the switch should stay out of production at the moment. Adrian offers deeper context:',
         },
       ],
+    },
+    {
+      changeId: 'in-the-html-standard',
+      kind: 'note',
     },
     {
       attribution: 'Adrian Roselli',
@@ -1037,7 +1045,66 @@ if (checkForSwitchSupport()) {
   },
   slug: 'switching-it-up-with-htmls-latest-control',
   summary:
-    'A first look at the proposed native switch attribute for checkbox inputs.',
+    'A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.',
   tags: ['accessibility', 'html'],
   title: 'Switching It Up With HTML’s Latest Control',
+  updates: [
+    {
+      changes: [
+        {
+          id: 'in-the-html-standard',
+          replaced: {
+            from: 'A first look at the proposed native switch attribute for checkbox inputs.',
+            to: 'A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.',
+          },
+          sources: [
+            {
+              href: 'https://html.spec.whatwg.org/multipage/input.html',
+              label: 'HTML Standard',
+            },
+          ],
+          text: [
+            [
+              { kind: 'text', text: 'The ' },
+              { kind: 'code', text: 'switch' },
+              {
+                kind: 'text',
+                text: ' attribute is now part of the WHATWG HTML Standard, so it is no longer a proposal that hasn’t been merged. The standard defines a checkbox input with the attribute as a switch control with only two states, which indicate whether it is checked.',
+              },
+            ],
+          ],
+          title: 'Switch is in the HTML Standard',
+        },
+        {
+          id: 'checkboxes-can-be-required',
+          sources: [
+            {
+              href: 'https://html.spec.whatwg.org/multipage/input.html',
+              label: 'HTML Standard',
+            },
+          ],
+          text: [
+            [
+              { kind: 'text', text: 'The HTML Standard lists ' },
+              { kind: 'code', text: 'required' },
+              {
+                kind: 'text',
+                text: ' among the attributes that apply to a checkbox input, with or without the ',
+              },
+              { kind: 'code', text: 'switch' },
+              {
+                kind: 'text',
+                text: ' attribute, so a checkbox can be marked as required as well as a switch.',
+              },
+            ],
+          ],
+          title: 'Checkboxes can be required too',
+        },
+      ],
+      date: '2026-12-15',
+      isSignificant: true,
+      summary:
+        'The switch attribute is now part of the WHATWG HTML Standard, as a switch control with only two states.',
+    },
+  ],
 } satisfies ArticleContent;

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "slug": "switching-it-up-with-htmls-latest-control",
+  "claims": [
+    {
+      "id": "C19",
+      "block": "summary",
+      "quote": "A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.",
+      "kind": "standard",
+      "claim": "The switch attribute is part of the HTML Standard.",
+      "compat": ["html.elements.input.switch"]
+    },
+    {
+      "id": "C2",
+      "block": "keyPoints",
+      "quote": "The switch attribute turns a native checkbox into a switch.",
+      "kind": "api",
+      "claim": "The switch attribute renders a checkbox input as a switch.",
+      "compat": ["html.elements.input.switch"]
+    },
+    {
+      "id": "C3",
+      "block": "keyPoints",
+      "quote": "The ::thumb and ::track pseudo-elements style it, without rebuilding the control.",
+      "kind": "api",
+      "claim": "::thumb and ::track pseudo-elements style the switch."
+    },
+    {
+      "id": "C4",
+      "block": "keyPoints",
+      "quote": "A switch is only ever on or off, while a checkbox can also be indeterminate.",
+      "kind": "behavior",
+      "claim": "A switch can't be indeterminate; a checkbox can."
+    },
+    {
+      "id": "C5",
+      "block": "keyPoints",
+      "quote": "At the time of writing only Safari has it, so it isn’t ready for production.",
+      "kind": "support",
+      "claim": "Only Safari supports the switch attribute.",
+      "compat": ["html.elements.input.switch"]
+    },
+    {
+      "id": "C6",
+      "block": 2,
+      "quote": "Safari Technology Preview (TP) 185 and Safari 17.4 released with an under-the-radar feature, a native HTML switch control.",
+      "kind": "support",
+      "claim": "Safari TP 185 and Safari 17.4 shipped the switch control.",
+      "compat": ["html.elements.input.switch"]
+    },
+    {
+      "id": "C7",
+      "block": 5,
+      "quote": "we can use @supports(::thumb) to check for browser support. That said, ::thumb is an experimental feature that requires the “::thumb and ::track pseudo-elements” features flag enabled in Safari.",
+      "kind": "api",
+      "claim": "@supports(::thumb) detects support, and ::thumb needs a feature flag in Safari."
+    },
+    {
+      "id": "C8",
+      "block": 10,
+      "quote": "The switch control by default supports the accent-color and color-scheme properties.",
+      "kind": "behavior",
+      "claim": "A switch supports accent-color and color-scheme."
+    },
+    {
+      "id": "C9",
+      "block": 12,
+      "quote": "You must add appearance: none to the switch before styling.",
+      "kind": "behavior",
+      "claim": "appearance: none is required before styling a switch."
+    },
+    {
+      "id": "C10",
+      "block": 31,
+      "quote": "@supports selector(::thumb) {",
+      "kind": "api",
+      "claim": "@supports selector(::thumb) detects switch support."
+    },
+    {
+      "id": "C11",
+      "block": 28,
+      "quote": "the switch attribute is supported only by Safari.",
+      "kind": "support",
+      "claim": "Only Safari supports the switch attribute.",
+      "compat": ["html.elements.input.switch"]
+    },
+    {
+      "id": "C12",
+      "block": 36,
+      "quote": "if ('switch' in input) {",
+      "kind": "api",
+      "claim": "'switch' in input detects the attribute in JavaScript."
+    },
+    {
+      "id": "C13",
+      "block": 42,
+      "quote": "A switch can be marked as required — a checkbox cannot.",
+      "kind": "behavior",
+      "claim": "A switch can be required; a checkbox can't."
+    },
+    {
+      "id": "C14",
+      "block": 44,
+      "quote": "a switch is communicated as “on” or “off”.",
+      "kind": "behavior",
+      "claim": "Assistive tech announces a switch as on or off."
+    },
+    {
+      "id": "C15",
+      "block": 50,
+      "quote": "Results are utterly mixed, and the switch should stay out of production at the moment.",
+      "kind": "support",
+      "claim": "Screen reader support for switch is mixed."
+    },
+    {
+      "id": "C16",
+      "block": 51,
+      "quote": "Note that it has not been merged into WHATWG HTML",
+      "kind": "standard",
+      "claim": "The switch attribute isn't merged into WHATWG HTML."
+    },
+    {
+      "id": "C17",
+      "block": 54,
+      "quote": "Safari looks to have resolved these issues.",
+      "kind": "behavior",
+      "claim": "Zoom problems of the switch are resolved in Safari."
+    },
+    {
+      "id": "C18",
+      "block": 60,
+      "quote": "the control will adapt to its nearest writing-mode and direction properties.",
+      "kind": "behavior",
+      "claim": "The switch adapts to writing mode and direction."
+    }
+  ]
+}
