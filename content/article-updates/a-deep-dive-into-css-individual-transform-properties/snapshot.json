@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-15",
-  "article": "60b83a25cbd8e893",
+  "article": "8c3771a6163bb3a8",
   "compat": {
     "css.properties.rotate": "cba9b7c32ab13cdd",
     "css.properties.scale": "cba9b7c32ab13cdd",
@@ -10,8 +10,8 @@
   },
   "pages": {
     "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate": "0e1c1459e07d7307",
-    "https://drafts.csswg.org/css-transforms-2/": "d715e745557df5d1",
     "https://web.dev/css-individual-transform-properties/": "30a873290974f7ae",
+    "https://drafts.csswg.org/css-transforms-2/": "d715e745557df5d1",
     "https://webkit.org/blog/11420/css-individual-transform-properties/": "22bf83a092c4d07b"
   }
 }

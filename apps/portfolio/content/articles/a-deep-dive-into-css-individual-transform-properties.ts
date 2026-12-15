@@ -910,6 +910,10 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
       text: 'Support and Fallbacks',
     },
     {
+      changeId: 'firefox-72',
+      kind: 'note',
+    },
+    {
       kind: 'paragraph',
       text: [
         {
@@ -1280,4 +1284,36 @@ export const aDeepDiveIntoCssIndividualTransformProperties = {
     'The individual rotate, scale and translate properties versus the legacy transform functions.',
   tags: ['css'],
   title: 'A deep dive into CSS individual transform properties',
+  updates: [
+    {
+      changes: [
+        {
+          id: 'firefox-72',
+          sources: [
+            {
+              href: 'https://web.dev/css-individual-transform-properties/',
+              label:
+                'Finer grained control over CSS transforms with individual transform properties',
+            },
+          ],
+          text: [
+            [
+              { kind: 'text', text: 'Firefox has supported the individual ' },
+              { kind: 'code', text: 'rotate' },
+              { kind: 'text', text: ', ' },
+              { kind: 'code', text: 'scale' },
+              { kind: 'text', text: ' and ' },
+              { kind: 'code', text: 'translate' },
+              { kind: 'text', text: ' properties since version 72, not 103.' },
+            ],
+          ],
+          title: 'Firefox support began in version 72',
+        },
+      ],
+      date: '2026-12-15',
+      isSignificant: false,
+      summary:
+        'Firefox has supported the individual transform properties since version 72.',
+    },
+  ],
 } satisfies ArticleContent;

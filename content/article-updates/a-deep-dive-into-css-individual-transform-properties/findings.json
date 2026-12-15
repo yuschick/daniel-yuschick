@@ -29,6 +29,31 @@
           "of": "ebd70228079a805f"
         }
       ]
+    },
+    {
+      "id": "F2",
+      "claims": ["C13"],
+      "change": "Firefox has supported the individual rotate, scale and translate properties since version 72, not 103.",
+      "changedOn": null,
+      "significance": "minor",
+      "sources": [
+        {
+          "compat": "css.properties.rotate",
+          "support": {
+            "firefox": "72"
+          }
+        },
+        {
+          "url": "https://web.dev/css-individual-transform-properties/",
+          "quote": "By doing so, Chrome joins Firefox and Safari which already support these properties."
+        }
+      ],
+      "review": null,
+      "changeIds": ["firefox-72"],
+      "decision": {
+        "verdict": "accepted",
+        "note": "Not a change since publication but an error in the original, which Daniel asked to correct (2026-12-15)."
+      }
     }
   ],
   "unchanged": [
@@ -255,9 +280,7 @@
       }
     }
   ],
-  "questions": [
-    "The article says support began in Firefox 103 (block 55, claim C13). web.dev's table lists Firefox 72, and MDN's compat data gives 72 as well, so this looks wrong when published and isn't a finding."
-  ],
+  "questions": [],
   "missed": [],
   "rounds": [
     {
