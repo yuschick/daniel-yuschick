@@ -1,14 +1,14 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
 import { ColorTokenTable } from './blocks/ColorTokenTable';
-import { ContrastTable } from './blocks/ContrastTable';
 import { DimensionTokenTable } from './blocks/DimensionTokenTable';
+import { ElevationTokenTable } from './blocks/ElevationTokenTable';
 import { MotionTokenTable } from './blocks/MotionTokenTable';
 import { TokenSummary } from './blocks/TokenSummary';
 import { TypographyTokenTable } from './blocks/TypographyTokenTable';
 import { UndocumentedTokens } from './blocks/UndocumentedTokens';
 
-<Meta title="Foundations/Design Tokens" parameters={{ docs: { toc: true } }} />
+<Meta title="Foundations/Design Tokens" />
 
 # Design Tokens
 
@@ -77,7 +77,7 @@ Backgrounds: the page itself, containers raised or sunken against it, interactiv
 
 ### Text
 
-Foreground colors for text and icons. Each is verified against the surfaces it's meant for; see [Contrast pairs](#contrast-pairs).
+Foreground colors for text and icons. Each is verified against the surfaces it's meant for; see [Contrast Pairs](?path=/docs/foundations-contrast-pairs--documentation).
 
 <ColorTokenTable prefix="dy-color-text" labelText="Text color tokens" />
 
@@ -195,6 +195,18 @@ Line heights are unitless ratios, so any of them can pair with any font size. Th
 
 <TypographyTokenTable kind="line-height" labelText="Line height tokens" />
 
+## Elevation
+
+Floating elements, such as popovers and menus, sit above the page on a shadow. Forced colors mode removes shadows, so anything that uses one keeps a transparent border too, and the browser draws that as its frame instead (CSS-08).
+
+### Shadow
+
+<ElevationTokenTable prefix="dy-elevation" labelText="Elevation tokens" />
+
+### Shadow color
+
+<ColorTokenTable prefix="dy-color-shadow" labelText="Shadow color tokens" />
+
 ## Motion
 
 Components only move when the reader allows motion, so every transition sits behind `prefers-reduced-motion: no-preference` (CSS-03).
@@ -208,16 +220,3 @@ Components only move when the reader allows motion, so every transition sits beh
 Each curve plots progress, upward, over time, to the right. `bounce` overshoots its end before it settles.
 
 <MotionTokenTable prefix="dy-motion-easing" labelText="Easing tokens" />
-
-## Contrast pairs
-
-Every pairing below is checked by the token build in every theme, and the build fails if one falls short. Each ratio is the build's own measurement, rounded down so it never overstates.
-
-- **Text, 4.5:1** is the WCAG 2.2 AA minimum for text (1.4.3). Pairs reaching 7:1 also meet AAA (1.4.6).
-- **Non-text, 3:1** is the minimum for borders, focus indicators and the edges of interactive surfaces (1.4.11). WCAG sets no AAA level for these.
-- **`text-disabled` is exempt.** WCAG excludes inactive controls from both minimums, so it has no pair. Its focus indicator is not exempt.
-- **`border-focus` needs `outline-offset`.** It meets 3:1 against the page and raised surfaces, but not against every action surface, so the page has to show between them.
-
-A pairing not listed here is not verified. Before pairing two color tokens in a new way, add the pair to `packages/tokens/contrast-pairs.json`, so the build checks it in every theme and mode from then on.
-
-<ContrastTable labelText="Verified contrast pairs" />

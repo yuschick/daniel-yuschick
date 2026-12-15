@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+Accessibility isn't a nice-to-have. It's the difference between someone taking part in modern life and being shut out of it. Paying bills, finding work and seeing a doctor all happen online now.
+
+So in this system, accessibility isn't a feature or a phase. It's the baseline. Every component meets WCAG 2.2 AA, and when an accessibility rule disagrees with any other rule, accessibility wins.
+
+## What every component gives you
+
+- **Native HTML first.** A button is a `<button>`, a link is an `<a href>`, a disclosure is a `<details>` and a dialog is a `<dialog>`. The browser has had decades to get their keyboard support and semantics right, so the system doesn't rebuild them. Where no native element exists, a component follows the matching [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) pattern, keys and all.
+- **A keyboard path to everything.** Anything a pointer can do, a keyboard can too, in a focus order that matches what you see. Overlays close on Escape and send focus back where it came from.
+- **Focus you can see.** Every focusable element shows a focus ring of at least 3:1 against its surroundings, drawn with `outline` so it survives forced colors mode. Nothing removes it without a replacement.
+- **A name for every control.** An icon-only button won't type-check without a label, and a control with visible text is named by that text.
+- **Disabled, but still there.** A disabled button keeps its focus and its name, with `aria-disabled` rather than the native `disabled` attribute, so a keyboard or screen reader user can still find it and learn why it's unavailable.
+- **Color that's checked, not hoped for.** Text meets 4.5:1 and borders, icons and focus rings meet 3:1, in light and dark mode alike. Color never carries meaning on its own: an error comes with an icon and words, too. See [Contrast Pairs](?path=/docs/foundations-contrast-pairs--documentation) for every verified pairing.
+- **Room to move.** Targets are at least 24 by 24 pixels. Layouts reflow at 320px wide and 400% zoom, survive 200% text and custom text spacing, and work right to left.
+- **Forced colors and reduced motion.** Components keep their borders and focus rings when the system's colors take over, and nothing moves for someone who asked it not to.
+
+## How it's verified
+
+Everything comes down to testing. Rules nobody checks are suggestions.
+
+- **Axe runs in every story.** Every story is a test, and an axe violation fails it, in CI, on every change.
+- **Keyboard support is tested.** Each interactive component has stories that reach it, operate it with every key its pattern names, and check the role, name and state assistive technology receives.
+- **The token build checks contrast.** Every verified color pair is measured in every theme and mode, and the build fails if one falls short.
+- **A person checks with a screen reader.** What a screen reader actually says can't be automated, so it's checked by hand before anything merges.
+
+## What's still up to the app
+
+A design system can bake accessibility into its components, but it can't build the page. The app still owns:
+
+- **A page that makes sense on its own:** a unique `<title>`, one `<h1>`, headings in order and landmarks around the main regions.
+- **Text alternatives** for meaningful images, written by someone who knows why the image is there.
+- **Link text** that says where a link goes, without the sentence around it.
+- **Announcing what changed** after a route change or an action that doesn't move focus. Components like Announcer help, but only the app knows when something happened.
+
+Accessible design is good design. It doesn't take anything away from anyone, and it all starts with how we think about the people using what we build.

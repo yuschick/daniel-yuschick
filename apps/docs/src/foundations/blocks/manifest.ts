@@ -5,7 +5,7 @@ export interface ManifestToken {
   description?: string;
   /** Fluid tokens only: the value at each end of the fluid range. */
   fluid?: FluidEnds;
-  /** Colors only: the value in each color mode, keyed by mode. */
+  /** Colors and shadows only: the value in each color mode, keyed by mode. */
   modes?: Record<string, string>;
   type: string;
   /** Font weights are numbers; every other value is a CSS string. */
@@ -72,6 +72,8 @@ export const DOCUMENTED_PREFIXES = [
   'dy-border-width',
   'dy-font',
   'dy-motion',
+  'dy-color-shadow',
+  'dy-elevation',
 ] as const;
 
 // Interaction states read in this order, not alphabetically.
