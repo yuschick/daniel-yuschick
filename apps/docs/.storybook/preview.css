@@ -87,3 +87,34 @@
     color: var(--dy-color-text-code-name);
   }
 }
+
+/*
+ * The docs page's folding sections, for the Figma guidance and the test
+ * stories: one rule between them, and a label that reads as a control.
+ */
+.sbdocs-content .dy-docs-guidance {
+  border-block-end: var(--dy-border-width-default) solid
+    var(--dy-color-border-subtle);
+  padding-block: var(--dy-space-xs);
+
+  > summary {
+    cursor: pointer;
+    font-weight: var(--dy-font-weight-semi-bold);
+    padding-block: var(--dy-space-xs);
+  }
+
+  &:first-of-type {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+  }
+}
+
+/* Text for screen readers only, such as a link's "opens in a new tab". */
+.dy-docs-visually-hidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
