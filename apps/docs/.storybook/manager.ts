@@ -55,7 +55,7 @@ function createBrandedTheme(colorScheme: ColorScheme): ThemeVars {
     // undefined shows its own logo. Its types allow only string or undefined,
     // so null needs a cast: no annotation or guard can express it.
     brandImage: null as unknown as undefined,
-    brandTitle: renderBrandTitle(theme.colorPrimary),
+    brandTitle: renderBrandTitle(theme.textColor),
     brandUrl: './',
   };
 }

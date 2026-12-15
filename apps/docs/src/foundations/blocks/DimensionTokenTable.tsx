@@ -92,6 +92,9 @@ export const DimensionTokenTable = function DimensionTokenTable({
                       <div
                         aria-hidden="true"
                         className={styles[visual]}
+                        data-unit={
+                          token.value.endsWith('%') ? 'percentage' : undefined
+                        }
                         style={customProperties({
                           properties: {
                             [VISUAL_PROPERTY[visual]]: `var(--${token.name})`,

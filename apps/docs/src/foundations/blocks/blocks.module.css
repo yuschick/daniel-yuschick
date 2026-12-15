@@ -108,12 +108,24 @@
     inline-size: var(--square-size);
   }
 
+  /*
+   * Twice as wide as tall, so a pill reads as a pill, not a circle. A
+   * percentage radius is relative to each side, so it gets a square tile:
+   * 50% draws a circle there, and an ellipse on anything wider.
+   */
+
   .radius {
+    --radius-aspect-ratio: 2;
+
+    aspect-ratio: var(--radius-aspect-ratio);
     background-color: var(--dy-color-surface-action-subtle-active);
     block-size: var(--dy-size-component-xl);
     border: var(--dy-border-width-focus) solid var(--dy-color-border-strong);
     border-radius: var(--tile-border-radius);
-    inline-size: var(--dy-size-component-xl);
+
+    &[data-unit='percentage'] {
+      --radius-aspect-ratio: 1;
+    }
   }
 
   .stroke {
