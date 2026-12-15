@@ -180,7 +180,7 @@ describe('toCssShadow', () => {
     spread: { value: 0, unit: 'px' },
   };
 
-  it('writes a box-shadow with lengths in px and the colour in oklch', () => {
+  it('writes a box-shadow with lengths in px and the color in oklch', () => {
     assert.equal(
       toCssShadow({ value: shadow }),
       '0 8px 24px 0 oklch(0 0 0 / 0.6)',

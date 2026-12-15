@@ -233,7 +233,7 @@ const SHADOW_EFFECTS = new Map([
 
 /**
  * Converts an effect style's visible effects into a DTCG shadow. A bound
- * variable stays a `{dy.…}` reference, so the shadow follows its colour token.
+ * variable stays a `{dy.…}` reference, so the shadow follows its color token.
  *
  * @param {{ variable: FigmaVariable, effects: FigmaValue, resolveAlias: (options: { alias: string }) => TokenReference }} options
  * @returns {Record<string, unknown>} The DTCG `$value`

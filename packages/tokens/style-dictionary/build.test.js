@@ -290,7 +290,7 @@ describe('buildTokens', () => {
     );
   });
 
-  it('puts shadows in the themes layer, since their colour is themed', () => {
+  it('puts shadows in the themes layer, since their color is themed', () => {
     const [tokensLayer = '', themesLayer = ''] = css.split('@layer dy.themes');
     const declaration = '--dy-elevation-high: 0 8px 24px 0 oklch(0 0 0 / 0.6);';
     assert.ok(themesLayer.includes(declaration));

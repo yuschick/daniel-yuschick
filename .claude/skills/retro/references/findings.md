@@ -33,7 +33,7 @@ Look for these in the session or the PR record. Each is evidence that something 
 
 ## Control labels
 
-How strongly the behaviour a finding concerns is enforced, now and as proposed. Moving a rule up a level is usually the best fix for a repeated finding.
+How strongly the behavior a finding concerns is enforced, now and as proposed. Moving a rule up a level is usually the best fix for a repeated finding.
 
 | Label        | Means                                                                    |
 | :----------- | :----------------------------------------------------------------------- |

@@ -52,7 +52,7 @@ Exactly one of `--component <name>` or `--spec <name>`, the lowercase name of th
 | Result    | What to do                                                                                                                              |
 | :-------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
 | `PASS`    | Report it. `Next: /pr`.                                                                                                                 |
-| `FAIL`    | Show every flagged row or finding as the report states it, with no defence of the work. `Next:` fix, then `/review` again.              |
+| `FAIL`    | Show every flagged row or finding as the report states it, with no defense of the work. `Next:` fix, then `/review` again.              |
 | `INVALID` | The report skipped rows, or its evidence didn't hold up. Show the errors and stop; the approver decides whether to run `/review` again. |
 | `MISSING` | The hook saved no report. Tell the approver and stop.                                                                                   |
 

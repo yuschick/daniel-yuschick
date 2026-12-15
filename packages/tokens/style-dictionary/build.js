@@ -46,7 +46,7 @@ const isHidden = ({ token }) =>
   BUILD_ONLY_TOKEN.test(token.name);
 
 /**
- * Whether a token ships in the themes layer: colours, and types built from them.
+ * Whether a token ships in the themes layer: colors, and types built from them.
  *
  * @param {{ token: BuiltToken }} options
  */

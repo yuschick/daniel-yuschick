@@ -518,7 +518,7 @@ describe('effect styles', () => {
         id: 'S:abc,',
         name: 'dy/elevation/high',
         type: 'EFFECT',
-        description: 'Floating elements. Colour: dy/color/shadow.',
+        description: 'Floating elements. Color: dy/color/shadow.',
         scopes: [],
         values: { Default: effects },
       },
@@ -538,7 +538,7 @@ describe('effect styles', () => {
       collections: [primitives, effectsCollection({ effects })],
     }).find(({ fileName }) => fileName === 'effects.json')?.tokens;
 
-  it('writes each style as a DTCG shadow, keeping a bound colour as a reference', () => {
+  it('writes each style as a DTCG shadow, keeping a bound color as a reference', () => {
     assert.deepEqual(convert({ effects: [dropShadow] })?.dy.elevation.high, {
       $type: 'shadow',
       $value: {
@@ -548,12 +548,12 @@ describe('effect styles', () => {
         blur: { value: 24, unit: 'px' },
         spread: { value: 0, unit: 'px' },
       },
-      $description: 'Floating elements. Colour: dy/color/shadow.',
+      $description: 'Floating elements. Color: dy/color/shadow.',
       $extensions: { 'com.figma': { styleId: 'S:abc,' } },
     });
   });
 
-  it('converts an unbound colour and marks inner shadows inset', () => {
+  it('converts an unbound color and marks inner shadows inset', () => {
     const shadow = convert({
       effects: [{ ...dropShadow, type: 'INNER_SHADOW', color: '#00000099' }],
     })?.dy.elevation.high.$value;

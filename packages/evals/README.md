@@ -33,7 +33,7 @@ Every score has the same three measures, in code and in design, so the two can s
 
 **Why `main` reads 100%.** CI blocks anything red from reaching `main`, so its enforced-rule rate is always full. The measures that move on `main` are escape hatches and adoption. The rate is what tells a first draft from a finished build, and one eval rung from another.
 
-Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX-*`, behaviour in `A11Y-*`) need a judge, which is the next rung.
+Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX-*`, behavior in `A11Y-*`) need a judge, which is the next rung.
 
 ### The rules map
 
