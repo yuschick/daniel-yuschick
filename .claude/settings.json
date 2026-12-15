@@ -22,6 +22,17 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/patch/scripts/guard.js\"",
+            "onFailure": "block",
+            "timeout": 30
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -88,7 +99,7 @@
         ]
       },
       {
-        "matcher": "dependency-reviewer",
+        "matcher": "patch-reviewer",
         "hooks": [
           {
             "type": "command",

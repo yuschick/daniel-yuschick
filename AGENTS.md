@@ -25,22 +25,22 @@ Run all of them after every change and report failures plainly, naming what ran.
 
 ## Layout
 
-| Path                   | Holds                                                                                                                                                                  |
-| :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/portfolio`       | The portfolio site                                                                                                                                                     |
-| `apps/docs`            | `@dy/storybook`: the design system docs site, one Storybook for every package; stories run as tests                                                                    |
-| `packages/react`       | `@dy/react`, the component library (single entry point, `index.ts`)                                                                                                    |
-| `packages/tokens`      | `@dy/tokens`: tokens synced from Figma, built to CSS                                                                                                                   |
-| `packages/icons`       | `@dy/icons`: Lucide icons synced from Figma, built to SVG files and React components                                                                                   |
-| `packages/fonts`       | `@dy/fonts`: self-hosted typefaces as `@font-face` CSS and WOFF2                                                                                                       |
-| `packages/css`         | `@dy/css`: global CSS, starting with the reset                                                                                                                         |
-| `packages/evals`       | `@dy/evals`: the conformance scorer for code and Figma, and the log of records the docs dashboard charts                                                               |
-| `packages/test-runner` | `@dy/test-runner`: the test report behind `pnpm test`, and the reporters each suite writes its results with                                                            |
-| `packages/configs`     | `@dy/configs`: ESLint, Stylelint and TypeScript configs                                                                                                                |
-| `brain/`               | Context: Daniel's identity and voice, catalogs, coding standards                                                                                                       |
-| `content/`             | Writing and speaking work, with its own `AGENTS.md`                                                                                                                    |
-| `.claude/skills/`      | Versioned skills: `/sync-tokens`, `/sync-icons`, `/spec`, `/implement`, `/review`, `/pr`, `/retro`, `/tidy`, `/refresh`, `/patch`; conventions in its README           |
-| `.claude/agents/`      | Versioned subagents: `spec-reviewer`, `component-reviewer`, `pattern-reviewer` (pages), `finding-reviewer` (article updates), `dependency-reviewer` (dependency fixes) |
+| Path                   | Holds                                                                                                                                                                               |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/portfolio`       | The portfolio site                                                                                                                                                                  |
+| `apps/docs`            | `@dy/storybook`: the design system docs site, one Storybook for every package; stories run as tests                                                                                 |
+| `packages/react`       | `@dy/react`, the component library (single entry point, `index.ts`)                                                                                                                 |
+| `packages/tokens`      | `@dy/tokens`: tokens synced from Figma, built to CSS                                                                                                                                |
+| `packages/icons`       | `@dy/icons`: Lucide icons synced from Figma, built to SVG files and React components                                                                                                |
+| `packages/fonts`       | `@dy/fonts`: self-hosted typefaces as `@font-face` CSS and WOFF2                                                                                                                    |
+| `packages/css`         | `@dy/css`: global CSS, starting with the reset                                                                                                                                      |
+| `packages/evals`       | `@dy/evals`: the conformance scorer for code and Figma, and the log of records the docs dashboard charts                                                                            |
+| `packages/test-runner` | `@dy/test-runner`: the test report behind `pnpm test`, and the reporters each suite writes its results with                                                                         |
+| `packages/configs`     | `@dy/configs`: ESLint, Stylelint and TypeScript configs                                                                                                                             |
+| `brain/`               | Context: Daniel's identity and voice, catalogs, coding standards                                                                                                                    |
+| `content/`             | Writing and speaking work, with its own `AGENTS.md`                                                                                                                                 |
+| `.claude/skills/`      | Versioned skills: `/sync-tokens`, `/sync-icons`, `/spec`, `/implement`, `/review`, `/pr`, `/retro`, `/tidy`, `/refresh`, `/patch`; conventions in its README                        |
+| `.claude/agents/`      | Versioned subagents: `spec-reviewer`, `component-reviewer`, `pattern-reviewer` (pages), `finding-reviewer` (article updates), `patch-reviewer` (dependency and code-scanning fixes) |
 
 ## Standards
 

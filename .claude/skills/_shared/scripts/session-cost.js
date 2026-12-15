@@ -144,3 +144,52 @@ export function measureSession({ end, entries, start }) {
     ),
   };
 }
+
+/**
+ * The main session's transcript, whether a hook was given it or one of its
+ * subagents' transcripts.
+ *
+ * @param {string} transcript
+ */
+export function mainTranscript(transcript) {
+  const parts = transcript.split(path.sep);
+  const index = parts.lastIndexOf('subagents');
+  return index === -1
+    ? transcript
+    : `${parts.slice(0, index).join(path.sep)}.jsonl`;
+}
+
+/**
+ * Each subagent of a session, with the prompt it was started with, so a
+ * skill can find its own workers and reviewers by a line in their prompts.
+ *
+ * @param {string} transcript The main session's transcript.
+ * @returns {{ id: string, prompt: string, entries: any[] }[]}
+ */
+export function readAgents(transcript) {
+  const folder = path.join(
+    path.dirname(transcript),
+    path.basename(transcript, '.jsonl'),
+    'subagents',
+  );
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder)
+    .filter((name) => name.endsWith('.jsonl'))
+    .map((name) => {
+      const entries = readLines(path.join(folder, name));
+      const first = entries.find(({ type }) => type === 'user');
+      const content = first?.message?.content;
+      const prompt =
+        typeof content === 'string'
+          ? content
+          : (content ?? [])
+              .map((part) => (typeof part?.text === 'string' ? part.text : ''))
+              .join('\n');
+      return { id: name.replace(/\.jsonl$/, ''), prompt, entries };
+    });
+}
+
+/** Entries of the main session only, without its subagents'. */
+export function readMainEntries(transcript) {
+  return readLines(transcript);
+}

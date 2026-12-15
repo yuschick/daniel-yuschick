@@ -74,7 +74,7 @@
     ]
   },
   "patch": {
-    "runs": "packages/evals/runs/patch.json",
+    "runs": "packages/evals/runs/patch",
     "minReleaseAgeDays": 3
   },
   "tokens": {
@@ -97,6 +97,6 @@
     "component": "component-reviewer",
     "pattern": "pattern-reviewer",
     "finding": "finding-reviewer",
-    "dependency": "dependency-reviewer"
+    "patch": "patch-reviewer"
   }
 }
