@@ -299,12 +299,20 @@ export function changedFiles() {
   ].sort();
 }
 
-/** The files a dependency fix may change, and the run log. */
+/**
+ * What a run records rather than fixes: its own log, and the conformance
+ * record /pr commits before it verifies.
+ */
+export const isRecordFile = (file) =>
+  file === project.patch.runs ||
+  file.startsWith(`${project.paths.evalsLog.replace(/\/$/, '')}/`);
+
+/** The files a dependency fix may change, and the records of its run. */
 export function isFixFile(file) {
   return (
     file === LOCKFILE ||
     file === WORKSPACE ||
-    file === project.patch.runs ||
+    isRecordFile(file) ||
     path.basename(file) === 'package.json'
   );
 }

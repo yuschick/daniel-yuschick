@@ -7,6 +7,7 @@ import {
   groupAlerts,
   inRange,
   isFixFile,
+  isRecordFile,
   planVersions,
   readLockfile,
   readVerdict,
@@ -186,8 +187,20 @@ describe('scope', () => {
     assert.equal(isFixFile('pnpm-workspace.yaml'), true);
     assert.equal(isFixFile('apps/portfolio/package.json'), true);
     assert.equal(isFixFile('packages/evals/runs/patch.json'), true);
+    assert.equal(
+      isFixFile('packages/evals/log/2026-12-15T090533Z-patch-picomatch.json'),
+      true,
+    );
+    assert.equal(isFixFile('packages/evals/src/score.js'), false);
+    assert.equal(isFixFile('packages/evals/logbook.json'), false);
     assert.equal(isFixFile('apps/portfolio/app/page.tsx'), false);
     assert.equal(isFixFile('.npmrc'), false);
+  });
+
+  test('records are not fixes, so a review never needs one', () => {
+    assert.equal(isRecordFile('packages/evals/runs/patch.json'), true);
+    assert.equal(isRecordFile('packages/evals/log/record.json'), true);
+    assert.equal(isRecordFile('pnpm-lock.yaml'), false);
   });
 
   test('a branch name for a scoped package', () => {

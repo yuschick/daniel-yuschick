@@ -9,6 +9,7 @@ import {
   diffLockfiles,
   fixHash,
   isFixFile,
+  isRecordFile,
   majorOf,
   packageArgument,
   packageForBranch,
@@ -54,7 +55,7 @@ for (const file of files.filter((file) => !isFixFile(file))) {
 
 if (isPr) {
   if (state.outcome === 'blocked') {
-    const extra = files.filter((file) => file !== project.patch.runs);
+    const extra = files.filter((file) => !isRecordFile(file));
     if (extra.length > 0) {
       errors.push(
         `A blocked run records only the run log, not ${extra.join(', ')}.`,
@@ -115,7 +116,7 @@ const own = changes.find((change) => change.name === name);
 const alsoChanged = changes.filter((change) => change.name !== name);
 const reasons = [
   ...files
-    .filter((file) => file !== LOCKFILE && file !== project.patch.runs)
+    .filter((file) => file !== LOCKFILE && !isRecordFile(file))
     .map((file) => `${file} changed`),
   ...(own?.added.some((version) =>
     own.removed.every((old) => majorOf(old) !== majorOf(version)),
