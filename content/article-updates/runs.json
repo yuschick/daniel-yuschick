@@ -42,5 +42,30 @@
     },
     "findings": 6,
     "significant": 4
+  },
+  {
+    "slug": "simplify-your-color-palette-with-css-color-mix",
+    "kind": "check",
+    "asOf": "2026-12-15",
+    "session": "c326eef3-05d1-4dbd-b0b4-640c13be5c5e",
+    "isError": false,
+    "isInteractive": true,
+    "seconds": 335,
+    "turns": 50,
+    "listCostUSD": 3.2826,
+    "models": {
+      "claude-sonnet-5-5": {
+        "new": 243033,
+        "cached": 1919233,
+        "output": 29226
+      },
+      "claude-opus-5-5": {
+        "new": 103622,
+        "cached": 1997687,
+        "output": 12923
+      }
+    },
+    "findings": 6,
+    "significant": 6
   }
 ]

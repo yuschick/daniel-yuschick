@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "slug": "simplify-your-color-palette-with-css-color-mix",
+  "asOf": "2026-12-15",
+  "findings": [
+    {
+      "id": "F1",
+      "claims": ["C1", "C3", "C4", "C16", "C18"],
+      "change": "color-mix() is supported in Chrome and Edge 111, Firefox 113 and Safari 16.2, and MDN lists it as Baseline widely available, not experimental.",
+      "changedOn": "2023-05",
+      "significance": "significant",
+      "sources": [
+        {
+          "compat": "css.types.color.color-mix",
+          "support": {
+            "chrome": "111",
+            "edge": "111",
+            "firefox": "113",
+            "safari": "16.2"
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "It's been available across browsers since May 2023."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json gives css.types.color.color-mix as Chrome 111, Edge 111, Firefox 113 and Safari 16.2, with status.experimental false and everywhereSince 2023-05-09. That matches changedOn 2023-05. MDN page-1 line 137-140 says 'Baseline / Widely available ... It's been available across browsers since May 2023.' The article calls the function experimental (C1), says support is almost non-existent and flag-only (C3, C4) and says experiments are a way off (C16). All of that was true in 2022 and is false now. C18 ('syntax could change before widespread adoption') is a weaker fit, since the change text says nothing about syntax. The function is now widely adopted, so the claim's premise has passed, and I'd keep it.",
+        "of": "ac7142d68546d7b0"
+      },
+      "changeIds": ["widely-supported", "wrap-up"],
+      "decision": null
+    },
+    {
+      "id": "F2",
+      "claims": ["C14"],
+      "change": "Relative color syntax is supported in Chrome and Edge 122, Firefox 128 and Safari 18.",
+      "changedOn": "2024-09",
+      "significance": "significant",
+      "sources": [
+        {
+          "compat": "css.types.color.rgb.relative_syntax",
+          "support": {
+            "chrome": "122",
+            "edge": "122",
+            "firefox": "128",
+            "safari": "18"
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors",
+          "quote": "The CSS colors module defines relative color syntax, which allows a CSS <color> value to be defined relative to another color."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json gives css.types.color.rgb.relative_syntax as Chrome 122, Edge 122, Firefox 128 and Safari 18 (released 2024-09-16), with everywhereSince 2024-09-16. That matches changedOn 2024-09. The article says relative color syntax is 'also coming to CSS' (C14), which was true in 2022 and no longer is.",
+        "of": "ea55441c47e78f23"
+      },
+      "changeIds": ["relative-colors-supported"],
+      "decision": null
+    },
+    {
+      "id": "F3",
+      "claims": ["C17", "C29"],
+      "change": "color-contrast() moved out of CSS Color Module 5 to level 6.",
+      "changedOn": {
+        "after": "2022-04-28",
+        "by": "2022-06-28"
+      },
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-color-5/",
+          "quote": "Moved the color-contrast() function to level 6"
+        },
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "Since the Working Draft of 28 April 2022"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Both css-color-5 pages list 'Moved the color-contrast() function to level 6' under 'Since the Working Draft of 28 April 2022'. The next section is 'Since 28 June 2022', so the change fell between those drafts, after the 2022-06-08 publication. The {after, by} range is supported.",
+        "of": "7f5ec0a68f44b4c9"
+      },
+      "changeIds": ["wrap-up"],
+      "decision": null
+    },
+    {
+      "id": "F4",
+      "claims": ["C28", "C23"],
+      "change": "color-mix() accepts a list of any number of colors, not just two, in Firefox 150 and Safari 27. MDN's data lists no support for it in Chrome or Edge, where color-mix() takes two colors.",
+      "changedOn": "2026-04",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "The function accepts any number of colors, not just two, and each of them can optionally be given a percentage."
+        },
+        {
+          "compat": "css.types.color.color-mix.variadic_color_arguments",
+          "support": {
+            "firefox": "150",
+            "safari": "27"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "refuted",
+        "reason": "The final sentence is unsupported. compat.json has chrome: null and edge: null for variadic_color_arguments, which is no data and not evidence that Chrome and Edge take two colors. The rest holds: MDN says 'accepts any number of colors, not just two', Firefox 150 shipped 2026-04-21 and Safari 27 on 2026-09-14. Dropping the Chrome/Edge clause would fix it.",
+        "of": "280e68bafa62af88"
+      },
+      "changeIds": [],
+      "decision": null
+    },
+    {
+      "id": "F5",
+      "claims": ["C13"],
+      "change": "In CSS Color Module 5, the colors color-mix() takes are of the <color> type, which includes currentColor.",
+      "changedOn": null,
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "<color> = <color-base> | currentColor | <system-color> | <contrast-color()> | <device-cmyk()> | <light-dark-color>"
+        },
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "color-mix() = color-mix( <color-interpolation-method>? , [ <color> && <percentage [0,100]>? ]#)"
+        }
+      ],
+      "review": {
+        "verdict": "refuted",
+        "reason": "Not shown to be a change since publication. changedOn is null. The cited <color> grammar includes currentColor, but no change-list entry dates it after 2022-06, so it may have been an error from the start.",
+        "of": "edaf6951713c2def"
+      },
+      "changeIds": [],
+      "decision": null,
+      "earlierReviews": [
+        {
+          "verdict": "refuted",
+          "reason": "The two quotes only show that the current Module 5 <color> grammar includes currentColor and that color-mix() takes <color>. They show no change since 2022. The color-mix() grammar took <color> from its first drafts, and the change lists on page-2 and page-4 have no entry adding currentColor to color-mix(). The article's claim (C13) is that currentColor didn't work in the browsers of the time. The sources give no browser support for currentColor in color-mix(): MDN page-1 never mentions currentColor, and compat.json has no sub-feature for it. A spec-grammar finding can't correct a claim about browser behavior. If the change were real, a source would be needed, such as a compat key or a changelog entry.",
+          "of": "edaf6951713c2def"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "claims": ["C17", "C29"],
+      "change": "CSS Color Module 5 now defines contrast-color(), which takes a color value and returns a contrasting color. It is supported in Chrome and Edge 147, Firefox 146 and Safari 26.",
+      "changedOn": "2026-04",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "This module adds the new functions contrast-color(), color-mix() and light-dark()"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/contrast-color",
+          "quote": "The contrast-color() CSS function takes a color value and returns a contrasting color."
+        },
+        {
+          "compat": "css.types.color.contrast-color",
+          "support": {
+            "chrome": "147",
+            "edge": "147",
+            "firefox": "146",
+            "safari": "26"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The 28 June 2022 draft list says 'Added the contrast-color() function'. MDN page-4 says 'takes a color value and returns a contrasting color'. compat.json gives Chrome and Edge 147, Firefox 146 and Safari 26, so changedOn 2026-04 matches the date it reached all four (Edge 2026-04-10). The wording is neutral and does not claim it replaces color-contrast().",
+        "of": "4b9785a0935bc1d9"
+      },
+      "changeIds": ["wrap-up"],
+      "decision": null
+    }
+  ],
+  "unchanged": [
+    {
+      "claim": "C2",
+      "reason": "color-mix() is still defined in CSS Color Module 5.",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/css-color-5/",
+          "quote": "This module adds the new functions contrast-color(), color-mix() and light-dark()"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-4 section 1 says 'This module adds the new functions contrast-color(), color-mix() and light-dark()'.",
+        "of": "c944df44fc9729e9"
+      }
+    },
+    {
+      "claim": "C5",
+      "reason": "caniuse isn't a primary source, so the link wasn't checked; MDN's compat data covers support.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "caniuse isn't on the allowed hosts, and the link is a pointer to current support data, so it can't be shown wrong.",
+        "of": "b494396652d0f74f"
+      }
+    },
+    {
+      "claim": "C6",
+      "reason": "The link still goes to the Color Module 5 spec, which still defines color-mix(). Its #colorcontrast fragment was a mislink when published; it's in questions for the approver.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "The link still points to the Color Module 5 spec, which still defines color-mix() (the page-3 MDN text cites Color Module Level 5). The #colorcontrast fragment was a mislink at publication. The cached page text has no anchors, so I couldn't check whether it still resolves. The approver note covers it.",
+        "of": "d2338b1389b2824d"
+      }
+    },
+    {
+      "claim": "C7",
+      "reason": "color-mix() is still the native function for adjusting colors; nothing here contradicts it.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "color-mix() is still the native CSS way to adjust and mix colors, and nothing on page-1 or page-4 contradicts the comparison with Sass darken() and lighten().",
+        "of": "b7a46eb0bade895d"
+      }
+    },
+    {
+      "claim": "C8",
+      "reason": "With one percentage the other is still the remainder.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "the other color is implicitly given a percentage value so that the combined total equals 100%"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The reason quotes MDN page-1 that the other color gets a percentage so the total equals 100%.",
+        "of": "1ea10eea2cfb261a"
+      }
+    },
+    {
+      "claim": "C9",
+      "reason": "Percentages under 100% still apply an alpha multiplier.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "If p1 + p2 < 100%, then an alpha multiplier of p1 + p2 is applied to the resulting color."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "MDN page-1 says 'If p1 + p2 < 100%, then an alpha multiplier of p1 + p2 is applied to the resulting color.' The article's scale-up arithmetic still matches the spec's normalization.",
+        "of": "b28669890b497c5f"
+      }
+    },
+    {
+      "claim": "C10",
+      "reason": "Opacity mixing is unchanged and the sources show no difference.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2 line 285-294 shows alpha mixing by premultiplied interpolation. The resulting alpha is the weighted mix of the input alphas, so the article's 'averaged opacity' still holds. Nothing indicates a change.",
+        "of": "547d78814522ea90"
+      }
+    },
+    {
+      "claim": "C11",
+      "reason": "How custom properties treat unsupported syntax is unchanged, and color-mix() is now supported everywhere.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "How custom properties hold unsupported syntax is unchanged. The scenario is now academic because support is universal, but the statement isn't false.",
+        "of": "4a381bfc8ba1318e"
+      }
+    },
+    {
+      "claim": "C12",
+      "reason": "@supports still feature-detects functions; MDN's page uses @supports not (color: color-mix(...)).",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "@supports not (color: color-mix(in oklab, red, white, blue))"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "MDN page-1 uses '@supports not (color: color-mix(...))', so @supports still detects it.",
+        "of": "c0bf2d7e6dd53e4f"
+      }
+    },
+    {
+      "claim": "C15",
+      "reason": "Not a primary source, so not checked.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "The Stefan Judis host isn't a primary source, so it can't be checked. There's no evidence it changed.",
+        "of": "a022b256d2892b4d"
+      }
+    },
+    {
+      "claim": "C19",
+      "reason": "The link is to MDN's hwb page, which still exists under the same path.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "MDN's hwb page is stable at that path. compat.json shows MDN moving to /Reference/Values/color_value/..., so the old path probably redirects, but that is only a likely redirect and I did not fetch it.",
+        "of": "f77c930d52692b38"
+      }
+    },
+    {
+      "claim": "C20",
+      "reason": "Not a primary source, so not checked.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "css-tricks.com isn't a primary source, so it can't be checked.",
+        "of": "e9f6cdc47473fde5"
+      }
+    },
+    {
+      "claim": "C21",
+      "reason": "Mixing theme colors for state colors still works as written.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "Mixing theme colors for hover and active states is still valid color-mix() usage.",
+        "of": "52fad6e255a2d8e2"
+      }
+    },
+    {
+      "claim": "C22",
+      "reason": "Color spaces are still chosen with in, such as in lch.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "color-mix(in hsl, hsl(200 50 80), coral)"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "MDN page-1 shows 'color-mix(in hsl, ...)', so the 'in <space>' syntax is unchanged.",
+        "of": "543293de89ba0276"
+      }
+    },
+    {
+      "claim": "C24",
+      "reason": "The result still depends on the color space.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix",
+          "quote": "mixing them in a given colorspace by a given amount"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "MDN page-1 says colors are mixed 'in a given colorspace', so the result still depends on the space.",
+        "of": "5d4807ef284ef1d7"
+      }
+    },
+    {
+      "claim": "C25",
+      "reason": "Same as C21.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "Same as C21.",
+        "of": "a1bad305cdb2ff23"
+      }
+    },
+    {
+      "claim": "C26",
+      "reason": "Same as C10.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "Same as C10.",
+        "of": "8e18e1b2856f6b8e"
+      }
+    },
+    {
+      "claim": "C27",
+      "reason": "The summary describes the function's use, not its support.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "The summary describes the function's use, not its support.",
+        "of": "54a4216413ab4431"
+      }
+    }
+  ],
+  "questions": [
+    "The first link, to Color Module 5, ends in #colorcontrast, the fragment for color-contrast(), though the sentence is about color-mix(). It was this way when published, and color-contrast() has since left that module.",
+    "The move of color-contrast() to level 6 (F3) is listed between the Working Drafts of 28 April and 28 June 2022, so it may slightly predate or follow the article of 8 June 2022."
+  ],
+  "missed": [
+    {
+      "block": 14,
+      "quote": "At the time of writing, browser support is very limited, as in, all but non-existent. The feature can be toggled behind development flags in both Firefox and Safari Technology Preview.",
+      "change": "color-mix() is now Baseline Widely available, supported across browsers since May 2023, so support is no longer near-nonexistent and flags are not needed.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix"
+    },
+    {
+      "block": 6,
+      "quote": "The CSS color-mix() function is an experimental feature which is currently a part of Color Module 5.",
+      "change": "MDN now marks color-mix() Baseline Widely available, so it is no longer experimental.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix"
+    },
+    {
+      "block": 85,
+      "quote": "those experiments are likely still a ways off due to the current browser support",
+      "change": "color-mix() has been available across browsers since May 2023, so browser support no longer holds those experiments back.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix"
+    }
+  ],
+  "rounds": [
+    {
+      "asOf": "2026-12-15"
+    },
+    {
+      "asOf": "2026-12-15"
+    }
+  ]
+}

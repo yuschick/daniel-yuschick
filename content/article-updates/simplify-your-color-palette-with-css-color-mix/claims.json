@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "slug": "simplify-your-color-palette-with-css-color-mix",
+  "claims": [
+    {
+      "id": "C1",
+      "block": 6,
+      "quote": "The CSS color-mix() function is an experimental feature which is currently a part of Color Module 5.",
+      "kind": "support",
+      "claim": "color-mix() is experimental.",
+      "compat": ["css.types.color.color-mix"]
+    },
+    {
+      "id": "C2",
+      "block": 6,
+      "quote": "currently a part of Color Module 5",
+      "kind": "standard",
+      "claim": "color-mix() is specified in CSS Color Module Level 5."
+    },
+    {
+      "id": "C3",
+      "block": 14,
+      "quote": "At the time of writing, browser support is very limited, as in, all but non-existent.",
+      "kind": "support",
+      "claim": "Browser support is almost non-existent.",
+      "compat": ["css.types.color.color-mix"]
+    },
+    {
+      "id": "C4",
+      "block": 14,
+      "quote": "The feature can be toggled behind development flags in both Firefox and Safari Technology Preview.",
+      "kind": "support",
+      "claim": "The feature is behind flags in Firefox and Safari Technology Preview.",
+      "compat": ["css.types.color.color-mix"]
+    },
+    {
+      "id": "C5",
+      "block": 14,
+      "quote": "it’s probably worth visiting Color-Mix() on caniuse to see the latest",
+      "kind": "link",
+      "claim": "The caniuse link points to color-mix support data."
+    },
+    {
+      "id": "C6",
+      "block": 6,
+      "quote": "which is currently a part of Color Module 5",
+      "kind": "link",
+      "claim": "The link to the color-mix() function points to the Color Module 5 spec, at a #colorcontrast fragment."
+    },
+    {
+      "id": "C7",
+      "block": 39,
+      "quote": "This is also where color-mix() stands out from Sass darken() and lighten() functions.",
+      "kind": "behavior",
+      "claim": "color-mix() gives granular control over adjusting colors natively in CSS."
+    },
+    {
+      "id": "C8",
+      "block": 45,
+      "quote": "the blend color is mixed with a percentage that would total 100%",
+      "kind": "behavior",
+      "claim": "With one percentage, the other is the remainder to 100%."
+    },
+    {
+      "id": "C9",
+      "block": 54,
+      "quote": "This gives us, what’s called, an alpha multiplier of 0.8",
+      "kind": "behavior",
+      "claim": "When percentages total under 100, they scale up and the result gets an alpha multiplier."
+    },
+    {
+      "id": "C10",
+      "block": 65,
+      "quote": "The result is the expected pink shade, but with an averaged opacity.",
+      "kind": "behavior",
+      "claim": "Mixing transparent colors averages their opacity."
+    },
+    {
+      "id": "C11",
+      "block": 73,
+      "quote": "If color-mix() is not supported, the --background-color property would not be defined",
+      "kind": "behavior",
+      "claim": "In unsupported browsers a custom property holding color-mix() is still defined, so var() fallbacks don't trigger."
+    },
+    {
+      "id": "C12",
+      "block": 77,
+      "quote": "It can be paired with the @supports() function",
+      "kind": "api",
+      "claim": "@supports can feature-detect color-mix()."
+    },
+    {
+      "id": "C13",
+      "block": 80,
+      "quote": "this relative variable cannot be used with color-mix()",
+      "kind": "behavior",
+      "claim": "currentColor cannot be used inside color-mix().",
+      "compat": ["css.types.color.color-mix"]
+    },
+    {
+      "id": "C14",
+      "block": 82,
+      "quote": "new relative color syntax is also coming to CSS",
+      "kind": "support",
+      "claim": "Relative color syntax is not yet available.",
+      "compat": ["css.types.color.rgb.relative_syntax"]
+    },
+    {
+      "id": "C15",
+      "block": 82,
+      "quote": "Read about CSS relative color syntax with Stefan Judis.",
+      "kind": "link",
+      "claim": "The Stefan Judis link works."
+    },
+    {
+      "id": "C16",
+      "block": 85,
+      "quote": "those experiments are likely still a ways off due to the current browser support",
+      "kind": "support",
+      "claim": "Browser support is too limited to experiment.",
+      "compat": ["css.types.color.color-mix"]
+    },
+    {
+      "id": "C17",
+      "block": 86,
+      "quote": "combining color-mix() with color-contrast() is an area that seems particularly exciting, but without proper browser support yet",
+      "kind": "support",
+      "claim": "color-contrast() lacks browser support."
+    },
+    {
+      "id": "C18",
+      "block": 13,
+      "quote": "the syntax or features could change before widespread browser adoption",
+      "kind": "standard",
+      "claim": "Syntax could change before adoption."
+    },
+    {
+      "id": "C19",
+      "block": 39,
+      "quote": "the HWB color function",
+      "kind": "link",
+      "claim": "The HWB link points to MDN's hwb page."
+    },
+    {
+      "id": "C20",
+      "block": 26,
+      "quote": "four new CSS color features",
+      "kind": "link",
+      "claim": "The CSS-Tricks link works."
+    },
+    {
+      "id": "C21",
+      "block": 36,
+      "quote": "could these values be mixed to create contextual colors a bit more automatically",
+      "kind": "behavior",
+      "claim": "Hover and active colors can be mixed from theme colors."
+    },
+    {
+      "id": "C22",
+      "block": 63,
+      "quote": "color-mix(in lch, var(--base-color) 50%, var(--blend-color))",
+      "kind": "api",
+      "claim": "color-mix() accepts a color space such as lch."
+    },
+    {
+      "id": "C23",
+      "block": "keyPoints",
+      "quote": "The color-mix() function blends two colors, in the color space you choose.",
+      "kind": "api",
+      "claim": "The TL;DR says color-mix() blends two colors in a chosen color space."
+    },
+    {
+      "id": "C24",
+      "block": "keyPoints",
+      "quote": "The color space matters: the same two colors mix differently in each.",
+      "kind": "behavior",
+      "claim": "The TL;DR says the result depends on the color space."
+    },
+    {
+      "id": "C25",
+      "block": "keyPoints",
+      "quote": "Hover and active colors can come from one theme color, for a smaller palette.",
+      "kind": "behavior",
+      "claim": "The TL;DR says hover and active colors can derive from one theme color."
+    },
+    {
+      "id": "C26",
+      "block": "keyPoints",
+      "quote": "Transparent colors mix too, and the result averages their opacity.",
+      "kind": "behavior",
+      "claim": "The TL;DR says transparent colors mix and opacity averages."
+    },
+    {
+      "id": "C27",
+      "block": "summary",
+      "quote": "Using color-mix() to streamline palettes and state colors.",
+      "kind": "api",
+      "claim": "The summary says color-mix() streamlines palettes and state colors."
+    },
+    {
+      "id": "C28",
+      "block": 4,
+      "quote": "the CSS color-mix() function may only blend two colors together",
+      "kind": "api",
+      "claim": "color-mix() blends only two colors."
+    },
+    {
+      "id": "C29",
+      "block": 84,
+      "quote": "While color-mix() may not be as powerful as something like color-contrast()",
+      "kind": "api",
+      "claim": "color-contrast() is a CSS function to compare with color-mix()."
+    }
+  ]
+}

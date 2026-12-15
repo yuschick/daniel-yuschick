@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-15",
+  "article": "554644b7655e7d5e",
+  "compat": {
+    "css.types.color.color-mix": "cc96e71f33c8f7b3",
+    "css.types.color.rgb.relative_syntax": "abe7a8af1faf2f2b",
+    "css.types.color.color-mix.variadic_color_arguments": "7d64a85b421105f0",
+    "css.types.color.contrast-color": "40256aad8bc7bc0c"
+  },
+  "pages": {
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix": "df84d4c3162e16df",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors": "403de1f7eefebbcb",
+    "https://drafts.csswg.org/css-color-5/": "b6b67c57fb700c8e",
+    "https://www.w3.org/TR/css-color-5/": "f349a8922330df4b",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/contrast-color": "d59fae10f671b12b"
+  }
+}
