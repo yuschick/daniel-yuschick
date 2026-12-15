@@ -28,3 +28,13 @@
     background-color: var(--dy-color-surface-raised);
   }
 }
+
+/*
+ * Every other row of a Markdown table, which Storybook stripes in a gray of
+ * its own that sits too far from the page. Storybook's styles aren't in a
+ * layer, so this can't be either, and it matches the tables Storybook styles:
+ * none inside <Unstyled>, so the token tables keep their own rows.
+ */
+.sbdocs-content table:not(.sb-unstyled table) tr:nth-of-type(2n) {
+  background-color: var(--dy-color-surface-raised);
+}

@@ -43,6 +43,11 @@ export default defineMain({
     '@storybook/addon-vitest',
   ],
   core: { disableTelemetry: true },
+  // Storybook's getting-started checklist, for its own onboarding, not ours.
+  features: {
+    menuOnboardingChecklist: false,
+    sidebarOnboardingChecklist: false,
+  },
   // The manager UI is a prebuilt app that can't import CSS, so it gets the
   // fonts as static files, loaded by `managerHead`. Stories import them in
   // `preview.ts` instead.
