@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { articleSlug, blockText, loadArticle } from './article.js';
+import {
+  articleSlug,
+  blockText,
+  loadArticle,
+  originalBody,
+} from './article.js';
 import {
   FULL_CHECK_DAYS,
   mainText,
@@ -355,7 +360,8 @@ describe('articles', () => {
     const loaded = await loadArticle(
       'a-deep-dive-into-css-individual-transform-properties',
     );
-    assert.notEqual(loaded.body.map(blockText).join('').length, 0);
+    // An update's notes have no text of their own, so read the original
+    assert.notEqual(originalBody(loaded).map(blockText).join('').length, 0);
   });
 
   it('refuses an article that’s out of scope, or no article', () => {
