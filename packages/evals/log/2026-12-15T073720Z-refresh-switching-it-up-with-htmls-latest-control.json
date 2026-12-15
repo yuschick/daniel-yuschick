@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-15T07:33:32.245Z",
+  "createdAt": "2026-12-15T07:37:20.991Z",
   "source": {
     "kind": "pr",
     "branch": "refresh/switching-it-up-with-htmls-latest-control",
-    "commit": "5acf6f5a9e469c196319f9bdc542bdb82549c8a8",
+    "commit": "3ecd64ae6697469ca9279a80e2093c974413e2f5",
     "isDirty": false
   },
   "ruleset": {
@@ -23,7 +23,7 @@
         "apps/portfolio"
       ],
       "files": 506,
-      "lines": 39548,
+      "lines": 39577,
       "conformance": {
         "rate": 1,
         "passed": 22,
