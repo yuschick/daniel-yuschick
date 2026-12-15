@@ -428,6 +428,15 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Table',
   component: Table,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Table.Head': Table.Head,
+    'Table.Body': Table.Body,
+    'Table.Row': Table.Row,
+    'Table.ColumnHeader': Table.ColumnHeader,
+    'Table.RowHeader': Table.RowHeader,
+    'Table.Cell': Table.Cell,
+  },
   args: {
     'aria-label': NAME,
     children: renderParts(),

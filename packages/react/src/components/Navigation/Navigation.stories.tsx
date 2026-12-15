@@ -743,6 +743,10 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Navigation',
   component: Navigation,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Navigation.Item': Navigation.Item,
+  },
   args: {
     'aria-label': 'Primary',
     children: renderItems(),

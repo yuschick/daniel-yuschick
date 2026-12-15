@@ -424,6 +424,13 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Card',
   component: Card,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Card.Media': Card.Media,
+    'Card.Title': Card.Title,
+    'Card.Content': Card.Content,
+    'Card.Actions': Card.Actions,
+  },
   args: {
     children: renderParts(),
   },

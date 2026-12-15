@@ -497,6 +497,11 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Popover',
   component: Popover,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Popover.Trigger': Popover.Trigger,
+    'Popover.Content': Popover.Content,
+  },
   args: {
     children: PARTS,
     onIsOpenChange: fn(),

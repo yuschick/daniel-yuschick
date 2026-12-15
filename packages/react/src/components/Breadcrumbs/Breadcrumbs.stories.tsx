@@ -327,6 +327,10 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Breadcrumbs',
   component: Breadcrumbs,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Breadcrumbs.Item': Breadcrumbs.Item,
+  },
   args: {
     children: [
       <Breadcrumbs.Item key="work" href="/work">
