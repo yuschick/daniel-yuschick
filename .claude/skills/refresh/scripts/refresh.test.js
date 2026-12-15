@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   articleSlug,
@@ -23,6 +24,10 @@ import {
 } from './ledger.js';
 import { summarizeRun } from './runs.js';
 import { fetchPage, isSource, pageSays } from './sources.js';
+
+// The scripts read articles from the repo root, where they always run, so the
+// tests do too, wherever they're started from.
+process.chdir(fileURLToPath(new URL('../../../..', import.meta.url)));
 
 const article = {
   slug: 'an-article',
