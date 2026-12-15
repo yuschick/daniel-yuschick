@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "slug": "css-logical-properties-are-the-future-of-the-web-and-i18n",
+  "asOf": "2026-12-15",
+  "findings": [
+    {
+      "id": "F1",
+      "claims": ["C12", "C5"],
+      "change": "MDN lists margin-inline as Baseline Widely available, available across browsers since April 2021. MDN's compat data gives margin-inline, padding-block and border-block in Chrome and Edge 87, Firefox 66 and Safari 14.1, and inset-inline in Chrome and Edge 87, Firefox 63 and Safari 14.1, so these logical properties are supported in every major browser rather than in different environments. Not every property has a logical equivalent, which still holds.",
+      "changedOn": "2021-04",
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/margin-inline",
+          "quote": "Baseline Widely available * This feature is well established and works across many devices and browser versions. It's been available across browsers since April 2021."
+        },
+        {
+          "compat": "css.properties.margin-inline",
+          "support": {
+            "chrome": "87",
+            "edge": "87",
+            "firefox": "66",
+            "safari": "14.1"
+          }
+        },
+        {
+          "compat": "css.properties.padding-block",
+          "support": {
+            "chrome": "87",
+            "edge": "87",
+            "firefox": "66",
+            "safari": "14.1"
+          }
+        },
+        {
+          "compat": "css.properties.border-block",
+          "support": {
+            "chrome": "87",
+            "edge": "87",
+            "firefox": "66",
+            "safari": "14.1"
+          }
+        },
+        {
+          "compat": "css.properties.inset-inline",
+          "support": {
+            "chrome": "87",
+            "edge": "87",
+            "firefox": "63",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "refuted",
+        "reason": "The first sentences are supported: MDN's margin-inline page says Baseline Widely available since April 2021, and compat.json gives Chrome and Edge 87, Firefox 66 (63 for inset-inline) and Safari 14.1 (2021-04-26) for all four properties, so changedOn 2021-04 is right and the change is real after the 2020-12-14 publication. The last sentence, 'Not every property has a logical equivalent, which still holds', has no support in any cited source. The MDN page says nothing about missing equivalents, and the compat entries cover only four properties that do have equivalents. One unsupported sentence refutes the finding. Fix by dropping that sentence, or by citing a source for it.",
+        "of": "7eda0a3d53b53d7c"
+      },
+      "changeIds": [],
+      "decision": null,
+      "earlierReviews": [
+        {
+          "verdict": "refuted",
+          "reason": "The Baseline Widely available quote on the margin-inline page and the margin-inline and inset-inline compat data support margin and inset only (Chrome and Edge 87, Safari 14.1, Firefox 66 for margin and 63 for inset). The sentence about padding and border is unsupported. The padding compat entries aren't cited, and compat.json has no border-block entry. The shared version list for all four families overreaches too. Narrow it to margin and inset, or cite padding-block and a border source. changedOn is null although 2021-04-26 is available from the page and compat.",
+          "of": "02782b1d45d9cb63"
+        }
+      ]
+    }
+  ],
+  "unchanged": [
+    {
+      "claim": "C1",
+      "reason": "The properties still exist next to the physical ones.",
+      "sources": [
+        {
+          "compat": "css.properties.margin-inline",
+          "support": {
+            "chrome": "87",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "margin-inline compat shows the logical properties exist alongside the physical ones, and nothing says they were removed.",
+        "of": "96a8b44aa3fafb42"
+      }
+    },
+    {
+      "claim": "C2",
+      "reason": "The CSS Logical Properties draft still defines flow-relative mappings.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-logical-1/",
+          "quote": "Flow-Relative Margins: the margin-block-start, margin-block-end, margin-inline-start, margin-inline-end properties and margin-block and margin-inline shorthands"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The css-logical-1 draft still defines flow-relative margin mappings (page-2).",
+        "of": "8af046f855caebfd"
+      }
+    },
+    {
+      "claim": "C3",
+      "reason": "Both properties are still supported everywhere.",
+      "sources": [
+        {
+          "compat": "css.properties.direction",
+          "support": {
+            "chrome": "2",
+            "safari": "1"
+          }
+        },
+        {
+          "compat": "css.properties.writing-mode",
+          "support": {
+            "chrome": "48",
+            "safari": "10.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows direction and writing-mode available everywhere (Chrome 2, Safari 1; Chrome 48, Safari 10.1) and neither deprecated.",
+        "of": "adaad946dd6a201e"
+      }
+    },
+    {
+      "claim": "C4",
+      "reason": "Logical properties still follow the direction and writing mode.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-logical-1/",
+          "quote": "Flow-Relative Padding: the padding-block-start, padding-block-end, padding-inline-start, padding-inline-end properties and padding-block and padding-inline shorthands"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The css-logical-1 draft still defines flow-relative padding mappings.",
+        "of": "72176ebf6cda6578"
+      }
+    },
+    {
+      "claim": "C6",
+      "reason": "direction is still supported everywhere.",
+      "sources": [
+        {
+          "compat": "css.properties.direction",
+          "support": {
+            "chrome": "2",
+            "safari": "1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows direction supported everywhere and not deprecated.",
+        "of": "08be558533ffd01d"
+      }
+    },
+    {
+      "claim": "C7",
+      "reason": "writing-mode is still supported everywhere.",
+      "sources": [
+        {
+          "compat": "css.properties.writing-mode",
+          "support": {
+            "chrome": "48",
+            "safari": "10.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows writing-mode supported everywhere and not deprecated.",
+        "of": "2b2d02bf6260995a"
+      }
+    },
+    {
+      "claim": "C8",
+      "reason": "The three values are still supported.",
+      "sources": [
+        {
+          "compat": "css.properties.writing-mode",
+          "support": {
+            "chrome": "48",
+            "safari": "10.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows writing-mode supported everywhere; the three values are unchanged.",
+        "of": "aa5d03dd18e48059"
+      }
+    },
+    {
+      "claim": "C9",
+      "reason": "text-align: start and end are still supported.",
+      "sources": [
+        {
+          "compat": "css.properties.text-align",
+          "support": {
+            "chrome": "1",
+            "safari": "1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows text-align supported everywhere, and its spec entry is css-logical.",
+        "of": "9b35445ef95ec1dc"
+      }
+    },
+    {
+      "claim": "C10",
+      "reason": "inline-size and block-size are still supported everywhere.",
+      "sources": [
+        {
+          "compat": "css.properties.inline-size",
+          "support": {
+            "chrome": "57",
+            "safari": "12.1"
+          }
+        },
+        {
+          "compat": "css.properties.block-size",
+          "support": {
+            "chrome": "57",
+            "safari": "12.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows inline-size and block-size supported everywhere and not deprecated.",
+        "of": "cac0952bc1332690"
+      }
+    },
+    {
+      "claim": "C11",
+      "reason": "The inset properties still map top/bottom and left/right.",
+      "sources": [
+        {
+          "compat": "css.properties.inset-block",
+          "support": {
+            "chrome": "87",
+            "firefox": "63",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows inset-block and inset-inline supported everywhere, and the draft lists them.",
+        "of": "dbd3bed8fea94e52"
+      }
+    },
+    {
+      "claim": "C13",
+      "reason": "No primary source in scope says clip-path or gradients gained logical values; the CSS Logical Properties draft doesn't mention clip-path.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "Nothing in the in-scope sources says clip-path or gradients gained logical values.",
+        "of": "dd8a6c83b7ed46f2"
+      }
+    },
+    {
+      "claim": "C14",
+      "reason": "The cascade works the same way: no primary source in scope reports a change.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "Nothing in the in-scope sources reports a cascade change.",
+        "of": "17729829dbd77308"
+      }
+    },
+    {
+      "claim": "C15",
+      "reason": "The draft still defines logical shorthands only as the -block and -inline forms.",
+      "sources": [
+        {
+          "url": "https://drafts.csswg.org/css-logical-1/",
+          "quote": "padding-block and padding-inline shorthands"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The draft still defines logical shorthands only as the -block and -inline forms.",
+        "of": "8e268e9acd3f23e6"
+      }
+    },
+    {
+      "claim": "C16",
+      "reason": "padding-block and padding-inline are still the logical shorthands.",
+      "sources": [
+        {
+          "compat": "css.properties.padding-block",
+          "support": {
+            "chrome": "87",
+            "firefox": "66",
+            "safari": "14.1"
+          }
+        },
+        {
+          "compat": "css.properties.padding-inline",
+          "support": {
+            "chrome": "87",
+            "firefox": "66",
+            "safari": "14.1"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "compat.json shows padding-block and padding-inline supported everywhere.",
+        "of": "249976237755cc77"
+      }
+    },
+    {
+      "claim": "C17",
+      "reason": "A forecast in the author's voice, with no status to check.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "It is a forecast in the author's voice with no status to check.",
+        "of": "378abddd80065bcc"
+      }
+    },
+    {
+      "claim": "C18",
+      "reason": "The MDN direction page still exists.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/direction",
+          "quote": "direction"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The MDN direction page exists (page-3).",
+        "of": "9d173b83d4dfacfb"
+      }
+    },
+    {
+      "claim": "C19",
+      "reason": "The MDN writing-mode page still exists.",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode",
+          "quote": "writing-mode"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The MDN writing-mode page exists (page-4).",
+        "of": "66044b705aac58a4"
+      }
+    }
+  ],
+  "questions": [],
+  "missed": [],
+  "rounds": [
+    {
+      "asOf": "2026-12-15"
+    },
+    {
+      "asOf": "2026-12-15"
+    }
+  ]
+}

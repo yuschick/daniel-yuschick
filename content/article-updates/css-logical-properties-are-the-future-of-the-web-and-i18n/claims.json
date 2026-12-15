@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "slug": "css-logical-properties-are-the-future-of-the-web-and-i18n",
+  "claims": [
+    {
+      "id": "C1",
+      "block": "summary",
+      "quote": "The CSS box model is predicated on physical properties like left, right and top. I never thought it would change, but with CSS Logical Properties, it has.",
+      "kind": "standard",
+      "claim": "CSS Logical Properties exist alongside physical properties.",
+      "compat": [
+        "css.properties.margin-inline",
+        "css.properties.padding-block",
+        "css.properties.inline-size"
+      ]
+    },
+    {
+      "id": "C2",
+      "block": "keyPoints",
+      "quote": "Physical properties follow the screen, and logical ones follow the content.",
+      "kind": "behavior",
+      "claim": "Logical properties follow content flow."
+    },
+    {
+      "id": "C3",
+      "block": "keyPoints",
+      "quote": "The direction and writing-mode properties decide where inline and block point.",
+      "kind": "behavior",
+      "claim": "direction and writing-mode set the axes.",
+      "compat": ["css.properties.direction", "css.properties.writing-mode"]
+    },
+    {
+      "id": "C4",
+      "block": "keyPoints",
+      "quote": "One set of styles then works for every language, left to right or right to left.",
+      "kind": "behavior",
+      "claim": "Logical styles adapt to direction."
+    },
+    {
+      "id": "C5",
+      "block": "keyPoints",
+      "quote": "Check browser support first, as not every property has a logical equivalent.",
+      "kind": "support",
+      "claim": "Support varies and not every property has a logical equivalent.",
+      "compat": [
+        "css.properties.margin-inline",
+        "css.properties.inset-inline",
+        "css.properties.border-block"
+      ]
+    },
+    {
+      "id": "C6",
+      "block": 20,
+      "quote": "The direction property affects the inline axis.",
+      "kind": "behavior",
+      "claim": "direction affects the inline axis.",
+      "compat": ["css.properties.direction"]
+    },
+    {
+      "id": "C7",
+      "block": 23,
+      "quote": "The writing-mode property affects the block axis.",
+      "kind": "behavior",
+      "claim": "writing-mode affects the block axis.",
+      "compat": ["css.properties.writing-mode"]
+    },
+    {
+      "id": "C8",
+      "block": 26,
+      "quote": "horizontal-tb: Horizontal, top to bottom",
+      "kind": "api",
+      "claim": "writing-mode has horizontal-tb, vertical-lr and vertical-rl.",
+      "compat": ["css.properties.writing-mode"]
+    },
+    {
+      "id": "C9",
+      "block": 28,
+      "quote": "Logical properties will replace styles like text-align: left with text-align: start.",
+      "kind": "api",
+      "claim": "text-align accepts start and end.",
+      "compat": ["css.properties.text-align"]
+    },
+    {
+      "id": "C10",
+      "block": 44,
+      "quote": "An element will no longer have a width value, but an inline-size value, defining its size along the inline axis.",
+      "kind": "api",
+      "claim": "inline-size and block-size correspond to width and height.",
+      "compat": ["css.properties.inline-size", "css.properties.block-size"]
+    },
+    {
+      "id": "C11",
+      "block": 46,
+      "quote": "top/bottom → inset-block",
+      "kind": "api",
+      "claim": "inset-block and inset-inline replace top/bottom and left/right.",
+      "compat": ["css.properties.inset-block", "css.properties.inset-inline"]
+    },
+    {
+      "id": "C12",
+      "block": 52,
+      "quote": "While some logical properties have decent support like inline- and block-size, each property seems to be supported in different environments.",
+      "kind": "support",
+      "claim": "Logical property support differs by property.",
+      "compat": [
+        "css.properties.inline-size",
+        "css.properties.block-size",
+        "css.properties.border-block",
+        "css.properties.padding-block",
+        "css.properties.margin-inline"
+      ]
+    },
+    {
+      "id": "C13",
+      "block": 57,
+      "quote": "clip-path and linear gradient values are not able to be defined with logical values.",
+      "kind": "standard",
+      "claim": "clip-path and linear gradients have no logical values."
+    },
+    {
+      "id": "C14",
+      "block": 61,
+      "quote": "What I had originally expected was for the margin-block/inline and border-block-start values to overwrite their physical equivalents of margin and border-top. However, they did not.",
+      "kind": "behavior",
+      "claim": "Logical and physical properties don't overwrite each other unless they map to the same cascade slot."
+    },
+    {
+      "id": "C15",
+      "block": 69,
+      "quote": "As of now, it would render with physical properties.",
+      "kind": "behavior",
+      "claim": "The padding shorthand sets physical sides."
+    },
+    {
+      "id": "C16",
+      "block": 73,
+      "quote": "padding-block: 1rem 1.5rem;",
+      "kind": "api",
+      "claim": "padding-block and padding-inline are logical shorthands.",
+      "compat": [
+        "css.properties.padding-block",
+        "css.properties.padding-inline"
+      ]
+    },
+    {
+      "id": "C17",
+      "block": 76,
+      "quote": "the shift from physical layouts to logical ones will be a requirement",
+      "kind": "standard",
+      "claim": "Logical layout becomes the expected approach."
+    },
+    {
+      "id": "C18",
+      "block": 80,
+      "quote": "MDN: direction",
+      "kind": "link",
+      "claim": "The MDN direction link is live."
+    },
+    {
+      "id": "C19",
+      "block": 80,
+      "quote": "MDN: writing-mode",
+      "kind": "link",
+      "claim": "The MDN writing-mode link is live."
+    }
+  ]
+}

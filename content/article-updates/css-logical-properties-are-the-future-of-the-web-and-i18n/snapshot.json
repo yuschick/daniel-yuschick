@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-15",
+  "article": "a34526e2323fe4e4",
+  "compat": {
+    "css.properties.margin-inline": "ba1d329972a9ae71",
+    "css.properties.padding-block": "ba1d329972a9ae71",
+    "css.properties.inline-size": "88925e2addcb9236",
+    "css.properties.direction": "3520277b53f20d23",
+    "css.properties.writing-mode": "73d1734be038e55c",
+    "css.properties.inset-inline": "4ed5baaaedeece28",
+    "css.properties.border-block": "ba1d329972a9ae71",
+    "css.properties.text-align": "6b8ac58957e680ef",
+    "css.properties.block-size": "88925e2addcb9236",
+    "css.properties.inset-block": "4ed5baaaedeece28",
+    "css.properties.padding-inline": "ba1d329972a9ae71"
+  },
+  "pages": {
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/margin-inline": "67b5f2f36f70ba1d",
+    "https://drafts.csswg.org/css-logical-1/": "32448edcc6ad803b",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/direction": "20750abd0af2ccc6",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode": "e17b041e9ba75332"
+  }
+}
