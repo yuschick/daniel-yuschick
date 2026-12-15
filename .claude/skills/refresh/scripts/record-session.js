@@ -1,8 +1,12 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { project } from '../../_shared/scripts/project.js';
+import {
+  findSkillStart,
+  readSession,
+} from '../../_shared/scripts/session-cost.js';
 import { git } from '../../_shared/scripts/verification.js';
 import { addRun, summarizeSession } from './runs.js';
 
@@ -16,47 +20,9 @@ import { addRun, summarizeSession } from './runs.js';
 
 const PASS = /UPDATE: PASS/;
 const CHECK = /refresh\/scripts\/check-update\.js --article ([a-z0-9-]+)/;
-const START = '<command-name>/refresh</command-name>';
-
-const readLines = (file) =>
-  readFileSync(file, 'utf8')
-    .split('\n')
-    .flatMap((line) => {
-      try {
-        return [JSON.parse(line)];
-      } catch {
-        return [];
-      }
-    });
-
-/** Every entry of a session, its subagents' included. */
-export function readSession(transcript) {
-  const folder = path.join(
-    path.dirname(transcript),
-    path.basename(transcript, '.jsonl'),
-    'subagents',
-  );
-  const agents = existsSync(folder)
-    ? readdirSync(folder)
-        .filter((name) => name.endsWith('.jsonl'))
-        .flatMap((name) => readLines(path.join(folder, name)))
-    : [];
-  return [...readLines(transcript), ...agents];
-}
 
 /** When the session's latest /refresh started. */
-export function findStart(entries) {
-  return entries
-    .filter(({ isSidechain, message, type }) => {
-      const { content } = message ?? {};
-      const text =
-        typeof content === 'string' ? content : JSON.stringify(content);
-      return type === 'user' && !isSidechain && text?.includes(START);
-    })
-    .map(({ timestamp }) => timestamp)
-    .sort()
-    .at(-1);
-}
+export const findStart = (entries) => findSkillStart(entries, 'refresh');
 
 function main() {
   const input = JSON.parse(readFileSync(0, 'utf8'));
