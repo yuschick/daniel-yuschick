@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 
 import { buildTokens } from './build.js';
+import { oklchToHex, parseOklch } from './color.js';
 import { buildTokenFiles, writeTokenFiles } from '../scripts/figma-to-dtcg.js';
 
 // A miniature Figma export covering every layer and token type, run through
@@ -318,7 +319,7 @@ describe('buildTokens', () => {
     assert.equal(Object.keys(manifest.tokens).length, 13);
   });
 
-  it('documents descriptions, and color values per mode', async () => {
+  it('documents descriptions, and color values and hex per mode', async () => {
     const { tokens } = JSON.parse(
       await readFile(join(workDir, 'dist/manifest.json'), 'utf8'),
     );
@@ -327,6 +328,7 @@ describe('buildTokens', () => {
       value: 'oklch(0.9759 0.0093 292.8)',
       description: 'Default page background.',
       modes: { light: 'oklch(0.9759 0.0093 292.8)' },
+      hex: { light: '#f7f6fd' },
     });
     assert.deepEqual(tokens['dy-space-m'], {
       type: 'dimension',
@@ -482,6 +484,19 @@ describe('buildTokens with a light collection', () => {
     assert.deepEqual(modes, ['light', 'dark']);
     assert.deepEqual(Object.keys(tokens['dy-color-surface-page'].modes), modes);
     assert.deepEqual(Object.keys(contrast[0].ratios), modes);
+  });
+
+  it('gives opaque colors their sRGB hex in each mode', async () => {
+    const { tokens } = JSON.parse(
+      await readFile(join(workDir, 'dist/manifest.json'), 'utf8'),
+    );
+    const page = tokens['dy-color-surface-page'];
+    assert.deepEqual(Object.keys(page.hex), ['light', 'dark']);
+    assert.match(page.hex.dark, /^#[0-9a-f]{6}$/);
+    assert.equal(
+      page.hex.dark,
+      oklchToHex(parseOklch({ value: page.modes.dark })),
+    );
   });
 
   it('checks contrast in each mode and names the one that fails', async () => {
