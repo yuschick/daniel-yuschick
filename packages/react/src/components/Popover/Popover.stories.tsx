@@ -12,6 +12,7 @@ import {
   measureToken,
   readElement,
   readStyle,
+  withControlledArg,
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/popover/popover.facts.json';
@@ -600,6 +601,14 @@ const menu = usePopover();
  * trigger and its glyph swaps to an x, and a second click closes it.
  */
 export const Default = meta.story({
+  // Setting `isOpen` makes it controlled, and a click still updates it.
+  decorators: [
+    withControlledArg({
+      callbackName: 'onIsOpenChange',
+      defaultName: 'defaultIsOpen',
+      propName: 'isOpen',
+    }),
+  ],
   play: async ({ args, canvasElement }) => {
     const trigger = readTrigger(canvasElement);
     const panel = readPanel(canvasElement);

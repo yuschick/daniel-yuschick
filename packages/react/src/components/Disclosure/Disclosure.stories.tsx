@@ -13,6 +13,7 @@ import {
   measureToken,
   readElement,
   readStyle,
+  withControlledArg,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/disclosure/disclosure.facts.json';
@@ -503,6 +504,14 @@ const disclosure = useDisclosure();
  * down, and a second click hides it.
  */
 export const Default = meta.story({
+  // Setting `isOpen` makes it controlled, and a click still updates it.
+  decorators: [
+    withControlledArg({
+      callbackName: 'onIsOpenChange',
+      defaultName: 'defaultIsOpen',
+      propName: 'isOpen',
+    }),
+  ],
   play: async ({ args, canvas, canvasElement }) => {
     const { chevron, root, summary } = readDisclosure(canvasElement);
     const content = canvas.getByText(/Posti moved/);

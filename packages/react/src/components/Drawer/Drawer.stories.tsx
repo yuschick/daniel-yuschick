@@ -12,6 +12,7 @@ import {
   getConformanceVariants,
   readElement,
   readStyle,
+  withControlledArg,
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/drawer/drawer.facts.json';
@@ -464,6 +465,14 @@ const drawer = useDrawer();
  * named by its `h2` title. Focus moves to the close button, named `Close`.
  */
 export const Default = meta.story({
+  // Setting `isOpen` makes it controlled, and a click still updates it.
+  decorators: [
+    withControlledArg({
+      callbackName: 'onIsOpenChange',
+      defaultName: 'defaultIsOpen',
+      propName: 'isOpen',
+    }),
+  ],
   play: async ({ args }) => {
     const dialog = await page().findByRole('dialog', { name: 'Menu' });
     const { closeButton, content } = readParts(dialog);

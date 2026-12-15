@@ -1,3 +1,4 @@
+import { useEventListener } from '@package-hooks/useEventListener';
 import {
   CONFORMANCE_BOX_FIELDS,
   CONFORMANCE_BOX_NONE,
@@ -16,8 +17,9 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/pagination/pagination.facts.json';
-import { createRef } from 'react';
+import { createRef, useRef } from 'react';
 import { renderToString } from 'react-dom/server';
+import { useArgs } from 'storybook/preview-api';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { createFigmaParameters } from '@dy/storybook-config/design';
@@ -412,6 +414,57 @@ const inContainer = (inlineSize: string) =>
     );
   };
 
+// Every story's links point to a fragment of the canvas, `#page-2` and so on.
+const PAGE_HASH_PREFIX = '#page-';
+
+interface PageChangeListenerProps {
+  children: React.ReactNode;
+  onPageChange: (page: number) => void;
+}
+
+/**
+ * Stands in for an app's router in the sandbox: a click on a page link passes
+ * the page its URL names to `onPageChange`, instead of following the link.
+ */
+function PageChangeListener({
+  children,
+  onPageChange,
+}: PageChangeListenerProps) {
+  const internalRef = useRef<HTMLDivElement>(null);
+
+  useEventListener({
+    element: internalRef,
+    eventName: 'click',
+    handler: (event) => {
+      if (!(event.target instanceof Element)) {
+        return;
+      }
+      const hash = event.target.closest('a')?.hash ?? '';
+      if (!hash.startsWith(PAGE_HASH_PREFIX)) {
+        return;
+      }
+      event.preventDefault();
+      onPageChange(Number(hash.slice(PAGE_HASH_PREFIX.length)));
+    },
+  });
+
+  return <div ref={internalRef}>{children}</div>;
+}
+
+/** Moves the sandbox to the page a clicked link names, through its args. */
+function PageChangeDecorator(Story: React.ComponentType) {
+  const [, updateArgs] = useArgs<PaginationProps>();
+  return (
+    <PageChangeListener
+      onPageChange={(page) => {
+        updateArgs({ currentPage: page });
+      }}
+    >
+      <Story />
+    </PageChangeListener>
+  );
+}
+
 /**
  * Stands in for a router's link: a module-level component that spreads every
  * prop it's given on an `<a>`, with a marker that shows it rendered the link.
@@ -430,7 +483,7 @@ const meta = preview.meta({
   args: {
     'aria-label': NAME,
     currentPage: 1,
-    getHref: ({ page }) => `#page-${String(page)}`,
+    getHref: ({ page }) => `${PAGE_HASH_PREFIX}${String(page)}`,
     pageCount: 2,
   },
   argTypes: {
@@ -514,10 +567,12 @@ import { Pagination } from '@dy/react';
 /**
  * The first of two pages: a named landmark with a link for each page and one to
  * the next. There's no previous link, and its empty slot keeps the numbers
- * centered.
+ * centered. Clicking a link moves the sandbox to its page, as an app's router
+ * would, and the `currentPage` control follows.
  */
 export const Default = meta.story({
-  decorators: [inContainer(FITS_SEVEN_SLOTS)],
+  // The page decorator sits inside the container, so the links still fill it.
+  decorators: [PageChangeDecorator, inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
     const nav = canvas.getByRole('navigation', { name: NAME });
     const { list, nextSlot, previousSlot } = readRow(canvasElement);
