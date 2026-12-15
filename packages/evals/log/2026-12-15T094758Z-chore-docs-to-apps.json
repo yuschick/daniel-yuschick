@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-15T09:43:28.659Z",
+  "createdAt": "2026-12-15T09:47:58.830Z",
   "source": {
     "kind": "pr",
     "branch": "chore/docs-to-apps",
-    "commit": "a3f82d1a58e9bf38029d7ed4c52e5db783faf5ce",
+    "commit": "523e05731ced1d86528eeba29c96075711c97476",
     "isDirty": false
   },
   "ruleset": {
@@ -25,10 +25,10 @@
       "files": 506,
       "lines": 39615,
       "conformance": {
-        "rate": 1,
-        "passed": 22,
+        "rate": 0.9090909090909091,
+        "passed": 20,
         "applicable": 22,
-        "violations": 0,
+        "violations": 193,
         "checks": [
           {
             "id": "GEN-01",
@@ -66,9 +66,82 @@
             "id": "TS-06",
             "title": "No `any`",
             "applies": true,
-            "violations": 0,
-            "rules": {},
-            "files": {}
+            "violations": 191,
+            "rules": {
+              "@typescript-eslint/no-unsafe-assignment": 158,
+              "@typescript-eslint/no-unsafe-call": 10,
+              "@typescript-eslint/no-unsafe-member-access": 20,
+              "@typescript-eslint/no-unsafe-argument": 2,
+              "@typescript-eslint/no-unsafe-return": 1
+            },
+            "files": {
+              "apps/portfolio/app/contact/page.tsx": 1,
+              "apps/portfolio/content/about.ts": 3,
+              "apps/portfolio/content/articles/5-accessibility-quick-wins-you-can-implement-today.ts": 1,
+              "apps/portfolio/content/articles/a-deep-dive-into-css-individual-transform-properties.ts": 1,
+              "apps/portfolio/content/articles/accessible-web-apps-with-react-typescript-and-allyjs.ts": 3,
+              "apps/portfolio/content/articles/css-logical-properties-are-the-future-of-the-web-and-i18n.ts": 5,
+              "apps/portfolio/content/articles/fluid-typography-with-css-clamp-is-my-new-favorite-thing.ts": 2,
+              "apps/portfolio/content/articles/keys-to-an-accessibility-mindset.ts": 5,
+              "apps/portfolio/content/articles/linting-defensive-and-logical-css-with-stylelint-plugins.ts": 8,
+              "apps/portfolio/content/articles/manage-accessible-design-system-themes-with-css-color-contrast.ts": 7,
+              "apps/portfolio/content/articles/refactoring-trust-debt-in-your-design-system-through-predictable-release-cycles.ts": 2,
+              "apps/portfolio/content/articles/simplify-your-color-palette-with-css-color-mix.ts": 9,
+              "apps/portfolio/content/articles/switching-it-up-with-htmls-latest-control.ts": 1,
+              "apps/portfolio/content/articles/the-key-to-good-component-design-is-selfishness.ts": 11,
+              "apps/portfolio/content/books/the-mines.ts": 1,
+              "apps/portfolio/content/case-studies/op-pohjola.ts": 1,
+              "apps/portfolio/content/case-studies/portfolio.ts": 1,
+              "apps/portfolio/content/case-studies/posti.ts": 1,
+              "apps/portfolio/content/events.ts": 1,
+              "apps/portfolio/content/home.ts": 6,
+              "apps/portfolio/content/logos.ts": 3,
+              "apps/portfolio/content/media-kit.test.ts": 6,
+              "apps/portfolio/content/media-kit.ts": 4,
+              "apps/portfolio/markdown/home.ts": 2,
+              "apps/portfolio/markdown/media-kit.test.ts": 2,
+              "apps/portfolio/markdown/media-kit.ts": 2,
+              "apps/portfolio/patterns/ArticleBlock/ArticleTable.tsx": 3,
+              "apps/portfolio/patterns/ArticleCard/ArticleCard.tsx": 4,
+              "apps/portfolio/patterns/ArticleLayout/ArticleTools.tsx": 1,
+              "apps/portfolio/patterns/ArticleMeta/ArticleMeta.tsx": 1,
+              "apps/portfolio/patterns/ArticlePager/ArticlePager.tsx": 2,
+              "apps/portfolio/patterns/ArticleRow/ArticleRow.tsx": 1,
+              "apps/portfolio/patterns/BackButton/BackButton.tsx": 1,
+              "apps/portfolio/patterns/BookFeature/BookFeature.tsx": 2,
+              "apps/portfolio/patterns/CaseStudyCard/CaseStudyCard.tsx": 2,
+              "apps/portfolio/patterns/ContactForm/useContactForm.ts": 4,
+              "apps/portfolio/patterns/ContactRoute/ContactRoute.tsx": 5,
+              "apps/portfolio/patterns/EmbedBlock/EmbedBlock.tsx": 1,
+              "apps/portfolio/patterns/EventRow/EventRow.tsx": 2,
+              "apps/portfolio/patterns/EventTicket/EventTicket.tsx": 4,
+              "apps/portfolio/patterns/HeadshotCard/HeadshotCard.tsx": 1,
+              "apps/portfolio/patterns/Hero/Hero.tsx": 4,
+              "apps/portfolio/patterns/Link/Link.tsx": 3,
+              "apps/portfolio/patterns/Link/linkIcon.test.ts": 4,
+              "apps/portfolio/patterns/LogoMarkCard/LogoMarkCard.tsx": 1,
+              "apps/portfolio/patterns/Materials/Materials.tsx": 1,
+              "apps/portfolio/patterns/PageAction/PageAction.tsx": 2,
+              "apps/portfolio/patterns/PluginCard/PluginCard.tsx": 2,
+              "apps/portfolio/patterns/Profiles/Profiles.tsx": 1,
+              "apps/portfolio/patterns/RecentEvents/RecentEvents.tsx": 2,
+              "apps/portfolio/patterns/RhubarbPatch/RhubarbPatch.tsx": 1,
+              "apps/portfolio/patterns/RichText/RichText.tsx": 1,
+              "apps/portfolio/patterns/SectionHeader/SectionHeader.tsx": 4,
+              "apps/portfolio/patterns/SiteFooterLinks/SiteFooterLinks.tsx": 1,
+              "apps/portfolio/patterns/SiteMenu/SiteMenu.tsx": 6,
+              "apps/portfolio/patterns/SiteMenu/useCloseOnNavigation.test.ts": 6,
+              "apps/portfolio/patterns/SiteMenu/useCloseOnNavigation.ts": 2,
+              "apps/portfolio/patterns/SiteMenu/useCloseWhenHidden.test.ts": 9,
+              "apps/portfolio/patterns/SiteMenu/useCloseWhenHidden.ts": 2,
+              "apps/portfolio/patterns/Stats/Stats.tsx": 1,
+              "apps/portfolio/patterns/TalkFeature/TalkFeature.tsx": 2,
+              "apps/portfolio/patterns/ThemeToggle/ThemeIcon.tsx": 1,
+              "apps/portfolio/patterns/WritingNavigation/AncestorLink.tsx": 2,
+              "apps/portfolio/patterns/WritingNavigation/ViewLink.tsx": 1,
+              "apps/portfolio/utils/highlightCode.test.ts": 8,
+              "apps/portfolio/utils/highlightCode.ts": 1
+            }
           },
           {
             "id": "TS-07",
@@ -194,9 +267,15 @@
             "id": "baseline:eslint",
             "title": "Other ESLint rules",
             "applies": true,
-            "violations": 0,
-            "rules": {},
-            "files": {}
+            "violations": 2,
+            "rules": {
+              "@typescript-eslint/no-redundant-type-constituents": 1,
+              "@typescript-eslint/restrict-template-expressions": 1
+            },
+            "files": {
+              "apps/portfolio/patterns/Link/linkIcon.ts": 1,
+              "apps/portfolio/patterns/WritingNavigation/AncestorLink.tsx": 1
+            }
           },
           {
             "id": "baseline:stylelint",
@@ -339,10 +418,10 @@
       "files": 325,
       "lines": 51739,
       "conformance": {
-        "rate": 1,
-        "passed": 22,
+        "rate": 0.9545454545454546,
+        "passed": 21,
         "applicable": 22,
-        "violations": 0,
+        "violations": 58,
         "checks": [
           {
             "id": "GEN-01",
@@ -380,9 +459,33 @@
             "id": "TS-06",
             "title": "No `any`",
             "applies": true,
-            "violations": 0,
-            "rules": {},
-            "files": {}
+            "violations": 58,
+            "rules": {
+              "@typescript-eslint/no-unsafe-assignment": 56,
+              "@typescript-eslint/no-unsafe-member-access": 2
+            },
+            "files": {
+              "packages/react/src/components/Anchor/Anchor.stories.tsx": 10,
+              "packages/react/src/components/Anchor/Anchor.tsx": 3,
+              "packages/react/src/components/Anchor/getAnchorProps.test.ts": 1,
+              "packages/react/src/components/Button/Button.stories.tsx": 7,
+              "packages/react/src/components/Button/Button.tsx": 2,
+              "packages/react/src/components/Callout/Callout.stories.tsx": 5,
+              "packages/react/src/components/Callout/Callout.tsx": 2,
+              "packages/react/src/components/Callout/getCalloutProps.ts": 5,
+              "packages/react/src/components/CopyButton/useCopyButton.test.ts": 1,
+              "packages/react/src/components/CopyButton/useCopyButton.ts": 1,
+              "packages/react/src/components/Disclosure/Disclosure.tsx": 1,
+              "packages/react/src/components/Drawer/Drawer.tsx": 1,
+              "packages/react/src/components/Icon/Icon.stories.tsx": 9,
+              "packages/react/src/components/Icon/Icon.tsx": 1,
+              "packages/react/src/components/IconButton/IconButton.stories.tsx": 2,
+              "packages/react/src/components/IconButton/IconButton.tsx": 1,
+              "packages/react/src/components/Pagination/Pagination.tsx": 2,
+              "packages/react/src/components/Popover/Popover.stories.tsx": 2,
+              "packages/react/src/components/Select/Select.tsx": 1,
+              "packages/react/src/internal/components/Field/Field.tsx": 1
+            }
           },
           {
             "id": "TS-07",
