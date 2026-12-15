@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Agents/Pattern Reviewer" />
+
+# pattern-reviewer
+
+The [component-reviewer](?path=/docs/ai-agents-component-reviewer--documentation), for a page of the portfolio. It checks the page against its approved page spec, the standards and its Figma frames.
+
+<WorkflowFacts kind="agent" name="pattern-reviewer" />
+
+[`/implement`](?path=/docs/ai-skills-implement--documentation) starts one for every review round of a page.
+
+## What it looks for
+
+- **Spec to code, and code to spec,** like the component-reviewer: every row of the ledger gets a verdict, and anything unrequested is scope creep.
+- **Core only.** Styles use the system's tokens, and the UI comes from `@dy/react` and `@dy/icons`. A page never rebuilds a library component or overrides its styles.
+- **Layout.** Layouts come from the shared compositions, with container queries rather than viewport ones, and visual order always matches the DOM.
+- **Server first.** A pattern is a Server Component unless its spec names it as a client island.
+- **The design.** Screenshots of the built page are compared with the Figma frames at 1440 and 390 pixels wide: sections, order, layout, spacing, sizes, colors and imagery.
+
+## What it reports
+
+A verdict for every row, including each visual comparison. A visual difference is a question for me in the first two rounds. One I accept goes in the spec under "Accepted differences", so the next reviewer doesn't raise it again.

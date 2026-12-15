@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/PR" />
+
+# /pr
+
+The only step that leaves the machine. It pushes a branch and opens its pull request, or updates the one already open. A skill describes its work, but `/pr` decides whether it's ready.
+
+<WorkflowFacts kind="skill" name="pr" />
+
+It takes no arguments. Run it on the branch to open, with nothing uncommitted.
+
+## What it checks
+
+It verifies each branch by the standard of the skill that made it, never by what that skill says about it:
+
+| Branch from    | `/pr` checks                                                                   |
+| :------------- | :----------------------------------------------------------------------------- |
+| `/spec`        | The spec and its facts are ready to approve                                    |
+| `/implement`   | The gates and the latest cold review passed this exact code                    |
+| `/sync-tokens` | The token build                                                                |
+| `/sync-icons`  | The icon build                                                                 |
+| `/patch`       | The gates passed on this exact fix, and no installed version is still affected |
+| `/refresh`     | The author's text is unchanged, and the update matches its reviewed findings   |
+| Anything else  | The full gates                                                                 |
+
+A branch that moved since its skill handed it off is refused.
+
+## How it works
+
+1. A script reads the handoff, scores every workspace for the conformance log, commits that record, and verifies the branch.
+2. It prints the exact push and pull request commands, pinned to the commit it verified. A guard hook allows those two commands and no others.
+3. If someone edited the pull request on GitHub, it leaves their title and body alone and says what it would have changed.
+
+Code from `/implement` opens as a draft. Marking it ready, approving and merging are a person's job.

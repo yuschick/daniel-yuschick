@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Sync Icons" />
+
+# /sync-icons
+
+The icons are drawn in Figma, in its Icons section. This skill exports every glyph there to a JSON manifest in `@dy/icons`, which builds into SVG files and React components.
+
+<WorkflowFacts kind="skill" name="sync-icons" />
+
+The arguments work as they do for [`/sync-tokens`](?path=/docs/ai-skills-sync-tokens--documentation): the branch the sync lands on, then the branch the pull request targets.
+
+## What it checks
+
+- **Every glyph, exactly once.** Glyphs are exported in slices, and the converter checks each slice's hash and that the slices cover every glyph with no gaps or overlaps.
+- **Glyphs that fit the set.** One color, one stroke width, no fills or masks, and a valid name. A glyph that breaks a rule is fixed in Figma, never by loosening the converter.
+- **No silent breaking changes.** A removed or renamed icon breaks every import of it, so the skill shows it and waits for a yes before going on.
+
+## How it works
+
+1. Starts from a clean tree, and picks the working branch.
+2. Exports every glyph from Figma, read-only, 25 at a time.
+3. Converts them to the manifest, compares it with the branch, and builds the package.
+4. Commits the sync, writes the pull request body from the diff, and hands off.
+
+Next: [`/pr`](?path=/docs/ai-skills-pr--documentation).

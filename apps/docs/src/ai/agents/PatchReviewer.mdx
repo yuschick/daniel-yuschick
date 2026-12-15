@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Agents/Patch Reviewer" />
+
+# patch-reviewer
+
+Reviews a fix [`/patch`](?path=/docs/ai-skills-patch--documentation) made, and tries to prove it unsafe. It runs whenever a fix is risky, or changed anything in the built site.
+
+<WorkflowFacts kind="agent" name="patch-reviewer" />
+
+## What it looks for
+
+For a dependency:
+
+- **The alerts are really fixed,** by a version at or past every advisory's patch.
+- **Nothing breaks.** It reads the changelog between the two versions, and checks whether anything in the repo relies on each breaking change.
+- **Nothing goes rogue.** A new install script, an unexplained new dependency, a new maintainer or a release that doesn't match its repository blocks the fix.
+- **The smallest fix,** with a reason for any newer version than the patched one.
+
+For a code-scanning alert:
+
+- **Fixed at its cause,** so the same flow can't reach the same line another way.
+- **Nothing else changes** for input that was already safe.
+- **A test that proves it,** failing without the fix and passing with it.
+
+For both, when the built site changed, it decides whether a visitor would see or feel the difference.
+
+## What it reports
+
+`PASS` or `FAIL`, with each blocking finding and the source or the line that proves it.

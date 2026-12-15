@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Review" />
+
+# /review
+
+One cold review, on demand. It checks a built component against its approved spec, or a spec before it merges, the same way [`/implement`](?path=/docs/ai-skills-implement--documentation) and [`/spec`](?path=/docs/ai-skills-spec--documentation) do. It reports and stops. Fixing is up to whoever wrote the work.
+
+<WorkflowFacts kind="skill" name="review" />
+
+Pass exactly one: `--component` with a component's name, or `--spec` with a spec's.
+
+## What it checks
+
+- **A component** has to pass the same gates `/implement` runs first. Then a [component-reviewer](?path=/docs/ai-agents-component-reviewer--documentation) checks it against the spec and the standards.
+- **A spec** has to pass the spec checks. Then a [spec-reviewer](?path=/docs/ai-agents-spec-reviewer--documentation) reads it for ambiguity, invention, omission, contradiction and scope.
+
+## How it works
+
+1. Runs the preflight and the gates for a component, or the spec checks for a spec.
+2. Starts a new reviewer with the prompt a script wrote, and nothing else. Hooks refuse any other wording.
+3. A hook saves the report from the reviewer's own transcript, and a script checks it and records the result.
+
+The result is `PASS`, `FAIL`, `INVALID` when the report skipped rows or its evidence didn't hold up, or `MISSING` when no report was saved. Nobody writes or summarizes a report into existence. `/implement` reviews its own builds, so this skill refuses an `implement/*` branch.

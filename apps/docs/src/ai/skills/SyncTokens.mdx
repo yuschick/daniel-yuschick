@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Sync Tokens" />
+
+# /sync-tokens
+
+Figma's variables and effect styles are the source of truth for every token. This skill copies them into `@dy/tokens`, builds them, and leaves a branch ready for review. Nobody edits a token file by hand.
+
+<WorkflowFacts kind="skill" name="sync-tokens" />
+
+Both arguments are optional. The first picks the branch the sync lands on: `current`, `new`, or a name. The second picks the branch the pull request targets. The skill asks for whichever you leave out.
+
+## What it checks
+
+- **Only what changed.** Each collection's fingerprint is recorded at every sync, so only the collections that changed since are exported.
+- **Nothing altered on the way.** Every export carries a hash computed in Figma, and the converter refuses any file that doesn't match it.
+- **A build that holds.** The token build fails on a primitive leaking into the CSS, a color that doesn't survive its OKLCH round trip, or a contrast pair that falls short.
+- **An honest diff.** Added, changed and removed tokens are counted for the pull request. No changes means no branch.
+
+## How it works
+
+1. Starts from a clean tree, and picks the working branch.
+2. Lists Figma's collections and plans which ones to export.
+3. Exports each changed collection, read-only, in slices that fit the Figma MCP's limits.
+4. Converts them to DTCG JSON, compares the result with the branch, and builds the package.
+5. Commits the sync, writes the pull request body from the diff, and hands off.
+
+It never writes to Figma, and it stops at a committed branch. Next: [`/pr`](?path=/docs/ai-skills-pr--documentation).

@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Agents/Spec Reviewer" />
+
+# spec-reviewer
+
+Reads a component spec before anyone builds from it. It had no part in writing the spec, and it's told nothing about how it was written.
+
+<WorkflowFacts kind="agent" name="spec-reviewer" />
+
+[`/spec`](?path=/docs/ai-skills-spec--documentation) starts one after every draft, and [`/review`](?path=/docs/ai-skills-review--documentation) starts one on demand.
+
+## What it looks for
+
+A script has already proved that every row has a source, every token exists and the tokens table matches Figma. The reviewer judges what a script can't:
+
+- **Ambiguity.** Could two competent builders read a row and build different things?
+- **Invention.** Does a row claim more than its source says? It opens the cited rule or fact to check.
+- **Omission.** What would a builder have to guess? Combined states, keyboard, screen readers, forced colors, reduced motion, text resizing and long labels are the usual gaps.
+- **Contradiction.** Do rows disagree with each other, the facts or a standard? Accessibility outranks everything, Figma included.
+- **Scope.** Is anything both required and out of scope?
+
+## What it reports
+
+Each finding names its row, the problem and the evidence, labeled **Blocking** when a builder would have to guess, **Question** when only I can decide, or **Minor** for wording. It ends with a verdict: `PASS` only with no blocking findings and no questions.
