@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { originalBody, parseArticle } from './article.js';
 import { describeUpdate } from './describe-update.js';
 import { parseReport } from './ledger.js';
+import { findStart } from './record-session.js';
+import { addRun, summarizeSession } from './runs.js';
 import { checkUpdate } from './update.js';
 
 const paragraph = (text) => ({
@@ -27,6 +29,8 @@ const before = {
   body: [
     paragraph('An introduction.'),
     paragraph('Use old-name().'),
+    { kind: 'heading', level: 2, text: 'Later' },
+    { code: 'a { color: old-name(red); }', kind: 'code', language: 'css' },
     {
       kind: 'paragraph',
       text: [{ href: 'https://a.example/#old', kind: 'link', label: 'Spec' }],
@@ -41,7 +45,7 @@ const before = {
 };
 const claims = [
   { id: 'C1', block: 1, kind: 'api', quote: 'Use old-name()' },
-  { id: 'C2', block: 2, kind: 'link', quote: 'Spec' },
+  { id: 'C2', block: 4, kind: 'link', quote: 'Spec' },
   { id: 'C3', block: 'keyPoints', kind: 'api', quote: 'Use old-name().' },
 ];
 const makeFindings = () => [
@@ -49,11 +53,12 @@ const makeFindings = () => [
     id: 'F1',
     change: 'It takes a <color>, and @supports finds it.',
     changedOn: '2026-04',
-    changeIds: ['renamed'],
+    changeIds: ['renamed', 'renamed-later'],
     claims: ['C1', 'C3'],
     review: { reason: 'The source says so.', verdict: 'upheld' },
     significance: 'significant',
     sources: [{ quote: 'new-name()', url: SOURCE }],
+    terms: ['old-name('],
   },
   {
     id: 'F2',
@@ -68,7 +73,8 @@ const makeFindings = () => [
 ];
 const makeAfter = () => {
   const after = structuredClone(before);
-  after.body[2].text[0].href = 'https://a.example/#new';
+  after.body[4].text[0].href = 'https://a.example/#new';
+  after.body.splice(3, 0, { changeId: 'renamed-later', kind: 'note' });
   after.body.splice(1, 0, { changeId: 'renamed', kind: 'note' });
   after.keyPoints[0] = 'Use new-name().';
   const sources = [{ href: SOURCE, label: 'CSS Color 5' }];
@@ -81,6 +87,12 @@ const makeAfter = () => {
           sources,
           text: [[{ kind: 'text', text: 'The function is new-name().' }]],
           title: 'The function was renamed',
+        },
+        {
+          id: 'renamed-later',
+          sources,
+          text: [[{ kind: 'text', text: 'This code uses the old name.' }]],
+          title: 'The code uses the old name',
         },
         {
           id: 'link',
@@ -128,11 +140,11 @@ describe('checkUpdate', () => {
     [
       'a changed link label',
       ({ after }) => {
-        after.body[3].text[0].label = 'New spec';
+        after.body[6].text[0].label = 'New spec';
       },
-      /Block 2: the original text changed/,
+      /Block 4: the original text changed/,
     ],
-    ['a removed block', ({ after }) => after.body.pop(), /had 3 blocks/],
+    ['a removed block', ({ after }) => after.body.pop(), /had 5 blocks/],
     [
       'a changed title',
       ({ after }) => {
@@ -158,6 +170,23 @@ describe('checkUpdate', () => {
         after.keyPoints[0] = 'Use old-name().';
       },
       /Logged, but not replaced/,
+    ],
+    [
+      'a note above its section’s heading',
+      ({ after }) => {
+        const [note] = after.body.splice(4, 1);
+        after.body.splice(3, 0, note);
+      },
+      /renamed-later: the note is above the heading at block 2/,
+    ],
+    [
+      'a section with outdated code and no note',
+      ({ after, findings }) => {
+        after.body.splice(4, 1);
+        findings[0].changeIds = ['renamed'];
+        after.updates[0].changes.splice(1, 1);
+      },
+      /F1: “Later” has code with old-name\(, and no note/,
     ],
     [
       'a TL;DR point left out of date',
@@ -363,5 +392,56 @@ describe('the reviewer’s report', () => {
     assert.equal(stop().status, 0);
     assert.equal(readFileSync(path.join(folder, 'report.md'), 'utf8'), report);
     assert.equal(existsSync(waiting), false);
+  });
+});
+
+describe('an interactive run’s cost', () => {
+  const reply = (id, model, timestamp, usage) => ({
+    message: { id, model, usage },
+    timestamp,
+    type: 'assistant',
+  });
+  const entries = [
+    {
+      message: { content: '<command-name>/refresh</command-name>' },
+      timestamp: '2026-12-14T10:00:00.000Z',
+      type: 'user',
+    },
+    reply('a', 'claude-sonnet-5-5', '2026-12-14T10:01:00.000Z', {
+      cache_creation: { ephemeral_1h_input_tokens: 1_000_000 },
+      cache_creation_input_tokens: 1_000_000,
+      cache_read_input_tokens: 1_000_000,
+      input_tokens: 0,
+      output_tokens: 1_000_000,
+    }),
+    // A reply's blocks repeat its usage, so it's counted once
+    reply('a', 'claude-sonnet-5-5', '2026-12-14T10:01:00.000Z', {
+      output_tokens: 1_000_000,
+    }),
+    reply('b', 'claude-opus-5-5', '2026-12-14T11:00:00.000Z', {
+      output_tokens: 1_000_000,
+    }),
+  ];
+  const run = summarizeSession({
+    end: '2026-12-14T10:30:00.000Z',
+    entries,
+    findings: { asOf: '2026-12-14', findings: [] },
+    session: 's',
+    slug: 'an-article',
+    start: findStart(entries),
+  });
+
+  it('prices each kind of token, from /refresh to the check', () => {
+    // an hour's cache write at twice $2, a read at a tenth, output at $10
+    assert.equal(run.listCostUSD, 4 + 0.2 + 10);
+    assert.deepEqual(Object.keys(run.models), ['claude-sonnet-5-5']);
+    assert.equal(run.seconds, 1800);
+    assert.equal(run.turns, 1);
+  });
+
+  it('keeps one entry for a session and article', () => {
+    const runs = addRun(addRun([], run), { ...run, listCostUSD: 1 });
+    assert.equal(runs.length, 1);
+    assert.equal(runs[0].listCostUSD, 1);
   });
 });
