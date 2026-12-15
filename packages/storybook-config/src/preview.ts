@@ -4,6 +4,7 @@ import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 
 import { syncColorScheme } from './colorScheme';
+import { ComponentDocsPage } from './ComponentDocsPage';
 import { COLOR_SCHEME_GLOBAL, DEFAULT_COLOR_SCHEME } from './theme';
 import { ThemedDocsContainer } from './ThemedDocsContainer';
 
@@ -33,7 +34,12 @@ export const previewAnnotations = {
     } satisfies A11yParameters,
     controls: { expanded: true },
     // Documentation pages use the manager UI's theme, in the toggle's scheme.
-    docs: { container: ThemedDocsContainer },
+    docs: {
+      container: ThemedDocsContainer,
+      page: ComponentDocsPage,
+      // Every page lists its sections beside it, story names included.
+      toc: { headingSelector: 'h2, h3', title: 'On this page' },
+    },
   },
 };
 
