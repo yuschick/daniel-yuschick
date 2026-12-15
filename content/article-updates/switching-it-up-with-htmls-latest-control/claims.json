@@ -3,11 +3,11 @@
   "slug": "switching-it-up-with-htmls-latest-control",
   "claims": [
     {
-      "id": "C1",
+      "id": "C19",
       "block": "summary",
-      "quote": "A first look at the proposed native switch attribute for checkbox inputs.",
+      "quote": "A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.",
       "kind": "standard",
-      "claim": "The switch attribute is a proposal for checkbox inputs.",
+      "claim": "The switch attribute is part of the HTML Standard.",
       "compat": ["html.elements.input.switch"]
     },
     {

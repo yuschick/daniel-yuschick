@@ -601,6 +601,10 @@ if (checkForSwitchSupport()) {
       ],
     },
     {
+      changeId: 'checkboxes-can-be-required',
+      kind: 'note',
+    },
+    {
       items: [
         {
           text: [
@@ -1070,6 +1074,31 @@ if (checkForSwitchSupport()) {
             ],
           ],
           title: 'Switch is in the HTML Standard',
+        },
+        {
+          id: 'checkboxes-can-be-required',
+          sources: [
+            {
+              href: 'https://html.spec.whatwg.org/multipage/input.html',
+              label: 'HTML Standard',
+            },
+          ],
+          text: [
+            [
+              { kind: 'text', text: 'The HTML Standard lists ' },
+              { kind: 'code', text: 'required' },
+              {
+                kind: 'text',
+                text: ' among the attributes that apply to a checkbox input, with or without the ',
+              },
+              { kind: 'code', text: 'switch' },
+              {
+                kind: 'text',
+                text: ' attribute, so a checkbox can be marked as required as well as a switch.',
+              },
+            ],
+          ],
+          title: 'Checkboxes can be required too',
         },
       ],
       date: '2026-12-15',

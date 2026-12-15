@@ -5,7 +5,7 @@
   "findings": [
     {
       "id": "F1",
-      "claims": ["C1", "C16"],
+      "claims": ["C16"],
       "change": "The switch attribute is now part of the WHATWG HTML Standard, which defines a checkbox input with the attribute as a switch control with two states, so it is no longer a proposal that hasn't been merged.",
       "changedOn": null,
       "significance": "significant",
@@ -22,9 +22,38 @@
       },
       "changeIds": ["in-the-html-standard"],
       "decision": null
+    },
+    {
+      "id": "F2",
+      "claims": ["C13"],
+      "change": "The HTML Standard lists required among the attributes that apply to a checkbox input, with or without the switch attribute, so a checkbox can be marked as required as well as a switch.",
+      "changedOn": null,
+      "significance": "minor",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "checked, required, and switch content attributes"
+        }
+      ],
+      "review": null,
+      "changeIds": ["checkboxes-can-be-required"],
+      "decision": {
+        "verdict": "accepted",
+        "note": "Not a change since publication but an error in the original, which Daniel asked to correct on PR #331 (2026-12-15)."
+      }
     }
   ],
   "unchanged": [
+    {
+      "claim": "C19",
+      "reason": "The summary was corrected by this update (F1), and the HTML Standard defines the switch attribute.",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "The switch attribute is a boolean attribute."
+        }
+      ]
+    },
     {
       "claim": "C2",
       "reason": "Safari's switch rendering of a checkbox is unchanged.",
@@ -201,21 +230,6 @@
       }
     },
     {
-      "claim": "C13",
-      "reason": "Not a change: the HTML Standard lists required for checkboxes with or without switch, so the claim looks wrong from the start. See questions.",
-      "sources": [
-        {
-          "url": "https://html.spec.whatwg.org/multipage/input.html",
-          "quote": "checked, required, and switch content attributes"
-        }
-      ],
-      "review": {
-        "verdict": "upheld",
-        "reason": "Not a change. Spec line 1483 lists required for checkbox inputs, with or without switch, so 'a checkbox cannot' was wrong from the start. Worth a separate look as an error, not as a refresh finding.",
-        "of": "9f40e489356787a5"
-      }
-    },
-    {
       "claim": "C14",
       "reason": "The WebKit post still describes the states announced as On and Off.",
       "sources": [
@@ -264,9 +278,7 @@
       }
     }
   ],
-  "questions": [
-    "The article says a switch can be marked as required and a checkbox cannot (block 42, claim C13). The HTML Standard's checkbox section lists required among the attributes that apply to a checkbox input, with or without switch: \"checked, required, and switch content attributes\". It looks like this was wrong when published, so it isn't a finding."
-  ],
+  "questions": [],
   "missed": [],
   "rounds": [
     {
