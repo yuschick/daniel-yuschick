@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-15",
+  "article": "ab6b9e40881d5838",
+  "compat": {
+    "html.elements.input.switch": "d7037c38ffa7030c"
+  },
+  "pages": {
+    "https://html.spec.whatwg.org/multipage/input.html": "cbf68435de86f22d",
+    "https://webkit.org/blog/15054/an-html-switch-control/": "0b953252936f2c3f"
+  }
+}

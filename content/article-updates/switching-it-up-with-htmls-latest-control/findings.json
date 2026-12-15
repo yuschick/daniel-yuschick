@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "slug": "switching-it-up-with-htmls-latest-control",
+  "asOf": "2026-12-15",
+  "findings": [
+    {
+      "id": "F1",
+      "claims": ["C1", "C16"],
+      "change": "The switch attribute is now part of the WHATWG HTML Standard, which defines a checkbox input with the attribute as a switch control with two states, so it is no longer a proposal that hasn't been merged.",
+      "changedOn": null,
+      "significance": "significant",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "The switch attribute is a boolean attribute. If present, the element's indeterminateness has no effect, and its control is a switch control with only two states, which indicate the element's checkedness."
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-1.txt line 1471 has the quoted sentence: the switch attribute is a boolean attribute, and its control is a switch with only two states. The example at line 1472 contrasts on/off switches with checked/unchecked, indeterminate-capable checkboxes. The finding's change text is fully supported. The article's summary calls it proposed, and the Roselli quote (block 51) says it is not merged into WHATWG HTML. Both are now stale. The attribute was unmerged when the article was published in May 2024, so this is a change since then. changedOn null is acceptable because no source dates it. Significance is kept for a standards status change and the wording is neutral.",
+        "of": "2857d83c63174a04"
+      },
+      "changeIds": ["in-the-html-standard"],
+      "decision": null
+    }
+  ],
+  "unchanged": [
+    {
+      "claim": "C2",
+      "reason": "Safari's switch rendering of a checkbox is unchanged.",
+      "sources": [
+        {
+          "compat": "html.elements.input.switch",
+          "support": {
+            "safari": "17.4"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Compat data shows Safari 17.4 and the spec describes the switch control. No change.",
+        "of": "2857775068b7b5cb"
+      }
+    },
+    {
+      "claim": "C3",
+      "reason": "The WebKit post still describes ::thumb and ::track as experimental pseudo-elements behind a feature flag; the CSS Forms draft doesn't mention ::thumb.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "Experimental ::thumb and ::track pseudo-elements"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 54 still says 'Experimental ::thumb and ::track pseudo-elements'. Line 56 says they were not shipped, to give standardization more time.",
+        "of": "4877ccbd64582bf9"
+      }
+    },
+    {
+      "claim": "C4",
+      "reason": "The HTML Standard says indeterminateness has no effect on a switch.",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "If present, the element's indeterminateness has no effect"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Spec line 1471 says indeterminateness has no effect on a switch, and line 1082 limits it to checkboxes without switch.",
+        "of": "7ec65d33da435b8d"
+      }
+    },
+    {
+      "claim": "C5",
+      "reason": "MDN's compat data still lists support only in Safari and Safari on iOS, from 17.4.",
+      "sources": [
+        {
+          "compat": "html.elements.input.switch",
+          "support": {
+            "safari": "17.4",
+            "safari_ios": "17.4"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Compat data has Safari and Safari on iOS from 17.4 and null for Chrome, Edge and Firefox.",
+        "of": "3f047160a76733ab"
+      }
+    },
+    {
+      "claim": "C6",
+      "reason": "Safari 17.4 is still the first version with it.",
+      "sources": [
+        {
+          "compat": "html.elements.input.switch",
+          "support": {
+            "safari": "17.4"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Compat data: Safari 17.4 released 2024-03-05, the first version.",
+        "of": "89c9dda1ef4d46e8"
+      }
+    },
+    {
+      "claim": "C7",
+      "reason": "The WebKit post still says the pseudo-elements are behind a feature flag.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "Settings → Feature Flags, you can enable \"::thumb and ::track pseudo-elements\""
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 55 still says the pseudo-elements sit behind the Safari feature flag. Line 56 still names @supports(::thumb).",
+        "of": "34cd51e0d5eeece9"
+      }
+    },
+    {
+      "claim": "C8",
+      "reason": "The WebKit post still says accent-color is supported on a switch.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "The accent-color property is supported"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 40 shows the accent-color demo on a switch. The accent-color part is unchanged; I did not check color-scheme.",
+        "of": "d87e70205abfc904"
+      }
+    },
+    {
+      "claim": "C9",
+      "reason": "The WebKit post still describes appearance: none as the route to full control.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "all properties will have their initial values when you use appearance: none"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The WebKit post still describes appearance: none as the route to full control, so no contrary evidence.",
+        "of": "31baee06855e2d72"
+      }
+    },
+    {
+      "claim": "C10",
+      "reason": "The WebKit post still points to @supports(::thumb) for detection, and nothing has shipped to replace it.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "@supports(::thumb) will be all the feature detection you need"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 56 still points to @supports(::thumb). No source shows a replacement or a shipped change.",
+        "of": "b42669f90d9ea1b6"
+      }
+    },
+    {
+      "claim": "C11",
+      "reason": "Support is still Safari only.",
+      "sources": [
+        {
+          "compat": "html.elements.input.switch",
+          "support": {
+            "safari": "17.4",
+            "safari_ios": "17.4"
+          }
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Compat data still lists only Safari and Safari on iOS.",
+        "of": "6b5eb014483458ec"
+      }
+    },
+    {
+      "claim": "C12",
+      "reason": "The HTML Standard still reflects switch as an IDL attribute, so 'switch' in input holds in supporting browsers.",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "[CEReactions, Reflect] attribute boolean switch;"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "The spec reflects switch as an IDL attribute, so 'switch' in input holds where it is supported.",
+        "of": "574a503eb6eb994f"
+      }
+    },
+    {
+      "claim": "C13",
+      "reason": "Not a change: the HTML Standard lists required for checkboxes with or without switch, so the claim looks wrong from the start. See questions.",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/input.html",
+          "quote": "checked, required, and switch content attributes"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "Not a change. Spec line 1483 lists required for checkbox inputs, with or without switch, so 'a checkbox cannot' was wrong from the start. Worth a separate look as an error, not as a refresh finding.",
+        "of": "9f40e489356787a5"
+      }
+    },
+    {
+      "claim": "C14",
+      "reason": "The WebKit post still describes the states announced as On and Off.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "announcing the states \"On\" and \"Off\""
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 48 says it announces the states 'On' and 'Off'.",
+        "of": "533c60ff654c40a6"
+      }
+    },
+    {
+      "claim": "C15",
+      "reason": "A report of mixed results is a snapshot of the author's testing, and no primary source in scope says otherwise.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "A snapshot of the author's own testing, and I found no primary source contradicting it.",
+        "of": "6d70a12966b5bf10"
+      }
+    },
+    {
+      "claim": "C17",
+      "reason": "No primary source reports a return of the zoom issue.",
+      "review": {
+        "verdict": "upheld",
+        "reason": "A snapshot of the author's observation at the time, and I found no source reporting a return of the zoom issue.",
+        "of": "8520afe59e4ada4d"
+      }
+    },
+    {
+      "claim": "C18",
+      "reason": "The WebKit post still says the control supports a wide variety of languages and vertical rendering.",
+      "sources": [
+        {
+          "url": "https://webkit.org/blog/15054/an-html-switch-control/",
+          "quote": "it has vertical rendering support"
+        }
+      ],
+      "review": {
+        "verdict": "upheld",
+        "reason": "page-2.txt line 50 says it supports many languages and has vertical rendering support.",
+        "of": "6c9c7fe3489c3f7c"
+      }
+    }
+  ],
+  "questions": [
+    "The article says a switch can be marked as required and a checkbox cannot (block 42, claim C13). The HTML Standard's checkbox section lists required among the attributes that apply to a checkbox input, with or without switch: \"checked, required, and switch content attributes\". It looks like this was wrong when published, so it isn't a finding."
+  ],
+  "missed": [],
+  "rounds": [
+    {
+      "asOf": "2026-12-15"
+    }
+  ]
+}

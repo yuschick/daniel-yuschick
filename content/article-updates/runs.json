@@ -67,5 +67,30 @@
     },
     "findings": 6,
     "significant": 6
+  },
+  {
+    "slug": "switching-it-up-with-htmls-latest-control",
+    "kind": "check",
+    "asOf": "2026-12-15",
+    "session": "dfe858ca-eb0e-4735-b524-d594b82ac2dc",
+    "isError": false,
+    "isInteractive": true,
+    "seconds": 139,
+    "turns": 25,
+    "listCostUSD": 1.5228,
+    "models": {
+      "claude-sonnet-5-5": {
+        "new": 125432,
+        "cached": 1149819,
+        "output": 12137
+      },
+      "claude-opus-5-5": {
+        "new": 69798,
+        "cached": 361063,
+        "output": 3220
+      }
+    },
+    "findings": 1,
+    "significant": 1
   }
 ]

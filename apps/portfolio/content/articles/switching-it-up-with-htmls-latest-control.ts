@@ -771,6 +771,10 @@ if (checkForSwitchSupport()) {
       ],
     },
     {
+      changeId: 'in-the-html-standard',
+      kind: 'note',
+    },
+    {
       attribution: 'Adrian Roselli',
       kind: 'quote',
       paragraphs: [
@@ -1037,7 +1041,41 @@ if (checkForSwitchSupport()) {
   },
   slug: 'switching-it-up-with-htmls-latest-control',
   summary:
-    'A first look at the proposed native switch attribute for checkbox inputs.',
+    'A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.',
   tags: ['accessibility', 'html'],
   title: 'Switching It Up With HTML’s Latest Control',
+  updates: [
+    {
+      changes: [
+        {
+          id: 'in-the-html-standard',
+          replaced: {
+            from: 'A first look at the proposed native switch attribute for checkbox inputs.',
+            to: 'A first look at the native switch attribute for checkbox inputs, now part of the HTML Standard.',
+          },
+          sources: [
+            {
+              href: 'https://html.spec.whatwg.org/multipage/input.html',
+              label: 'HTML Standard',
+            },
+          ],
+          text: [
+            [
+              { kind: 'text', text: 'The ' },
+              { kind: 'code', text: 'switch' },
+              {
+                kind: 'text',
+                text: ' attribute is now part of the WHATWG HTML Standard, so it is no longer a proposal that hasn’t been merged. The standard defines a checkbox input with the attribute as a switch control with only two states, which indicate whether it is checked.',
+              },
+            ],
+          ],
+          title: 'Switch is in the HTML Standard',
+        },
+      ],
+      date: '2026-12-15',
+      isSignificant: true,
+      summary:
+        'The switch attribute is now part of the WHATWG HTML Standard, as a switch control with only two states.',
+    },
+  ],
 } satisfies ArticleContent;
