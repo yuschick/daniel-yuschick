@@ -22,5 +22,25 @@
     },
     "findings": 5,
     "significant": 4
+  },
+  {
+    "slug": "manage-accessible-design-system-themes-with-css-color-contrast",
+    "kind": "check",
+    "asOf": "2026-12-14",
+    "session": "2dadb3b3-8428-4d2e-abe8-b7851558ce10",
+    "isError": false,
+    "isInteractive": true,
+    "seconds": 101,
+    "turns": 19,
+    "listCostUSD": 0.6749,
+    "models": {
+      "claude-sonnet-5-5": {
+        "new": 74896,
+        "cached": 1328139,
+        "output": 10978
+      }
+    },
+    "findings": 6,
+    "significant": 4
   }
 ]
