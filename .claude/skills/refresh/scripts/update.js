@@ -61,13 +61,30 @@ export function findReplacements({ after, before }) {
     .filter(({ from, to }) => from !== to);
 }
 
-/** Each note, with the index of the original block it stands before. */
+/**
+ * Each note, with the index of the original block it stands before and
+ * whether that block is a heading, which would put it in the section above.
+ */
 function placedNotes({ body }) {
   let index = 0;
-  return body.flatMap((block) => {
-    if (block.kind === 'note') return [{ ...block, before: index }];
+  return body.flatMap((block, position) => {
+    if (block.kind === 'note') {
+      const next = body.slice(position + 1).find(({ kind }) => kind !== 'note');
+      return [
+        { ...block, before: index, isAboveHeading: next?.kind === 'heading' },
+      ];
+    }
     index += 1;
     return [];
+  });
+}
+
+/** The index of the heading each original block sits under, or -1 before the first. */
+function sectionsOf(blocks) {
+  let section = -1;
+  return blocks.map((block, index) => {
+    if (block.kind === 'heading') section = index;
+    return section;
   });
 }
 
@@ -134,9 +151,38 @@ function checkChange({ change, findings }) {
 /** @returns {string[]} What's wrong with where the notes are. */
 function checkNotes({ after, claims, shown }) {
   const notes = placedNotes(after);
-  const errors = notes
-    .filter((note, index) => notes[index + 1]?.before === note.before)
-    .map((note) => `Block ${note.before} has two notes (article D30).`);
+  const errors = [
+    ...notes
+      .filter((note, index) => notes[index + 1]?.before === note.before)
+      .map((note) => `Block ${note.before} has two notes (article D30).`),
+    ...notes
+      .filter((note) => note.isAboveHeading)
+      .map(
+        (note) =>
+          `${note.changeId}: the note is above the heading at block ${note.before}, so it ends the section before. Put it after the heading.`,
+      ),
+  ];
+  const blocks = originalBody(after);
+  const sections = sectionsOf(blocks);
+  const notedSections = new Set(notes.map((note) => sections[note.before]));
+  for (const { id, terms = [] } of shown) {
+    const outdated = new Set(
+      blocks.flatMap((block, index) =>
+        block.kind === 'code' && terms.some((term) => block.code.includes(term))
+          ? [sections[index]]
+          : [],
+      ),
+    );
+    for (const section of outdated) {
+      if (!notedSections.has(section)) {
+        const name =
+          section === -1 ? 'the introduction' : `“${blocks[section].text}”`;
+        errors.push(
+          `${id}: ${name} has code with ${terms.join(' or ')}, and no note.`,
+        );
+      }
+    }
+  }
   for (const { changeIds = [], claims: claimIds, id } of shown) {
     // A link is corrected in place, so it needs no note
     const blocks = claims

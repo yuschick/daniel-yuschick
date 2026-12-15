@@ -54,5 +54,6 @@
 - An `edited` decision keeps the wording it replaced in `before`.
 - `significance` is `significant` for a changed API or support status, and `minor` otherwise.
 - `questions` holds anything for the approver that isn't a finding, such as an original error.
+- `terms` is optional: text that the article's outdated code contains, such as `color-contrast(`. `check-update.js` asks for a note in every section with code that contains it.
 - `changeIds` names the article's changes that show the finding. Several findings can share a change, and a finding can have several. Once they're on the default branch, the finding counts as published.
 - `decision` is the approver's, and wins over the review: `accepted`, `edited` or `rejected`, with their reason as `note`. A finding with none is shown when its review is `upheld`.
