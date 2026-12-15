@@ -6,19 +6,30 @@ import { reasonsToCheck, takeSnapshot } from './changes.js';
 
 // Decides, with no model, which articles need a full check. With `--save` it
 // records what one article's check rested on, once the check is done.
-const SUPPORTING = new Set(['articleBlocks', 'articles', 'index', 'tags']);
 const isAll = process.argv.includes('--all');
 const isSave = process.argv.includes('--save');
 const now = new Date().toISOString().slice(0, 10);
 
+/** Whether a file is an article: it exports one named for itself. */
+async function isArticle(slug) {
+  try {
+    await loadArticle(slug);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const files = readdirSync(project.articles.content)
+  .filter((file) => /^[a-z0-9-]+\.ts$/i.test(file))
+  .map((file) => file.replace(/\.ts$/, ''))
+  .filter((slug) => !project.articles.outOfScope.includes(slug));
 const slugs = isAll
-  ? readdirSync(project.articles.content)
-      .filter((file) => /^[a-z0-9-]+\.ts$/i.test(file))
-      .map((file) => file.replace(/\.ts$/, ''))
-      .filter(
-        (slug) =>
-          !SUPPORTING.has(slug) && !project.articles.outOfScope.includes(slug),
+  ? (
+      await Promise.all(
+        files.map(async (slug) => ((await isArticle(slug)) ? [slug] : [])),
       )
+    ).flat()
   : [articleSlug()];
 
 if (isAll && isSave) throw new Error('Save one article at a time.');
