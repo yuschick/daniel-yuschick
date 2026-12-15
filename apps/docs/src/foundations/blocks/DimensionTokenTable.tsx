@@ -1,5 +1,7 @@
 import { Unstyled } from '@storybook/addon-docs/blocks';
 
+import { ScrollRegion } from '@dy/react';
+
 import styles from './blocks.module.css';
 import { customProperties } from './customProperties';
 import { getTokens, toSortValue } from './manifest';
@@ -63,52 +65,54 @@ export const DimensionTokenTable = function DimensionTokenTable({
   return (
     <Unstyled>
       <div className={[styles.block, styles.scroller].join(' ')}>
-        <table className={styles.table}>
-          <caption className={styles['visually-hidden']}>{labelText}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Token</th>
-              <th scope="col">Value</th>
-              {visual !== 'none' && (
-                <th scope="col">
-                  <span className={styles['visually-hidden']}>Preview</span>
-                </th>
-              )}
-              <th scope="col">Usage</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tokens.map((token) => {
-              return (
-                <tr key={token.name}>
-                  <th scope="row">
-                    <TokenName name={token.name} />
+        <ScrollRegion aria-label={labelText}>
+          <table className={styles.table}>
+            <caption className={styles['visually-hidden']}>{labelText}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
+                {visual !== 'none' && (
+                  <th scope="col">
+                    <span className={styles['visually-hidden']}>Preview</span>
                   </th>
-                  <td>
-                    <TokenValue token={token} />
-                  </td>
-                  {visual !== 'none' && (
+                )}
+                <th scope="col">Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tokens.map((token) => {
+                return (
+                  <tr key={token.name}>
+                    <th scope="row">
+                      <TokenName name={token.name} />
+                    </th>
                     <td>
-                      <div
-                        aria-hidden="true"
-                        className={styles[visual]}
-                        data-unit={
-                          token.value.endsWith('%') ? 'percentage' : undefined
-                        }
-                        style={customProperties({
-                          properties: {
-                            [VISUAL_PROPERTY[visual]]: `var(--${token.name})`,
-                          },
-                        })}
-                      />
+                      <TokenValue token={token} />
                     </td>
-                  )}
-                  <td className={styles.description}>{token.description}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    {visual !== 'none' && (
+                      <td>
+                        <div
+                          aria-hidden="true"
+                          className={styles[visual]}
+                          data-unit={
+                            token.value.endsWith('%') ? 'percentage' : undefined
+                          }
+                          style={customProperties({
+                            properties: {
+                              [VISUAL_PROPERTY[visual]]: `var(--${token.name})`,
+                            },
+                          })}
+                        />
+                      </td>
+                    )}
+                    <td className={styles.description}>{token.description}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </ScrollRegion>
       </div>
     </Unstyled>
   );

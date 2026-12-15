@@ -32,6 +32,7 @@ import { preview } from '@dy/storybook-config/preview';
 import { Button } from '../Button';
 import { Popover } from '../Popover';
 import type { PopoverTriggerRenderProps } from '../Popover';
+import { ScrollRegion } from '../ScrollRegion';
 import { Navigation } from './Navigation';
 import type {
   NavigationItemAsProps,
@@ -173,20 +174,24 @@ async function prepareFrame(frame: HTMLIFrameElement) {
  */
 function StoryFrame({ children, height, width }: StoryFrameProps) {
   const [frameBody, setFrameBody] = useState<HTMLElement | null>(null);
+  // The frame keeps its width, so a narrower page, such as a docs page,
+  // scrolls it in a region a keyboard can reach too.
   return (
     <>
-      <iframe
-        height={height}
-        // Same origin, so the story can reach its document; no scripts.
-        sandbox="allow-same-origin"
-        srcDoc={FRAME_DOCUMENT}
-        style={{ border: 0, display: 'block' }}
-        title={`${String(width)}px viewport`}
-        width={width}
-        onLoad={(event) => {
-          void prepareFrame(event.currentTarget).then(setFrameBody);
-        }}
-      />
+      <ScrollRegion aria-label={`${String(width)}px viewport`}>
+        <iframe
+          height={height}
+          // Same origin, so the story can reach its document; no scripts.
+          sandbox="allow-same-origin"
+          srcDoc={FRAME_DOCUMENT}
+          style={{ border: 0, display: 'block' }}
+          title={`${String(width)}px viewport`}
+          width={width}
+          onLoad={(event) => {
+            void prepareFrame(event.currentTarget).then(setFrameBody);
+          }}
+        />
+      </ScrollRegion>
       {frameBody && createPortal(children, frameBody)}
     </>
   );

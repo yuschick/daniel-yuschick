@@ -1,5 +1,7 @@
 import { Unstyled } from '@storybook/addon-docs/blocks';
 
+import { ScrollRegion } from '@dy/react';
+
 import styles from './blocks.module.css';
 import { EasingCurve } from './EasingCurve';
 import { getTokens } from './manifest';
@@ -30,39 +32,41 @@ export const MotionTokenTable = function MotionTokenTable({
   return (
     <Unstyled>
       <div className={[styles.block, styles.scroller].join(' ')}>
-        <table className={styles.table}>
-          <caption className={styles['visually-hidden']}>{labelText}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Token</th>
-              <th scope="col">Value</th>
-              {hasCurves && (
-                <th scope="col">
-                  <span className={styles['visually-hidden']}>Curve</span>
-                </th>
-              )}
-              <th scope="col">Usage</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tokens.map((token) => (
-              <tr key={token.name}>
-                <th scope="row">
-                  <TokenName name={token.name} />
-                </th>
-                <td>
-                  <code className={styles.value}>{token.value}</code>
-                </td>
+        <ScrollRegion aria-label={labelText}>
+          <table className={styles.table}>
+            <caption className={styles['visually-hidden']}>{labelText}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
                 {hasCurves && (
-                  <td>
-                    <EasingCurve value={token.value} />
-                  </td>
+                  <th scope="col">
+                    <span className={styles['visually-hidden']}>Curve</span>
+                  </th>
                 )}
-                <td className={styles.description}>{token.description}</td>
+                <th scope="col">Usage</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {tokens.map((token) => (
+                <tr key={token.name}>
+                  <th scope="row">
+                    <TokenName name={token.name} />
+                  </th>
+                  <td>
+                    <code className={styles.value}>{token.value}</code>
+                  </td>
+                  {hasCurves && (
+                    <td>
+                      <EasingCurve value={token.value} />
+                    </td>
+                  )}
+                  <td className={styles.description}>{token.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ScrollRegion>
       </div>
     </Unstyled>
   );

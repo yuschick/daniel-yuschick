@@ -38,3 +38,52 @@
 .sbdocs-content table:not(.sb-unstyled table) tr:nth-of-type(2n) {
   background-color: var(--dy-color-surface-raised);
 }
+
+/*
+ * Storybook's code blocks, in the system's own syntax colors. Storybook's
+ * palette is made for white and falls short of 4.5:1 on the page surface, and
+ * the code tokens are verified on the sunken one, so the block takes that
+ * surface too. Unlayered for the same reason as the table rows above.
+ */
+.sbdocs-content .docblock-source {
+  background-color: var(--dy-color-surface-sunken);
+}
+
+.sbdocs-content .docblock-source .token {
+  color: var(--dy-color-text-default);
+
+  &:is(.comment, .prolog, .doctype, .cdata) {
+    color: var(--dy-color-text-code-comment);
+    font-style: italic;
+  }
+
+  &:is(.punctuation, .operator, .entity, .url) {
+    color: var(--dy-color-text-code-punctuation);
+  }
+
+  &:is(.keyword, .atrule, .important, .boolean) {
+    color: var(--dy-color-text-code-keyword);
+  }
+
+  &:is(.string, .char, .attr-value, .regex, .inserted, .template-string) {
+    color: var(--dy-color-text-code-string);
+  }
+
+  &:is(
+    .tag,
+    .class-name,
+    .function,
+    .attr-name,
+    .property,
+    .selector,
+    .builtin,
+    .constant,
+    .symbol,
+    .number,
+    .deleted,
+    .variable,
+    .namespace
+  ) {
+    color: var(--dy-color-text-code-name);
+  }
+}
