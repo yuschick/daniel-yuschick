@@ -16,23 +16,6 @@ const preview: Preview = {
     controls: { expanded: true },
     // Documentation pages use the same theme as the manager UI.
     docs: { theme },
-    options: {
-      // Storybook reads this statically, so the order must stay an inline literal.
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Daniel Yuschick',
-          'Foundations',
-          'Components',
-          ['*', ['Documentation', '*']],
-          'Hooks',
-          ['*', ['Documentation', '*']],
-          'Providers',
-          ['*', ['Documentation', '*']],
-          '*',
-        ],
-      },
-    },
   },
 };
 

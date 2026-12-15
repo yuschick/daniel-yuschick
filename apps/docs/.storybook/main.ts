@@ -52,6 +52,23 @@ const config: StorybookConfig = {
       build: { cssTarget },
       resolve: { tsconfigPaths: true },
     }),
+  // Storybook reads the order statically, so it must stay an inline literal.
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Daniel Yuschick',
+        'Foundations',
+        'Components',
+        ['*', ['Documentation', '*']],
+        'Hooks',
+        ['*', ['Documentation', '*']],
+        'Providers',
+        ['*', ['Documentation', '*']],
+        '*',
+      ],
+    },
+  ],
 };
 
 export default config;

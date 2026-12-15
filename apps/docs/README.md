@@ -1,6 +1,6 @@
 # `@dy/storybook`
 
-The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It does own the Foundations pages, which document the system across packages.
+The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It runs on Storybook 11 with `react-docgen`, because TypeScript 7 has no compiler API for Storybook's newer props reader. It does own the Foundations pages, which document the system across packages.
 
 | Script  | Runs                                                 |
 | :------ | :--------------------------------------------------- |
@@ -33,7 +33,7 @@ The fonts come from `@dy/fonts`. Inclusive Sans reaches Storybook's two apps in 
 
 ## Documentation
 
-`preview.ts` sets the sidebar order and turns on autodocs for every story file, so each component gets a Documentation page. Its props table is grouped and filled in by `createArgType` and `createAdditionalTableGroups` (FS-07).
+`main.ts` sets the sidebar order (`storySorts`, which Storybook 11 moved out of the preview), and `preview.ts` turns on autodocs for every story file, so each component gets a Documentation page. Its props table is grouped and filled in by `createArgType` and `createAdditionalTableGroups` (FS-07).
 
 ## Foundations
 
