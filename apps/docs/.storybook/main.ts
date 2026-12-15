@@ -39,10 +39,13 @@ export default defineMain({
   // The manager UI is a prebuilt app that can't import CSS, so it gets the
   // fonts as static files, loaded by `managerHead`. Stories import them in
   // `preview.ts` instead.
-  staticDirs: [{ from: fontsDirectory, to: '/dy-fonts' }],
+  // `public` holds the favicon, a copy of the portfolio's app/icon.svg.
+  staticDirs: ['../public', { from: fontsDirectory, to: '/dy-fonts' }],
   managerHead: (head) => `${head ?? ''}
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="preload" href="./dy-fonts/InclusiveSans-Latin-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./dy-fonts/inclusive-sans.css">
+    <link rel="stylesheet" href="./dy-fonts/atkinson-hyperlegible-mono.css">
   `,
   docs: { defaultName: 'Documentation' },
   viteFinal: (viteConfig) =>

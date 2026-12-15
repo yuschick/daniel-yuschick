@@ -32,6 +32,9 @@ importers:
       '@dy/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
+      '@dy/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@dy/react':
         specifier: workspace:*
         version: link:../../packages/react

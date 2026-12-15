@@ -14,6 +14,7 @@
     "@dy/configs": "workspace:*",
     "@dy/css": "workspace:*",
     "@dy/fonts": "workspace:*",
+    "@dy/icons": "workspace:*",
     "@dy/react": "workspace:*",
     "@dy/storybook-config": "workspace:*",
     "@dy/test-runner": "workspace:*",

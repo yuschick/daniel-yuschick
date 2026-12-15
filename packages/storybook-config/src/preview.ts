@@ -3,7 +3,9 @@ import type { A11yParameters } from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 
-import { theme } from './theme';
+import { syncColorScheme } from './colorScheme';
+import { COLOR_SCHEME_GLOBAL, DEFAULT_COLOR_SCHEME } from './theme';
+import { ThemedDocsContainer } from './ThemedDocsContainer';
 
 /**
  * The addons and parameters every story gets. The docs app's config folder
@@ -12,14 +14,22 @@ import { theme } from './theme';
  */
 export const previewAnnotations = {
   addons: [addonDocs(), addonA11y()],
+  // The toolbar's theme toggle sets this global; it has no toolbar of its
+  // own. Tests have no toolbar, so they always run in the default scheme.
+  globalTypes: {
+    [COLOR_SCHEME_GLOBAL]: {
+      description: 'The color scheme stories and docs pages render in',
+    },
+  },
+  initialGlobals: { [COLOR_SCHEME_GLOBAL]: DEFAULT_COLOR_SCHEME },
   parameters: {
     a11y: {
       // Axe violations fail the story's test (A11Y-14).
       test: 'error',
     } satisfies A11yParameters,
     controls: { expanded: true },
-    // Documentation pages use the same theme as the manager UI.
-    docs: { theme },
+    // Documentation pages use the manager UI's theme, in the toggle's scheme.
+    docs: { container: ThemedDocsContainer },
   },
 };
 
@@ -29,3 +39,5 @@ export const previewAnnotations = {
  * docs app.
  */
 export const preview = definePreview(previewAnnotations);
+
+syncColorScheme();
