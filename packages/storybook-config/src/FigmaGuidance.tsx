@@ -24,7 +24,7 @@ function renderBlock(block: FigmaGuidanceBlock, index: number) {
 
 /**
  * The guidance written on the component in Figma, the same text the spec and
- * the build were made from. The summary leads, and each labelled section
+ * the build were made from. The summary leads, and each labeled section
  * folds away, so the page stays short.
  */
 export const FigmaGuidance = function FigmaGuidance({

@@ -178,7 +178,7 @@ const meta = preview.meta({
     intent: createArgType({
       defaultValue: 'neutral',
       description:
-        "The text color. `brand` is brand-coloured text that isn't an action, and `highlight` is for highlighted figures and metrics, never a warning. `brand` and `highlight` aren't for overlay or brand surfaces.",
+        "The text color. `brand` is brand-colored text that isn't an action, and `highlight` is for highlighted figures and metrics, never a warning. `brand` and `highlight` aren't for overlay or brand surfaces.",
       options: TYPOGRAPHY_INTENTS,
       type: 'Intent',
     }),

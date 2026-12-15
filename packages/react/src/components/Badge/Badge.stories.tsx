@@ -33,7 +33,7 @@ const BADGE_INTENTS = [
 // A label that says each status in words, because color never does it alone.
 const INTENT_LABELS = {
   attention: 'Few seats left',
-  negative: 'Cancelled',
+  negative: 'Canceled',
   neutral: 'Design systems',
   notice: 'Online',
   positive: 'Confirmed',
@@ -146,7 +146,7 @@ const meta = preview.meta({
       description: {
         component: `A short static label on a filled pill, such as an article's topic or an item's status.
 
-Use one or two words in sentence case. Keep the \`neutral\` intent unless the label really is a status. Color never carries a status alone, so the words have to say it: "Cancelled", not a red "Event". When a label needs context, put it in the sentence or heading beside it.
+Use one or two words in sentence case. Keep the \`neutral\` intent unless the label really is a status. Color never carries a status alone, so the words have to say it: "Canceled", not a red "Event". When a label needs context, put it in the sentence or heading beside it.
 
 Badge isn't a control. For anything that navigates use Anchor, and for anything that acts use Button. Don't put anything only in \`title\`, which a keyboard can't reach.
 
@@ -160,7 +160,7 @@ Badge isn't a live region. When a status changes while the page is open, announc
 import { Badge } from '@dy/react';
 
 <Badge>Design systems</Badge>
-<Badge intent="negative">Cancelled</Badge>
+<Badge intent="negative">Canceled</Badge>
 \`\`\``,
       },
     },
@@ -288,7 +288,7 @@ export const InSentence = meta.story({
     <Typography>
       The October workshop is{' '}
       <Badge data-testid="root" intent="negative">
-        Cancelled
+        Canceled
       </Badge>{' '}
       and tickets are refunded.
     </Typography>

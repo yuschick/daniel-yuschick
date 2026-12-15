@@ -7,12 +7,12 @@ import { getBadgeProps } from './getBadgeProps';
  * intent unless the label really is a status.
  *
  * Color never carries the status alone, so the words have to say it:
- * "Cancelled", not a red "Event". Badge isn't a control: use Anchor for
+ * "Canceled", not a red "Event". Badge isn't a control: use Anchor for
  * anything that navigates and Button for anything that acts. Render a group of
  * badges as a list.
  *
  * @example
- * <Badge intent="negative">Cancelled</Badge>
+ * <Badge intent="negative">Canceled</Badge>
  */
 export const Badge = function Badge({
   ref: externalRef,

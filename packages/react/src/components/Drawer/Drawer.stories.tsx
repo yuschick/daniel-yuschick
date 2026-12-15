@@ -269,7 +269,7 @@ const TEXT_SPACING_CSS =
 
 /**
  * Copies the page's styles and theme into a same-origin frame and points a ref
- * at its body, so a drawer portalled there takes the frame's viewport.
+ * at its body, so a drawer portaled there takes the frame's viewport.
  */
 function attachFrame({
   css,
@@ -461,7 +461,7 @@ const drawer = useDrawer();
 
 /**
  * The drawer in its bare minimum use, opened with `defaultIsOpen`: a
- * `temporary` modal `<dialog>` on the `right`, portalled into `document.body`,
+ * `temporary` modal `<dialog>` on the `right`, portaled into `document.body`,
  * named by its `h2` title. Focus moves to the close button, named `Close`.
  */
 export const Default = meta.story({

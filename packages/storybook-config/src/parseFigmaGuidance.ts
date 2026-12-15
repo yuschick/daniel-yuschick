@@ -23,7 +23,7 @@ const ENTITIES = new Map([
 
 // A section starts with a label in capitals, optionally with a note, then a
 // colon: `USAGE — INTENT (meaning): …`.
-const LABELLED_LINE =
+const LABELED_LINE =
   /^(?<name>[A-Z][A-Z —&-]*[A-Z])(?<note> \([^():]*\))?: (?<body>.*)$/u;
 
 // A label whose note holds a colon reads as the label and a body that opens
@@ -65,7 +65,7 @@ function toSentenceCase(name: string): string {
 
 function readLabel(line: string): { body: string; label: string } | undefined {
   const groups =
-    LABELLED_LINE.exec(line)?.groups ?? LABEL_BEFORE_NOTE.exec(line)?.groups;
+    LABELED_LINE.exec(line)?.groups ?? LABEL_BEFORE_NOTE.exec(line)?.groups;
   if (!groups?.name || groups.body === undefined) {
     return undefined;
   }
@@ -110,13 +110,13 @@ export function parseFigmaGuidance({
     if (!line) {
       continue;
     }
-    const labelledLine = readLabel(line);
-    if (labelledLine) {
+    const labeledLine = readLabel(line);
+    if (labeledLine) {
       const section: FigmaGuidanceSection = {
         blocks: [],
-        label: labelledLine.label,
+        label: labeledLine.label,
       };
-      addLine({ line: labelledLine.body, section });
+      addLine({ line: labeledLine.body, section });
       sections.push(section);
       continue;
     }
