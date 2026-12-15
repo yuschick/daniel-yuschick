@@ -79,6 +79,7 @@ export const simplifyYourColorPaletteWithCssColorMix = {
       level: 2,
       text: 'The CSS Color-Mix() Function',
     },
+    { changeId: 'widely-supported', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1261,6 +1262,7 @@ background: var(--background-color, var(--fallback-color));`,
       kind: 'code',
       language: 'css',
     },
+    { changeId: 'relative-colors-supported', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1300,6 +1302,7 @@ background: var(--background-color, var(--fallback-color));`,
       level: 2,
       text: 'Wrap-Up',
     },
+    { changeId: 'wrap-up', kind: 'note' },
     {
       kind: 'paragraph',
       text: [
@@ -1473,4 +1476,90 @@ background: var(--background-color, var(--fallback-color));`,
   summary: 'Using color-mix() to streamline palettes and state colors.',
   tags: ['css'],
   title: 'Simplify Your Color Palette With CSS Color-Mix()',
+  updates: [
+    {
+      changes: [
+        {
+          id: 'widely-supported',
+          sources: [
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix',
+              label: 'color-mix() CSS function',
+            },
+          ],
+          text: [
+            [
+              { kind: 'code', text: 'color-mix()' },
+              {
+                kind: 'text',
+                text: ' is supported in Chrome and Edge 111, Firefox 113 and Safari 16.2, and has been available across browsers since May 2023. MDN lists it as Baseline Widely available, not experimental.',
+              },
+            ],
+          ],
+          title: 'Supported across browsers',
+        },
+        {
+          id: 'relative-colors-supported',
+          sources: [
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors',
+              label: 'Using relative colors',
+            },
+          ],
+          text: [
+            [
+              {
+                kind: 'text',
+                text: 'Relative color syntax is supported in Chrome and Edge 122, Firefox 128 and Safari 18.',
+              },
+            ],
+          ],
+          title: 'Relative color syntax is supported',
+        },
+        {
+          id: 'wrap-up',
+          sources: [
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix',
+              label: 'color-mix() CSS function',
+            },
+            {
+              href: 'https://www.w3.org/TR/css-color-5/',
+              label: 'CSS Color Module Level 5',
+            },
+            {
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/contrast-color',
+              label: 'contrast-color() CSS function',
+            },
+          ],
+          text: [
+            [
+              { kind: 'code', text: 'color-mix()' },
+              {
+                kind: 'text',
+                text: ' has been available across browsers since May 2023.',
+              },
+            ],
+            [
+              { kind: 'code', text: 'color-contrast()' },
+              {
+                kind: 'text',
+                text: ' moved out of CSS Color Module 5 to level 6, between its working drafts of April and June 2022. Module 5 now defines ',
+              },
+              { kind: 'code', text: 'contrast-color()' },
+              {
+                kind: 'text',
+                text: ', which takes a color value and returns a contrasting color. It is supported in Chrome and Edge 147, Firefox 146 and Safari 26.',
+              },
+            ],
+          ],
+          title: 'Support, and color-contrast() moved',
+        },
+      ],
+      date: '2026-12-15',
+      isSignificant: true,
+      summary:
+        'color-mix() and relative color syntax are now supported across browsers. color-contrast() moved to CSS Color Level 6, and Level 5 defines contrast-color().',
+    },
+  ],
 } satisfies ArticleContent;
