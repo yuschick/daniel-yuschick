@@ -1,19 +1,8 @@
 {
-  "extends": "@dy/configs/typescript/nextjs.json",
+  "extends": "@dy/configs/typescript/react-library.json",
   "compilerOptions": {
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "strictNullChecks": true
+    "noEmit": true
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "next-env.d.ts",
-    "next.config.js",
-    ".next/types/**/*.ts"
-  ],
-  "exclude": ["node_modules"]
+  "include": [".storybook/*.ts", "src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "storybook-static"]
 }

@@ -22,23 +22,37 @@ importers:
         version: 7.0.2
 
   apps/docs:
-    dependencies:
-      '@dy/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      next:
-        specifier: 16.4.5
-        version: 16.4.5(@babel/core@8.0.1)(@types/node@26.4.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
     devDependencies:
       '@dy/configs':
         specifier: workspace:*
         version: link:../../packages/configs
+      '@dy/css':
+        specifier: workspace:*
+        version: link:../../packages/css
+      '@dy/fonts':
+        specifier: workspace:*
+        version: link:../../packages/fonts
+      '@dy/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@dy/test-runner':
+        specifier: workspace:*
+        version: link:../../packages/test-runner
+      '@dy/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@storybook/addon-a11y':
+        specifier: 10.6.2
+        version: 10.6.2(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))
+      '@storybook/addon-docs':
+        specifier: 10.6.2
+        version: 10.6.2(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))
+      '@storybook/addon-vitest':
+        specifier: 10.6.2
+        version: 10.6.2(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5)(react@19.2.8)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(vitest@5.0.5)
+      '@storybook/react-vite':
+        specifier: 10.6.2
+        version: 10.6.2(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))
       '@types/node':
         specifier: 26.4.1
         version: 26.4.1
@@ -48,15 +62,39 @@ importers:
       '@types/react-dom':
         specifier: 19.2.5
         version: 19.2.5(@types/react@19.2.18)
+      '@vitest/browser-playwright':
+        specifier: 5.0.5
+        version: 5.0.5(playwright@1.64.1)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))(vitest@5.0.5)
+      '@vitest/coverage-v8':
+        specifier: 5.0.5
+        version: 5.0.5(@vitest/browser@5.0.5)(vitest@5.0.5)
       eslint:
         specifier: 10.12.0
         version: 10.12.0(supports-color@10.2.2)
+      playwright:
+        specifier: 1.64.1
+        version: 1.64.1
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      storybook:
+        specifier: 10.6.2
+        version: 10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8)
       stylelint:
         specifier: 17.16.0
         version: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+      vite:
+        specifier: 8.3.4
+        version: 8.3.4(@types/node@26.4.1)(esbuild@0.28.2)
+      vitest:
+        specifier: 5.0.5
+        version: 5.0.5(@types/node@26.4.1)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))
 
   apps/portfolio:
     dependencies:
@@ -347,81 +385,6 @@ importers:
       tsdown:
         specifier: 0.23.1
         version: 0.23.1(@tsdown/css@0.23.1)(oxc-resolver@11.21.2)(typescript@7.0.2)
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-      vite:
-        specifier: 8.3.4
-        version: 8.3.4(@types/node@26.4.1)(esbuild@0.28.2)
-      vitest:
-        specifier: 5.0.5
-        version: 5.0.5(@types/node@26.4.1)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(jsdom@30.1.3)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))
-
-  packages/storybook:
-    devDependencies:
-      '@dy/configs':
-        specifier: workspace:*
-        version: link:../configs
-      '@dy/css':
-        specifier: workspace:*
-        version: link:../css
-      '@dy/fonts':
-        specifier: workspace:*
-        version: link:../fonts
-      '@dy/react':
-        specifier: workspace:*
-        version: link:../react
-      '@dy/test-runner':
-        specifier: workspace:*
-        version: link:../test-runner
-      '@dy/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      '@storybook/addon-a11y':
-        specifier: 10.6.2
-        version: 10.6.2(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))
-      '@storybook/addon-docs':
-        specifier: 10.6.2
-        version: 10.6.2(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))
-      '@storybook/addon-vitest':
-        specifier: 10.6.2
-        version: 10.6.2(@vitest/browser-playwright@5.0.5)(@vitest/browser@5.0.5)(react@19.2.8)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(vitest@5.0.5)
-      '@storybook/react-vite':
-        specifier: 10.6.2
-        version: 10.6.2(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))
-      '@types/node':
-        specifier: 26.4.1
-        version: 26.4.1
-      '@types/react':
-        specifier: 19.2.18
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: 19.2.5
-        version: 19.2.5(@types/react@19.2.18)
-      '@vitest/browser-playwright':
-        specifier: 5.0.5
-        version: 5.0.5(playwright@1.64.1)(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))(vitest@5.0.5)
-      '@vitest/coverage-v8':
-        specifier: 5.0.5
-        version: 5.0.5(@vitest/browser@5.0.5)(vitest@5.0.5)
-      eslint:
-        specifier: 10.12.0
-        version: 10.12.0(supports-color@10.2.2)
-      playwright:
-        specifier: 1.64.1
-        version: 1.64.1
-      react:
-        specifier: 19.2.8
-        version: 19.2.8
-      react-dom:
-        specifier: 19.2.8
-        version: 19.2.8(react@19.2.8)
-      storybook:
-        specifier: 10.6.2
-        version: 10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8)
-      stylelint:
-        specifier: 17.16.0
-        version: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -2933,10 +2896,6 @@ packages:
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
-
-  empathic@2.0.1:
-    resolution: {integrity: sha512-YGRs8knHhKHVShLkFET/rWAU8kmHbOV5LwN938RHI0pljAJ1Gf6SzXsSmRaEzcXTtOOmVqJ5+WtQPL5uigY50Q==}
-    engines: {node: '>=14'}
 
   empathic@2.1.0:
     resolution: {integrity: sha512-AnfC1ATldl49/cvZdLPDjBfrRNwbDO05aibiOtzQu3qtlbJtomNLhF30HEtn/7iBz50dlMECqATo3fG0LrdEgw==}
@@ -5890,7 +5849,7 @@ snapshots:
       '@rollup/pluginutils': 5.5.1
       '@storybook/builder-vite': 10.6.2(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(vite@8.3.4(@types/node@26.4.1)(esbuild@0.28.2))
       '@storybook/react': 10.6.2(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.2(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(supports-color@10.2.2)(typescript@7.0.2)
-      empathic: 2.0.1
+      empathic: 2.1.0
       magic-string: 1.4.5
       react: 19.2.8
       react-docgen: 8.0.4(supports-color@10.2.2)
@@ -6832,8 +6791,6 @@ snapshots:
   electron-to-chromium@1.5.412: {}
 
   emoji-regex@8.0.0: {}
-
-  empathic@2.0.1: {}
 
   empathic@2.1.0: {}
 

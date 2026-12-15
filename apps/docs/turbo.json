@@ -3,13 +3,10 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "outputs": ["$TURBO_EXTENDS$", "next-env.d.ts"]
+      "dependsOn": ["^build"]
     },
-    "check-types": {
-      "dependsOn": ["^check-types", "build"]
-    },
-    "lint": {
-      "dependsOn": ["$TURBO_EXTENDS$", "build"]
+    "dev": {
+      "dependsOn": ["^build"]
     }
   }
 }

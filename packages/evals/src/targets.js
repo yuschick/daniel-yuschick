@@ -11,10 +11,14 @@
  *   over, relative to the workspace: `.` for `**\/*.css`
  */
 
-/** @type {Target[]} */
+/**
+ * `apps/docs` isn't scored: it's Storybook, which documents the system with
+ * its own doc blocks rather than consuming it, so adoption doesn't apply.
+ *
+ * @type {Target[]}
+ */
 export const TARGETS = [
   { name: 'portfolio', workspace: 'apps/portfolio', role: 'app', styles: '.' },
-  { name: 'docs', workspace: 'apps/docs', role: 'app', styles: '.' },
   {
     name: 'react',
     workspace: 'packages/react',
