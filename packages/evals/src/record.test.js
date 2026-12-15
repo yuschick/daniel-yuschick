@@ -123,6 +123,26 @@ describe('validateRecord', () => {
       validateRecord(makeRecord({ build: { skill: 'implement' } })).length > 0,
     );
   });
+
+  it('accepts a record with no usage, and checks each skill run in one', () => {
+    const run = {
+      skill: 'implement',
+      session: 'session',
+      startedAt: '2026-12-15T10:00:00.000Z',
+      seconds: 600,
+      turns: 40,
+      listCostUSD: null,
+      models: { 'claude-opus-5-5': { new: 1, cached: 2, output: 3 } },
+    };
+    assert.deepEqual(validateRecord(makeRecord({ usage: [run] })), []);
+    assert.deepEqual(
+      validateRecord(makeRecord({ usage: [{ ...run, seconds: '600' }] })),
+      [
+        'usage[0] must have a skill, startedAt, seconds, turns, listCostUSD and models.',
+      ],
+    );
+    assert.ok(validateRecord(makeRecord({ usage: run })).length > 0);
+  });
 });
 
 describe('recordFileName', () => {

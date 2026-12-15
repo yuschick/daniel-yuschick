@@ -65,6 +65,22 @@ export const SOURCE_KINDS = /** @type {const} */ (['manual', 'pr', 'eval']);
  */
 
 /**
+ * One run of a skill on the way to its pull request, measured from Claude
+ * Code's transcript when the skill finished (.claude/skills/_shared/scripts/
+ * record-usage.js). Costs are list prices, for comparing runs, not a bill.
+ *
+ * @typedef {object} SkillRun
+ * @property {string} skill
+ * @property {string} session
+ * @property {string} startedAt ISO time the skill was started
+ * @property {number} seconds From its start to when it finished
+ * @property {number} turns The model's replies, its subagents' included
+ * @property {number | null} listCostUSD `null` when a model has no price
+ * @property {Record<string, { new: number, cached: number, output: number }>} models
+ *   Tokens by model
+ */
+
+/**
  * One run of the eval ladder: a golden prompt at one rung of context.
  *
  * @typedef {object} EvalRun
@@ -93,6 +109,8 @@ export const MEDIA = /** @type {const} */ (['code', 'design']);
  *   Code targets and Figma captures, told apart by `medium`
  * @property {Build | null} build
  * @property {EvalRun | null} eval
+ * @property {SkillRun[]} [usage] What each skill run behind the PR cost.
+ *   Records made before it was measured have none.
  */
 
 /** @param {unknown} value */
@@ -209,6 +227,29 @@ export function validateRecord(record) {
       );
     }
   }
+  const usage = candidate.usage;
+  if (usage !== undefined) {
+    if (!Array.isArray(usage)) {
+      errors.push('usage must be a list of skill runs when it is set.');
+    } else {
+      for (const [index, run] of usage.entries()) {
+        if (
+          !isObject(run) ||
+          typeof run.skill !== 'string' ||
+          typeof run.startedAt !== 'string' ||
+          typeof run.seconds !== 'number' ||
+          typeof run.turns !== 'number' ||
+          (run.listCostUSD !== null && typeof run.listCostUSD !== 'number') ||
+          !isObject(run.models)
+        ) {
+          errors.push(
+            `usage[${String(index)}] must have a skill, startedAt, seconds, turns, listCostUSD and models.`,
+          );
+        }
+      }
+    }
+  }
+
   if ((evalRun !== null) !== (source?.kind === 'eval')) {
     errors.push('eval is set exactly when source.kind is "eval".');
   }

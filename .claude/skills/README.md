@@ -69,6 +69,8 @@ A skill that ends at a branch hands it to `/pr` in two parts:
 1. It writes the PR body, as `## ` sections, to `node_modules/.cache/skills/<branch>/body.md`: the sections it owes the PR, such as Decisions, Findings by round, Controls and Manual checks.
 2. It runs its own `scripts/write-handoff.js --title "<title>"` (with `--base` or `--draft` when they apply), a wrapper over [`_shared/scripts/handoff.js`](_shared/scripts/handoff.js). That writes `handoff.json` beside the body with the facts nobody types by hand: `skill`, `branch`, the commit (`head`), `base`, `title`, `draft` (always true for `/implement` and `/refresh`) and the parsed `body`.
 
+When a handoff is written, a hook ([`_shared/scripts/record-usage.js`](_shared/scripts/record-usage.js)) measures the run from the session's transcript and its subagents': time, turns, tokens and list cost, from the skill's start. It saves the run to `usage.json` beside the handoff, and `/pr` adds every run there to the PR's conformance record. `/review` is measured the same way when its result is recorded. `/patch` and `/refresh` measure their own runs into their own logs, and `/pr` itself isn't measured.
+
 The handoff carries content, never a command. `/pr` verifies each skill's branch by that skill's own standard, which it alone defines, and refuses if the branch moved since the handoff. It fills the repo's PR template from the body, matching sections by heading, adds the attribution line, and prints the exact push and PR commands; a guard hook allows only those, on that commit. It never edits code. A branch with no handoff gets a title and body drafted from its commits, which the human edits on the PR.
 
 ### The project profile

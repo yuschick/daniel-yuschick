@@ -655,6 +655,25 @@ describe('the conformance record', () => {
     assert.doesNotMatch(scored, /--build-file/);
   });
 
+  it('adds the skill runs’ usage when the branch has one', () => {
+    let scored = '';
+    logConformance({
+      branch: 'feat/thing',
+      base: 'main',
+      skill: null,
+      run: (command) => {
+        scored = command;
+        return { status: 1, output: '' };
+      },
+      runGit: () => ({ ok: true, output: '' }),
+      hasFile: (path) => path.endsWith('usage.json'),
+    });
+    assert.match(
+      scored,
+      / --usage-file 'node_modules\/\.cache\/skills\/feat\/thing\/usage\.json'$/,
+    );
+  });
+
   it('warns and commits nothing when scoring fails', () => {
     const { runGit, calls } = fakeGit([]);
     const logged = logConformance({
