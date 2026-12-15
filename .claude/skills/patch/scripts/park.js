@@ -4,10 +4,10 @@ import {
   LOCKFILE,
   changedFiles,
   isFixFile,
+  isRecordFile,
   readState,
   writeState,
 } from './patch.js';
-import { project } from '../../_shared/scripts/project.js';
 
 /*
  ** Ends a run that can't fix its package safely, such as a patched version
@@ -30,7 +30,7 @@ if (!values.package || !values.reason) {
 }
 
 const leftover = changedFiles().filter(
-  (file) => isFixFile(file) && file !== project.patch.runs,
+  (file) => isFixFile(file) && !isRecordFile(file),
 );
 if (leftover.length > 0) {
   console.error(
