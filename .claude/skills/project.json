@@ -73,6 +73,10 @@
       "the-key-to-good-component-design-is-selfishness"
     ]
   },
+  "patch": {
+    "runs": "packages/evals/runs/patch.json",
+    "minReleaseAgeDays": 3
+  },
   "tokens": {
     "prefix": "--dy-"
   },
@@ -92,6 +96,7 @@
     "spec": "spec-reviewer",
     "component": "component-reviewer",
     "pattern": "pattern-reviewer",
-    "finding": "finding-reviewer"
+    "finding": "finding-reviewer",
+    "dependency": "dependency-reviewer"
   }
 }

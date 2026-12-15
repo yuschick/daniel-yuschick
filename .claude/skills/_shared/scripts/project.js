@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 export const PROFILE_URL = new URL('../../project.json', import.meta.url);
 
 const isString = (value) => typeof value === 'string' && value.length > 0;
+const isPositive = (value) => typeof value === 'number' && value > 0;
 const isColorScheme = (value) => value === 'dark' || value === 'light';
 const isStrings = (value) =>
   Array.isArray(value) && value.length > 0 && value.every(isString);
@@ -43,6 +44,8 @@ const FIELDS = {
   'articles.content': isString,
   'articles.ledgers': isString,
   'articles.outOfScope': isStrings,
+  'patch.runs': isString,
+  'patch.minReleaseAgeDays': isPositive,
   'tokens.prefix': isString,
   'rules.domains': isStrings,
   'commands.buildIcons': isString,
@@ -53,6 +56,7 @@ const FIELDS = {
   'reviewers.component': isString,
   'reviewers.pattern': isString,
   'reviewers.finding': isString,
+  'reviewers.dependency': isString,
 };
 
 /**

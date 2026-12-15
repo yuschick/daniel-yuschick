@@ -36,6 +36,16 @@
         ]
       },
       {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/patch/scripts/record-session.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
         "matcher": "Edit|Write|NotebookEdit",
         "hooks": [
           {
@@ -73,6 +83,16 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/spec/scripts/record-review.js\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "dependency-reviewer",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/skills/patch/scripts/save-report.js\"",
             "timeout": 30
           }
         ]
