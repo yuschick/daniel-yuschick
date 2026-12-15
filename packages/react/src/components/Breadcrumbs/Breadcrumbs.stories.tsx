@@ -660,7 +660,7 @@ export const Keyboard = meta.story({
  * the link. It looks the same and gets the same `href` and label, and the
  * current page doesn't use it.
  */
-export const AsRouterLink = meta.story({
+export const AsComponent = meta.story({
   render: () => (
     <>
       <Breadcrumbs aria-label="Router link">

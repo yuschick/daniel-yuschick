@@ -464,7 +464,7 @@ export const Sizes = meta.story({
  * The size and icon tokens are in `rem`, so the circle and its icon grow with
  * the root font size, here from 16px to 20px.
  */
-export const TextResizing = meta.story({
+export const TextResize = meta.story({
   tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Close' });

@@ -1336,7 +1336,7 @@ export const HoverUnderline = meta.story({
  * Color, background and border changes, and the underline's growth,
  * transition only when motion is welcome; with reduced motion they're instant.
  */
-export const Motion = meta.story({
+export const ReducedMotion = meta.story({
   tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
