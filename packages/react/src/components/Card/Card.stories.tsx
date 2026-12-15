@@ -15,6 +15,7 @@ import {
 import facts from '@package-specs/card/card.facts.json';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
@@ -440,6 +441,7 @@ const meta = preview.meta({
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A surface container for one self-contained piece of content, such as a case study, a plugin, an article or a contact route. It's a compound component: \`Card\` with an optional \`Card.Media\`, then the required \`Card.Title\`, \`Card.Content\` and \`Card.Actions\`, in that fixed order. Any other child, a missing or repeated part, or parts out of order throw in development. Card is static and non-interactive, and a Server Component.

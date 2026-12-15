@@ -9,6 +9,7 @@ import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/announcer/announcer.facts.json';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
@@ -87,6 +88,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({}),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Two visually hidden live regions, one polite and one assertive, and the \`useAnnouncer\` hook that writes to them. Use it to tell screen reader users about a change they can't see, such as "Copied" or a failed submit, without moving focus. It shows nothing on screen, so a sighted user needs their own feedback.

@@ -16,6 +16,7 @@ import facts from '@package-specs/code-block/code-block.facts.json';
 import { createRef } from 'react';
 import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Announcer } from '../Announcer';
@@ -352,6 +353,7 @@ const meta = preview.meta({
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A block of code with its language and a copy button, for code that stands by itself in an article or in documentation. For code inside a sentence, use a \`<code>\` element.

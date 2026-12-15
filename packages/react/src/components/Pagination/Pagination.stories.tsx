@@ -20,6 +20,7 @@ import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
@@ -479,6 +480,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Links between the pages of a long list, such as an article archive: the page before, the page numbers and the page after. When the numbers don't all fit, some collapse into an ellipsis that says which pages it skips, and in a narrow container they become "Page 2 of 12". It measures itself, so there's nothing to set.

@@ -19,6 +19,7 @@ import facts from '@package-specs/copy-button/copy-button.facts.json';
 import { createRef } from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Announcer } from '../Announcer';
@@ -408,6 +409,7 @@ const meta = preview.meta({
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A button that copies a fixed string to the clipboard, such as code, alt text, a bio or a link, and confirms it in place. For five seconds after a copy it shows a check and "Copied", a sweep behind the label counts the time down, and the result is announced. The button never changes size. Another copy starts the five seconds again.

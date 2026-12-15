@@ -27,6 +27,7 @@ import { createPortal } from 'react-dom';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
@@ -781,6 +782,7 @@ const meta = preview.meta({
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The site's primary navigation: a named \`<nav>\` landmark holding a list of page links. It's a compound component: \`Navigation\` takes the current path once, and each \`Navigation.Item\` marks itself current from it, so the current page is never set by hand.

@@ -18,6 +18,7 @@ import facts from '@package-specs/drawer/drawer.facts.json';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Drawer } from './Drawer';
@@ -428,6 +429,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A panel pinned to the left or right edge of the viewport, holding content such as a Navigation. It always shows a close button on the viewport edge, and an optional title beside it.

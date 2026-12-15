@@ -21,6 +21,7 @@ import facts from '@package-specs/text-field/text-field.facts.json';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { TextField } from './TextField';
@@ -323,6 +324,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A single-line text field on the native \`<input>\`, with a label, an optional description and an error message. It suits text, email addresses, passwords, phone numbers, URLs and search terms. Use \`Textarea\` for more than one line and \`Select\` to choose from a list.

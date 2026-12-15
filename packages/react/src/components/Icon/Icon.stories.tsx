@@ -21,6 +21,7 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
 } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Icon } from './Icon';
@@ -114,6 +115,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The one icon component: a single glyph from \`@dy/icons\` at one of the shared sizes, or at \`size="inherit"\`, which sizes it \`1em\` square so it scales with the surrounding text, such as an icon inside an inline link. Pass the icon component itself, never a string name or an element. Icon sets no color, so the glyph takes the text color of whatever contains it.

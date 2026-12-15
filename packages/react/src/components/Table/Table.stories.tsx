@@ -21,6 +21,7 @@ import type {
 import facts from '@package-specs/table/table.facts.json';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
@@ -451,6 +452,7 @@ const meta = preview.meta({
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A data table, for comparing values across rows and columns. It's a compound component whose parts each render one native table element, so a screen reader can say which row and column a cell is in. Table draws the frame, stripes every second row of the body, and scrolls sideways inside a ScrollRegion when it's wider than its container. It isn't for layout, or for a simple list of terms.

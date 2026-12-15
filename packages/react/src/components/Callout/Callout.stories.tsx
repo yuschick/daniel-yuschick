@@ -28,6 +28,7 @@ import {
   InfoIcon,
   TriangleAlertIcon,
 } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
@@ -383,6 +384,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A message set apart from the text around it: an article update, a note or the result of an action.

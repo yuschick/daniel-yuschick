@@ -40,6 +40,8 @@ export default defineMain({
       },
     },
     '@storybook/addon-a11y',
+    // The Design panel, embedding each component's Figma node.
+    '@storybook/addon-designs',
     '@storybook/addon-vitest',
   ],
   core: { disableTelemetry: true },

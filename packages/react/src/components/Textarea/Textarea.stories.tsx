@@ -21,6 +21,7 @@ import facts from '@package-specs/textarea/textarea.facts.json';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Textarea } from './Textarea';
@@ -313,6 +314,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A multi-line text field on the native \`<textarea>\`, with a label, an optional description and an error message. Use \`TextField\` for a single line and \`Select\` to choose from a list.

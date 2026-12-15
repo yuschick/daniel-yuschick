@@ -20,6 +20,7 @@ import facts from '@package-specs/select/select.facts.json';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Select } from './Select';
@@ -415,6 +416,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A single choice from a short list, on the native \`<select>\`, with a label, an optional description and an error message. The browser or the phone opens its own picker, and the browsers that allow it show the system's look.

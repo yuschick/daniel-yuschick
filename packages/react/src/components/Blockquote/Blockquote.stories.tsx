@@ -21,6 +21,7 @@ import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/blockquote/blockquote.facts.json';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
@@ -309,6 +310,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A line set apart from the text beside the brand's angled panel: someone else's words, or a line pulled from the surrounding text.

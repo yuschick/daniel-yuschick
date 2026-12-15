@@ -25,6 +25,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { MenuIcon, XIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
@@ -545,6 +546,7 @@ const meta = preview.meta({
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A button that shows and hides a non-modal panel of content next to it, such as the narrow site header's menu. It's a compound component: \`Popover\` holds the state, \`Popover.Trigger\` renders your button, and \`Popover.Content\` is the panel, a native \`popover="auto"\` element placed against the trigger with CSS anchor positioning.

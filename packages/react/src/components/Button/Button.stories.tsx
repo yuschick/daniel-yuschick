@@ -20,6 +20,7 @@ import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { ArrowRightIcon, DownloadIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from './Button';
@@ -198,6 +199,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Every action that carries a text label, optionally with one decorative icon before or after it. It renders a native \`<button>\` and nothing else. \`intent\` communicates meaning and \`variant\` sets the visual style, and with it the button's priority within a screen region.

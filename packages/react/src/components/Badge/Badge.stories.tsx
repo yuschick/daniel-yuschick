@@ -15,6 +15,7 @@ import {
 import facts from '@package-specs/badge/badge.facts.json';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Typography } from '../Typography';
@@ -140,6 +141,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A short static label on a filled pill, such as an article's topic or an item's status.

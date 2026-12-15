@@ -16,6 +16,7 @@ import facts from '@package-specs/logo/logo.facts.json';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Logo } from './Logo';
@@ -188,6 +189,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The Daniel Yuschick brand mark, for branded regions such as the page header and footer. It's non-interactive, and static unless \`isAnimated\` plays its animation. The \`mark\` lockup is the initials alone, exposed as an image named ${NAME}. The \`full\` lockup adds the name as real text, and hides the initials from assistive tech so the name is read once.

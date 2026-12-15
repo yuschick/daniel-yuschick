@@ -1,5 +1,6 @@
 import addonA11y from '@storybook/addon-a11y';
 import type { A11yParameters } from '@storybook/addon-a11y';
+import addonDesigns from '@storybook/addon-designs';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 
@@ -14,7 +15,7 @@ import { ThemedDocsContainer } from './ThemedDocsContainer';
  * tags, which Storybook only reads from the config folder.
  */
 export const previewAnnotations = {
-  addons: [addonDocs(), addonA11y()],
+  addons: [addonDocs(), addonA11y(), addonDesigns()],
   // Stories carry the tags of the preview they import, so this must match the
   // docs app's config folder, which Storybook reads statically. Without it a
   // docs page finds no primary story, and loses its preview and props table.

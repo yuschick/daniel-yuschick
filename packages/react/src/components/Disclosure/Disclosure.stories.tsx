@@ -21,6 +21,7 @@ import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
@@ -459,6 +460,7 @@ const meta = preview.meta({
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A heading-like control that shows and hides a panel, for detail that some readers want and most can skip, such as a TL;DR. It's a native \`<details>\` and \`<summary>\`, so the browser gives it its keyboard support, its expanded state and its toggling, which all work before the page's JavaScript loads.

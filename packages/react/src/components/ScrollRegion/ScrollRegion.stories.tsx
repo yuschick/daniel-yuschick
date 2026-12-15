@@ -16,6 +16,7 @@ import { createRef, useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { ScrollRegion } from './ScrollRegion';
@@ -216,6 +217,7 @@ const meta = preview.meta({
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A container that scrolls its content sideways, so the page never does. While its content is wider than it is, it's a named region that takes focus, so the arrow keys can scroll it. When everything fits, it's a plain \`<div>\` that adds no tab stop and no landmark. It measures itself, so there's nothing to set.

@@ -18,6 +18,7 @@ import facts from '@package-specs/breadcrumbs/breadcrumbs.facts.json';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
@@ -355,6 +356,7 @@ const meta = preview.meta({
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Where a page sits in the site: a trail of links from the top down, which can end with the current page's name. It stands above a page's title, where an eyebrow would, and is exactly as tall as one. It's a compound component: \`Breadcrumbs\` is the named landmark and the list, and each \`Breadcrumbs.Item\` is one step.

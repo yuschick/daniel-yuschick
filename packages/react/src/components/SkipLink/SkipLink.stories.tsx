@@ -17,6 +17,7 @@ import facts from '@package-specs/skip-link/skip-link.facts.json';
 import { createRef } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
@@ -240,6 +241,7 @@ const meta = preview.meta({
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A link past the repeated header to the page's main content. It's visually hidden until it has focus, then shows in the corner of the viewport, above a sticky header. Press Tab in an example to see it.

@@ -16,6 +16,7 @@ import facts from '@package-specs/typography/typography.facts.json';
 import { SIZES } from '@package-types/common';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Typography } from './Typography';
@@ -204,6 +205,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The system's one component for body type: running text, intros, metadata and eyebrows. It renders a single native element chosen by \`as\` (default \`<p>\`), styled by \`size\`, \`weight\`, \`casing\` and \`intent\` from the body type scale. It's static and non-interactive. For headings use Heading, and for links use Anchor with \`variant="inline"\`.

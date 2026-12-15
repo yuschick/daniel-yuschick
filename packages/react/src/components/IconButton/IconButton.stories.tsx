@@ -17,6 +17,7 @@ import { expect, fn, userEvent } from 'storybook/test';
 
 import { MenuIcon, XIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { IconButton } from './IconButton';
@@ -213,6 +214,7 @@ const meta = preview.type<{ args: IconButtonAriaLabelProps }>().meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `An action whose meaning is clear from one icon, where a visible label wouldn't fit or would add noise, such as close, menu, next or download. It renders a native \`<button>\` holding one decorative icon. \`intent\` and \`variant\` mean exactly what they mean on Button.

@@ -15,6 +15,7 @@ import {
 import facts from '@package-specs/heading/heading.facts.json';
 import { expect, userEvent } from 'storybook/test';
 
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Heading } from './Heading';
@@ -157,6 +158,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The system's one heading component, for every section, card, feature and hero title. It renders a native \`<h1>\`–\`<h6>\` chosen by the required \`as\` prop, and is styled by \`size\` from the display type scale. The level and the size are independent: pick the level from the document outline and the size from the design. It's static and non-interactive.

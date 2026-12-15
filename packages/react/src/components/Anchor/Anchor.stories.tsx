@@ -22,6 +22,7 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
 } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
 import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from './Anchor';
@@ -211,6 +212,7 @@ const meta = preview.meta({
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Every control that navigates and carries a text label, optionally with one decorative icon before or after it. It renders a native \`<a href>\`, either styled like Button or, with \`variant="inline"\`, as recolored text inside a run of prose. Use Button when activation performs an action in place.
