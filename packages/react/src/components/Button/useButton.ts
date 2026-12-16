@@ -22,11 +22,12 @@ const ICON_SIZES = {
  * (RX-09), which isn't exported from `index.ts`.
  *
  * @param options - The resolved props and the consumer's remaining attributes.
- * @returns The finished props for the `<button>`, its label `<span>`, its Icon and its pending indicator.
+ * @returns The finished props for the `<button>`, its two layers, its label `<span>`, its Icon and its pending indicator, and the pending layer's label.
  */
 export function useButton({
   ariaDisabled,
   buttonRef,
+  children,
   disabled,
   htmlAttributes,
   intent,
@@ -39,6 +40,7 @@ export function useButton({
   onMouseUp,
   onPointerDown,
   onPointerUp,
+  pendingText,
   size,
   variant,
 }: UseButtonOptions): UseButtonReturn {
@@ -60,6 +62,10 @@ export function useButton({
     onPointerUp,
   });
 
+  // An empty or whitespace-only pendingText counts as unset, so a pending
+  // button is never left without a name (D80).
+  const hasPendingText = Boolean(pendingText?.trim());
+
   const internalProps = {
     ref: buttonRef,
     type: 'button',
@@ -72,10 +78,28 @@ export function useButton({
     ...inoperableProps,
   } satisfies React.ComponentPropsWithRef<'button'>;
 
+  // Only Button sets these, from isPending, so they're set after the merge and
+  // a consumer's own values never reach the DOM (D83).
+  const pendingAttributes = {
+    'aria-busy': inoperableProps['aria-busy'],
+    'data-pending': inoperableProps['data-pending'],
+  };
+
   return {
-    buttonProps: mergeProps(internalProps, htmlAttributes),
+    buttonProps: {
+      ...mergeProps(internalProps, htmlAttributes),
+      ...pendingAttributes,
+    },
     iconProps: { size: ICON_SIZES[size] },
     labelProps: { className: styles.label },
     pendingIndicatorProps: { className: styles['pending-indicator'] },
+    pendingLabel: hasPendingText ? pendingText : children,
+    // Without pendingText, the pending layer renders only while pending (D80).
+    // `data-pending` hides whichever layer is inactive (D79, CSS-06).
+    pendingLayerProps:
+      hasPendingText || isPending
+        ? { className: cx(styles.layer, styles['layer-pending']) }
+        : null,
+    restingLayerProps: { className: cx(styles.layer, styles['layer-resting']) },
   };
 }

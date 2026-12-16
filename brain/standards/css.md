@@ -218,6 +218,7 @@ export function Button({
 - Component tokens **MUST** reference system design tokens (`var(--dy-color-...)` or `var(--dy-space-...)`) rather than hardcoded primitive values.
 - A value that never changes across states, variants or sizes **MAY** use its system token directly, with no component token in between (`border-radius: var(--dy-border-radius-rounded)`).
 - **Exception: grid area names.** A `grid-template-areas` value that changes across variants **MUST** be written as a literal value in each variant's rule, not through a custom property. CSS Modules scope area names, but a name inside a custom property isn't scoped, so it wouldn't match the scoped names in `grid-area` and every item would fall into one cell. Write the literal once per layout, with a comment pointing to this exception. Any other grid property, such as `grid-template-rows`, still follows the rule.
+- **Exception: animation names.** An `animation` that only runs in a state or variant **MUST** be declared, with its keyframes name written literally, in that state's or variant's rule, not through a custom property. CSS Modules scope `@keyframes` names, but a name inside a custom property isn't scoped, so it wouldn't match the scoped keyframes and nothing would animate. Every other value in the declaration, such as its duration, easing and delay, **MUST** still be a token, and the comment beside it points to this exception.
 
 ```css
 /* ✅ Correct: Single CSS declaration driven by local variable overrides */

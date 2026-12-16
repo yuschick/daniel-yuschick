@@ -19,6 +19,8 @@ export const Button = function Button({
   disabled,
   'aria-disabled': ariaDisabled,
   isPending = false,
+  // Intentionally `undefined` by default: the pending layer repeats `children` (RX-03, D80).
+  pendingText,
   onClick,
   onClickCapture,
   onDoubleClick,
@@ -28,25 +30,34 @@ export const Button = function Button({
   onPointerUp,
   ...htmlAttributes
 }: ButtonProps) {
-  const { buttonProps, iconProps, labelProps, pendingIndicatorProps } =
-    useButton({
-      ariaDisabled,
-      buttonRef: externalRef,
-      disabled,
-      htmlAttributes,
-      intent,
-      isDisabled,
-      isPending,
-      onClick,
-      onClickCapture,
-      onDoubleClick,
-      onMouseDown,
-      onMouseUp,
-      onPointerDown,
-      onPointerUp,
-      size,
-      variant,
-    });
+  const {
+    buttonProps,
+    iconProps,
+    labelProps,
+    pendingIndicatorProps,
+    pendingLabel,
+    pendingLayerProps,
+    restingLayerProps,
+  } = useButton({
+    ariaDisabled,
+    buttonRef: externalRef,
+    children,
+    disabled,
+    htmlAttributes,
+    intent,
+    isDisabled,
+    isPending,
+    onClick,
+    onClickCapture,
+    onDoubleClick,
+    onMouseDown,
+    onMouseUp,
+    onPointerDown,
+    onPointerUp,
+    pendingText,
+    size,
+    variant,
+  });
 
   return (
     /*
@@ -60,13 +71,16 @@ export const Button = function Button({
       type={buttonProps.type}
       {...buttonProps}
     >
-      {isPending ? <PendingIndicator {...pendingIndicatorProps} /> : null}
-      {iconLeading && !isPending ? (
-        <Icon icon={iconLeading} {...iconProps} />
-      ) : null}
-      <span {...labelProps}>{children}</span>
-      {iconTrailing && !isPending ? (
-        <Icon icon={iconTrailing} {...iconProps} />
+      <span {...restingLayerProps}>
+        {iconLeading ? <Icon icon={iconLeading} {...iconProps} /> : null}
+        <span {...labelProps}>{children}</span>
+        {iconTrailing ? <Icon icon={iconTrailing} {...iconProps} /> : null}
+      </span>
+      {pendingLayerProps ? (
+        <span {...pendingLayerProps}>
+          <PendingIndicator {...pendingIndicatorProps} />
+          <span {...labelProps}>{pendingLabel}</span>
+        </span>
       ) : null}
     </button>
   );
