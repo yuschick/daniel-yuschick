@@ -24,6 +24,7 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 
 - **Verify, then push, in that order, on the same commit.** A hook allows only the two commands the prepare script printed, for the exact commit it verified.
 - **Never edit the work here.** If verification fails, report it; fixing belongs to the skill that made the branch. The one change `/pr` makes is its script's: a commit holding the branch's conformance record, under `<paths.evalsLog>`, made before verifying, so what's verified is what's pushed.
+- **CI runs the heavy gates.** `<commands.verify>` is lint, types and formatting only. Build and test, the Storybook browser tests above all, overload a laptop and fail on timeouts there, and CI runs them on every PR anyway, with the skills' tests and the spec check. So a PR is ready to merge only when CI is green.
 - **Approving and merging are human decisions.** `settings.json` denies them to every agent.
 
 ## Input

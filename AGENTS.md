@@ -21,7 +21,7 @@ Ambiguity is a question, not a guess, unless the repo already settles it. Settle
 - `pnpm format:check` (Prettier owns formatting; don't hand-format around it)
 - `pnpm score` (conformance: rules met, escape hatches and adoption, per workspace; `--log` adds a record; see [`packages/evals`](packages/evals/README.md))
 
-Run all of them after every change and report failures plainly, naming what ran. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
+Run all of them after every change and report failures plainly, naming what ran. `/pr` runs only lint, types and formatting before it pushes. CI runs everything on every PR, so merge only when CI is green. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
 
 ## Layout
 
