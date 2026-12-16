@@ -111,6 +111,22 @@
               "variableId": "VariableID:112:427"
             }
           }
+        },
+        "transparent": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0, 0, 0],
+            "hex": "#000000",
+            "alpha": 0
+          },
+          "$description": "Forced-colors border, invisible otherwise: a fully transparent border that keeps a floating panel's edge in forced colors mode, where the browser removes the shadow and draws the border in a system color (popover D11, CSS-08). Not a boundary; it adds no contrast. Dark: transparent.",
+          "$extensions": {
+            "com.figma": {
+              "scopes": ["STROKE_COLOR"],
+              "variableId": "VariableID:636:20529"
+            }
+          }
         }
       },
       "shadow": {

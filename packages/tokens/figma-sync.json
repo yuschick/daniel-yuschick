@@ -3,12 +3,12 @@
   "collections": {
     "EffectStyles": {
       "name": "Effects",
-      "fingerprint": "4d3fd3a6",
+      "fingerprint": "a3a4260a",
       "files": ["effects.json"]
     },
     "VariableCollectionId:112:407": {
       "name": "Portfolio Color",
-      "fingerprint": "3a540097",
+      "fingerprint": "05788709",
       "files": ["color.dark.json"]
     },
     "VariableCollectionId:389:1970": {
@@ -23,7 +23,7 @@
     },
     "VariableCollectionId:595:79931": {
       "name": "Portfolio Light",
-      "fingerprint": "f1f2536d",
+      "fingerprint": "44ff75f5",
       "files": ["light.json"]
     },
     "VariableCollectionId:107:440": {
