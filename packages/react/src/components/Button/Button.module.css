@@ -82,7 +82,7 @@
 
       /* Nothing moves by default: the strokes dim in turn (D74). The name is
          literal in each animation, because CSS Modules doesn't scope a name
-         held in a custom property. */
+         held in a custom property (CSS-07's animation-name exception). */
       animation: pending-dim var(--button-duration-pending) linear
         calc(var(--button-duration-pending) * 0.15 * var(--button-stroke-index))
         infinite;
