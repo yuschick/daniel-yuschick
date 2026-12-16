@@ -1,3 +1,4 @@
+import { useEventListener } from '@package-hooks/useEventListener';
 import {
   CONFORMANCE_BOX_FIELDS,
   CONFORMANCE_BOX_NONE,
@@ -16,10 +17,13 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/pagination/pagination.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import { createRef } from 'react';
+import { createRef, useRef } from 'react';
 import { renderToString } from 'react-dom/server';
+import { useArgs } from 'storybook/preview-api';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import type { AnchorAsProps } from '../Anchor';
 import { Pagination } from './Pagination';
@@ -410,6 +414,57 @@ const inContainer = (inlineSize: string) =>
     );
   };
 
+// Every story's links point to a fragment of the canvas, `#page-2` and so on.
+const PAGE_HASH_PREFIX = '#page-';
+
+interface PageChangeListenerProps {
+  children: React.ReactNode;
+  onPageChange: (page: number) => void;
+}
+
+/**
+ * Stands in for an app's router in the sandbox: a click on a page link passes
+ * the page its URL names to `onPageChange`, instead of following the link.
+ */
+function PageChangeListener({
+  children,
+  onPageChange,
+}: PageChangeListenerProps) {
+  const internalRef = useRef<HTMLDivElement>(null);
+
+  useEventListener({
+    element: internalRef,
+    eventName: 'click',
+    handler: (event) => {
+      if (!(event.target instanceof Element)) {
+        return;
+      }
+      const hash = event.target.closest('a')?.hash ?? '';
+      if (!hash.startsWith(PAGE_HASH_PREFIX)) {
+        return;
+      }
+      event.preventDefault();
+      onPageChange(Number(hash.slice(PAGE_HASH_PREFIX.length)));
+    },
+  });
+
+  return <div ref={internalRef}>{children}</div>;
+}
+
+/** Moves the sandbox to the page a clicked link names, through its args. */
+function PageChangeDecorator(Story: React.ComponentType) {
+  const [, updateArgs] = useArgs<PaginationProps>();
+  return (
+    <PageChangeListener
+      onPageChange={(page) => {
+        updateArgs({ currentPage: page });
+      }}
+    >
+      <Story />
+    </PageChangeListener>
+  );
+}
+
 /**
  * Stands in for a router's link: a module-level component that spreads every
  * prop it's given on an `<a>`, with a marker that shows it rendered the link.
@@ -422,13 +477,13 @@ function StandInLink({ children, ...htmlAttributes }: AnchorAsProps) {
   );
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Pagination',
   component: Pagination,
   args: {
     'aria-label': NAME,
     currentPage: 1,
-    getHref: ({ page }) => `#page-${String(page)}`,
+    getHref: ({ page }) => `${PAGE_HASH_PREFIX}${String(page)}`,
     pageCount: 2,
   },
   argTypes: {
@@ -478,6 +533,7 @@ const meta = {
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Links between the pages of a long list, such as an article archive: the page before, the page numbers and the page after. When the numbers don't all fit, some collapse into an ellipsis that says which pages it skips, and in a narrow container they become "Page 2 of 12". It measures itself, so there's nothing to set.
@@ -506,18 +562,17 @@ import { Pagination } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof Pagination>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The first of two pages: a named landmark with a link for each page and one to
  * the next. There's no previous link, and its empty slot keeps the numbers
- * centered.
+ * centered. Clicking a link moves the sandbox to its page, as an app's router
+ * would, and the `currentPage` control follows.
  */
-export const Default: Story = {
-  decorators: [inContainer(FITS_SEVEN_SLOTS)],
+export const Default = meta.story({
+  // The page decorator sits inside the container, so the links still fill it.
+  decorators: [PageChangeDecorator, inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
     const nav = canvas.getByRole('navigation', { name: NAME });
     const { list, nextSlot, previousSlot } = readRow(canvasElement);
@@ -545,13 +600,13 @@ export const Default: Story = {
     await expect(previousSlot.attributes).toHaveLength(1);
     await expect(readCenter(list)).toBeCloseTo(readCenter(nav), 0);
   },
-};
+});
 
 /**
  * Page 2 of 12 in a container that fits 7 slots. The pages near the end are
  * skipped, and the ellipsis says which, for a screen reader.
  */
-export const SkippedAtEnd: Story = {
+export const SkippedAtEnd = meta.story({
   args: { currentPage: 2, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -570,14 +625,14 @@ export const SkippedAtEnd: Story = {
       canvas.getByRole('link', { current: 'page' }),
     ).toHaveTextContent('2');
   },
-};
+});
 
 /**
  * Page 6 of 12: the current page sits in the middle, with an ellipsis on each
  * side. An ellipsis isn't a link. It holds a "…" hidden from
  * assistive technology, and text that's hidden from sight.
  */
-export const SkippedAtBothEnds: Story = {
+export const SkippedAtBothEnds = meta.story({
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -609,10 +664,10 @@ export const SkippedAtBothEnds: Story = {
       '#page-7',
     );
   },
-};
+});
 
 /** Page 11 of 12: the pages near the start are skipped. */
-export const SkippedAtStart: Story = {
+export const SkippedAtStart = meta.story({
   args: { currentPage: 11, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -631,10 +686,11 @@ export const SkippedAtStart: Story = {
       canvas.getByRole('link', { current: 'page' }),
     ).toHaveTextContent('11');
   },
-};
+});
 
 /** The same 12 pages in a container wide enough for all of them. */
-export const EveryPageFits: Story = {
+export const EveryPageFits = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_EVERY_PAGE)],
   play: async ({ canvasElement }) => {
@@ -644,7 +700,7 @@ export const EveryPageFits: Story = {
       ),
     );
   },
-};
+});
 
 /**
  * A container that gets wider, then narrower. The numbers follow it without
@@ -652,7 +708,8 @@ export const EveryPageFits: Story = {
  * its focus. Under `30rem` the numbers become the status, which drops focus
  * from the link it hides.
  */
-export const ContainerChanges: Story = {
+export const ContainerChanges = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement, step }) => {
@@ -700,14 +757,14 @@ export const ContainerChanges: Story = {
       await expect(list.children).toHaveLength(5);
     });
   },
-};
+});
 
 /**
  * In a container narrower than `30rem`, the status says which page it is. The
  * page links are gone for everyone, so Tab goes from the previous link to the
  * next.
  */
-export const NarrowStatus: Story = {
+export const NarrowStatus = meta.story({
   args: { currentPage: 2, pageCount: 12 },
   decorators: [inContainer(NARROW)],
   play: async ({ canvas, canvasElement }) => {
@@ -727,13 +784,13 @@ export const NarrowStatus: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('link', { name: 'Next' })).toHaveFocus();
   },
-};
+});
 
 /**
  * The last page has no next link, and its empty slot keeps the numbers
  * centered.
  */
-export const LastPage: Story = {
+export const LastPage = meta.story({
   args: { currentPage: 5, pageCount: 5 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -749,10 +806,10 @@ export const LastPage: Story = {
     );
     await expect(readCenter(list)).toBeCloseTo(readCenter(nav), 0);
   },
-};
+});
 
 /** `previousText` and `nextText` name the links for the list they belong to. */
-export const CustomLabels: Story = {
+export const CustomLabels = meta.story({
   args: {
     currentPage: 2,
     nextText: 'Older',
@@ -770,13 +827,14 @@ export const CustomLabels: Story = {
       'next',
     );
   },
-};
+});
 
 /**
  * A label wider than a 320px container wraps inside its own link, and nothing
  * overflows sideways.
  */
-export const LongLabels: Story = {
+export const LongLabels = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 2,
     nextText: 'Older articles about accessibility and design systems',
@@ -800,13 +858,14 @@ export const LongLabels: Story = {
     }
     await expect(container.scrollWidth).toBe(container.clientWidth);
   },
-};
+});
 
 /**
  * Keyboard use: Tab reaches the previous link, the page links and the next link
  * in that order, goes past the ellipses, and Enter follows a link.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 6,
     // Stays on this page, so the rest of the story can run.
@@ -855,13 +914,13 @@ export const Keyboard: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
   },
-};
+});
 
 /**
  * With `linkAs` set to a component, such as a router's link, every link renders
  * as it, and each one gets its `href`, its name and its place in the list.
  */
-export const LinkAsComponent: Story = {
+export const LinkAsComponent = meta.story({
   args: { currentPage: 2, linkAs: StandInLink, pageCount: 3 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas }) => {
@@ -882,23 +941,25 @@ export const LinkAsComponent: Story = {
     ]);
     await expect(links[2]).toHaveAttribute('aria-current', 'page');
   },
-};
+});
 
 /** A list with one page has nowhere to go, so nothing renders. */
-export const SinglePage: Story = {
+export const SinglePage = meta.story({
+  tags: ['test-only'],
   args: { pageCount: 1 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole('navigation')).toBeNull();
     await expect(readContainer(canvasElement)).toBeEmptyDOMElement();
   },
-};
+});
 
 /**
  * Page 99 of 12, as a hand-typed URL could ask for. It renders as the last
  * page, so every link goes to a page that exists, and warns in development.
  */
-export const PageOutOfRange: Story = {
+export const PageOutOfRange = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 99, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas }) => {
@@ -910,14 +971,15 @@ export const PageOutOfRange: Story = {
     ).toHaveAttribute('href', '#page-11');
     await expect(canvas.queryByRole('link', { name: 'Next' })).toBeNull();
   },
-};
+});
 
 /**
  * A 320px container with the text at 200% and a reader's own text spacing on
  * top. The row wraps onto more lines, the labels stay whole, and nothing
  * overflows sideways.
  */
-export const NarrowWithLargeText: Story = {
+export const NarrowWithLargeText = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 2, pageCount: 12 },
   decorators: [inContainer('320px')],
   render: (args) => (
@@ -964,13 +1026,14 @@ export const NarrowWithLargeText: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * In forced-colors mode the browser replaces the current link's fill, so a bar
  * under it marks the page instead. The other links' bars match the background.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   play: async ({ canvas, canvasElement }) => {
@@ -1016,10 +1079,11 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /** In a right-to-left page, the previous link is on the right. */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 2, pageCount: 3 },
   decorators: [inContainer(FITS_SEVEN_SLOTS)],
   render: (args) => (
@@ -1039,12 +1103,13 @@ export const RightToLeft: Story = {
       canvas.getByRole('link', { name: 'Next' }).getBoundingClientRect().left,
     ).toBeCloseTo(edges.left, 0);
   },
-};
+});
 
 const navRef = createRef<HTMLElement>();
 
 /** `ref` and the native attributes reach the `<nav>`. */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -1067,13 +1132,14 @@ export const NativeAttributes: Story = {
     await userEvent.click(nav);
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
-};
+});
 
 /**
  * What the server sends: 7 slots, since only the browser knows how many fit.
  * The pagination shown is the same one once it has been measured.
  */
-export const ServerMarkup: Story = {
+export const ServerMarkup = meta.story({
+  tags: ['test-only'],
   args: { currentPage: 6, pageCount: 12 },
   decorators: [inContainer(FITS_EVERY_PAGE)],
   play: async ({ args, canvasElement }) => {
@@ -1092,14 +1158,15 @@ export const ServerMarkup: Story = {
     await expect(server.querySelectorAll('a')).toHaveLength(7);
     await waitFor(() => expect(readItems(canvasElement)).toHaveLength(12));
   },
-};
+});
 
 /**
  * The divider sits above one row. Both side slots are equally wide whatever
  * their labels, so the numbers stay centered, with the same gap between
  * everything in the row.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   args: {
     currentPage: 3,
     nextText: 'Next',
@@ -1175,13 +1242,14 @@ export const Layout: Story = {
       canvas.getByRole('link', { name: 'Next' }).getBoundingClientRect().right,
     ).toBeCloseTo(edges.right, 0);
   },
-};
+});
 
 /**
  * The five variants Figma draws, compared with the rendered styles. It proves
  * which tokens render where; layout and behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ getHref }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1221,4 +1289,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

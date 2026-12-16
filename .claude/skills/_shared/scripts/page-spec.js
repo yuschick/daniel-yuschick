@@ -153,7 +153,7 @@ export function buildPageLedger({ sections }) {
     ...PAGE_WIDTHS.map(({ width, frame }, index) => ({
       id: `V${index + 1}`,
       section: 'Visual parity',
-      requirement: `At ${width}, the built page's tiles (page-${width}-*.png) match the Figma ${frame} frame's (figma-${width}-*.png): the same sections in the same order, with the same layout, alignment, spacing, sizes, colours and imagery, within the content's natural reflow${accepted}.`,
+      requirement: `At ${width}, the built page's tiles (page-${width}-*.png) match the Figma ${frame} frame's (figma-${width}-*.png): the same sections in the same order, with the same layout, alignment, spacing, sizes, colors and imagery, within the content's natural reflow${accepted}.`,
     })),
   ];
 }

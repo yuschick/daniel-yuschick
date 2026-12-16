@@ -375,8 +375,8 @@ describe('useDrawerElement', () => {
       fireEvent.keyDown(link, { key: 'Escape' });
       expect(onIsOpenChange).not.toHaveBeenCalled();
 
-      const isNotCancelled = fireEvent.keyDown(link, { key: 'Escape' });
-      expect(isNotCancelled).toBe(false);
+      const isNotCanceled = fireEvent.keyDown(link, { key: 'Escape' });
+      expect(isNotCanceled).toBe(false);
       expect(onIsOpenChange).toHaveBeenCalledExactlyOnceWith(false);
     });
 

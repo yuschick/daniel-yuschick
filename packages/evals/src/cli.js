@@ -25,6 +25,7 @@ counts its escape hatches and measures its adoption of @dy/react.
   --source <kind>      ${SOURCE_KINDS.join(', ')} (default: manual)
   --branch <name>      Default: the current branch
   --build-file <file>  JSON of the skill run behind it (see record.js: Build)
+  --usage-file <file>  JSON list of what each skill run cost (record.js: SkillRun)
   --eval-file <file>   JSON of the eval run behind it (see record.js: EvalRun)
   --design <file>      Add a Figma score the collector returned; repeatable.
                        Scores no code unless --target or --path asks for it
@@ -71,6 +72,7 @@ function readOptions(commandLine) {
       source: { type: 'string', default: 'manual' },
       branch: { type: 'string' },
       'build-file': { type: 'string' },
+      'usage-file': { type: 'string' },
       'eval-file': { type: 'string' },
       design: { type: 'string', multiple: true, default: [] },
       'design-name': { type: 'string' },
@@ -188,6 +190,10 @@ async function main() {
     build: await readJson(options['build-file']),
     eval: await readJson(options['eval-file']),
   };
+  const usage = await readJson(options['usage-file']);
+  if (usage !== null) {
+    record.usage = usage;
+  }
 
   if (options.log) {
     const file = await writeRecord({ root, record });

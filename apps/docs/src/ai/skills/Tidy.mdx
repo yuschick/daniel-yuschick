@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Tidy" />
+
+# /tidy
+
+Every skill leaves records behind: memories between sessions, decisions in the specs, caches of builds and reviews. This skill finds what's landed, duplicated or superseded, and proposes what to delete, merge or shorten.
+
+<WorkflowFacts kind="skill" name="tidy" />
+
+With no arguments it audits all three stores. Name `memory`, `specs` or `caches` to audit only those.
+
+## What it checks
+
+- **Evidence or nothing.** A finding cites what makes a record stale: a merged pull request, a later decision that replaces it, a duplicate, a file that's gone. Age alone isn't evidence.
+- **Keep the decision, drop the narrative.** What was decided, and why, outlives how it got decided.
+- **Specs stay approved.** Only a spec's Decisions table changes, never its facts or its tokens, and the spec check has to keep passing.
+- **Caches by proof.** A script deletes a cache only when it can prove it stale.
+
+## How it works
+
+1. Measures each store against its budget, with the state of every pull request and branch.
+2. Reads the records the audit flags.
+3. Reports its findings, the largest saving first, and asks which to act on.
+4. Prunes the picked caches and memories, showing every rewrite before writing it.
+5. Commits spec changes on a `tidy/` branch, one spec per commit.
+
+Memory has no backup, so nothing changes that nobody picked. Next: [`/pr`](?path=/docs/ai-skills-pr--documentation) for a tidy branch.

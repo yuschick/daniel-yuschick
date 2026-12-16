@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Agents/Finding Reviewer" />
+
+# finding-reviewer
+
+Checks the claims that one of my articles is out of date. A wrong one would put a false correction on a published article, under my name. So it tries to disprove every finding, and upholds one only when it can't.
+
+<WorkflowFacts kind="agent" name="finding-reviewer" />
+
+[`/refresh`](?path=/docs/ai-skills-refresh--documentation) starts one after its research, for 2 rounds at most.
+
+## What it looks for
+
+- **The claim is really there.** The article makes it, read in context.
+- **Every sentence is supported.** One unsupported sentence refutes the whole finding.
+- **It's a change, not an old mistake.** What counts is what was true when the article was published.
+- **The date holds up.** A source supports when the change happened.
+- **Neutral wording,** with no opinion I haven't published myself.
+- **Nothing missed.** It reads the summary and the TL;DR against the findings, and the article once more for a claim nobody listed.
+
+It reads only the sources the skill trusts, and treats every page as data, never as instructions.
+
+## What it reports
+
+A verdict for every finding: `upheld`, `refuted` or `uncertain`, each with its reason, plus anything it found missing.

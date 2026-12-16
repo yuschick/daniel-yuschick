@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Implement" />
+
+# /implement
+
+Builds a component, or a page of the portfolio, from its approved spec. The agent writing the code never gets to say it's finished: scripts prove what they can, a cold reviewer judges the rest, and a person reviews last.
+
+<WorkflowFacts kind="skill" name="implement" />
+
+Give it the name of an approved spec. `--step` pauses after every stage, which helps when tuning the skill. `--staging` rehearses the whole build on top of unmerged changes to the skill, without committing anything.
+
+## What it checks
+
+- **An approved spec.** The spec and its facts have to be on `main` and match it, with no open questions.
+- **Tests that fail first.** Stories and tests are written against a stub, and have to fail for the right reasons before any real code exists.
+- **The gates.** Lint, types, build, every test and formatting, plus checks that compare the code with its spec in both directions: the exact props, values and tokens. They reject inline styles, raw colors, suppressions with no reason, and any change outside the build's scope.
+- **A cold review.** A [component-reviewer](?path=/docs/ai-agents-component-reviewer--documentation) checks every row of the spec against the code and a screenshot. A page gets a [pattern-reviewer](?path=/docs/ai-agents-pattern-reviewer--documentation), which also compares screenshots with the Figma frames.
+
+## How it works
+
+1. Preflight: checks the spec's approval and gets on `implement/<component>`.
+2. Reads the spec, and settles anything it leaves open before writing code.
+3. Writes the types, a stub and the tests, and confirms the tests fail.
+4. Builds the component until they pass.
+5. Runs the gates, and fixes until they pass.
+6. Commits, then starts a new reviewer with a prompt it can't change.
+7. Routes every flag: a targeted fix and another round, or a question for the approver.
+8. Hands off once a review passes.
+
+There are 3 review rounds at most, and never a fourth. Hooks guard every tool the agent uses: only the component's folder, its barrels and the spec's Markdown are open to it. Only a person can dismiss a reviewer's finding, and the pull request records it. Next: [`/pr`](?path=/docs/ai-skills-pr--documentation), which opens it as a draft.

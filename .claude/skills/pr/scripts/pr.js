@@ -12,6 +12,7 @@ import {
   handoffDirectory,
 } from '../../_shared/scripts/handoff.js';
 import { project } from '../../_shared/scripts/project.js';
+import { USAGE_FILE } from '../../_shared/scripts/record-usage.js';
 import { dropAssignments, parseCommand } from '../../_shared/scripts/shell.js';
 import { readSpecEditErrors } from '../../_shared/scripts/spec-edits.js';
 import {
@@ -479,7 +480,7 @@ function readRecordKind(file) {
  * hand or by an eval run stay. Measuring never
  * blocks a PR: if scoring fails, nothing is committed and a warning says why.
  *
- * @param {{ branch: string, base: string, skill: string | null, run?: typeof runShell, runGit?: typeof git, readKind?: typeof readRecordKind }} options
+ * @param {{ branch: string, base: string, skill: string | null, run?: typeof runShell, runGit?: typeof git, readKind?: typeof readRecordKind, hasFile?: (path: string) => boolean }} options
  * @returns {{ file: string | null, removed: string[], warning: string | null }}
  */
 export function logConformance({
@@ -489,6 +490,7 @@ export function logConformance({
   run = runShell,
   runGit = git,
   readKind = readRecordKind,
+  hasFile = (path) => existsSync(resolve(path)),
 }) {
   let buildFlag = '';
   const component = branch.slice(branch.indexOf('/') + 1);
@@ -522,8 +524,14 @@ export function logConformance({
     buildFlag = ` --build-file ${buildPath}`;
   }
 
+  // What each skill run behind the branch cost, as record-usage.js measured it.
+  const usagePath = `${handoffDirectory(branch)}/${USAGE_FILE}`;
+  const usageFlag = hasFile(usagePath)
+    ? ` --usage-file ${shellQuote(usagePath)}`
+    : '';
+
   const { status, output } = run(
-    `${project.commands.score} --log --source pr --branch ${shellQuote(branch)}${buildFlag}`,
+    `${project.commands.score} --log --source pr --branch ${shellQuote(branch)}${buildFlag}${usageFlag}`,
   );
   const file = /^LOGGED: (\S+)$/m.exec(output)?.[1] ?? null;
   if (status !== 0 || file === null) {

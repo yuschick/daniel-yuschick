@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { IconGallery } from './blocks/IconGallery';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Every icon is a [Lucide](https://lucide.dev) glyph on a 24 by 24 grid, with a 2px stroke and round caps and joins. They're drawn in `currentColor`, so an icon is always the color of the text around it.
+
+Figma is the source of truth. The `/sync-icons` skill reads the glyphs in Figma's Icons section and writes `@dy/icons`, which builds them to SVG files and React components. Need a new icon? Add it in Figma first, then sync. Nobody edits the generated files by hand.
+
+## Find an icon
+
+Search by name, then copy the import.
+
+<IconGallery />
+
+## Using an icon
+
+Pass the icon component itself, not a rendered element. The component it's passed to decides the icon's size and color, so every icon in a Button lines up the same way.
+
+```tsx
+import { ArrowRightIcon, DownloadIcon } from '@dy/icons/react';
+import { Button, Icon, IconButton } from '@dy/react';
+
+<Button iconLeading={DownloadIcon}>Download</Button>;
+
+<IconButton icon={ArrowRightIcon} aria-label="Next page" />;
+
+<Icon icon={DownloadIcon} />;
+```
+
+## Decorative or meaningful
+
+Most icons are decorative: the text beside them already says what they mean, so they're hidden from assistive technology and add nothing to the name. Inside a Button, that's always the case.
+
+An icon that stands alone and means something needs a name. An `Icon` with an `aria-label` becomes an image with that name, and an `IconButton` won't type-check without one.
+
+```tsx
+<Icon icon={TriangleAlertIcon} aria-label="Warning" />
+```

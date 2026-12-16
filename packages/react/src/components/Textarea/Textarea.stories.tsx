@@ -18,9 +18,11 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/textarea/textarea.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Textarea } from './Textarea';
 import type { TextareaProps } from './Textarea.types';
@@ -252,7 +254,7 @@ const REJECTS_ATTRIBUTES: Extract<
   ? true
   : false = true;
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Textarea',
   component: Textarea,
   args: {
@@ -312,6 +314,7 @@ const meta = {
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A multi-line text field on the native \`<textarea>\`, with a label, an optional description and an error message. Use \`TextField\` for a single line and \`Select\` to choose from a list.
@@ -381,17 +384,14 @@ const handleInvalid = (event: React.InvalidEvent<HTMLTextAreaElement>) => {
       },
     },
   },
-} satisfies Meta<typeof Textarea>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Textarea in its bare minimum use and default state: a label above one empty,
  * required control, six lines tall. The label is the control's name, and nothing
  * describes it or marks it invalid.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
     const root = readElement({ node: control.parentElement });
@@ -405,13 +405,13 @@ export const Default: Story = {
     await expect(control).not.toHaveAttribute('aria-invalid');
     await expect(root.children).toHaveLength(2);
   },
-};
+});
 
 /**
  * An optional field says "(optional)" inside its label, so it's part of the
  * control's name, and the control isn't required.
  */
-export const Optional: Story = {
+export const Optional = meta.story({
   args: { isOptional: true },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: OPTIONAL_NAME });
@@ -421,13 +421,13 @@ export const Optional: Story = {
       'LABEL',
     );
   },
-};
+});
 
 /**
  * A description sits between the label and the control, and describes the
  * control to assistive technology. The field is still valid.
  */
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   args: { description: DESCRIPTION },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -440,14 +440,14 @@ export const WithDescription: Story = {
       description.getBoundingClientRect().bottom,
     ).toBeLessThanOrEqual(control.getBoundingClientRect().top);
   },
-};
+});
 
 /**
  * An error message below the control makes the field invalid and describes it.
  * It's an icon and text, so color never carries it alone, and the icon is hidden
  * from assistive technology.
  */
-export const WithError: Story = {
+export const WithError = meta.story({
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -461,14 +461,14 @@ export const WithError: Story = {
       error.querySelector('[aria-hidden="true"] svg'),
     ).toBeInTheDocument();
   },
-};
+});
 
 /**
  * Everything the field can show, in light and dark mode: an optional field with
  * a value, a description and an error. The control's description is the hint
  * first and then the error.
  */
-export const WithDescriptionAndError: Story = {
+export const WithDescriptionAndError = meta.story({
   render: (args) => (
     <div style={{ display: 'grid' }}>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -510,13 +510,14 @@ export const WithDescriptionAndError: Story = {
       COLOR_SCHEMES.length,
     );
   },
-};
+});
 
 /**
  * An error can hold formatting, such as a `<strong>`. Assistive technology reads
  * its text.
  */
-export const FormattedError: Story = {
+export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -533,13 +534,14 @@ export const FormattedError: Story = {
       'Use 20 characters or more',
     );
   },
-};
+});
 
 /**
  * A description and an error that are empty, or only spaces, count as left out:
  * neither renders, and the field is valid.
  */
-export const EmptyStrings: Story = {
+export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea description="" errorMessage="" label="Empty" />
@@ -557,13 +559,13 @@ export const EmptyStrings: Story = {
       ).toBeNull();
     }
   },
-};
+});
 
 /**
  * Uncontrolled, the field holds its own value. It starts empty, or with
  * `defaultValue`, and `onChange` reports each change once.
  */
-export const Uncontrolled: Story = {
+export const Uncontrolled = meta.story({
   args: { onChange: fn() },
   argTypes: {
     onChange: createArgType({
@@ -596,15 +598,15 @@ export const Uncontrolled: Story = {
       expect.objectContaining({ target: notes, type: 'change' }),
     );
   },
-};
+});
 
 /**
  * Controlled, the field shows `value`, which its parent updates in `onChange`.
  * The text below follows each change, and `onChange` runs once for each.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   args: { onChange: fn() },
-  argTypes: Uncontrolled.argTypes,
+  argTypes: Uncontrolled.input.argTypes,
   render: function Render({ onChange }) {
     const [message, setMessage] = useState('Hello');
     return (
@@ -634,15 +636,16 @@ export const Controlled: Story = {
     await userEvent.clear(control);
     await expect(control).toHaveValue('');
   },
-};
+});
 
 /**
  * A controlled field whose parent keeps the old value: typing asks for a change
  * once per character, and the field goes back to `value` each time.
  */
-export const ControlledRefusesChange: Story = {
+export const ControlledRefusesChange = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
-  argTypes: Uncontrolled.argTypes,
+  argTypes: Uncontrolled.input.argTypes,
   render: ({ onChange }) => (
     <Textarea label="Message" onChange={onChange} value="Hello" />
   ),
@@ -654,14 +657,15 @@ export const ControlledRefusesChange: Story = {
     await expect(args.onChange).toHaveBeenCalledTimes(2);
     await expect(control).toHaveValue('Hello');
   },
-};
+});
 
 /**
  * Resetting the form puts an uncontrolled field back to its `defaultValue`, as
  * on a native control. A controlled field keeps showing its `value`, because
  * only its parent changes it.
  */
-export const FormReset: Story = {
+export const FormReset = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [notes, setNotes] = useState('Thanks');
     return (
@@ -697,14 +701,15 @@ export const FormReset: Story = {
     await userEvent.type(uncontrolled, '?');
     await expect(uncontrolled).toHaveValue('Hello?');
   },
-};
+});
 
 /**
  * The browser decides what's wrong, and the app puts it into words. On submit,
  * the `onInvalid` handler stops the browser's own bubble, sets `errorMessage`
  * and moves focus to the first invalid field.
  */
-export const NativeValidation: Story = {
+export const NativeValidation = meta.story({
+  tags: ['test-only'],
   render: function Render() {
     const [errors, setErrors] = useState({ message: '', notes: '' });
     const handleInvalid = (event: React.InvalidEvent<HTMLTextAreaElement>) => {
@@ -755,12 +760,13 @@ export const NativeValidation: Story = {
     await expect(notes).toHaveAttribute('aria-invalid', 'true');
     await expect(message).toHaveFocus();
   },
-};
+});
 
 /**
  * A click on the label moves focus to the control.
  */
-export const LabelClick: Story = {
+export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
 
@@ -768,7 +774,7 @@ export const LabelClick: Story = {
     await userEvent.click(canvas.getByText(LABEL));
     await expect(control).toHaveFocus();
   },
-};
+});
 
 /**
  * Tab reaches the control and nothing else in the field, and leaves it again.
@@ -777,7 +783,8 @@ export const LabelClick: Story = {
  * ring shows around it, at the same offset as every component's, and the
  * negative border stays.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -820,13 +827,13 @@ export const Keyboard: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     await expect(readOutline()).toBe('none');
   },
-};
+});
 
 /**
  * `readOnly` works as on a native control, with no look of its own: Tab still
  * reaches the field and its value can't be changed.
  */
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   render: ({ label }) => (
     <Textarea defaultValue={VALUE} label={label} readOnly />
   ),
@@ -843,13 +850,14 @@ export const ReadOnly: Story = {
     await userEvent.keyboard('!');
     await expect(control).toHaveValue(VALUE);
   },
-};
+});
 
 /**
  * On hover, the control's border gets stronger. An invalid field keeps its
  * negative border, so hover never hides the error.
  */
-export const Hover: Story = {
+export const Hover = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea id="textarea-hover-valid" label="Valid" />
@@ -890,14 +898,15 @@ export const Hover: Story = {
       }
     }
   },
-};
+});
 
 /**
  * In forced colors, the control keeps its border and its focus ring, and the
  * error keeps its icon and text, so it still shows when every border is one
  * color.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
@@ -933,7 +942,7 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
@@ -941,7 +950,8 @@ export const ForcedColors: Story = {
  * default text size and at 200%. The control is exactly as wide as its container
  * and at least 44px tall, and its value wraps too.
  */
-export const NarrowWithTextSpacing: Story = {
+export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -998,7 +1008,7 @@ export const NarrowWithTextSpacing: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * At rest, the control is as tall as its `rows` lines, the padding and the
@@ -1006,7 +1016,8 @@ export const NarrowWithTextSpacing: Story = {
  * at 200% text too. The native `rows` gives the same height without the minimum
  * the styles read from it, so a browser that can't grow the field agrees.
  */
-export const RestingHeight: Story = {
+export const RestingHeight = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Textarea label="Six lines" />
@@ -1052,14 +1063,14 @@ export const RestingHeight: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * Where the browser can, the field grows by one line for each line added past
  * the ones shown at rest, so nothing scrolls inside, and shrinks back when they
  * go. Elsewhere it keeps its height and scrolls.
  */
-export const Growing: Story = {
+export const Growing = meta.story({
   render: ({ label }) => <Textarea label={label} rows={2} />,
   play: async ({ canvas }) => {
     // The test browser always supports it. The story still opens in the others.
@@ -1089,13 +1100,14 @@ export const Growing: Story = {
     await userEvent.clear(control);
     await expect(control.offsetHeight).toBe(restingHeight);
   },
-};
+});
 
 /**
  * The browser's handle changes only the height, and the field never gets wider
  * than its container.
  */
-export const Resizing: Story = {
+export const Resizing = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('textbox', { name: LABEL });
     const container = readElement({ node: control.parentElement });
@@ -1113,7 +1125,7 @@ export const Resizing: Story = {
       'block',
     );
   },
-};
+});
 
 const textareaRef = createRef<HTMLTextAreaElement>();
 
@@ -1121,7 +1133,8 @@ const textareaRef = createRef<HTMLTextAreaElement>();
  * `ref`, `id` and the native attributes reach the `<textarea>`, not the elements
  * around it.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <Textarea
       ref={textareaRef}
@@ -1153,7 +1166,7 @@ export const NativeAttributes: Story = {
       'contact-message',
     );
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. The
@@ -1161,7 +1174,8 @@ export const NativeAttributes: Story = {
  * the second checks the parts around it. It proves which tokens render where.
  * Layout and behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <div
@@ -1214,4 +1228,4 @@ export const Conformance: Story = {
 
     await expect(failures).toEqual([]);
   },
-};
+});

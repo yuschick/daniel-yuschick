@@ -3,9 +3,10 @@
  * app. Components in dy.react always win over anything here.
  *
  * Stories render on the surface components sit on, not the browser's white
- * canvas, with the text color that pairs with it. The theme is dark-only for
- * now, so color-scheme tells the browser its own defaults (unstyled links,
- * scrollbars, form controls) must be dark-mode ones too.
+ * canvas, with the text color that pairs with it. Dark is the default
+ * scheme: the toolbar's theme toggle overrides it inline on the root (see
+ * @dy/storybook-config's colorScheme.ts), and color-scheme gives the
+ * browser's own defaults (scrollbars, form controls) the same scheme.
  */
 @layer dy.base {
   :root {
@@ -25,5 +26,110 @@
    */
   button {
     background-color: var(--dy-color-surface-raised);
+  }
+}
+
+/*
+ * Every other row of a Markdown table, which Storybook stripes in a gray of
+ * its own that sits too far from the page. Storybook's styles aren't in a
+ * layer, so this can't be either, and it matches the tables Storybook styles:
+ * none inside <Unstyled>, so the token tables keep their own rows.
+ */
+.sbdocs-content table:not(.sb-unstyled table) tr:nth-of-type(2n) {
+  background-color: var(--dy-color-surface-raised);
+}
+
+/*
+ * Storybook's code blocks, in the system's own syntax colors. Storybook's
+ * palette is made for white and falls short of 4.5:1 on the page surface, and
+ * the code tokens are verified on the sunken one, so the block takes that
+ * surface too. Unlayered for the same reason as the table rows above.
+ */
+.sbdocs-content .docblock-source {
+  background-color: var(--dy-color-surface-sunken);
+}
+
+.sbdocs-content .docblock-source .token {
+  color: var(--dy-color-text-default);
+
+  &:is(.comment, .prolog, .doctype, .cdata) {
+    color: var(--dy-color-text-code-comment);
+    font-style: italic;
+  }
+
+  &:is(.punctuation, .operator, .entity, .url) {
+    color: var(--dy-color-text-code-punctuation);
+  }
+
+  &:is(.keyword, .atrule, .important, .boolean) {
+    color: var(--dy-color-text-code-keyword);
+  }
+
+  &:is(.string, .char, .attr-value, .regex, .inserted, .template-string) {
+    color: var(--dy-color-text-code-string);
+  }
+
+  &:is(
+    .tag,
+    .class-name,
+    .function,
+    .attr-name,
+    .property,
+    .selector,
+    .builtin,
+    .constant,
+    .symbol,
+    .number,
+    .deleted,
+    .variable,
+    .namespace
+  ) {
+    color: var(--dy-color-text-code-name);
+  }
+}
+
+/*
+ * The docs page's folding sections, for the Figma guidance and the test
+ * stories: one rule between them, and a label that reads as a control.
+ */
+.sbdocs-content .dy-docs-guidance {
+  border-block-end: var(--dy-border-width-default) solid
+    var(--dy-color-border-subtle);
+  padding-block: var(--dy-space-xs);
+
+  > summary {
+    cursor: pointer;
+    font-weight: var(--dy-font-weight-semi-bold);
+    padding-block: var(--dy-space-xs);
+  }
+
+  &:first-of-type {
+    border-block-start: var(--dy-border-width-default) solid
+      var(--dy-color-border-subtle);
+  }
+}
+
+/* Text for screen readers only, such as a link's "opens in a new tab". */
+.dy-docs-visually-hidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/*
+ * Links in the docs take the system's link colors. Storybook's own blue is
+ * the theme's colorSecondary, the focus color, which is verified at 3:1 for
+ * borders but not at 4.5:1 for text (A11Y-08).
+ */
+.sbdocs-content a:not(.sb-unstyled a) {
+  color: var(--dy-color-text-link-default);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--dy-color-text-link-hover);
+    }
   }
 }

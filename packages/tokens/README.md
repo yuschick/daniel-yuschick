@@ -47,17 +47,17 @@ The CSS fills the `dy.tokens` and `dy.themes` layers but doesn't declare their o
 
 How Figma values become CSS ([`style-dictionary/config.js`](style-dictionary/config.js), [`style-dictionary/transforms.js`](style-dictionary/transforms.js)):
 
-| Type        | CSS                                                                                                                                                          |
-| :---------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name        | Path joined with `-`, matching Figma's code syntax: `--dy-color-surface-page`                                                                                |
-| Color       | `oklch(L C H)` at 4/4/2 decimals; the build fails if a value wouldn't round-trip to the exact Figma hex                                                      |
-| Dimension   | `rem` against a 16px base; border widths stay `px`; `0` is unitless                                                                                          |
-| Line height | Unitless ratio (`1.5`), usable with any font size                                                                                                            |
-| Font family | Quoted family plus `system-ui, sans-serif`, or `ui-monospace, monospace` for the monospace family                                                            |
-| Duration    | `150ms`                                                                                                                                                      |
-| Easing      | `cubic-bezier(…)`                                                                                                                                            |
-| Shape       | `circle` → `50%` and `pill` → `9999px`, which Figma can't express                                                                                            |
-| Shadow      | `box-shadow` value with lengths in `px`, like border widths: `0 8px 24px 0 oklch(0 0 0 / 0.6)`. Its colour is a color token, so it ships in the themes layer |
+| Type        | CSS                                                                                                                                                         |
+| :---------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name        | Path joined with `-`, matching Figma's code syntax: `--dy-color-surface-page`                                                                               |
+| Color       | `oklch(L C H)` at 4/4/2 decimals; the build fails if a value wouldn't round-trip to the exact Figma hex                                                     |
+| Dimension   | `rem` against a 16px base; border widths stay `px`; `0` is unitless                                                                                         |
+| Line height | Unitless ratio (`1.5`), usable with any font size                                                                                                           |
+| Font family | Quoted family plus `system-ui, sans-serif`, or `ui-monospace, monospace` for the monospace family                                                           |
+| Duration    | `150ms`                                                                                                                                                     |
+| Easing      | `cubic-bezier(…)`                                                                                                                                           |
+| Shape       | `circle` → `50%` and `pill` → `9999px`, which Figma can't express                                                                                           |
+| Shadow      | `box-shadow` value with lengths in `px`, like border widths: `0 8px 24px 0 oklch(0 0 0 / 0.6)`. Its color is a color token, so it ships in the themes layer |
 
 The manifest is what documentation reads (Storybook's Foundations pages, the `/spec` and `/build` checks). Each token has its `type`, CSS `value` and Figma `description`. Colors also carry `modes`, their value in each color mode, and `contrast` lists every pair from `contrast-pairs.json` with its ratio per mode, rounded down.
 

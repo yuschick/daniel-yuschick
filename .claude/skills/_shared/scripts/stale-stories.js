@@ -20,8 +20,9 @@ import {
  */
 
 const SKIP = /['"]!test['"]/;
-// The meta object, from `const meta` to its closing `};` at the start of a line.
-const META = /^const meta\b[^\n]*=\s*\{\n[\s\S]*?^\};$/m;
+// The meta object, from `const meta` to its close at the start of a line: a
+// CSF 4 `preview.meta({` … `});`, or a CSF 3 object literal, `{` … `};`.
+const META = /^const meta\b[^\n]*=\s*(?:preview\.meta\()?\{\n[\s\S]*?^\}\)?;$/m;
 const COMPONENT_LINE = /^(\s*)component: \w+,\n/m;
 
 /**

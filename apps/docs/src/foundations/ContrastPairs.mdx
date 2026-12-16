@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { ContrastTable } from './blocks/ContrastTable';
+
+<Meta title="Foundations/Contrast Pairs" />
+
+# Contrast Pairs
+
+A color token is only accessible next to another one. Text that reads beautifully on the page can disappear on a raised surface, so the system doesn't trust a color on its own. It trusts pairs.
+
+Every pairing on this page is checked by the token build in every theme, and the build fails if one falls short. Each ratio is the build's own measurement, rounded down so it never overstates.
+
+- **Text, 4.5:1** is the WCAG 2.2 AA minimum for text (1.4.3). Pairs reaching 7:1 also meet AAA (1.4.6).
+- **Non-text, 3:1** is the minimum for borders, focus indicators and the edges of interactive surfaces (1.4.11). WCAG sets no AAA level for these.
+- **`text-disabled` is exempt.** WCAG excludes inactive controls from both minimums, so it has no pair. Its focus indicator is not exempt.
+- **`border-focus` needs `outline-offset`.** It meets 3:1 against the page and raised surfaces, but not against every action surface, so the page has to show between them.
+
+A pairing not listed here is not verified. Before pairing two color tokens in a new way, add the pair to `packages/tokens/contrast-pairs.json`, so the build checks it in every theme and mode from then on.
+
+<ContrastTable labelText="Verified contrast pairs" />

@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Refresh" />
+
+# /refresh
+
+Technical articles go stale. Browser support changes, APIs get renamed and links move. This skill checks one of my published articles against primary sources and adds a sourced update beside the original. My text never changes.
+
+<WorkflowFacts kind="skill" name="refresh" />
+
+Give it an article's slug. Articles about opinion and experience are out of scope: there's nothing in them to go stale.
+
+## What it checks
+
+- **Is there anything to do?** It compares the article, its features' support data and the pages it cites with the last check, and skips the article when nothing changed.
+- **Every claim that could go stale.** Support, APIs, behavior, standards and the links a claim relies on, plus the summary and every point of the TL;DR, because that's what most people read.
+- **Primary sources only.** A search can find a lead, but every finding cites the primary source, in its exact words, which a script compares with the live page.
+- **A change, not a correction.** Something that was already wrong when it was published is a question for me, not a finding.
+- **A cold review.** A [finding-reviewer](?path=/docs/ai-agents-finding-reviewer--documentation) tries to disprove every finding from its source, for 2 rounds at most. A refuted finding is reported as refuted, never reworded to pass.
+
+## How it works
+
+1. Checks whether anything changed since the last check.
+2. Lists the article's claims, and checks their support data.
+3. Takes each claim to its source, and records what changed and what didn't.
+4. Has the findings reviewed.
+5. Writes what the review upheld beside the original: a Callout, notes and a corrected TL;DR.
+6. Checks that only the update changed, then commits on `refresh/<slug>`.
+
+No findings is a good result. Next: [`/pr`](?path=/docs/ai-skills-pr--documentation), which opens it as a draft for me to read.

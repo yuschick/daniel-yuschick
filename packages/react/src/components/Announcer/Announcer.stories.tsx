@@ -7,8 +7,10 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/announcer/announcer.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
 import { Drawer } from '../Drawer';
@@ -69,7 +71,7 @@ function getRegion({ container, politeness }: GetRegionOptions): HTMLElement {
   return region;
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Announcer',
   component: Announcer,
   args: {
@@ -86,6 +88,7 @@ const meta = {
     ...createAdditionalTableGroups({}),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Two visually hidden live regions, one polite and one assertive, and the \`useAnnouncer\` hook that writes to them. Use it to tell screen reader users about a change they can't see, such as "Copied" or a failed submit, without moving focus. It shows nothing on screen, so a sighted user needs their own feedback.
@@ -141,16 +144,13 @@ A modal dialog, such as a \`temporary\` Drawer, makes the rest of the page inert
       },
     },
   },
-} satisfies Meta<typeof Announcer>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Announcer around an app's content, before anything is announced. Both
  * regions are there, empty and atomic, before the content.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const polite = getRegion({
       container: canvasElement,
@@ -172,14 +172,15 @@ export const Default: Story = {
       canvas.getByText('The app’s content'),
     );
   },
-};
+});
 
 /**
  * The regions are clipped, not removed, so they stay in the accessibility
  * tree. In a column with a gap they take no space: the content starts at the
  * top, and a long message doesn't make the column scroll.
  */
-export const VisuallyHidden: Story = {
+export const VisuallyHidden = meta.story({
+  tags: ['test-only'],
   args: {
     children: (
       <AnnounceButton
@@ -237,13 +238,13 @@ export const VisuallyHidden: Story = {
     );
     await expect(column.scrollWidth).toBe(column.clientWidth);
   },
-};
+});
 
 /**
  * A message goes to the polite region by default, and focus stays on the
  * button that announced it. The assertive region stays empty.
  */
-export const Polite: Story = {
+export const Polite = meta.story({
   args: {
     children: <AnnounceButton label="Copy" options={{ message: 'Copied' }} />,
   },
@@ -262,13 +263,13 @@ export const Polite: Story = {
     ).toBeEmptyDOMElement();
     await expect(button).toHaveFocus();
   },
-};
+});
 
 /**
  * An `assertive` message, for a failure that needs attention now, goes to the
  * assertive region. The polite region stays empty.
  */
-export const Assertive: Story = {
+export const Assertive = meta.story({
   args: {
     children: (
       <AnnounceButton
@@ -292,14 +293,15 @@ export const Assertive: Story = {
       getRegion({ container: canvasElement, politeness: 'polite' }),
     ).toBeEmptyDOMElement();
   },
-};
+});
 
 /**
  * An open modal Drawer whose content has an Announcer of its own. A message
  * from inside it goes to the regions in the dialog, because the root's are
  * inert while it's open, and the root's stay empty.
  */
-export const InsideModal: Story = {
+export const InsideModal = meta.story({
+  tags: ['test-only'],
   args: {
     children: (
       <>
@@ -317,7 +319,7 @@ export const InsideModal: Story = {
   },
   parameters: {
     // Its own frame, so the modal can't make the Documentation page inert.
-    docs: { story: { iframeHeight: 320, inline: false } },
+    docs: { story: { iframeHeight: '320px', inline: false } },
   },
   play: async ({ canvasElement }) => {
     const dialog = await within(document.body).findByRole('dialog', {
@@ -339,14 +341,15 @@ export const InsideModal: Story = {
       getRegion({ container: canvasElement, politeness: 'assertive' }),
     ).toBeEmptyDOMElement();
   },
-};
+});
 
 /**
  * Figma's drawing documents the DOM and has no styles to match, so every one
  * of its facts is ignored. Both regions it documents are rendered, and its
  * labels and sample messages aren't.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const failures = await checkConformance({
       canvasElement,
@@ -361,4 +364,4 @@ export const Conformance: Story = {
       getRegion({ container: canvasElement, politeness: 'assertive' }),
     ).toBeEmptyDOMElement();
   },
-};
+});

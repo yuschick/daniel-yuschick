@@ -29,7 +29,7 @@
 
   /*
    * Below the width the wide row needs on one line, it would wrap, so the
-   * footer centres, as Figma's narrow footer does (D4).
+   * footer centers, as Figma's narrow footer does (D4).
    */
   @container (width < 74.5rem) {
     .row {

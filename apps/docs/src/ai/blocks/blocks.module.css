@@ -1,0 +1,52 @@
+/*
+ * Doc blocks for the AI pages. Like the Foundations blocks, they're Storybook's
+ * own UI rather than components, so they sit in dy.base and render inside
+ * <Unstyled>.
+ */
+@layer dy.base {
+  .facts {
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded-container);
+    color: var(--dy-color-text-default);
+    display: grid;
+    font: var(--dy-font-size-body-m) / var(--dy-font-line-height-default)
+      var(--dy-font-family-body);
+    gap: var(--dy-space-s);
+    margin-block: var(--dy-space-l);
+    padding: var(--dy-space-m) var(--dy-space-l);
+  }
+
+  .term {
+    color: var(--dy-color-text-subtle);
+    font-weight: var(--dy-font-weight-semi-bold);
+  }
+
+  .value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .link {
+    color: var(--dy-color-text-link-default);
+  }
+
+  /* Each term sits beside its value. */
+  .fact {
+    display: grid;
+    gap: var(--dy-space-2xs) var(--dy-space-m);
+    grid-template-columns: [term] minmax(8ch, 12ch) [value] minmax(0, 1fr);
+  }
+
+  .code {
+    font-family: var(--dy-font-family-code);
+  }
+
+  .visually-hidden {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+}

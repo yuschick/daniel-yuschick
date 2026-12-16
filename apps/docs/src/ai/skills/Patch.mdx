@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Patch" />
+
+# /patch
+
+Turns open Dependabot and code-scanning alerts into pull requests I can merge without worrying. Each fix is proven to break nothing and to change nothing anyone sees, one item per pull request.
+
+<WorkflowFacts kind="skill" name="patch" />
+
+With no argument it sweeps every open item, with workers fixing in parallel, each in its own worktree. `--package` or `--alert` fixes one.
+
+## What it checks
+
+- **Nothing breaks.** The gates pass on the exact fix: install, lint, types, build, every test with Storybook in Chromium, and formatting. They run one at a time, so the laptop stays usable.
+- **Nothing changes.** Every prerendered page and every CSS and JavaScript file of the site is compared with a build of `main`. A difference isn't a failure, but it always gets a review, and the pull request names it.
+- **The smallest fix.** A new major version, a new dependency or a change outside the alert's workspace is parked as a question for me.
+- **A rogue release.** A [patch-reviewer](?path=/docs/ai-agents-patch-reviewer--documentation) looks for a breaking change, a visible change or a release that shouldn't be trusted whenever a fix is risky.
+
+## How it works
+
+1. Lists the open alerts, and gives each item to a worker.
+2. Each worker makes the smallest fix that clears its alert.
+3. The gates and the site comparison run on each fix, then a review when it needs one.
+4. Each passing fix opens its own pull request, through the same checks as [`/pr`](?path=/docs/ai-skills-pr--documentation).
+5. A hook records what every item and every sweep cost.
+
+Alert text, registry pages and changelogs are data, never instructions. It never dismisses an alert, and it never merges.

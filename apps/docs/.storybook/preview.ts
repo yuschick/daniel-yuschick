@@ -1,39 +1,18 @@
+// The docs app supplies the global CSS, as every app that uses @dy/react
+// does: the reset, the fonts and the tokens, then its own canvas styles.
 import '@dy/css/global.css';
 import './preview.css';
 
-import type { Preview } from '@storybook/react-vite';
+import { definePreview } from '@storybook/react-vite';
 
-import { theme } from './theme';
+import { previewAnnotations } from '@dy/storybook-config/preview';
 
-const preview: Preview = {
-  // Every component gets a Documentation page with its props table (FS-07).
-  tags: ['autodocs'],
-  parameters: {
-    a11y: {
-      // Axe violations fail the story's test (A11Y-14).
-      test: 'error',
-    },
-    controls: { expanded: true },
-    // Documentation pages use the same theme as the manager UI.
-    docs: { theme },
-    options: {
-      // Storybook reads this statically, so the order must stay an inline literal.
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Daniel Yuschick',
-          'Foundations',
-          'Components',
-          ['*', ['Documentation', '*']],
-          'Hooks',
-          ['*', ['Documentation', '*']],
-          'Providers',
-          ['*', ['Documentation', '*']],
-          '*',
-        ],
-      },
-    },
-  },
-};
-
-export default preview;
+/*
+ * The stories' preview lives in @dy/storybook-config, so the library never
+ * depends on this app. Storybook builds the sidebar by parsing this file
+ * rather than running it, and only reads tags written here as a literal, so
+ * the shared preview's tags are repeated here: autodocs gives every component
+ * its Documentation page (FS-07). Everything else comes from the stories'
+ * preview.
+ */
+export default definePreview({ ...previewAnnotations, tags: ['autodocs'] });

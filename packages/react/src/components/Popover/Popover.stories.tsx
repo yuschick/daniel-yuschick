@@ -12,11 +12,12 @@ import {
   measureToken,
   readElement,
   readStyle,
+  withControlledArg,
 } from '@package-internal/utils/storybook';
 import type { ConformanceFacts } from '@package-internal/utils/storybook';
 import facts from '@package-specs/popover/popover.facts.json';
 import { PLACEMENTS } from '@package-types/common';
-import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator } from '@storybook/react-vite';
 import { Fragment, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { hydrateRoot } from 'react-dom/client';
@@ -25,6 +26,8 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { MenuIcon, XIcon } from '@dy/icons/react';
 import type { IconComponent } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
 import { IconButton } from '../IconButton';
@@ -492,9 +495,14 @@ const PART_ARG_TYPES = {
   }),
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Popover',
   component: Popover,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Popover.Trigger': Popover.Trigger,
+    'Popover.Content': Popover.Content,
+  },
   args: {
     children: PARTS,
     onIsOpenChange: fn(),
@@ -544,6 +552,7 @@ const meta = {
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A button that shows and hides a non-modal panel of content next to it, such as the narrow site header's menu. It's a compound component: \`Popover\` holds the state, \`Popover.Trigger\` renders your button, and \`Popover.Content\` is the panel, a native \`popover="auto"\` element placed against the trigger with CSS anchor positioning.
@@ -581,20 +590,25 @@ const menu = usePopover();
 \`\`\``,
       },
       // Each story renders in its own frame, so an open panel stays in it.
-      story: { iframeHeight: 360, inline: false },
+      story: { iframeHeight: '360px', inline: false },
     },
   },
-} satisfies Meta<typeof Popover>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The popover in its bare minimum use, closed: an IconButton trigger named
  * Menu and a panel of links. A click opens the panel, focus stays on the
  * trigger and its glyph swaps to an x, and a second click closes it.
  */
-export const Default: Story = {
+export const Default = meta.story({
+  // Setting `isOpen` makes it controlled, and a click still updates it.
+  decorators: [
+    withControlledArg({
+      callbackName: 'onIsOpenChange',
+      defaultName: 'defaultIsOpen',
+      propName: 'isOpen',
+    }),
+  ],
   play: async ({ args, canvasElement }) => {
     const trigger = readTrigger(canvasElement);
     const panel = readPanel(canvasElement);
@@ -614,7 +628,7 @@ export const Default: Story = {
     await waitFor(() => expect(readGlyph(trigger)).toBe(MENU_GLYPH));
     await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
   },
-};
+});
 
 /**
  * The parts and their semantics. The root is a `display: contents` `<div>`
@@ -623,7 +637,8 @@ export const Default: Story = {
  * sets no `aria-expanded`: the browser exposes it for the invoker. The
  * trigger's name stays the same when open.
  */
-export const Semantics: Story = {
+export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const trigger = readTrigger(canvasElement);
     const panel = readPanel(canvasElement);
@@ -655,14 +670,15 @@ export const Semantics: Story = {
     await expect(trigger).toHaveAccessibleName('Menu');
     await expect(trigger).not.toHaveAttribute('aria-expanded');
   },
-};
+});
 
 /**
  * The keyboard: Tab reaches the trigger, Enter opens the panel with focus
  * staying on the trigger, and Tab moves into the content next. Escape closes
  * it and returns focus to the trigger, and Space opens it again.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvasElement, step }) => {
     const commands = getBrowserCommands();
     const trigger = readTrigger(canvasElement);
@@ -706,14 +722,15 @@ export const Keyboard: Story = {
       await expect(trigger).toHaveFocus();
     });
   },
-};
+});
 
 /**
  * A click outside closes the panel (light dismiss), whether it lands on plain
  * text or on another focusable element, where focus stays. Opening another
  * popover closes it too. Each close calls `onIsOpenChange(false)`.
  */
-export const LightDismiss: Story = {
+export const LightDismiss = meta.story({
+  tags: ['test-only'],
   // The page content comes first, so the open panel below the trigger doesn't
   // cover what the outside clicks land on.
   render: (args) => (
@@ -779,7 +796,7 @@ export const LightDismiss: Story = {
       await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
     });
   },
-};
+});
 
 /**
  * A popover that starts open with `defaultIsOpen`. The server renders the
@@ -787,7 +804,7 @@ export const LightDismiss: Story = {
  * `state.isOpen` `false`, so its glyph is the menu. Once the panel is shown,
  * `state.isOpen` turns `true`.
  */
-export const StartsOpen: Story = {
+export const StartsOpen = meta.story({
   args: { defaultIsOpen: true },
   play: async ({ args, canvasElement, step }) => {
     await step('The server renders it closed', async () => {
@@ -819,14 +836,15 @@ export const StartsOpen: Story = {
       await expect(args.onIsOpenChange).not.toHaveBeenCalled();
     });
   },
-};
+});
 
 /**
  * A click on the trigger before hydration opens the panel natively, with no
  * JavaScript, and hydration adopts it rather than closing it: the panel stays
  * open, the glyph swaps, and `onIsOpenChange` reports it open.
  */
-export const OpenedBeforeHydration: Story = {
+export const OpenedBeforeHydration = meta.story({
+  tags: ['test-only'],
   render: () => <div data-testid="hydration-host" />,
   play: async ({ args, canvasElement, step }) => {
     const host = within(canvasElement).getByTestId('hydration-host');
@@ -852,13 +870,13 @@ export const OpenedBeforeHydration: Story = {
       root.unmount();
     }
   },
-};
+});
 
 /**
  * Uncontrolled, the panel holds its own state, and `onIsOpenChange` reports
  * each change. A popover can't be controlled and uncontrolled at once.
  */
-export const Uncontrolled: Story = {
+export const Uncontrolled = meta.story({
   args: { defaultIsOpen: false },
   play: async ({ args, canvasElement }) => {
     const trigger = readTrigger(canvasElement);
@@ -874,7 +892,7 @@ export const Uncontrolled: Story = {
     await expect(args.onIsOpenChange).toHaveBeenNthCalledWith(2, false);
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 /**
  * Controlled, the panel follows `isOpen`. A button elsewhere opens it, the
@@ -882,7 +900,7 @@ export const Uncontrolled: Story = {
  * returns focus to the trigger, not to the button that opened it. A click on
  * the trigger asks through `onIsOpenChange`.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -898,7 +916,7 @@ export const Controlled: Story = {
         <Popover
           isOpen={isOpen}
           onIsOpenChange={(nextIsOpen) => {
-            args.onIsOpenChange?.(nextIsOpen);
+            args.onIsOpenChange(nextIsOpen);
             setIsOpen(nextIsOpen);
           }}
         >
@@ -945,13 +963,14 @@ export const Controlled: Story = {
       await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(true);
     });
   },
-};
+});
 
 /**
  * A controlled parent that keeps `isOpen` `false`: a click on the trigger
  * asks to open once, and the panel goes back to closed.
  */
-export const ControlledRefusesOpen: Story = {
+export const ControlledRefusesOpen = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Popover isOpen={false} onIsOpenChange={args.onIsOpenChange}>
       {PARTS}
@@ -969,13 +988,14 @@ export const ControlledRefusesOpen: Story = {
     await expect(isShown(panel)).toBe(false);
     await expect(readGlyph(trigger)).toBe(MENU_GLYPH);
   },
-};
+});
 
 /**
  * A controlled parent that keeps `isOpen` `true`: Escape asks to close once,
  * and the panel is shown again.
  */
-export const ControlledRefusesClose: Story = {
+export const ControlledRefusesClose = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Popover isOpen onIsOpenChange={args.onIsOpenChange}>
       {PARTS}
@@ -998,7 +1018,7 @@ export const ControlledRefusesClose: Story = {
       expect(readGlyph(readTrigger(canvasElement))).toBe(X_GLYPH),
     );
   },
-};
+});
 
 /**
  * A store from `usePopover` takes precedence over local state, so a button
@@ -1006,7 +1026,7 @@ export const ControlledRefusesClose: Story = {
  * closes it and returns focus to the trigger. The store's `onIsOpenChange`
  * reports both changes. A store can't sit beside the root's own state.
  */
-export const Store: Story = {
+export const Store = meta.story({
   render: function Render(args) {
     const popover = usePopover({ onIsOpenChange: args.onIsOpenChange });
     return (
@@ -1045,14 +1065,14 @@ export const Store: Story = {
       await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
     }
   },
-};
+});
 
 /**
  * A Button works as the trigger too. One with `isDisabled` stays focusable
  * and announced, but cancels its own click, so it doesn't open its panel by
  * click or Enter.
  */
-export const ButtonTriggers: Story = {
+export const ButtonTriggers = meta.story({
   render: () => (
     <>
       <Popover>
@@ -1110,7 +1130,7 @@ export const ButtonTriggers: Story = {
       await expect(isShown(panel)).toBe(false);
     });
   },
-};
+});
 
 /**
  * Every placement in a 1024px viewport, wider than 48rem, so each panel hugs
@@ -1118,7 +1138,7 @@ export const ButtonTriggers: Story = {
  * panel to the trigger's start edge, `-end` to its end edge, and the bare
  * value centers it.
  */
-export const Placements: Story = {
+export const Placements = meta.story({
   decorators: [withFrame({ height: 640, width: 1024 })],
   render: () => (
     <div style={{ blockSize: '100vh', display: 'grid', placeItems: 'center' }}>
@@ -1189,14 +1209,15 @@ export const Placements: Story = {
       });
     }
   },
-};
+});
 
 /**
  * In a 320px viewport, below 48rem, the `top` and `bottom` placements fill
  * the viewport less the page gutter on each side and keep their gap from the
  * trigger, while `left` stays anchored beside it.
  */
-export const Fill: Story = {
+export const Fill = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ height: 480, width: 320 })],
   render: () => (
     <div style={{ blockSize: '100vh', display: 'grid', placeItems: 'center' }}>
@@ -1258,14 +1279,15 @@ export const Fill: Story = {
       await expect(panelRect.left).toBeGreaterThan(gutter);
     });
   },
-};
+});
 
 /**
  * A panel that would overflow the viewport flips: `bottom-start` on a trigger
  * at the bottom edge opens above it, and `right-start` on a trigger at the
  * inline end opens before it, each keeping its gap.
  */
-export const Flip: Story = {
+export const Flip = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ height: 480, width: 1024 })],
   render: () => (
     <>
@@ -1325,14 +1347,15 @@ export const Flip: Story = {
       });
     });
   },
-};
+});
 
 /**
  * In a right-to-left page, the placements are logical: `bottom-start` aligns
  * the panel to the trigger's right edge and extends it to the left, and
  * `left` is the inline start, so it opens on the trigger's right.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ dir: 'rtl', height: 480, width: 1024 })],
   render: () => (
     <div style={{ blockSize: '100vh', display: 'grid', placeItems: 'center' }}>
@@ -1379,14 +1402,15 @@ export const RightToLeft: Story = {
       });
     });
   },
-};
+});
 
 /**
  * In a 320px by 480px viewport with WCAG 1.4.12 text-spacing overrides, a
  * panel of many links stays inside the viewport and scrolls, so nothing is
  * cut off, and its links stay reachable.
  */
-export const LongContent: Story = {
+export const LongContent = meta.story({
+  tags: ['test-only'],
   decorators: [withFrame({ css: TEXT_SPACING_CSS, height: 480, width: 320 })],
   render: () => (
     <Popover>
@@ -1427,14 +1451,15 @@ export const LongContent: Story = {
     lastLink.focus();
     await expect(lastLink.ownerDocument.activeElement).toBe(lastLink);
   },
-};
+});
 
 /**
  * The panel's box: a `solid` transparent border, the gap from the trigger as
  * a margin on both sides of the axis facing it, none on the other axis, and
  * `overflow: auto`.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true, placement: 'right-start' },
   play: async ({ canvasElement }) => {
     const panel = readPanel(canvasElement);
@@ -1452,14 +1477,15 @@ export const Layout: Story = {
     await expect(read('margin-block-start')).toBe('0px');
     await expect(read('margin-block-end')).toBe('0px');
   },
-};
+});
 
 /**
  * In forced-colors mode, the browser removes the panel's shadow and the
  * transparent border becomes a visible system color, so the panel keeps an
  * edge.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1478,13 +1504,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * Popover has no motion: the panel appears and disappears with no transition
  * or animation, whatever the motion preference.
  */
-export const NoMotion: Story = {
+export const NoMotion = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const panel = readPanel(canvasElement);
@@ -1497,7 +1524,7 @@ export const NoMotion: Story = {
       readStyle({ cssProperty: 'animation-name', element: panel }),
     ).toBe('none');
   },
-};
+});
 
 /**
  * Native attributes merge onto the root and the panel. A consumer's `id` on
@@ -1505,7 +1532,8 @@ export const NoMotion: Story = {
  * beside Popover's. `className` and `style` aren't accepted, and the panel's
  * `id`, `popover` and `role` can't be set.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Popover data-testid="popover" id="site-menu" title="Site menu">
       <Popover.Trigger render={renderMenuTrigger} />
@@ -1545,13 +1573,14 @@ export const NativeAttributes: Story = {
     await userEvent.keyboard('a');
     await expect(panel).toHaveAttribute('data-last-key', 'a');
   },
-};
+});
 
 /**
  * A ref given to the root reaches its `<div>`, and one given to
  * `Popover.Content` reaches the panel.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => (
     <Popover
       ref={(element) => {
@@ -1580,7 +1609,7 @@ export const ForwardedRef: Story = {
       'true',
     );
   },
-};
+});
 
 /**
  * Popover takes one `Popover.Trigger`, then one `Popover.Content`. A missing,
@@ -1588,7 +1617,8 @@ export const ForwardedRef: Story = {
  * in development, while `null` and booleans are skipped. A part outside a
  * Popover throws an error naming Popover.
  */
-export const ChildValidation: Story = {
+export const ChildValidation = meta.story({
+  tags: ['test-only'],
   play: async ({ step }) => {
     const trigger = VALIDATION_TRIGGER;
     const content = VALIDATION_CONTENT;
@@ -1620,7 +1650,7 @@ export const ChildValidation: Story = {
       await expect(() => renderToString(content)).toThrow('Popover');
     });
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles:
@@ -1628,7 +1658,8 @@ export const ChildValidation: Story = {
  * tokens render where, including the trigger's, which the IconButton applies.
  * Layout and behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1672,4 +1703,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

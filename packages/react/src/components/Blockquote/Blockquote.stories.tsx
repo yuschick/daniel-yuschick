@@ -19,8 +19,10 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/blockquote/blockquote.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
 import { Typography } from '../Typography';
@@ -282,7 +284,7 @@ const expectNarrowLayout = async (root: HTMLElement) => {
   ).toBeCloseTo(remToPixels(11.25), 1);
 };
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Blockquote',
   component: Blockquote,
   args: {
@@ -308,6 +310,7 @@ const meta = {
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A line set apart from the text beside the brand's angled panel: someone else's words, or a line pulled from the surrounding text.
@@ -342,10 +345,7 @@ Blockquote fills its parent and switches layout on its own width: the panel is b
       },
     },
   },
-} satisfies Meta<typeof Blockquote>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Blockquote in its bare minimum use and default state: a line pulled from the
@@ -353,7 +353,7 @@ type Story = StoryObj<typeof meta>;
  * elements, so it isn't announced as a figure or a quotation, and its panel and
  * mark are hidden from assistive technology.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <div style={{ inlineSize: '60rem' }}>
       <Blockquote {...args} data-testid="default" />
@@ -387,14 +387,14 @@ export const Default: Story = {
     await expect(text).not.toHaveAttribute('aria-hidden');
     await expectWideLayout(root);
   },
-};
+});
 
 /**
  * With an `attribution` it's a quotation: a `<figure>` holding a `<blockquote>`
  * and a `<figcaption>`. The `<figcaption>` is a direct child of the `<figure>`,
  * which makes the attribution its caption.
  */
-export const Attribution: Story = {
+export const Attribution = meta.story({
   args: {
     attribution: ATTRIBUTION,
     children: <p>{QUOTATION}</p>,
@@ -417,13 +417,14 @@ export const Attribution: Story = {
     await expect(caption.textContent).toBe(ATTRIBUTION);
     await expect(root.textContent).toBe(`${QUOTATION}${ATTRIBUTION}`);
   },
-};
+});
 
 /**
  * An `attribution` of only spaces counts as left out, so it's a pulled line,
  * with no empty `<figcaption>`.
  */
-export const BlankAttribution: Story = {
+export const BlankAttribution = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Blockquote {...args} attribution="   " data-testid="blank-attribution" />
   ),
@@ -435,7 +436,7 @@ export const BlankAttribution: Story = {
     await expect(canvas.queryByRole('figure')).toBeNull();
     await expect(canvas.queryByRole('blockquote')).toBeNull();
   },
-};
+});
 
 /**
  * A pulled line and a quotation, each in a 49rem container and a 47rem one,
@@ -444,7 +445,8 @@ export const BlankAttribution: Story = {
  * strip above the text. The mark is centered on the panel in both. Only a wide
  * pulled line has the larger type.
  */
-export const ContainerWidths: Story = {
+export const ContainerWidths = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {[WIDE_WIDTH, NARROW_WIDTH].map((inlineSize) =>
@@ -617,13 +619,13 @@ export const ContainerWidths: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Two paragraphs, with a medium space between them, the same as the one above
  * the attribution. The first has no space above it but the padding.
  */
-export const Paragraphs: Story = {
+export const Paragraphs = meta.story({
   render: () => (
     <Blockquote attribution={ATTRIBUTION}>
       <p>Don’t talk about it.</p>
@@ -644,13 +646,14 @@ export const Paragraphs: Story = {
       1,
     );
   },
-};
+});
 
 /**
  * Text passed without a `<p>` stays one sentence, with its emphasis in the line
  * rather than split into blocks. Pass `<p>` elements anyway.
  */
-export const PlainText: Story = {
+export const PlainText = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '60rem' }}>
       <Blockquote data-testid="plain-text">
@@ -669,13 +672,14 @@ export const PlainText: Story = {
       readPixels({ cssProperty: 'line-height', element: text }) * 1.5,
     );
   },
-};
+});
 
 /**
  * A pulled line and a quotation in light and dark mode. Every color changes with
  * the mode, and axe checks the text's contrast in both.
  */
-export const ColorSchemes: Story = {
+export const ColorSchemes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -717,14 +721,15 @@ export const ColorSchemes: Story = {
       );
     }
   },
-};
+});
 
 /**
  * Beside another item in a flex row, a Blockquote fills the space that's left.
  * It doesn't shrink to nothing, although the browser ignores its content's
  * width.
  */
-export const InFlexRow: Story = {
+export const InFlexRow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="row"
@@ -753,13 +758,14 @@ export const InFlexRow: Story = {
     );
     await expectTextInside(root);
   },
-};
+});
 
 /**
  * In a right-to-left page, in both layouts, the panel and the mark are on the
  * right, and the angle leans the other way, so the panel never reaches the text.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       dir="rtl"
@@ -810,14 +816,15 @@ export const RightToLeft: Story = {
       await expectTextInside(root);
     }
   },
-};
+});
 
 /**
  * A pulled line with a link in it. A keyboard reaches the link and never the
  * Blockquote, and the link's focus ring has room inside the Blockquote, which
  * clips what leaves it.
  */
-export const InlineLink: Story = {
+export const InlineLink = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '20rem' }}>
       <Blockquote data-testid="inline-link">
@@ -850,13 +857,14 @@ export const InlineLink: Story = {
       await expect(rect.bottom + ring).toBeLessThan(inner.bottom);
     }
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `lang` and `aria-describedby`, reach
  * the root, with and without an `attribution`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {USES.map(({ attribution, name }) => (
@@ -887,12 +895,13 @@ export const NativeAttributes: Story = {
       );
     }
   },
-};
+});
 
 /**
  * A ref given to Blockquote reaches the root, with and without an `attribution`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => {
     const blockquoteRef = (element: HTMLElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -920,14 +929,15 @@ export const ForwardedRef: Story = {
       );
     }
   },
-};
+});
 
 /**
  * The box has a border that's transparent until forced colors drop its fill, the
  * panel's and the mark's. Then the border becomes a visible system color, so the
  * Blockquote keeps an edge.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => <Blockquote {...args} data-testid="forced-colors" />,
   play: async ({ canvas }) => {
     const root = canvas.getByTestId('forced-colors');
@@ -950,13 +960,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * When the root font size doubles, a Blockquote in a 960px container goes from
  * the wide layout to the narrow one. Its text grows, and nothing is clipped.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ inlineSize: '960px' }}>
       <Blockquote attribution={ATTRIBUTION} data-testid="text-resize">
@@ -987,14 +998,15 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
  * long sentence and one long unbroken word both wrap inside the Blockquote, in
  * the text and in the attribution.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-text-spacing="true" style={{ inlineSize: '320px' }}>
       <Blockquote attribution={LONG_WORD} data-testid="reflow">
@@ -1026,14 +1038,15 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * The variants Figma's facts describe, in containers of Figma's two widths,
  * compared with the rendered styles. It proves which tokens render where. The
  * rest of the layout, and the behavior, rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1063,4 +1076,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

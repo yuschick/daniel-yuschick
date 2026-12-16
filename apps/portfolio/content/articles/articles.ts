@@ -177,7 +177,7 @@ export interface AdjacentArticles {
 /**
  * The articles either side of one, in the archive's order (article D23).
  *
- * @returns Each neighbour that exists.
+ * @returns Each neighbor that exists.
  */
 export function getAdjacentArticles({
   slug,

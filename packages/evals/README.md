@@ -33,7 +33,7 @@ Every score has the same three measures, in code and in design, so the two can s
 
 **Why `main` reads 100%.** CI blocks anything red from reaching `main`, so its enforced-rule rate is always full. The measures that move on `main` are escape hatches and adoption. The rate is what tells a first draft from a finished build, and one eval rung from another.
 
-Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX-*`, behaviour in `A11Y-*`) need a judge, which is the next rung.
+Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX-*`, behavior in `A11Y-*`) need a judge, which is the next rung.
 
 ### The rules map
 
@@ -57,13 +57,14 @@ Only the rules a tool checks are here. The advisory rules (`PROP-*`, most of `RX
 
 [`src/record.js`](src/record.js) is the contract (`schemaVersion` 1): `validateRecord` checks a record and `readRecords` reads the folder, oldest first, along with any invalid files. The docs dashboard imports it from `@dy/evals/log`.
 
-| Field     | Holds                                                                                                                                                  |
-| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source`  | `kind` (`manual`, `pr` or `eval`), the branch, the commit and whether uncommitted changes were scored                                                  |
-| `ruleset` | A hash of every lint config and of this package's rules map and design scoring, plus the tool versions. When it changes, the rules moved, not the work |
-| `targets` | One per workspace or Figma capture, told apart by `medium` (`code` or `design`), each with the three measures                                          |
-| `build`   | For a skill's build: its gate runs, review rounds and cost (runs, prompts, denials), or a spec's review rounds, otherwise `null`                       |
-| `eval`    | For an eval run: the prompt, the rung, the repeat, the model and the token usage, otherwise `null`                                                     |
+| Field     | Holds                                                                                                                                                             |
+| :-------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source`  | `kind` (`manual`, `pr` or `eval`), the branch, the commit and whether uncommitted changes were scored                                                             |
+| `ruleset` | A hash of every lint config and of this package's rules map and design scoring, plus the tool versions. When it changes, the rules moved, not the work            |
+| `targets` | One per workspace or Figma capture, told apart by `medium` (`code` or `design`), each with the three measures                                                     |
+| `build`   | For a skill's build: its gate runs, review rounds and cost (runs, prompts, denials), or a spec's review rounds, otherwise `null`                                  |
+| `eval`    | For an eval run: the prompt, the rung, the repeat, the model and the token usage, otherwise `null`                                                                |
+| `usage`   | What each skill run behind the PR cost: its skill, session, start, seconds, turns, list cost and tokens by model. Absent from records made before it was measured |
 
 Compare scores only within one ruleset hash. A config change can move a score as far as a code change can.
 

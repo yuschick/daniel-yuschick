@@ -17,9 +17,11 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/select/select.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Select } from './Select';
 import type { SelectOption, SelectProps } from './Select.types';
@@ -348,7 +350,7 @@ const readOption = ({
 
 const isPickerOpen = (control: HTMLElement) => control.matches(':open');
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Select',
   component: Select,
   args: {
@@ -414,6 +416,7 @@ const meta = {
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A single choice from a short list, on the native \`<select>\`, with a label, an optional description and an error message. The browser or the phone opens its own picker, and the browsers that allow it show the system's look.
@@ -482,10 +485,7 @@ const handleInvalid = (event: React.InvalidEvent<HTMLSelectElement>) => {
       },
     },
   },
-} satisfies Meta<typeof Select>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * Select in its bare minimum use and default state: a label above one required
@@ -493,7 +493,7 @@ type Story = StoryObj<typeof meta>;
  * and isn't a valid answer. The chevron at its end is decorative, and the text
  * has room beside it.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const control = canvas.getByRole<HTMLSelectElement>('combobox', {
       name: LABEL,
@@ -542,14 +542,14 @@ export const Default: Story = {
         measure('--dy-space-xs'),
     );
   },
-};
+});
 
 /**
  * `emptyOptionText` is what the closed control shows until something is chosen.
  * It isn't an answer, so `required` still turns it away, and it isn't in the
  * list.
  */
-export const WithEmptyOptionText: Story = {
+export const WithEmptyOptionText = meta.story({
   args: { emptyOptionText: 'Choose one' },
   play: async ({ canvas }) => {
     const control = canvas.getByRole<HTMLSelectElement>('combobox', {
@@ -566,13 +566,13 @@ export const WithEmptyOptionText: Story = {
     await expect(control).toHaveDisplayValue('Writing');
     await expect(control.validity.valid).toBe(true);
   },
-};
+});
 
 /**
  * An optional field says "(optional)" inside its label, so it's part of the
  * control's name, and the control isn't required.
  */
-export const Optional: Story = {
+export const Optional = meta.story({
   args: { isOptional: true },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: OPTIONAL_NAME });
@@ -582,13 +582,13 @@ export const Optional: Story = {
       'LABEL',
     );
   },
-};
+});
 
 /**
  * A description sits between the label and the control, and describes the
  * control to assistive technology. The field is still valid.
  */
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   args: { description: DESCRIPTION },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: LABEL });
@@ -601,14 +601,14 @@ export const WithDescription: Story = {
       description.getBoundingClientRect().bottom,
     ).toBeLessThanOrEqual(control.getBoundingClientRect().top);
   },
-};
+});
 
 /**
  * An error message below the control makes the field invalid and describes it.
  * It's an icon and text, so color never carries it alone, and the icon is hidden
  * from assistive technology.
  */
-export const WithError: Story = {
+export const WithError = meta.story({
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: LABEL });
@@ -624,14 +624,14 @@ export const WithError: Story = {
       error.querySelector('[aria-hidden="true"] svg'),
     ).toBeInTheDocument();
   },
-};
+});
 
 /**
  * Everything the field can show, in light and dark mode: an optional field with
  * a value, a description and an error. The control's description is the hint
  * first and then the error.
  */
-export const WithDescriptionAndError: Story = {
+export const WithDescriptionAndError = meta.story({
   render: ({ label, options }) => (
     <div style={{ display: 'grid' }}>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -674,13 +674,14 @@ export const WithDescriptionAndError: Story = {
       COLOR_SCHEMES.length,
     );
   },
-};
+});
 
 /**
  * An error can hold formatting, such as a `<strong>`. Assistive technology reads
  * its text.
  */
-export const FormattedError: Story = {
+export const FormattedError = meta.story({
+  tags: ['test-only'],
   args: {
     errorMessage: (
       <>
@@ -695,13 +696,14 @@ export const FormattedError: Story = {
     await expect(control).toBeInvalid();
     await expect(control).toHaveAccessibleDescription('Choose a subject');
   },
-};
+});
 
 /**
  * A description and an error that are empty, or only spaces, count as left out:
  * neither renders, and the field is valid.
  */
-export const EmptyStrings: Story = {
+export const EmptyStrings = meta.story({
+  tags: ['test-only'],
   render: ({ options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Select description="" errorMessage="" label="Empty" options={options} />
@@ -726,13 +728,13 @@ export const EmptyStrings: Story = {
       ).toBeNull();
     }
   },
-};
+});
 
 /**
  * Uncontrolled, the field holds its own value. It starts empty, or with
  * `defaultValue`, and `onChange` reports each change once.
  */
-export const Uncontrolled: Story = {
+export const Uncontrolled = meta.story({
   args: { onChange: fn() },
   argTypes: {
     onChange: createArgType({
@@ -770,14 +772,15 @@ export const Uncontrolled: Story = {
       expect.objectContaining({ target: second, type: 'change' }),
     );
   },
-};
+});
 
 /**
  * A `defaultValue` or a `value` that matches no option is no answer: the field
  * is on its empty option, never on the first one in the list, and `required`
  * turns it away. Resetting the form, even twice in a row, keeps it there.
  */
-export const UnknownValue: Story = {
+export const UnknownValue = meta.story({
+  tags: ['test-only'],
   args: { emptyOptionText: 'Choose one' },
   render: ({ emptyOptionText, onChange, options }) => (
     <form
@@ -822,16 +825,16 @@ export const UnknownValue: Story = {
       await expectEmpty();
     }
   },
-};
+});
 
 /**
  * Controlled, the field shows `value`, which its parent updates in `onChange`.
  * The text below follows each change, and `onChange` runs once for each. An
  * empty `value` puts the field back on its empty option.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   args: { onChange: fn() },
-  argTypes: Uncontrolled.argTypes,
+  argTypes: Uncontrolled.input.argTypes,
   render: function Render({ label, onChange, options }) {
     const [subject, setSubject] = useState('speaking');
     return (
@@ -873,15 +876,16 @@ export const Controlled: Story = {
     await expect(control).toHaveValue('');
     await expect(control.selectedIndex).toBe(0);
   },
-};
+});
 
 /**
  * A controlled field whose parent keeps the old value: choosing another option
  * asks for a change once, and the field goes back to `value`.
  */
-export const ControlledRefusesChange: Story = {
+export const ControlledRefusesChange = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
-  argTypes: Uncontrolled.argTypes,
+  argTypes: Uncontrolled.input.argTypes,
   render: ({ label, onChange, options }) => (
     <Select
       label={label}
@@ -898,7 +902,7 @@ export const ControlledRefusesChange: Story = {
     await expect(args.onChange).toHaveBeenCalledTimes(1);
     await expect(control).toHaveValue('speaking');
   },
-};
+});
 
 /**
  * Resetting the form puts an uncontrolled field back to its `defaultValue`, or
@@ -906,7 +910,8 @@ export const ControlledRefusesChange: Story = {
  * its `value`, because only its parent changes it. It works after a choice, and
  * with none made.
  */
-export const FormReset: Story = {
+export const FormReset = meta.story({
+  tags: ['test-only'],
   render: function Render({ options }) {
     const [subject, setSubject] = useState('speaking');
     return (
@@ -957,14 +962,15 @@ export const FormReset: Story = {
     await userEvent.selectOptions(uncontrolled, 'press');
     await expect(uncontrolled).toHaveValue('press');
   },
-};
+});
 
 /**
  * The browser decides what's wrong, and the app puts it into words. On submit,
  * `required` rejects the empty start, and the `onInvalid` handler stops the
  * browser's own bubble, sets `errorMessage` and moves focus to the field.
  */
-export const NativeValidation: Story = {
+export const NativeValidation = meta.story({
+  tags: ['test-only'],
   args: { emptyOptionText: 'Choose one' },
   render: function Render({ emptyOptionText, label, options }) {
     const [error, setError] = useState('');
@@ -1000,12 +1006,13 @@ export const NativeValidation: Story = {
     await expect(control).toHaveAttribute('aria-invalid', 'true');
     await expect(control).toHaveFocus();
   },
-};
+});
 
 /**
  * A click on the label moves focus to the control.
  */
-export const LabelClick: Story = {
+export const LabelClick = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const control = canvas.getByRole('combobox', { name: LABEL });
 
@@ -1013,13 +1020,14 @@ export const LabelClick: Story = {
     await userEvent.click(canvas.getByText(LABEL));
     await expect(control).toHaveFocus();
   },
-};
+});
 
 /**
  * A click on the chevron reaches the control and opens its picker. The control
  * is so narrow here that the chevron covers its center, where the test clicks.
  */
-export const ChevronClick: Story = {
+export const ChevronClick = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{
@@ -1063,7 +1071,7 @@ export const ChevronClick: Story = {
     }
     await waitFor(() => expect(isPickerOpen(control)).toBe(false));
   },
-};
+});
 
 /**
  * Tab reaches the control and nothing else in the field. Assistive technology is
@@ -1073,9 +1081,10 @@ export const ChevronClick: Story = {
  * or by first letter, choose with Enter, and close with Escape without choosing.
  * Focus is back on the control each time.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   args: { onChange: fn() },
-  argTypes: Uncontrolled.argTypes,
+  argTypes: Uncontrolled.input.argTypes,
   render: ({ label, onChange, options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <button type="button">Before</button>
@@ -1163,7 +1172,7 @@ export const Keyboard: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     await expect(readOutline()).toBe('none');
   },
-};
+});
 
 /**
  * The picker, open, where the browser allows a styled one. The checked option
@@ -1171,7 +1180,7 @@ export const Keyboard: Story = {
  * and the focused one also has a ring inside it. Elsewhere the browser or the
  * phone draws its own picker.
  */
-export const StyledPicker: Story = {
+export const StyledPicker = meta.story({
   args: { defaultValue: 'speaking', id: 'select-styled-picker' },
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1318,13 +1327,14 @@ export const StyledPicker: Story = {
     }
     await waitFor(() => expect(isPickerOpen(control)).toBe(false));
   },
-};
+});
 
 /**
  * On hover, the control's border gets stronger. An invalid field keeps its
  * negative border, so hover never hides the error.
  */
-export const Hover: Story = {
+export const Hover = meta.story({
+  tags: ['test-only'],
   render: ({ options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <Select id="select-hover-valid" label="Valid" options={options} />
@@ -1370,7 +1380,7 @@ export const Hover: Story = {
       }
     }
   },
-};
+});
 
 /**
  * In forced colors, the control keeps its border, its focus ring and its
@@ -1378,7 +1388,8 @@ export const Hover: Story = {
  * border is one color. The open picker keeps its border, and the focused option
  * its ring.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { errorMessage: ERROR },
   play: async ({ canvas }) => {
     const control = canvas.getByRole<HTMLSelectElement>('combobox', {
@@ -1442,7 +1453,7 @@ export const ForcedColors: Story = {
     }
     await waitFor(() => expect(isPickerOpen(control)).toBe(false));
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
@@ -1451,7 +1462,8 @@ export const ForcedColors: Story = {
  * and at least 44px tall. Where the browser allows a styled picker, a long value
  * and a long word wrap too, and the control grows so nothing is cut.
  */
-export const NarrowWithTextSpacing: Story = {
+export const NarrowWithTextSpacing = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -1517,14 +1529,15 @@ export const NarrowWithTextSpacing: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * What a browser without the styled picker shows, forced here by the story: the
  * control can only show one line, so a longer value ends in an ellipsis. Only
  * the drawing is cut. The chosen option still holds its whole text.
  */
-export const OneLineFallback: Story = {
+export const OneLineFallback = meta.story({
+  tags: ['test-only'],
   render: ({ label }) => (
     <div style={{ inlineSize: '320px' }}>
       <style>
@@ -1571,7 +1584,7 @@ export const OneLineFallback: Story = {
     await expect(control.selectedOptions[0]?.text).toBe(LONG_TEXT);
     await expect(control).toHaveDisplayValue(LONG_TEXT);
   },
-};
+});
 
 const selectRef = createRef<HTMLSelectElement>();
 
@@ -1579,7 +1592,8 @@ const selectRef = createRef<HTMLSelectElement>();
  * `ref`, `id` and the native attributes reach the `<select>`, not the elements
  * around it.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: ({ label, options }) => (
     <Select
       ref={selectRef}
@@ -1609,7 +1623,7 @@ export const NativeAttributes: Story = {
       'contact-subject',
     );
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. The
@@ -1618,7 +1632,8 @@ export const NativeAttributes: Story = {
  * The open picker is checked by `StyledPicker`, and layout and behavior by the
  * other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ label, options }) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-l)' }}>
       <div
@@ -1673,4 +1688,4 @@ export const Conformance: Story = {
 
     await expect(failures).toEqual([]);
   },
-};
+});

@@ -13,8 +13,10 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/badge/badge.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Typography } from '../Typography';
 import { Badge } from './Badge';
@@ -31,7 +33,7 @@ const BADGE_INTENTS = [
 // A label that says each status in words, because color never does it alone.
 const INTENT_LABELS = {
   attention: 'Few seats left',
-  negative: 'Cancelled',
+  negative: 'Canceled',
   neutral: 'Design systems',
   notice: 'Online',
   positive: 'Confirmed',
@@ -109,7 +111,7 @@ const REJECTS_NODES: React.ReactElement extends BadgeProps['children']
   ? false
   : true = true;
 
-const meta: Meta<typeof Badge> = {
+const meta = preview.meta({
   title: 'Components/Badge',
   component: Badge,
   args: {
@@ -139,11 +141,12 @@ const meta: Meta<typeof Badge> = {
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A short static label on a filled pill, such as an article's topic or an item's status.
 
-Use one or two words in sentence case. Keep the \`neutral\` intent unless the label really is a status. Color never carries a status alone, so the words have to say it: "Cancelled", not a red "Event". When a label needs context, put it in the sentence or heading beside it.
+Use one or two words in sentence case. Keep the \`neutral\` intent unless the label really is a status. Color never carries a status alone, so the words have to say it: "Canceled", not a red "Event". When a label needs context, put it in the sentence or heading beside it.
 
 Badge isn't a control. For anything that navigates use Anchor, and for anything that acts use Button. Don't put anything only in \`title\`, which a keyboard can't reach.
 
@@ -157,22 +160,19 @@ Badge isn't a live region. When a status changes while the page is open, announc
 import { Badge } from '@dy/react';
 
 <Badge>Design systems</Badge>
-<Badge intent="negative">Cancelled</Badge>
+<Badge intent="negative">Canceled</Badge>
 \`\`\``,
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Badge>;
+});
 
 /**
  * Badge in its bare minimum use and default state: one `<span>` holding its
  * text, with the `neutral` intent and no role, name or `tabindex`. It's as tall
  * as its own line of text, at a line height of 1.5, plus its padding and border.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const root = canvas.getByText(TEXT);
 
@@ -199,14 +199,14 @@ export const Default: Story = {
       1,
     );
   },
-};
+});
 
 /**
  * Every intent, in light and dark mode, with words that say the status. Each has
  * its own fill and its own text color in both modes, and axe checks the text's
  * contrast on it.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: () => (
     <div style={{ display: 'grid' }}>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -250,13 +250,13 @@ export const Intents: Story = {
       );
     }
   },
-};
+});
 
 /**
  * A group of badges is a list, so assistive technology says how many there are.
  * The space between them is the list's own.
  */
-export const List: Story = {
+export const List = meta.story({
   render: () => (
     <ul
       aria-label="Topics"
@@ -277,18 +277,18 @@ export const List: Story = {
       readStyle({ cssProperty: 'margin', element: canvas.getByText('CSS') }),
     ).toBe('0px');
   },
-};
+});
 
 /**
  * In a sentence, a Badge aligns on the baseline, so its words line up with the
  * words around it. The pill makes its own line a little taller (D11).
  */
-export const InSentence: Story = {
+export const InSentence = meta.story({
   render: () => (
     <Typography>
       The October workshop is{' '}
       <Badge data-testid="root" intent="negative">
-        Cancelled
+        Canceled
       </Badge>{' '}
       and tickets are refunded.
     </Typography>
@@ -301,13 +301,14 @@ export const InSentence: Story = {
       }),
     ).toBe('baseline');
   },
-};
+});
 
 /**
  * Inside large uppercase text, a Badge keeps its own type: its size, letter
  * spacing, casing and height are the same as a Badge's on its own (D4).
  */
-export const InsideUppercase: Story = {
+export const InsideUppercase = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Typography casing="uppercase" size="l">
@@ -355,13 +356,14 @@ export const InsideUppercase: Story = {
       1,
     );
   },
-};
+});
 
 /**
  * A Badge isn't focusable. Tab moves from the button before it to the button
  * after it.
  */
-export const NotFocusable: Story = {
+export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -374,14 +376,15 @@ export const NotFocusable: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `lang`, `title` and
  * `aria-describedby`, reach the `<span>`. A label in another language takes
  * `lang` here.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Badge
@@ -404,12 +407,13 @@ export const NativeAttributes: Story = {
     await expect(root).toHaveAttribute('title', 'Topic');
     await expect(root).toHaveAttribute('aria-describedby', 'badge-description');
   },
-};
+});
 
 /**
  * A ref given to Badge reaches the `<span>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: () => {
     const badgeRef = (element: HTMLSpanElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -422,13 +426,14 @@ export const ForwardedRef: Story = {
       'true',
     );
   },
-};
+});
 
 /**
  * The pill has a border that's transparent until forced colors replace its fill.
  * Then the border becomes a visible system color, so the pill keeps an edge.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const root = canvas.getByText(TEXT);
     const readBorderColor = () =>
@@ -450,12 +455,13 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * When the root font size doubles, the text grows and the pill grows with it.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const root = canvas.getByText(TEXT);
     const measure = () => ({
@@ -488,7 +494,7 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * In a 320px container, with the WCAG 1.4.12 text-spacing overrides applied, a
@@ -496,7 +502,8 @@ export const TextResize: Story = {
  * and in a flex parent. Nothing overflows or is clipped (D6). A label this long
  * is a mistake in real use: keep to one or two words.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-testid="container"
@@ -554,14 +561,15 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout, nesting and behavior rest on the
  * other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-xs)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -590,4 +598,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

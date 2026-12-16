@@ -13,8 +13,10 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/heading/heading.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Heading } from './Heading';
 import { HEADING_ELEMENTS, HEADING_SIZES } from './Heading.types';
@@ -112,7 +114,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
   },
 });
 
-const meta: Meta<typeof Heading> = {
+const meta = preview.meta({
   title: 'Components/Heading',
   component: Heading,
   args: {
@@ -156,6 +158,7 @@ const meta: Meta<typeof Heading> = {
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `The system's one heading component, for every section, card, feature and hero title. It renders a native \`<h1>\`–\`<h6>\` chosen by the required \`as\` prop, and is styled by \`size\` from the display type scale. The level and the size are independent: pick the level from the document outline and the size from the design. It's static and non-interactive.
@@ -174,17 +177,14 @@ import { Heading } from '@dy/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Heading>;
+});
 
 /**
  * The Heading in its bare minimum use and default state: an `h2` at size `m`
  * with the `strong` intent. It renders one native `<h2>` holding its text, with
  * no wrapper, `role`, `aria-level` or `tabindex`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const root = canvas.getByRole('heading', { level: 2, name: TEXT });
 
@@ -195,13 +195,13 @@ export const Default: Story = {
     await expect(root).not.toHaveAttribute('aria-level');
     await expect(root).not.toHaveAttribute('tabindex');
   },
-};
+});
 
 /**
  * Every element `as` allows, `h1` through `h6`. Each is exposed with the
  * `heading` role, the level of its element and its text as its name.
  */
-export const Elements: Story = {
+export const Elements = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {HEADING_ELEMENTS.map((element) => (
@@ -223,13 +223,13 @@ export const Elements: Story = {
       await expect(root).not.toHaveAttribute('aria-level');
     }
   },
-};
+});
 
 /**
  * Every size on the scale, from `2xs` to `xl`, each larger than the one before it. The
  * level stays the `h2` given to `as` at every size.
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {HEADING_SIZES.map((size) => (
@@ -256,13 +256,13 @@ export const Sizes: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Levels and sizes are independent: an `h2` at `xs` and an `h3` at `l` keep
  * their own levels, and the `h3` renders larger than the `h2`.
  */
-export const LevelAndSize: Story = {
+export const LevelAndSize = meta.story({
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Heading {...args} as="h2" data-testid="h2-xs" size="xs">
@@ -295,7 +295,7 @@ export const LevelAndSize: Story = {
       ),
     );
   },
-};
+});
 
 /**
  * The line height, letter spacing and text transform of every size. `2xs`,
@@ -304,7 +304,8 @@ export const LevelAndSize: Story = {
  * transform and no letter spacing explicitly, so a parent's never reaches
  * them. The text keeps its source case in the DOM.
  */
-export const Typography: Story = {
+export const Typography = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       style={{
@@ -352,14 +353,14 @@ export const Typography: Story = {
       ).toBe(readStyle({ cssProperty: 'letter-spacing', element: probe }));
     }
   },
-};
+});
 
 /**
  * Both intents on each surface they have a contrast pair on: `strong` on page,
  * raised, sunken and overlay, and `neutral` on page and raised. Heading has no
  * fill, so axe checks its contrast against each surface.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: (args) => (
     <div style={{ display: 'grid' }}>
       {HEADING_INTENTS.flatMap((intent) =>
@@ -401,13 +402,14 @@ export const Intents: Story = {
       }
     }
   },
-};
+});
 
 /**
  * The root is a block box with no padding, margin or set width: it fills its
  * container in normal flow, and hugs its text in a flex parent.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <div data-testid="flow" style={{ inlineSize: '480px' }}>
@@ -436,13 +438,14 @@ export const Layout: Story = {
       canvas.getByTestId('flex').getBoundingClientRect().width,
     );
   },
-};
+});
 
 /**
  * Heading isn't focusable. Tab moves from the control before it to the control
  * after it, and the heading carries no `tabindex`.
  */
-export const NotFocusable: Story = {
+export const NotFocusable = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-s)' }}>
       <button type="button">Before</button>
@@ -457,14 +460,15 @@ export const NotFocusable: Story = {
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     await expect(canvas.getByRole('heading')).not.toHaveAttribute('tabindex');
   },
-};
+});
 
 /**
  * Other native attributes, such as `id`, `title`, `data-*` and
  * `aria-describedby`, merge onto the root, so a heading can be the target of
  * `aria-labelledby` or an in-page link.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: {
     'aria-describedby': 'heading-description',
     id: 'services',
@@ -488,12 +492,13 @@ export const NativeAttributes: Story = {
     );
     await expect(canvas.getByTestId('section')).toHaveAccessibleName(TEXT);
   },
-};
+});
 
 /**
  * A ref given to the Heading reaches the rendered heading element.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: (args) => {
     const headingRef = (element: HTMLHeadingElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -506,13 +511,14 @@ export const ForwardedRef: Story = {
     await expect(root.tagName).toBe('H2');
     await expect(root).toHaveAttribute('data-ref-attached', 'true');
   },
-};
+});
 
 /**
  * In forced-colors mode, the heading's color follows the system text color, and
  * Heading sets no system color of its own.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -534,7 +540,7 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * When the root font size doubles, every size grows, and its line height and
@@ -544,7 +550,8 @@ export const ForcedColors: Story = {
  * `vi` term doesn't follow the root font size. The token build's 2.5 ratio cap
  * meets WCAG 1.4.4 under full browser zoom (D12).
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {HEADING_SIZES.map((size) => (
@@ -599,7 +606,7 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * At 320px wide, with the WCAG 1.4.12 text-spacing overrides applied, every
@@ -607,7 +614,8 @@ export const TextResize: Story = {
  * its container. Long words break only when they'd overflow, and multi-line
  * headings wrap into balanced lines.
  */
-export const Reflow: Story = {
+export const Reflow = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div
       data-testid="container"
@@ -679,14 +687,15 @@ export const Reflow: Story = {
       textSpacing.remove();
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, compared with the rendered styles. It
  * proves which tokens render where. Layout and behavior rest on the other
  * stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -719,4 +728,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

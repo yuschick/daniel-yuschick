@@ -16,9 +16,11 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/copy-button/copy-button.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Announcer } from '../Announcer';
 import { CopyButton } from './CopyButton';
@@ -355,7 +357,7 @@ function seekSweep({ button, currentTime }: SeekSweepOptions): HTMLElement {
   return sweep;
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/CopyButton',
   component: CopyButton,
   args: {
@@ -407,6 +409,7 @@ const meta = {
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A button that copies a fixed string to the clipboard, such as code, alt text, a bio or a link, and confirms it in place. For five seconds after a copy it shows a check and "Copied", a sweep behind the label counts the time down, and the result is announced. The button never changes size. Another copy starts the five seconds again.
@@ -440,17 +443,14 @@ import { CopyButton } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof CopyButton>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The button in its bare minimum use, at rest: one native `<button>` with the
  * copy icon, named by its visible label. "Copied" is already there, but it
  * can't be seen and isn't part of the name.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
 
@@ -464,13 +464,13 @@ export const Default: Story = {
     await expectAtRest(button);
     await expect(readRegion(canvasElement)).toBeEmptyDOMElement();
   },
-};
+});
 
 /**
  * Both variants. `outlined` has a visible border and stands by itself. `ghost`
  * has none, for a container that has its own.
  */
-export const Variants: Story = {
+export const Variants = meta.story({
   render: (args) => (
     <div style={ROW_STYLE}>
       {COPY_BUTTON_VARIANTS.map((variant) => (
@@ -491,13 +491,14 @@ export const Variants: Story = {
     await expect(readBorder('Copy outlined')).not.toBe(TRANSPARENT);
     await expect(readBorder('Copy ghost')).toBe(TRANSPARENT);
   },
-};
+});
 
 /**
  * A copy with a mouse. The button copies its text, shows a check and "Copied",
  * and announces it. It's still the same button, with the same size and focus.
  */
-export const CopyWithMouse: Story = {
+export const CopyWithMouse = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
 
@@ -507,13 +508,14 @@ export const CopyWithMouse: Story = {
       press: () => userEvent.click(button),
     });
   },
-};
+});
 
 /**
  * Keyboard use: Tab reaches the button and Enter copies, with the same result
  * as a mouse.
  */
-export const CopyWithEnter: Story = {
+export const CopyWithEnter = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     await userEvent.tab();
@@ -527,13 +529,14 @@ export const CopyWithEnter: Story = {
       },
     });
   },
-};
+});
 
 /**
  * Keyboard use: Tab reaches the button and Space copies, with the same result
  * as a mouse.
  */
-export const CopyWithSpace: Story = {
+export const CopyWithSpace = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     await userEvent.tab();
@@ -547,14 +550,15 @@ export const CopyWithSpace: Story = {
       },
     });
   },
-};
+});
 
 /**
  * A second copy while the button still shows "Copied". The sweep starts again
  * from full, with its five seconds ahead of it, and the copy is announced
  * again.
  */
-export const CopyAgain: Story = {
+export const CopyAgain = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const writeText = createWriteText();
@@ -593,13 +597,14 @@ export const CopyAgain: Story = {
       },
     });
   },
-};
+});
 
 /**
  * A copy the browser refuses. The button doesn't change at all, and the
  * failure is announced.
  */
-export const Refused: Story = {
+export const Refused = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const before = button.outerHTML;
@@ -619,13 +624,14 @@ export const Refused: Story = {
     await expect(button.outerHTML).toBe(before);
     await expectAtRest(button);
   },
-};
+});
 
 /**
  * A page that isn't served over HTTPS, which has no clipboard. The button
  * doesn't change at all, and the failure is announced.
  */
-export const NoClipboard: Story = {
+export const NoClipboard = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const before = button.outerHTML;
@@ -643,7 +649,7 @@ export const NoClipboard: Story = {
     await expect(button.outerHTML).toBe(before);
     await expectAtRest(button);
   },
-};
+});
 
 const NAMES = [
   { atRest: 'Copy', copied: 'Copied', id: 'neither', props: {} },
@@ -675,7 +681,7 @@ const NAMES = [
  * `aria-label`, with `copiedAriaLabel`, and with both. At rest and while
  * copied, each name starts with the words that are visible then.
  */
-export const Names: Story = {
+export const Names = meta.story({
   render: ({ text }) => (
     <div style={ROW_STYLE}>
       {NAMES.map(({ id, props }) => (
@@ -698,13 +704,14 @@ export const Names: Story = {
       await expect(button.hasAttribute('aria-label')).toBe(copied !== 'Copied');
     }
   },
-};
+});
 
 /**
  * Labels shorter and longer than "Copied". Both labels share one cell, so each
  * button is as wide as the wider one and keeps its size through a copy.
  */
-export const KeepsItsSize: Story = {
+export const KeepsItsSize = meta.story({
+  tags: ['test-only'],
   render: ({ text }) => (
     <div style={ROW_STYLE}>
       <CopyButton text={text}>Go</CopyButton>
@@ -730,14 +737,15 @@ export const KeepsItsSize: Story = {
       await expect(button.getBoundingClientRect().width).toBe(width);
     }
   },
-};
+});
 
 /**
  * The sweep fills the Button inside its border, follows its corners, and lies
  * over its fill but under its icon and label, so a hovered Button doesn't hide
  * it. It empties toward the inline start over the five seconds.
  */
-export const Sweep: Story = {
+export const Sweep = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div style={ROW_STYLE}>
       {COPY_BUTTON_VARIANTS.map((variant) => (
@@ -820,13 +828,14 @@ export const Sweep: Story = {
       });
     }
   },
-};
+});
 
 /**
  * In a right-to-left container the sweep is mirrored, so it still empties
  * toward the inline start, which is the right there.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   args: { children: 'نسخ السيرة' },
   render: (args) => (
     <div dir="rtl" lang="ar">
@@ -845,13 +854,14 @@ export const RightToLeft: Story = {
       'inset(0px 50% 0px 0px)',
     );
   },
-};
+});
 
 /**
  * With reduced motion there's no sweep and no cross-fade. The check and
  * "Copied" still appear, at once.
  */
-export const ReducedMotion: Story = {
+export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const { action, copied } = readParts(button);
@@ -880,13 +890,14 @@ export const ReducedMotion: Story = {
       readStyle({ cssProperty: 'display', element: readSweep(button) }),
     ).toBe('block');
   },
-};
+});
 
 /**
  * In forced colors there's no sweep, because the browser would paint it over
  * the button in a color of its own. The check and "Copied" still appear.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: LABEL });
     const commands = getBrowserCommands();
@@ -905,14 +916,15 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * A long label in a container 320px wide, with a reader's own text spacing on
  * top. The label wraps inside the button and nothing is cut off. While copied
  * the button keeps that height, with "Copied" on the first line.
  */
-export const LongLabelWithTextSpacing: Story = {
+export const LongLabelWithTextSpacing = meta.story({
+  tags: ['test-only'],
   args: {
     children: 'Copy the alternative text of the photograph at the top',
   },
@@ -952,7 +964,7 @@ export const LongLabelWithTextSpacing: Story = {
     range.selectNodeContents(copied);
     await expect(range.getBoundingClientRect().top).toBe(firstLine?.top);
   },
-};
+});
 
 const buttonRef = createRef<HTMLButtonElement>();
 
@@ -960,7 +972,8 @@ const buttonRef = createRef<HTMLButtonElement>();
  * `ref`, `onClick` and a native attribute reach the `<button>`. The browser
  * refuses this copy, and `onClick` is still called.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -995,14 +1008,15 @@ export const NativeAttributes: Story = {
     );
     await expectAtRest(button);
   },
-};
+});
 
 /**
  * Both variants in both states Figma draws, at rest and copied, compared with
  * the rendered styles. The Button draws all of it except the sweep. It proves
  * which tokens render where; behavior rests on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ text }) => (
     <div style={ROW_STYLE}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1047,4 +1061,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

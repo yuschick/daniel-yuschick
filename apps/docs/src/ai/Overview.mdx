@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="AI/Overview" />
+
+# AI
+
+Agents do most of the typing in this system. They sync the tokens and icons from Figma, write the specs, build the components and review each other's work.
+
+They don't decide when it's done, though. Every step ends at a branch or a report, and a person reads it before anything moves on. No agent approves or merges a pull request, and the repo's settings deny them the commands that would.
+
+## The flow
+
+A component starts in Figma and ends as a merged pull request, in two of them:
+
+1. [`/spec`](?path=/docs/ai-skills-spec--documentation) reads the component in Figma and writes the spec: its API, anatomy, states, accessibility pattern and tokens. Merging that pull request approves it.
+2. [`/implement`](?path=/docs/ai-skills-implement--documentation) builds the component to that approved spec, tests first, behind deterministic gates and a cold review.
+
+[`/pr`](?path=/docs/ai-skills-pr--documentation) opens each pull request, and it's the only skill that pushes. The rest of the skills keep the system healthy around that path:
+
+| Skill                                                              | When to run it                                       |
+| :----------------------------------------------------------------- | :--------------------------------------------------- |
+| [`/sync-tokens`](?path=/docs/ai-skills-sync-tokens--documentation) | Figma's variables or effect styles changed           |
+| [`/sync-icons`](?path=/docs/ai-skills-sync-icons--documentation)   | An icon was added, changed or removed in Figma       |
+| [`/review`](?path=/docs/ai-skills-review--documentation)           | A spec or a component needs a second look on its own |
+| [`/retro`](?path=/docs/ai-skills-retro--documentation)             | After a session or a pull request, to learn from it  |
+| [`/tidy`](?path=/docs/ai-skills-tidy--documentation)               | The flow's records start to stack up                 |
+| [`/refresh`](?path=/docs/ai-skills-refresh--documentation)         | A published article might be out of date             |
+| [`/patch`](?path=/docs/ai-skills-patch--documentation)             | Security or quality alerts are open                  |
+
+## The rules every skill follows
+
+- **One step per command.** A skill does its one job and stops, printing the next command. It never starts another skill. A person decides when the next step begins.
+- **Ask only what the repo can't settle.** The accessibility rules, the standards, Figma and the components already built settle most questions. A skill asks only about function, accessibility, usability or a public API that none of them answers, and leads with a recommendation.
+- **Scripts prove what they can.** Deterministic checks compare code with its spec, run the gates and pin each result to the exact code it checked. A model judges only what a script can't.
+- **The author never grades its own work.** A cold reviewer, an agent that knows nothing about how the work was made, checks it from the files alone.
+- **Only `/pr` leaves the machine.** Everything else commits locally. `/pr` checks the branch again itself before it pushes, rather than trusting the skill that made it.
+
+## The reviewers
+
+Each reviewer is a read-only agent with one job. It gets the files and a fixed prompt, and nothing about the work, the author's reasoning or earlier rounds. A hook saves its report from its own transcript, so the author never touches it.
+
+- [spec-reviewer](?path=/docs/ai-agents-spec-reviewer--documentation) reads a spec before it merges.
+- [component-reviewer](?path=/docs/ai-agents-component-reviewer--documentation) reads a built component against its spec.
+- [pattern-reviewer](?path=/docs/ai-agents-pattern-reviewer--documentation) reads a page of the portfolio against its spec and its Figma frames.
+- [finding-reviewer](?path=/docs/ai-agents-finding-reviewer--documentation) tries to disprove what `/refresh` found.
+- [patch-reviewer](?path=/docs/ai-agents-patch-reviewer--documentation) looks for what a `/patch` fix might break.
+
+## Where it all lives
+
+The skills live in `.claude/skills/`, the reviewers in `.claude/agents/`, and the rules they build to in `brain/standards/`. Each page here links to its source, and the facts at the top of each page are read from that source when these docs build, so they can't drift from it.

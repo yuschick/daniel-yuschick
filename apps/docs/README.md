@@ -1,6 +1,6 @@
 # `@dy/storybook`
 
-The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It does own the Foundations pages, which document the system across packages.
+The design system's docs site, deployed from `apps/docs`: one Storybook instance that documents every package. It owns no component stories: it reads them from each package's source. It runs on Storybook 11, which reads props with react-component-meta. That needs TypeScript's compiler API, which TypeScript 7 doesn't have, so this package installs TypeScript 6 as `typescript` for Storybook and keeps `tsc` on TypeScript 7 through `@typescript/native`. It does own the Foundations pages, which document the system across packages.
 
 | Script  | Runs                                                 |
 | :------ | :--------------------------------------------------- |
@@ -20,6 +20,15 @@ Stories are read from source, not from a package's `dist`, so two things have to
 
 `preview.ts` loads the token CSS (through `@dy/css/global.css`), so `dev`, `build` and `test` depend on `^build` (see `turbo.json`).
 
+## The preview
+
+Stories are written in CSF 4 against `preview` from [`@dy/storybook-config`](../../packages/storybook-config/README.md), which holds the addons and the parameters every story gets. It lives in its own package so `@dy/react`'s stories can import it without the library depending on this app.
+
+`.storybook/preview.ts` builds the config folder's preview from that one's input, adding two things only this app can:
+
+- **The global CSS**, as every app that uses `@dy/react` does, then `preview.css`, the canvas the stories sit on.
+- **The project's tags.** Storybook builds the sidebar by parsing this file rather than running it, and reads only tags written here as a literal, so `autodocs` is declared here.
+
 ## Global CSS and fonts
 
 The fonts come from `@dy/fonts`. Inclusive Sans reaches Storybook's two apps in two ways:
@@ -29,11 +38,11 @@ The fonts come from `@dy/fonts`. Inclusive Sans reaches Storybook's two apps in 
 
 `preview.ts` loads everything through one import, `@dy/css/global.css`: the reset, the fonts and the token CSS. The reset applies `--dy-font-family-body` to `body`. Without it, the font is declared but nothing uses it. The reset sits in `@layer dy.reset`, so Storybook's own unlayered docs styles still beat it. `preview.css` is unlayered for now, and can move into `@layer dy.base` once there are base styles to share with the apps.
 
-`theme.ts` sets Storybook's `fontBase` from `--dy-font-family-body` in the token manifest, and is used by the manager (`manager.ts`) and by the docs pages (`parameters.docs.theme`). Storybook's theme can't read CSS custom properties, so the manifest keeps the font stack from being typed out twice.
+`@dy/storybook-config/theme` sets Storybook's `fontBase` from `--dy-font-family-body` in the token manifest, and is used by the manager (`manager.ts`) and by the docs pages (`parameters.docs.theme`). Storybook's theme can't read CSS custom properties, so the manifest keeps the font stack from being typed out twice.
 
 ## Documentation
 
-`preview.ts` sets the sidebar order and turns on autodocs for every story file, so each component gets a Documentation page. Its props table is grouped and filled in by `createArgType` and `createAdditionalTableGroups` (FS-07).
+`main.ts` sets the sidebar order (`storySorts`, which Storybook 11 moved out of the preview), and `preview.ts` turns on autodocs for every story file, so each component gets a Documentation page. Its props table is grouped and filled in by `createArgType` and `createAdditionalTableGroups` (FS-07).
 
 ## Foundations
 

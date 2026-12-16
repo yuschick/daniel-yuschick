@@ -1,5 +1,7 @@
 import { Unstyled } from '@storybook/addon-docs/blocks';
 
+import { ScrollRegion } from '@dy/react';
+
 import styles from './blocks.module.css';
 import { customProperties } from './customProperties';
 import { getTokens, toSortValue } from './manifest';
@@ -48,48 +50,52 @@ export const TypographyTokenTable = function TypographyTokenTable({
   return (
     <Unstyled>
       <div className={[styles.block, styles.scroller].join(' ')}>
-        <table className={styles.table}>
-          <caption className={styles['visually-hidden']}>{labelText}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Token</th>
-              <th scope="col">Value</th>
-              <th scope="col">Specimen</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tokens.map((token) => {
-              return (
-                <tr key={token.name}>
-                  <th scope="row">
-                    <TokenName name={token.name} />
-                    {token.description && (
-                      <p className={styles.description}>{token.description}</p>
-                    )}
-                  </th>
-                  <td>
-                    <TokenValue token={token} />
-                  </td>
-                  <td>
-                    <p
-                      className={[
-                        styles.specimen,
-                        kind === 'line-height' ? styles.leading : '',
-                      ].join(' ')}
-                      style={customProperties({
-                        properties: {
-                          [SPECIMEN_PROPERTY[kind]]: `var(--${token.name})`,
-                        },
-                      })}
-                    >
-                      {kind === 'line-height' ? LEADING_TEXT : SPECIMEN_TEXT}
-                    </p>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <ScrollRegion aria-label={labelText}>
+          <table className={styles.table}>
+            <caption className={styles['visually-hidden']}>{labelText}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Value</th>
+                <th scope="col">Specimen</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tokens.map((token) => {
+                return (
+                  <tr key={token.name}>
+                    <th scope="row">
+                      <TokenName name={token.name} />
+                      {token.description && (
+                        <p className={styles.description}>
+                          {token.description}
+                        </p>
+                      )}
+                    </th>
+                    <td>
+                      <TokenValue token={token} />
+                    </td>
+                    <td>
+                      <p
+                        className={[
+                          styles.specimen,
+                          kind === 'line-height' ? styles.leading : '',
+                        ].join(' ')}
+                        style={customProperties({
+                          properties: {
+                            [SPECIMEN_PROPERTY[kind]]: `var(--${token.name})`,
+                          },
+                        })}
+                      >
+                        {kind === 'line-height' ? LEADING_TEXT : SPECIMEN_TEXT}
+                      </p>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </ScrollRegion>
       </div>
     </Unstyled>
   );

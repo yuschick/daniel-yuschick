@@ -36,6 +36,7 @@
       "packages/configs",
       "packages/react/specs",
       "packages/react/src",
+      "packages/storybook-config/src",
       "packages/tokens/src"
     ],
     "evalsLog": "packages/evals/log"

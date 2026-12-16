@@ -31,7 +31,7 @@
    */
 
   .value {
-    /* Flex, so the arrow centres on the figures without growing the line */
+    /* Flex, so the arrow centers on the figures without growing the line */
     align-items: center;
     color: var(--dy-color-text-strong);
     display: flex;

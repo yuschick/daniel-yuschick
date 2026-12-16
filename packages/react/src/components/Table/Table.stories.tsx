@@ -19,8 +19,10 @@ import type {
   ConformanceLayers,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/table/table.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from '../Anchor';
 import { Table } from './Table';
@@ -423,9 +425,18 @@ const PART_ARG_TYPES = {
   }),
 };
 
-const meta: Meta<typeof Table> = {
+const meta = preview.meta({
   title: 'Components/Table',
   component: Table,
+  // Each part gets its own tab in the props table.
+  subcomponents: {
+    'Table.Head': Table.Head,
+    'Table.Body': Table.Body,
+    'Table.Row': Table.Row,
+    'Table.ColumnHeader': Table.ColumnHeader,
+    'Table.RowHeader': Table.RowHeader,
+    'Table.Cell': Table.Cell,
+  },
   args: {
     'aria-label': NAME,
     children: renderParts(),
@@ -450,6 +461,7 @@ const meta: Meta<typeof Table> = {
     ...PART_ARG_TYPES,
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A data table, for comparing values across rows and columns. It's a compound component whose parts each render one native table element, so a screen reader can say which row and column a cell is in. Table draws the frame, stripes every second row of the body, and scrolls sideways inside a ScrollRegion when it's wider than its container. It isn't for layout, or for a simple list of terms.
@@ -491,16 +503,13 @@ import { Table } from '@dy/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Table>;
+});
 
 /**
  * Two columns in a container wide enough for them. The table, its headers and
  * its cells have their native roles and names, and nothing in it is a tab stop.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const table = canvas.getByRole('table', { name: NAME });
     const [head, body] = within(table).getAllByRole('rowgroup');
@@ -535,14 +544,14 @@ export const Default: Story = {
       readElement({ node: document.activeElement }),
     );
   },
-};
+});
 
 /**
  * The same table in a container 320px wide. It keeps its columns at their
  * 34rem minimum and scrolls inside the frame, and the page doesn't. Tab reaches
  * a region with the table's name, and the right arrow key scrolls it.
  */
-export const Narrow: Story = {
+export const Narrow = meta.story({
   render: (args) => (
     <>
       <button type="button">Before</button>
@@ -576,13 +585,14 @@ export const Narrow: Story = {
       await waitFor(() => expect(region.scrollLeft).toBeGreaterThan(0));
     }
   },
-};
+});
 
 /**
  * A Table as a flex item, in a parent 320px wide. The frame gets as narrow as
  * its parent, so the table scrolls inside it and the page doesn't.
  */
-export const NarrowFlexParent: Story = {
+export const NarrowFlexParent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ display: 'flex', inlineSize: '320px' }}>
       <Table {...args} />
@@ -591,13 +601,14 @@ export const NarrowFlexParent: Story = {
   play: async ({ canvasElement }) => {
     await expectScrollsInside(canvasElement);
   },
-};
+});
 
 /**
  * A Table as a grid item, in a parent 320px wide. The frame gets as narrow as
  * its parent, so the table scrolls inside it and the page doesn't.
  */
-export const NarrowGridParent: Story = {
+export const NarrowGridParent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ display: 'grid', inlineSize: '320px' }}>
       <Table {...args} />
@@ -606,13 +617,13 @@ export const NarrowGridParent: Story = {
   play: async ({ canvasElement }) => {
     await expectScrollsInside(canvasElement);
   },
-};
+});
 
 /**
  * Rows built by mapping over data. Every second row of the body has the raised
  * surface, the rows between them have no fill, and the head row isn't striped.
  */
-export const MappedRows: Story = {
+export const MappedRows = meta.story({
   render: (args) => (
     <Table {...args}>
       {renderHead()}
@@ -645,13 +656,13 @@ export const MappedRows: Story = {
       raised,
     ]);
   },
-};
+});
 
 /**
  * A cell that spans two columns with the native `colSpan`, so it's as wide as
  * the two cells above it.
  */
-export const ColumnSpan: Story = {
+export const ColumnSpan = meta.story({
   render: (args) => (
     <Table {...args}>
       <Table.Head>
@@ -686,14 +697,14 @@ export const ColumnSpan: Story = {
       0,
     );
   },
-};
+});
 
 /**
  * A link in a cell of a table that scrolls. Tab goes to the region first, then
  * to the link, then to what follows the table, and the link's focus ring fits
  * in the cell's padding.
  */
-export const LinkInCell: Story = {
+export const LinkInCell = meta.story({
   render: (args) => (
     <>
       <div data-container="" style={{ inlineSize: '320px' }}>
@@ -735,13 +746,14 @@ export const LinkInCell: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
   },
-};
+});
 
 /**
  * A long row header beside a long cell. The row header stays on one line, the
  * cell wraps, and their first lines sit on the same baseline.
  */
-export const LongContent: Story = {
+export const LongContent = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ inlineSize: '640px' }}>
       <Table {...args}>
@@ -774,13 +786,14 @@ export const LongContent: Story = {
       0,
     );
   },
-};
+});
 
 /**
  * A reader's own text spacing in a container 320px wide. The rows and the table
  * grow with the text, so nothing is cut off, and the page doesn't scroll.
  */
-export const TextSpacing: Story = {
+export const TextSpacing = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <>
       <style>{TEXT_SPACING}</style>
@@ -809,13 +822,14 @@ export const TextSpacing: Story = {
     await expectScrollsInside(canvasElement);
     await expectNothingCutOff(canvasElement);
   },
-};
+});
 
 /**
  * When the root font size doubles, the text, the rows and the table's minimum
  * width all grow. Nothing is cut off, and the table scrolls inside its frame.
  */
-export const TextResize: Story = {
+export const TextResize = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" style={{ inlineSize: '640px' }}>
       <Table {...args} />
@@ -855,13 +869,14 @@ export const TextResize: Story = {
       rootStyle.fontSize = originalFontSize;
     }
   },
-};
+});
 
 /**
  * In a right-to-left container, the first column is on the right, the text
  * starts there, and a narrow table scrolls toward the left.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="" dir="rtl" style={{ inlineSize: '320px' }}>
       <Table {...args} />
@@ -890,13 +905,14 @@ export const RightToLeft: Story = {
     await expect(region.scrollLeft).toBe(-40);
     region.scrollLeft = 0;
   },
-};
+});
 
 /**
  * In forced colors the browser drops the head's fill and the stripes. The frame
  * keeps its solid 1px border, and the column headers stay heavier than the rest.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="">
       <Table {...args} />
@@ -925,7 +941,7 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * What Figma's frames and text styles can't say in CSS. The frame has the
@@ -933,7 +949,8 @@ export const ForcedColors: Story = {
  * Every cell has the same padding, the body font and the default line height,
  * and its text starts at the start.
  */
-export const Look: Story = {
+export const Look = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-container="">
       <Table {...args} />
@@ -986,13 +1003,14 @@ export const Look: Story = {
       await expect(read('letter-spacing')).toBe('normal');
     }
   },
-};
+});
 
 /**
  * `ref` and the native attributes reach the `<table>` and the native element of
  * every part, and the consumer's own handler runs. The frame takes nothing.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -1090,14 +1108,15 @@ export const NativeAttributes: Story = {
     await userEvent.click(canvas.getByText('From version 147'));
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
-};
+});
 
 /**
  * Both containers Figma draws, wide and narrow, compared with the rendered
  * styles. It proves which tokens render where; layout, spacing and behavior
  * rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       {getConformanceVariants(CONFORMANCE_CASES).map((axes) => {
@@ -1139,4 +1158,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

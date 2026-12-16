@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import StyleDictionary from 'style-dictionary';
 
+import { oklchToHex, parseOklch } from './color.js';
 import {
   BUILD_ONLY_TOKEN,
   COLOR_FILE,
@@ -45,7 +46,7 @@ const isHidden = ({ token }) =>
   BUILD_ONLY_TOKEN.test(token.name);
 
 /**
- * Whether a token ships in the themes layer: colours, and types built from them.
+ * Whether a token ships in the themes layer: colors, and types built from them.
  *
  * @param {{ token: BuiltToken }} options
  */
@@ -103,6 +104,37 @@ export function formatLayer({ layer, selector, tokens }) {
 }
 
 /**
+ * A color token's value in each mode and, when it's opaque, the same color
+ * as sRGB hex: for tools that can't read `oklch()`, such as Storybook's UI.
+ *
+ * @param {{ token: BuiltToken, modes: string[], modeValues: Map<string, ModeValues> }} options
+ */
+function colorEntry({ token, modes, modeValues }) {
+  const values = Object.fromEntries(
+    modes.map((mode) => [
+      mode,
+      String(modeValues.get(token.name)?.[mode] ?? token.$value),
+    ]),
+  );
+  const isOpaque = Object.values(values).every(
+    (value) => value.startsWith('oklch(') && !value.includes('/'),
+  );
+  return {
+    modes: values,
+    ...(isOpaque
+      ? {
+          hex: Object.fromEntries(
+            Object.entries(values).map(([mode, value]) => [
+              mode,
+              oklchToHex(parseOklch({ value })),
+            ]),
+          ),
+        }
+      : {}),
+  };
+}
+
+/**
  * The manifest documents every shipped token of the default theme, and the
  * contrast of every verified pair. Colors and ratios are keyed by mode.
  *
@@ -126,16 +158,7 @@ export function formatManifest({
     type: token.$type,
     value: token.$value,
     ...(token.$description ? { description: token.$description } : {}),
-    ...(isColor
-      ? {
-          modes: Object.fromEntries(
-            modes.map((mode) => [
-              mode,
-              modeValues.get(token.name)?.[mode] ?? token.$value,
-            ]),
-          ),
-        }
-      : {}),
+    ...(isColor ? colorEntry({ token, modes, modeValues }) : {}),
     ...(fluid.has(token.name) ? { fluid: fluid.get(token.name) } : {}),
   });
   const colorsByMode = modes.map((mode) => ({

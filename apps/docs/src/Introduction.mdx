@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# The DY Design System
+
+Most design systems serve dozens of products and the teams behind them. This one serves exactly one product: my portfolio.
+
+Overkill? Absolutely. That's kind of the point.
+
+Every decision a bigger system makes is still made here: the tokens, the component APIs, the accessibility, the tests and the docs you're reading right now. The only difference is that there's nobody to hand them off to.
+
+It's also a working example of how I build with AI. Agents sync the tokens from Figma, write the specs, build the components and review each other's work. A person approves every step that matters, and no agent merges its own work.
+
+## Find your way
+
+- **Foundations**: the design tokens every component is built from. Color, space, type, shape and motion, read straight from what ships.
+- **Components**: one Documentation page each, with what it's for, a live preview, its props and examples you can play with.
+- **AI**: the skills and agents behind the system. What each one does, how to run it and what it checks.
+- **Internal**: the building blocks the components share, but you never import.
+
+## Reading a component page
+
+Every page follows the same order: what the component is and when to reach for it, a link to it in Figma, a live preview, the props table and then examples. Change a control in the props table and the preview follows. The guidance written on the component in Figma comes next, then the tests behind it.
+
+Every story here is also a test. Most components have far more stories than they show, though. The rest check keyboard support, forced colors mode, right-to-left text and the edge cases you shouldn't have to read about. They're tagged `test-only` and listed under Tests at the end of each page. The filter in the sidebar brings them back, too.
+
+The sun or moon in the toolbar switches everything between light and dark mode.
+
+## What you can count on
+
+If you know how to use one component, you know how to use them all. Everything below exists to keep that true.
+
+- **Accessibility is the baseline.** Every component meets WCAG 2.2 AA. Keyboard support and axe checks run as tests on every change, and a screen reader check happens by hand before anything merges. Accessibility isn't a nice-to-have. It's a requirement.
+- **Native HTML first.** A button is a `<button>`, a disclosure is a `<details>` and a dialog is a `<dialog>`. HTML has had decades to get these right, so there's no reason to rebuild them.
+- **Shared names, values and defaults.** A `size` prop takes the same values on every component that has one, with the same default.
+- **Tokens only.** No component hard-codes a color, a space, a type style or a radius. A decision changes in Figma, and it reaches everything built on it.
+- **Nothing ships red.** Lint, types, the build, the tests and formatting all pass before anything is called done.
+
+## The packages
+
+They aren't published, because only one product uses them.
+
+| Package      | Holds                                                         |
+| :----------- | :------------------------------------------------------------ |
+| `@dy/react`  | The components, from a single entry point                     |
+| `@dy/tokens` | The design tokens, synced from Figma and built to CSS         |
+| `@dy/icons`  | Lucide icons, synced from Figma, as SVG files and React icons |
+| `@dy/fonts`  | The self-hosted typefaces                                     |
+| `@dy/css`    | The global CSS: the reset, the fonts and every token          |
+
+An app loads the global CSS once, then imports what it needs:
+
+```tsx
+import '@dy/css/global.css';
+import { Button } from '@dy/react';
+```
+
+## Why bother?
+
+Because a design system was never really about the components. It's about the trust people put in them: that a button works the same way everywhere, that it works for everyone, and that it will still work tomorrow.
+
+We're not just building components. We're building trust. Even when the team is just one person.

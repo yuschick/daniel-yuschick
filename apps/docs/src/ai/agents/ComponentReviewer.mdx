@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Agents/Component Reviewer" />
+
+# component-reviewer
+
+Checks a built component against its approved spec. It had no part in building it. Its job is to find where the code and the spec disagree, not to confirm that they agree.
+
+<WorkflowFacts kind="agent" name="component-reviewer" />
+
+[`/implement`](?path=/docs/ai-skills-implement--documentation) starts a new one for every review round, and [`/review`](?path=/docs/ai-skills-review--documentation) starts one on demand. It only ever sees code that passed the gates.
+
+## What it looks for
+
+The gates already proved the lint, types, tests, tokens, exact props and scope. The reviewer doesn't repeat them. It reviews in both directions:
+
+- **Spec to code.** Every row of the spec's ledger gets a verdict, traced through the actual handlers and the cascade rather than trusted from a name. One wrong claim fails the row.
+- **Code to spec.** Anything in the code that the spec doesn't ask for and no standard requires is scope creep.
+- **The standards.** The Pre-Submission Checklist of every standard, accessibility included, judged against this code.
+- **Tests that can fail.** A story that asserts nothing proves nothing.
+
+It also compares a screenshot of the component's states with the spec.
+
+## What it reports
+
+Every row, with a verdict and its evidence. A `FAIL` means the code breaks a row or a standard, or holds something unrequested. A `QUESTION` means the spec is ambiguous, wrong or silent, and only I can decide. Preferences aren't flags. A script checks the report itself, and rejects one that skips rows or cites evidence that doesn't hold up.

@@ -4,16 +4,17 @@ import { describe, it } from 'node:test';
 import { addTestSkip } from './stale-stories.js';
 import { checkStructure } from './check-component.js';
 
-const STORIES = `import type { Meta } from '@storybook/react-vite';
+const STORIES = `import { preview } from '@dy/storybook-config/preview';
 
-const meta: Meta<typeof Chip> = {
+const meta = preview.meta({
   title: 'Components/Chip',
   component: Chip,
   args: { children: 'Chip' },
-};
+});
 
-export default meta;
-export const Conformance = { play: () => checkConformance({ cases }) };
+export const Conformance = meta.story({
+  play: () => checkConformance({ cases }),
+});
 `;
 
 describe('skipping stale stories after a re-spec', () => {

@@ -17,6 +17,8 @@ export type {
 } from './conformance';
 export { createAdditionalTableGroups } from './createAdditionalTableGroups';
 export { createArgType } from './createArgType';
+export { createControlledArgs } from './createControlledArgs';
+export type { CreateControlledArgsOptions } from './createControlledArgs';
 export { measureBlockSize } from './measureBlockSize';
 export type { MeasureBlockSizeOptions } from './measureBlockSize';
 export { measureToken } from './measureToken';
@@ -33,3 +35,5 @@ export { readTextRects } from './readTextRects';
 export { readTokenColor } from './readTokenColor';
 export type { ReadTokenColorOptions } from './readTokenColor';
 export { remToPixels } from './remToPixels';
+export { withControlledArg } from './withControlledArg';
+export type { WithControlledArgOptions } from './withControlledArg';

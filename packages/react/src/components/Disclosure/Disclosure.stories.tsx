@@ -13,14 +13,17 @@ import {
   measureToken,
   readElement,
   readStyle,
+  withControlledArg,
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/disclosure/disclosure.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Button } from '../Button';
 import { Disclosure } from './Disclosure';
@@ -402,7 +405,7 @@ const REJECTS_ATTRIBUTES: Extract<
   ? true
   : false = true;
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Disclosure',
   component: Disclosure,
   args: {
@@ -458,6 +461,7 @@ const meta = {
     ...createAdditionalTableGroups({ htmlAttributes: HTML_ATTRIBUTES }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A heading-like control that shows and hides a panel, for detail that some readers want and most can skip, such as a TL;DR. It's a native \`<details>\` and \`<summary>\`, so the browser gives it its keyboard support, its expanded state and its toggling, which all work before the page's JavaScript loads.
@@ -492,17 +496,22 @@ const disclosure = useDisclosure();
       },
     },
   },
-} satisfies Meta<typeof Disclosure>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The Disclosure in its bare minimum use, closed: a label with a chevron that
  * points to the right. A click on it shows the panel and turns the chevron
  * down, and a second click hides it.
  */
-export const Default: Story = {
+export const Default = meta.story({
+  // Setting `isOpen` makes it controlled, and a click still updates it.
+  decorators: [
+    withControlledArg({
+      callbackName: 'onIsOpenChange',
+      defaultName: 'defaultIsOpen',
+      propName: 'isOpen',
+    }),
+  ],
   play: async ({ args, canvas, canvasElement }) => {
     const { chevron, root, summary } = readDisclosure(canvasElement);
     const content = canvas.getByText(/Posti moved/);
@@ -528,7 +537,7 @@ export const Default: Story = {
     );
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 /**
  * The elements and their native semantics. The `<summary>` is the first child
@@ -536,7 +545,8 @@ export const Default: Story = {
  * The chevron is hidden from assistive technology, and the panel is in the
  * document while closed.
  */
-export const Semantics: Story = {
+export const Semantics = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const { chevron, label, panel, root, summary } =
       readDisclosure(canvasElement);
@@ -563,13 +573,14 @@ export const Semantics: Story = {
     );
     await expect(panel).toHaveTextContent('Posti moved');
   },
-};
+});
 
 /**
  * The keyboard: Tab reaches the summary, Enter shows the panel and Space hides
  * it, with focus staying on the summary. The browser does all of it.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvasElement, step }) => {
     const { root, summary } = readDisclosure(canvasElement);
 
@@ -603,14 +614,14 @@ export const Keyboard: Story = {
     });
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 /**
  * Open from the start with `defaultIsOpen`, in the server's HTML too, so it's
  * open before any JavaScript runs. Starting open isn't a change, so
  * `onIsOpenChange` doesn't fire until a click closes it.
  */
-export const StartsOpen: Story = {
+export const StartsOpen = meta.story({
   args: { defaultIsOpen: true },
   play: async ({ args, canvasElement }) => {
     const server = document.createElement('div');
@@ -629,14 +640,14 @@ export const StartsOpen: Story = {
     await expectCalledOnce({ callback: args.onIsOpenChange, isOpen: false });
     await expect(root.open).toBe(false);
   },
-};
+});
 
 /**
  * Controlled: the panel follows the parent's `isOpen`. A button elsewhere
  * opens it, and a click on the summary asks the parent to close it through
  * `onIsOpenChange`.
  */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function Controlled(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -652,7 +663,7 @@ export const Controlled: Story = {
         <Disclosure
           isOpen={isOpen}
           onIsOpenChange={(nextIsOpen) => {
-            args.onIsOpenChange?.(nextIsOpen);
+            args.onIsOpenChange(nextIsOpen);
             setIsOpen(nextIsOpen);
           }}
           summaryText={LABEL}
@@ -676,13 +687,14 @@ export const Controlled: Story = {
     await expectCalledOnce({ callback: args.onIsOpenChange, isOpen: false });
     await expect(root.open).toBe(false);
   },
-};
+});
 
 /**
  * Controlled by a parent that keeps it closed. A click calls `onIsOpenChange`
  * once, and the panel goes back to closed, each time.
  */
-export const ControlledStaysClosed: Story = {
+export const ControlledStaysClosed = meta.story({
+  tags: ['test-only'],
   args: { isOpen: false },
   play: async ({ args, canvasElement }) => {
     const { chevron, root, summary } = readDisclosure(canvasElement);
@@ -698,14 +710,14 @@ export const ControlledStaysClosed: Story = {
       await expect(args.onIsOpenChange).toHaveBeenCalledTimes(callCount);
     }
   },
-};
+});
 
 /**
  * A store from `useDisclosure`, opened and closed by Buttons outside the
  * Disclosure. A click on the summary changes the same store, as the text
  * beside the Buttons shows.
  */
-export const Store: Story = {
+export const Store = meta.story({
   render: function Store(args) {
     const disclosure = useDisclosure({ onIsOpenChange: args.onIsOpenChange });
     return (
@@ -748,7 +760,7 @@ export const Store: Story = {
     await expect(root.open).toBe(true);
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(3);
   },
-};
+});
 
 const openRef = createRef<HTMLDetailsElement>();
 
@@ -756,7 +768,8 @@ const openRef = createRef<HTMLDetailsElement>();
  * Code that sets the element's own `open` through `ref`. The state hears about
  * it as it does about a click, so `onIsOpenChange` fires once for each change.
  */
-export const OpenThroughRef: Story = {
+export const OpenThroughRef = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <Disclosure
       onIsOpenChange={args.onIsOpenChange}
@@ -782,7 +795,7 @@ export const OpenThroughRef: Story = {
     await expect(root.open).toBe(false);
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(2);
   },
-};
+});
 
 interface HydratedDisclosureProps {
   onIsOpenChange: (isOpen: boolean) => void;
@@ -813,7 +826,8 @@ const HydratedDisclosure = ({
  * clicked before the page hydrates. Both keep what the reader did, and
  * `onIsOpenChange` reports it once.
  */
-export const ToggledBeforeHydration: Story = {
+export const ToggledBeforeHydration = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div data-host="" style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <div />
@@ -862,14 +876,15 @@ export const ToggledBeforeHydration: Story = {
       });
     }
   },
-};
+});
 
 /**
  * The summary's bottom edge, which the next element sits over: the paragraph
  * after a closed Disclosure, and the panel of an open one. A click 2px above
  * the edge still reaches the summary and toggles the panel.
  */
-export const BottomEdge: Story = {
+export const BottomEdge = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       <Disclosure summaryText={LABEL}>{PANEL}</Disclosure>
@@ -893,13 +908,13 @@ export const BottomEdge: Story = {
       });
     }
   },
-};
+});
 
 /**
  * Two Disclosures with the same visible label. `summaryAriaLabel` gives each
  * summary a name of its own, which starts with the label.
  */
-export const SummaryAriaLabel: Story = {
+export const SummaryAriaLabel = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Disclosure
@@ -933,13 +948,14 @@ export const SummaryAriaLabel: Story = {
       await expect(root).not.toHaveAttribute('aria-label');
     }
   },
-};
+});
 
 /**
  * Two Disclosures in a row are independent: opening the second leaves the
  * first one open.
  */
-export const Independent: Story = {
+export const Independent = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--dy-space-m)' }}>
       <Disclosure data-testid="first" summaryText="Key points">
@@ -965,7 +981,7 @@ export const Independent: Story = {
       await expect(root).not.toHaveAttribute('name');
     }
   },
-};
+});
 
 const onInnerChange = fn();
 
@@ -974,7 +990,7 @@ const onInnerChange = fn();
  * follow only its own state: opening the outer one doesn't turn the inner
  * chevron, and opening the inner one doesn't reach the outer callback.
  */
-export const Nested: Story = {
+export const Nested = meta.story({
   render: (args) => (
     <Disclosure onIsOpenChange={args.onIsOpenChange} summaryText="Key points">
       <Disclosure onIsOpenChange={onInnerChange} summaryText="The details">
@@ -999,7 +1015,7 @@ export const Nested: Story = {
     await expect(outer.root.open).toBe(true);
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(1);
   },
-};
+});
 
 /**
  * Where it sits. The chevron starts at the container's edge and the closed
@@ -1007,7 +1023,8 @@ export const Nested: Story = {
  * both. Open, the space above the panel is the panel's. Everything else is
  * zero, and the Disclosure fills its container.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {[false, true].map((isOpen) => (
@@ -1082,13 +1099,14 @@ export const Layout: Story = {
       });
     }
   },
-};
+});
 
 /**
  * The pointer over the summary fills its background, and the text stays where
  * it is at rest. The pointer over the panel changes nothing.
  */
-export const Hover: Story = {
+export const Hover = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1116,13 +1134,14 @@ export const Hover: Story = {
     await expect(readFill()).toBe(TRANSPARENT);
     await commands.forcePseudoState('details > div', []);
   },
-};
+});
 
 /**
  * Keyboard focus draws an outline outside the hover fill, with a space between
  * them, and moves nothing. There's no ring at rest.
  */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const { label, summary } = readDisclosure(canvasElement);
     const read = (cssProperty: string) =>
@@ -1143,13 +1162,14 @@ export const FocusRing: Story = {
     await expect(read('box-shadow')).toBe('none');
     await expect(label.getBoundingClientRect()).toEqual(restingRect);
   },
-};
+});
 
 /**
  * Open, hovered and focused at once. Each one shows, because they change
  * different things: the chevron, the fill and the ring.
  */
-export const StatesCombine: Story = {
+export const StatesCombine = meta.story({
+  tags: ['test-only'],
   args: { defaultIsOpen: true },
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
@@ -1171,13 +1191,14 @@ export const StatesCombine: Story = {
     ).toBe('solid');
     await commands.forcePseudoState('details > summary', []);
   },
-};
+});
 
 /**
  * In forced-colors mode the summary's transparent border becomes a visible box
  * around it, and the chevron and the focus ring stay.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1207,13 +1228,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * The chevron's turn is animated only for people who haven't asked for reduced
  * motion. With it, the chevron turns at once.
  */
-export const ReducedMotion: Story = {
+export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvasElement, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1240,7 +1262,7 @@ export const ReducedMotion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * A label longer than its line and a word longer than its column, in a
@@ -1248,7 +1270,8 @@ export const ReducedMotion: Story = {
  * chevron, which stays centered on them, and nothing is cut off. The same
  * holds with the page's text at twice its size.
  */
-export const LongLabels: Story = {
+export const LongLabels = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       data-container=""
@@ -1332,13 +1355,14 @@ export const LongLabels: Story = {
       }
     });
   },
-};
+});
 
 /**
  * Closed and open, in light and dark mode. Every color is a token, so the text
  * changes with the mode, and axe checks its contrast in both.
  */
-export const ColorSchemes: Story = {
+export const ColorSchemes = meta.story({
+  tags: ['test-only'],
   render: () => (
     <>
       {COLOR_SCHEMES.map((colorScheme) => (
@@ -1385,7 +1409,7 @@ export const ColorSchemes: Story = {
     );
     await expect(light).not.toEqual(dark);
   },
-};
+});
 
 const attributesRef = createRef<HTMLDetailsElement>();
 
@@ -1393,7 +1417,8 @@ const attributesRef = createRef<HTMLDetailsElement>();
  * `ref` and the native attributes reach the `<details>`. A consumer's
  * `onToggle` runs as well as the component's own, after it.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { id: 'posti', onToggle: fn() },
   argTypes: {
     id: createArgType({
@@ -1432,14 +1457,15 @@ export const NativeAttributes: Story = {
     await waitFor(() => expect(args.onToggle).toHaveBeenCalledTimes(1));
     await expectCalledOnce({ callback: args.onIsOpenChange, isOpen: true });
   },
-};
+});
 
 /**
  * Every variant Figma draws, closed and open, at rest, hovered and focused,
  * compared with the rendered styles. It proves which tokens render where;
  * layout and behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: () => (
     <div
       style={{
@@ -1492,4 +1518,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

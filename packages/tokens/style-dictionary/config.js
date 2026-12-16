@@ -82,6 +82,6 @@ export const COLOR_FILE = /^color\.[^.]+\.json$/;
 
 /**
  * Token types that ship in the themes layer wherever they're defined: a
- * shadow's colour is a colour token, so its value depends on the theme too.
+ * shadow's color is a color token, so its value depends on the theme too.
  */
 export const THEMED_TYPES = new Set(['shadow']);

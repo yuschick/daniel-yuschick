@@ -13,9 +13,11 @@ import {
 } from '@package-internal/utils/storybook';
 import type { ConformanceLayers } from '@package-internal/utils/storybook';
 import facts from '@package-specs/code-block/code-block.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
 import { expect, fn, spyOn, userEvent, waitFor, within } from 'storybook/test';
+
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Announcer } from '../Announcer';
 import { CodeBlock } from './CodeBlock';
@@ -306,7 +308,7 @@ function readSelectedText(code: HTMLElement): string {
   return text;
 }
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/CodeBlock',
   component: CodeBlock,
   args: {
@@ -351,6 +353,7 @@ const meta = {
     ),
   ],
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `A block of code with its language and a copy button, for code that stands by itself in an article or in documentation. For code inside a sentence, use a \`<code>\` element.
@@ -378,17 +381,14 @@ import { CodeBlock } from '@dy/react';
       },
     },
   },
-} satisfies Meta<typeof CodeBlock>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /**
  * The block in its bare minimum use: a name, a language and one short line of
  * plain code. It's a figure, with no landmark and no caption, and only the copy
  * button is a tab stop.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas, canvasElement }) => {
     const figure = canvas.getByRole('figure', { name: NAME });
     const { button, code, language, pre } = readParts(figure);
@@ -406,14 +406,14 @@ export const Default: Story = {
     await expect(canvas.queryByRole('region')).toBeNull();
     await expect(canvasElement.querySelector('header, figcaption')).toBeNull();
   },
-};
+});
 
 /**
  * Highlighted code that uses every role, in light and dark mode. Each role but
  * `plain` has a color of its own, plain code has the block's, and only comments
  * are italic. axe checks the contrast of each color in both modes.
  */
-export const Roles: Story = {
+export const Roles = meta.story({
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   render: (args) => (
     <div style={{ display: 'grid' }}>
@@ -482,13 +482,13 @@ export const Roles: Story = {
     // The two modes really differ, so axe measures both.
     await expect(fills.size).toBe(COLOR_SCHEMES.length);
   },
-};
+});
 
 /**
  * The same code with `lines` and without. Both show `code` exactly, with its
  * blank lines and leading spaces, and selecting either one gives it back.
  */
-export const HighlightedAndPlain: Story = {
+export const HighlightedAndPlain = meta.story({
   args: { code: HIGHLIGHTED_CODE },
   render: ({ code, languageText }) => (
     <div style={STACK_STYLE}>
@@ -515,14 +515,14 @@ export const HighlightedAndPlain: Story = {
     }
     await expect(heights[0]).toBe(heights[1]);
   },
-};
+});
 
 /**
  * A copy of highlighted code. The button copies `code` exactly as written, here
  * with a trailing line break that isn't in `lines`, and both its names say which
  * block it belongs to.
  */
-export const CopiesCode: Story = {
+export const CopiesCode = meta.story({
   args: { code: `${HIGHLIGHTED_CODE}\n`, lines: HIGHLIGHTED_LINES },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: `Copy: ${NAME}` });
@@ -547,14 +547,15 @@ export const CopiesCode: Story = {
     );
     writeText.mockRestore();
   },
-};
+});
 
 /**
  * Keyboard use, with a block whose code fits and one whose code doesn't. Tab
  * reaches each copy button, then the code only where it overflows, and the
  * right arrow key scrolls it there.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   render: ({ languageText }) => (
     <div style={{ ...STACK_STYLE, maxInlineSize: '20rem' }}>
       <CodeBlock
@@ -610,14 +611,15 @@ export const Keyboard: Story = {
       await expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus();
     });
   },
-};
+});
 
 /**
  * The copy button with keyboard focus. Its ring is taller than the header's
  * padding, so it reaches the block's edge, and nothing around it clips. Only
  * the body clips, inside the block's rounded corners.
  */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
+  tags: ['test-only'],
   args: { code: LONG_CODE },
   play: async ({ canvas, canvasElement }) => {
     const figure = canvas.getByRole('figure');
@@ -657,14 +659,15 @@ export const FocusRing: Story = {
     await expect(bodyStyle.readNumber('border-end-end-radius')).toBe(inner);
     await expect(bodyStyle.readNumber('border-start-start-radius')).toBe(0);
   },
-};
+});
 
 /**
  * Code with a line longer than its block can show, in a container 320px wide
  * and in a grid of the same width, with a reader's own text spacing on top.
  * Each block stays as wide as its container and scrolls its own code.
  */
-export const LongLines: Story = {
+export const LongLines = meta.story({
+  tags: ['test-only'],
   render: ({ languageText }) => (
     <div data-text-spacing="true" style={STACK_STYLE}>
       <style>{TEXT_SPACING}</style>
@@ -709,13 +712,14 @@ export const LongLines: Story = {
       document.documentElement.clientWidth,
     );
   },
-};
+});
 
 /**
  * A language name too long for one row of a narrow block. It wraps, and the
  * copy button moves to a row of its own, at the inline start.
  */
-export const LongLanguage: Story = {
+export const LongLanguage = meta.story({
+  tags: ['test-only'],
   args: {
     languageText: 'TypeScript with embedded GraphQL queries and fragments',
   },
@@ -742,13 +746,14 @@ export const LongLanguage: Story = {
     );
     await expect(container.scrollWidth).toBe(container.clientWidth);
   },
-};
+});
 
 /**
  * In forced colors the browser replaces the fill and the code's colors, and the
  * border and the divider stay, because they're real borders.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   play: async ({ canvas }) => {
     const figure = canvas.getByRole('figure');
@@ -785,14 +790,15 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null });
     }
   },
-};
+});
 
 /**
  * The anatomy: a header and a body in a figure as wide as its container, with
  * the language at one end and the button at the other, and the code in one
  * `<code>` that never wraps.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div data-testid="container">
       <CodeBlock {...args} />
@@ -883,14 +889,15 @@ export const Layout: Story = {
     );
     probe.remove();
   },
-};
+});
 
 /**
  * In a right-to-left container the header is mirrored: the language is at the
  * right with the wider space beside it, and the copy button is at the left. The
  * code still reads left to right, from the left edge, as it's written.
  */
-export const RightToLeft: Story = {
+export const RightToLeft = meta.story({
+  tags: ['test-only'],
   render: (args) => (
     <div dir="rtl">
       <CodeBlock {...args} />
@@ -923,14 +930,15 @@ export const RightToLeft: Story = {
       0,
     );
   },
-};
+});
 
 const figureRef = createRef<HTMLElement>();
 
 /**
  * `ref`, `onClick` and other native attributes reach the `<figure>`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { onClick: fn() },
   argTypes: {
     onClick: createArgType({
@@ -957,7 +965,7 @@ export const NativeAttributes: Story = {
     await userEvent.click(readParts(figure).pre);
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
-};
+});
 
 /**
  * The root, the header, the language and the code as Figma draws them, compared
@@ -965,7 +973,8 @@ export const NativeAttributes: Story = {
  * in their own stories. It proves which tokens render where; layout and
  * behavior rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   args: { code: HIGHLIGHTED_CODE, lines: HIGHLIGHTED_LINES },
   render: (args) => (
     <>
@@ -991,4 +1000,4 @@ export const Conformance: Story = {
       await expect(failures).toEqual([]);
     }
   },
-};
+});

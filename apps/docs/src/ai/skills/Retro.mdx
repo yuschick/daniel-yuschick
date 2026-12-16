@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { WorkflowFacts } from '../blocks/WorkflowFacts';
+
+<Meta title="AI/Skills/Retro" />
+
+# /retro
+
+Looks back on a session or a pull request and asks what a better repo, skill or instruction would have changed. It's how the flow gets better instead of just getting used.
+
+<WorkflowFacts kind="skill" name="retro" />
+
+With no argument it looks back on the current session. `--pr` with a number looks back on that pull request instead, which is less biased, because it reads the record rather than its own memory of the work.
+
+## What it checks
+
+- **Evidence or nothing.** Every finding cites something that happened: a correction, a failed check, a hook denial, a review flag, a repeated question. Advice with nothing behind it is dropped.
+- **Its own work hardest.** The agent was in the session, so its guesses, retries and missed instructions are findings too.
+- **Decisions stay decided.** A recorded decision is only a finding if what happened contradicts it.
+
+## How it works
+
+1. Gathers what happened, and writes at most 7 findings, the most consequential first. Each one names where its change belongs and whether it's small.
+2. Asks which ones to act on. It never acts on one nobody picked.
+3. Records the picked follow-ups, so nothing lives only in the conversation.
+4. Commits the small ones, prose-only changes with nothing to argue about, on a `retro/` branch, one commit each.
+
+It never changes a standard: those need a person. Next: [`/pr`](?path=/docs/ai-skills-pr--documentation) for a retro branch, or the first follow-up.

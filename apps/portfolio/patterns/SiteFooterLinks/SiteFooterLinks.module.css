@@ -4,7 +4,7 @@
     --cluster-space: var(--dy-space-l);
 
     /*
-     * Below the width the footer's wide row needs on one line, it centres, as
+     * Below the width the footer's wide row needs on one line, it centers, as
      * Figma's narrow footer does (home-shell D4). The query answers the
      * footer's container, the nearest ancestor one (accessibility,
      * SiteFooterLinks).

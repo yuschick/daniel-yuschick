@@ -15,7 +15,6 @@ import {
   readStyle,
 } from '@package-internal/utils/storybook';
 import facts from '@package-specs/anchor/anchor.facts.json';
-import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
 
 import {
@@ -23,6 +22,8 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
 } from '@dy/icons/react';
+import { createFigmaParameters } from '@dy/storybook-config/design';
+import { preview } from '@dy/storybook-config/preview';
 
 import { Anchor } from './Anchor';
 import type { AnchorAsProps, AnchorProps } from './Anchor.types';
@@ -141,7 +142,7 @@ const handleClick = fn((event: React.MouseEvent<HTMLAnchorElement>) => {
   event.preventDefault();
 });
 
-const meta: Meta<typeof Anchor> = {
+const meta = preview.meta({
   title: 'Components/Anchor',
   component: Anchor,
   args: {
@@ -211,6 +212,7 @@ const meta: Meta<typeof Anchor> = {
     }),
   },
   parameters: {
+    ...createFigmaParameters({ facts }),
     docs: {
       description: {
         component: `Every control that navigates and carries a text label, optionally with one decorative icon before or after it. It renders a native \`<a href>\`, either styled like Button or, with \`variant="inline"\`, as recolored text inside a run of prose. Use Button when activation performs an action in place.
@@ -249,17 +251,14 @@ import { Anchor } from '@dy/react';
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof Anchor>;
+});
 
 /**
  * The anchor in its bare minimum use and default state: `brand`, `filled` and
  * `m`, with a label and a destination. It renders one native `<a>` whose only
  * child is the label's `<span>`.
  */
-export const Default: Story = {
+export const Default = meta.story({
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
 
@@ -271,12 +270,12 @@ export const Default: Story = {
     await expect(anchor.firstElementChild?.tagName).toBe('SPAN');
     await expect(anchor.firstElementChild).toHaveTextContent('Anchor');
   },
-};
+});
 
 /**
  * Every intent at the `filled` variant. Each one renders its own fill.
  */
-export const Intents: Story = {
+export const Intents = meta.story({
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {ANCHOR_INTENTS.map((intent) => (
@@ -296,14 +295,14 @@ export const Intents: Story = {
 
     await expect(new Set(fills).size).toBe(ANCHOR_INTENTS.length);
   },
-};
+});
 
 /**
  * Every button-styled variant at `brand` intent. Filled is a solid fill,
  * outlined has a visible border and no fill at rest, and ghost has neither. All
  * three keep a border, and where Figma has none, it's transparent.
  */
-export const Variants: Story = {
+export const Variants = meta.story({
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {ANCHOR_DEFAULT_VARIANTS.map((variant) => (
@@ -346,7 +345,7 @@ export const Variants: Story = {
     await expect(readFill('outlined')).toBe(TRANSPARENT);
     await expect(readFill('ghost')).toBe(TRANSPARENT);
   },
-};
+});
 
 /**
  * Every size, at the block size its minimum height, its label line and its
@@ -355,7 +354,7 @@ export const Variants: Story = {
  * `s` and `l` shift by a pixel or two across viewports. The label's line height
  * is 1.5 times its font size (D29, D35).
  */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: ({ href, onClick }) => (
     <div
       style={{
@@ -400,13 +399,14 @@ export const Sizes: Story = {
     await expect(heights.get('s')).toBeLessThan(heights.get('m') ?? 0);
     await expect(heights.get('m')).toBeLessThan(heights.get('l') ?? 0);
   },
-};
+});
 
 /**
  * The default form lays out as `inline-flex`, centered on both axes, with no
  * underline, and is the containing block for its hidden text.
  */
-export const Layout: Story = {
+export const Layout = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
     const readAnchorStyle = (cssProperty: string) =>
@@ -419,14 +419,15 @@ export const Layout: Story = {
     await expect(readAnchorStyle('text-decoration-line')).toBe('none');
     await expect(readAnchorStyle('position')).toBe('relative');
   },
-};
+});
 
 /**
  * Long labels in a narrow container. The first wraps, so the anchor grows past
  * its minimum height. The second is one unbroken word, which breaks rather than
  * overflowing.
  */
-export const LongLabel: Story = {
+export const LongLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       data-testid="container"
@@ -465,7 +466,7 @@ export const LongLabel: Story = {
       await expect(anchor.scrollWidth).toBeLessThanOrEqual(anchor.clientWidth);
     }
   },
-};
+});
 
 /**
  * The default form with a leading and a trailing icon. Each Icon sits in an
@@ -474,7 +475,7 @@ export const LongLabel: Story = {
  * the anchor's color, and is Icon `l` at size `m`. The accessible name is the
  * label alone.
  */
-export const Icons: Story = {
+export const Icons = meta.story({
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor href={href} iconLeading={DownloadIcon} onClick={onClick}>
@@ -531,13 +532,14 @@ export const Icons: Story = {
       });
     }
   },
-};
+});
 
 /**
  * On the default form the Icon follows the anchor's size: Icon `s` at size `s`,
  * and Icon `l` at sizes `m` and `l`.
  */
-export const IconSizes: Story = {
+export const IconSizes = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       style={{
@@ -580,13 +582,14 @@ export const IconSizes: Story = {
       );
     }
   },
-};
+});
 
 /**
  * A long label wraps beside its icon instead of dropping below it, and the icon
  * stays vertically centered on the wrapped label.
  */
-export const IconBesideWrappedLabel: Story = {
+export const IconBesideWrappedLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ inlineSize: '12rem' }}>
       <Anchor href={href} iconLeading={DownloadIcon} onClick={onClick}>
@@ -611,7 +614,7 @@ export const IconBesideWrappedLabel: Story = {
       0,
     );
   },
-};
+});
 
 /**
  * Inline links with a leading and a trailing icon, in larger text. Each Icon is
@@ -619,7 +622,8 @@ export const IconBesideWrappedLabel: Story = {
  * label, and takes the link's color. Its slot is an inline, `aria-hidden` span,
  * so the name is the label alone, plus any new-tab text.
  */
-export const InlineIcons: Story = {
+export const InlineIcons = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p
       data-testid="prose"
@@ -696,14 +700,15 @@ export const InlineIcons: Story = {
       });
     }
   },
-};
+});
 
 /**
  * In a container as narrow as its longest word, where the text breaks at every
  * chance it gets, an inline icon still never wraps onto a line by itself: a
  * trailing icon stays on its last word's line, and a leading icon on its first.
  */
-export const InlineIconStaysWithWord: Story = {
+export const InlineIconStaysWithWord = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ inlineSize: 'min-content' }}>
       <p>
@@ -753,14 +758,14 @@ export const InlineIconStaysWithWord: Story = {
       });
     }
   },
-};
+});
 
 /**
  * The inline form inside a sentence. It renders inline with no fill, border,
  * radius, minimum height or inline padding, and it stays underlined. It wraps
  * across lines with the sentence.
  */
-export const Inline: Story = {
+export const Inline = meta.story({
   render: ({ href, onClick }) => (
     <p style={{ inlineSize: '12rem' }}>
       A sentence with{' '}
@@ -786,13 +791,14 @@ export const Inline: Story = {
     await expect(readAnchorStyle('position')).toBe('relative');
     await expect(anchor.getClientRects().length).toBeGreaterThan(1);
   },
-};
+});
 
 /**
  * The inline form sets no typography, so each intent inherits every font property
  * from the surrounding text.
  */
-export const InlineInheritsTypography: Story = {
+export const InlineInheritsTypography = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p
       data-testid="prose"
@@ -838,13 +844,14 @@ export const InlineInheritsTypography: Story = {
       }
     }
   },
-};
+});
 
 /**
  * Invisible block padding gives each line of the inline form a 24px hit height,
  * and a paragraph with the link is exactly as tall as one without it.
  */
-export const InlineTarget: Story = {
+export const InlineTarget = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <>
       <p data-testid="without">A sentence with a word inside it.</p>
@@ -872,14 +879,15 @@ export const InlineTarget: Story = {
       canvas.getByTestId('without').offsetHeight,
     );
   },
-};
+});
 
 /**
  * A flex or grid parent turns the inline form into a block, where its target
  * padding would take up space. A negative margin takes it back, so focus, which
  * removes the padding, moves nothing around the link.
  */
-export const InlineInFlexContainer: Story = {
+export const InlineInFlexContainer = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div data-testid="container" style={{ display: 'flex' }}>
       <Anchor href={href} onClick={onClick} variant="inline">
@@ -905,13 +913,14 @@ export const InlineInFlexContainer: Story = {
     ).toBe('0px');
     await expect(container.offsetHeight).toBe(heightAtRest);
   },
-};
+});
 
 /**
  * Tab reaches the link and Enter activates it through the native element. Space
  * does not, as on every native link.
  */
-export const Keyboard: Story = {
+export const Keyboard = meta.story({
+  tags: ['test-only'],
   play: async ({ args, canvas, step }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
     const onClick = args.onClick;
@@ -936,13 +945,13 @@ export const Keyboard: Story = {
       await expect(onClick).toHaveBeenCalledTimes(2);
     });
   },
-};
+});
 
 /**
  * A link that opens a new tab says so in its accessible name, in visually hidden
  * text that takes no space.
  */
-export const OpensInNewTab: Story = {
+export const OpensInNewTab = meta.story({
   args: { children: 'Read the case study', target: '_blank' },
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', {
@@ -961,14 +970,15 @@ export const OpensInNewTab: Story = {
     await expect(readHiddenStyle('clip-path')).not.toBe('none');
     await expect(hiddenText.offsetWidth).toBeLessThanOrEqual(1);
   },
-};
+});
 
 /**
  * On an inline link the appended text adds nothing visible, so punctuation right
  * after the link sits as close as it does after a plain link, while the name
  * still has its space.
  */
-export const InlineAppendedText: Story = {
+export const InlineAppendedText = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <>
       <p>
@@ -995,13 +1005,13 @@ export const InlineAppendedText: Story = {
       plain.getBoundingClientRect().width,
     );
   },
-};
+});
 
 /**
  * A download says so in its accessible name, and that text wins when the link
  * also opens a new tab.
  */
-export const Downloads: Story = {
+export const Downloads = meta.story({
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor download href={href} onClick={onClick}>
@@ -1020,14 +1030,15 @@ export const Downloads: Story = {
       canvas.getByRole('link', { name: 'Résumé (downloads file)' }),
     ).toBeVisible();
   },
-};
+});
 
 /**
  * A consumer label replaces the appended text, so nothing is appended. A correct
  * label includes the visible text and the new-tab or download cue, which types
  * can't enforce.
  */
-export const ConsumerLabel: Story = {
+export const ConsumerLabel = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor
@@ -1058,12 +1069,13 @@ export const ConsumerLabel: Story = {
     ).toBeVisible();
     await expect(canvas.queryByText('(opens in new tab)')).toBeNull();
   },
-};
+});
 
 /**
  * Other native attributes reach the `<a>`.
  */
-export const NativeAttributes: Story = {
+export const NativeAttributes = meta.story({
+  tags: ['test-only'],
   args: { id: 'native', rel: 'author' },
   play: async ({ canvas }) => {
     const anchor = canvas.getByRole('link', { name: 'Anchor' });
@@ -1071,7 +1083,7 @@ export const NativeAttributes: Story = {
     await expect(anchor).toHaveAttribute('id', 'native');
     await expect(anchor).toHaveAttribute('rel', 'author');
   },
-};
+});
 
 /**
  * Stands in for a router's link: a module-level component that spreads every
@@ -1091,7 +1103,7 @@ function StandInLink({ children, ...htmlAttributes }: AnchorAsProps) {
  * own `<a>`, so the name keeps its new-tab text, the ref reaches it, and Enter
  * activates it.
  */
-export const AsComponent: Story = {
+export const AsComponent = meta.story({
   render: function AsComponent({ href, onClick }) {
     const anchorRef = (element: HTMLAnchorElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1152,12 +1164,13 @@ export const AsComponent: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
-};
+});
 
 /**
  * A ref given to the anchor reaches the rendered `<a>`.
  */
-export const ForwardedRef: Story = {
+export const ForwardedRef = meta.story({
+  tags: ['test-only'],
   render: ({ children, href, onClick }) => {
     const anchorRef = (element: HTMLAnchorElement | null) => {
       element?.setAttribute('data-ref-attached', 'true');
@@ -1174,13 +1187,14 @@ export const ForwardedRef: Story = {
       'true',
     );
   },
-};
+});
 
 /**
  * Keyboard focus adds the outline on both forms, offset from the edge, and changes
  * no color. It never uses `box-shadow`.
  */
-export const FocusRing: Story = {
+export const FocusRing = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-l)' }}>
       <Anchor href={href} onClick={onClick}>
@@ -1219,13 +1233,14 @@ export const FocusRing: Story = {
       });
     }
   },
-};
+});
 
 /**
  * Keyboard focus drops the inline form's block padding, so the ring is a true
  * offset from the text on every side, and the prose doesn't move.
  */
-export const InlineFocusPadding: Story = {
+export const InlineFocusPadding = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <p data-testid="prose">
       A sentence with{' '}
@@ -1248,14 +1263,15 @@ export const InlineFocusPadding: Story = {
     await expect(readPadding()).toBe('0px');
     await expect(prose.offsetHeight).toBe(heightAtRest);
   },
-};
+});
 
 /**
  * Active overrides hover for color, and for the inline underline's thickness,
  * which thickens on hover and active. Focus doesn't change thickness, so a link
  * that is focused and hovered uses the hover thickness.
  */
-export const StatePrecedence: Story = {
+export const StatePrecedence = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       <Anchor data-precedence="default" href={href} onClick={onClick}>
@@ -1329,13 +1345,14 @@ export const StatePrecedence: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * In forced-colors mode both forms rely on the browser's link colors. The default
  * form keeps its border and outline, and the inline form keeps its underline.
  */
-export const ForcedColors: Story = {
+export const ForcedColors = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
       {ANCHOR_DEFAULT_VARIANTS.map((variant) => (
@@ -1395,13 +1412,14 @@ export const ForcedColors: Story = {
       await commands.emulateMedia({ forcedColors: null, reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * State colors transition only for people who haven't asked for reduced motion,
  * and underline thickness never animates.
  */
-export const ReducedMotion: Story = {
+export const ReducedMotion = meta.story({
+  tags: ['test-only'],
   play: async ({ canvas, step }) => {
     const commands = getBrowserCommands();
     if (!commands) {
@@ -1428,14 +1446,15 @@ export const ReducedMotion: Story = {
       await commands.emulateMedia({ reducedMotion: null });
     }
   },
-};
+});
 
 /**
  * Every variant Figma's facts describe, each forced into its state, compared with
  * the rendered styles. It proves which tokens render where. Layout and behavior
  * rest on the other stories.
  */
-export const Conformance: Story = {
+export const Conformance = meta.story({
+  tags: ['test-only'],
   render: ({ href, onClick }) => (
     <div
       style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--dy-space-s)' }}
@@ -1490,4 +1509,4 @@ export const Conformance: Story = {
 
     await expect(failures ?? []).toEqual([]);
   },
-};
+});

@@ -15,8 +15,8 @@
     margin-block: var(--dy-space-l) var(--dy-space-2xl);
   }
 
+  /* A ScrollRegion inside scrolls a table too wide for the page */
   .scroller {
-    overflow: auto;
     /* Contains the visually hidden captions, which would otherwise sit at their
        place in a wide table and widen the page */
     position: relative;
@@ -71,10 +71,21 @@
     white-space: nowrap;
   }
 
+  .mode-values {
+    color: var(--dy-color-text-subtle);
+    display: grid;
+    font-size: var(--dy-font-size-body-s);
+    gap: var(--dy-space-2xs);
+    list-style: '';
+    padding: 0;
+  }
+
   .description {
     color: var(--dy-color-text-subtle);
     font-size: var(--dy-font-size-body-s);
     max-inline-size: 40ch;
+    /* Narrower, a table scrolls in its region rather than crushing the text */
+    min-inline-size: 24ch;
   }
 
   .mode {
@@ -108,12 +119,35 @@
     inline-size: var(--square-size);
   }
 
+  /*
+   * Twice as wide as tall, so a pill reads as a pill, not a circle. A
+   * percentage radius is relative to each side, so it gets a square tile:
+   * 50% draws a circle there, and an ellipse on anything wider.
+   */
+
   .radius {
+    --radius-aspect-ratio: 2;
+
+    aspect-ratio: var(--radius-aspect-ratio);
     background-color: var(--dy-color-surface-action-subtle-active);
     block-size: var(--dy-size-component-xl);
     border: var(--dy-border-width-focus) solid var(--dy-color-border-strong);
     border-radius: var(--tile-border-radius);
-    inline-size: var(--dy-size-component-xl);
+
+    &[data-unit='percentage'] {
+      --radius-aspect-ratio: 1;
+    }
+  }
+
+  /* A floating surface, with the transparent border every one keeps (CSS-08) */
+  .elevation {
+    aspect-ratio: 2;
+    background-color: var(--dy-color-surface-overlay);
+    block-size: var(--dy-size-component-xl);
+    border: var(--dy-border-width-default) solid transparent;
+    border-radius: var(--dy-border-radius-rounded);
+    box-shadow: var(--tile-elevation);
+    margin: var(--dy-space-l);
   }
 
   .stroke {
@@ -233,6 +267,81 @@
       var(--dy-color-border-attention);
     color: var(--dy-color-text-default);
     padding: var(--dy-space-m);
+  }
+
+  /* The Icons page: a search field, its result count and a grid of icons */
+  .icon-search {
+    display: grid;
+    gap: var(--dy-space-2xs);
+    max-inline-size: 24rem;
+
+    & label {
+      font-weight: var(--dy-font-weight-semi-bold);
+    }
+  }
+
+  /* The look of the system's own fields (Field's .control) */
+  .icon-search-input {
+    --icon-search-color-border: var(--dy-color-border-default);
+    --icon-search-outline-style: none;
+
+    background-color: var(--dy-color-surface-sunken);
+    border: var(--dy-border-width-default) solid var(--icon-search-color-border);
+    border-radius: var(--dy-border-radius-rounded);
+    color: var(--dy-color-text-default);
+    font: var(--dy-font-weight-regular) var(--dy-font-size-body-m) /
+      var(--dy-font-line-height-default) var(--dy-font-family-body);
+    inline-size: 100%;
+    min-block-size: var(--dy-size-component-m);
+    outline: var(--dy-border-width-focus) var(--icon-search-outline-style)
+      var(--dy-color-border-focus);
+    outline-offset: var(--dy-space-2xs);
+    padding: var(--dy-space-xs) var(--dy-space-m);
+
+    @media (hover: hover) {
+      &:hover {
+        --icon-search-color-border: var(--dy-color-border-strong);
+      }
+    }
+
+    &:focus-visible {
+      --icon-search-outline-style: solid;
+    }
+  }
+
+  .icon-results {
+    color: var(--dy-color-text-subtle);
+    font-size: var(--dy-font-size-body-s);
+    margin-block: var(--dy-space-s) var(--dy-space-m);
+  }
+
+  .icon-grid {
+    display: grid;
+    gap: var(--dy-space-m);
+    grid-template-columns: repeat(
+      auto-fill,
+      [icon-start] minmax(min(12rem, 100%), 1fr) [icon-end]
+    );
+    list-style: '';
+    padding: 0;
+  }
+
+  .icon-tile {
+    align-items: center;
+    background-color: var(--dy-color-surface-raised);
+    border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
+    border-radius: var(--dy-border-radius-rounded);
+    display: flex;
+    flex-direction: column;
+    gap: var(--dy-space-s);
+    padding: var(--dy-space-l) var(--dy-space-m) var(--dy-space-m);
+  }
+
+  .icon-name {
+    font: var(--dy-font-size-body-s) / var(--dy-font-line-height-default)
+      var(--dy-font-family-code);
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .visually-hidden {
