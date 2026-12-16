@@ -24,6 +24,7 @@ import { preview } from '@dy/storybook-config/preview';
 
 import { Announcer } from '../Announcer';
 import { CopyButton } from './CopyButton';
+import styles from './CopyButton.module.css';
 import type { CopyButtonProps } from './CopyButton.types';
 
 const COPY_BUTTON_VARIANTS = [
@@ -63,6 +64,18 @@ const BUTTON_FIELDS = {
   itemSpacing: 'column-gap',
 };
 
+/**
+ * The selector for one of CopyButton's own `<span>`s, by its class. Button's
+ * label can nest at any depth, so the stories never count levels into it.
+ */
+function selectPart(name: string): string {
+  const className = styles[name];
+  if (className === undefined) {
+    throw new Error(`CopyButton.module.css has no .${name} class.`);
+  }
+  return `.${className}`;
+}
+
 interface CreateIconLayersOptions {
   /** The state's Button in Figma, which holds the Icon. */
   path: string;
@@ -81,7 +94,7 @@ const createIconLayers = ({
       width: 'inline-size',
     },
     none: { fill: 'transparent' },
-    part: ':scope > span:first-child',
+    part: 'span:has(> svg)',
     state,
   },
   [`${path}/0:Icon/0:Glyph`]: {
@@ -89,7 +102,7 @@ const createIconLayers = ({
     // height and width: SVG geometry (D11).
     ignored: ['height', 'width'],
     none: { fill: 'none' },
-    part: ':scope > span:first-child > svg',
+    part: 'svg',
     state,
   },
   [`${path}/0:Icon/0:Glyph/0:Vector`]: {
@@ -97,7 +110,7 @@ const createIconLayers = ({
     // height and width: SVG geometry (D11).
     ignored: ['height', 'width'],
     none: { fill: 'none' },
-    part: ':scope > span:first-child > svg > :first-child',
+    part: 'svg > :first-child',
     state,
   },
 });
@@ -135,14 +148,14 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
     // letterSpacing: stays unset, because Figma's value is 0 (D1).
     // lineHeight and textStyle: Button's (D11).
     ignored: ['letterSpacing', 'lineHeight', 'textStyle'],
-    part: ':scope > span:last-child > span:first-child > span:first-child',
+    part: selectPart('action'),
   },
   'root/0:Countdown sweep (aria-hidden)': {
     fields: { fill: 'background-color' },
     // radius: the token less the border's width, checked by Sweep (D2).
     // x and y: the sweep sits inside the border, checked by Sweep (D2).
     ignored: ['radius', 'x', 'y'],
-    part: ':scope > span:last-child > span:last-child',
+    part: selectPart('sweep'),
     state: 'copied',
   },
   'root/1:Button': {
@@ -159,7 +172,7 @@ const CONFORMANCE_LAYERS: ConformanceLayers = {
     // letterSpacing: stays unset, because Figma's value is 0 (D1).
     // lineHeight and textStyle: Button's (D11).
     ignored: ['letterSpacing', 'lineHeight', 'textStyle'],
-    part: ':scope > span:last-child > span:first-child > span:last-child',
+    part: selectPart('copied'),
     state: 'copied',
   },
 };
@@ -216,17 +229,12 @@ const REJECTS_PROPS: Extract<
 
 /** The `<span>`s CopyButton puts in the Button's label. `sweep` is only there while copied. */
 function readParts(button: HTMLElement) {
-  const labels = readElement({
-    node: button.querySelector(':scope > span > span'),
-  });
-  const [action, copied] = [...labels.children].map((node) =>
-    readElement({ node }),
-  );
+  const readPart = (name: string) => button.querySelector(selectPart(name));
   return {
-    action: readElement({ node: action }),
-    copied: readElement({ node: copied }),
-    labels,
-    sweep: labels.nextElementSibling,
+    action: readElement({ node: readPart('action') }),
+    copied: readElement({ node: readPart('copied') }),
+    labels: readElement({ node: readPart('labels') }),
+    sweep: readPart('sweep'),
   };
 }
 
