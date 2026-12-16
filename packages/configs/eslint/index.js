@@ -7,6 +7,8 @@ import turbo from 'eslint-plugin-turbo';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import { dyPlugin } from './plugin/index.js';
+
 /**
  * `no-restricted-syntax` selectors shared by every config. Exported so that
  * configs which add their own selectors can extend the list instead of
@@ -74,6 +76,9 @@ export function createBaseConfig({ tsconfigRootDir }) {
       },
       linterOptions: {
         reportUnusedDisableDirectives: 'error',
+      },
+      plugins: {
+        dy: dyPlugin,
       },
       settings: {
         // TypeScript reports unresolved imports, so the built-in Node

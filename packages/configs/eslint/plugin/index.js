@@ -5,7 +5,8 @@ import { restSpreadName } from './rules/rest-spread-name.js';
 
 /**
  * Rules for DY Design System standards that no published plugin covers.
- * Registered under the `dy` namespace, e.g. `dy/ref-naming`.
+ * Registered under the `dy` namespace, e.g. `dy/ref-naming`, by the base
+ * config; the React config turns on the React rules.
  */
 export const dyPlugin = {
   meta: { name: 'eslint-plugin-dy' },
