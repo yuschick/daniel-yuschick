@@ -97,6 +97,13 @@ export function createBaseConfig({ tsconfigRootDir }) {
           'error',
           { ignore: ['eslint-enable'] },
         ],
+        // A suppression can't switch off the check on suppressions
+        '@eslint-community/eslint-comments/no-restricted-disable': [
+          'error',
+          'dy/suppression-resolution',
+        ],
+        // The description must give a TODO or a tracking issue
+        'dy/suppression-resolution': 'error',
 
         '@typescript-eslint/adjacent-overload-signatures': 'error',
         '@typescript-eslint/array-type': [
