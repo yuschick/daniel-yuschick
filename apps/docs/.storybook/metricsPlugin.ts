@@ -6,8 +6,8 @@ import type { Plugin } from 'vite';
 
 import { readRecords } from '@dy/evals/log';
 
-import type { PatchRun, RefreshRun } from '../src/ai/metrics/metrics.types';
-import { summarizeMetrics } from '../src/ai/metrics/summarizeMetrics';
+import type { PatchRun, RefreshRun } from '../src/ai/metrics/metrics.types.ts';
+import { summarizeMetrics } from '../src/ai/metrics/summarizeMetrics.ts';
 
 const MODULE_ID = 'virtual:dy-metrics';
 const RESOLVED_MODULE_ID = `\0${MODULE_ID}`;
@@ -22,6 +22,13 @@ const refreshRunsFile = path.join(
   repositoryRoot,
   'content/article-updates/runs.json',
 );
+const sources = [logDirectory, patchRunsDirectory, refreshRunsFile];
+
+function isSource(file: string) {
+  return sources.some(
+    (source) => file === source || file.startsWith(`${source}${path.sep}`),
+  );
+}
 
 async function readJson<T>(file: string): Promise<T> {
   const parsed: unknown = JSON.parse(await readFile(file, 'utf8'));
@@ -49,6 +56,24 @@ async function readPatchRuns() {
 export function metricsPlugin(): Plugin {
   return {
     name: 'dy-metrics',
+    // Rebuild the summary in dev when a run or record lands. Vite treats any
+    // path given to `addWatchFile` as an import of the module, and a folder
+    // can't be resolved as one, so the dev server watches the sources itself.
+    configureServer(server) {
+      const { hot, moduleGraph } = server.environments.client;
+      server.watcher.add(sources);
+      const refresh = (file: string) => {
+        const metricsModule = moduleGraph.getModuleById(RESOLVED_MODULE_ID);
+        if (!isSource(file) || !metricsModule) {
+          return;
+        }
+        moduleGraph.invalidateModule(metricsModule);
+        hot.send({ type: 'full-reload' });
+      };
+      server.watcher.on('add', refresh);
+      server.watcher.on('change', refresh);
+      server.watcher.on('unlink', refresh);
+    },
     resolveId(id) {
       return id === MODULE_ID ? RESOLVED_MODULE_ID : undefined;
     },
@@ -56,11 +81,6 @@ export function metricsPlugin(): Plugin {
       if (id !== RESOLVED_MODULE_ID) {
         return undefined;
       }
-      // Rebuild the summary in dev when a run or record lands.
-      this.addWatchFile(logDirectory);
-      this.addWatchFile(patchRunsDirectory);
-      this.addWatchFile(refreshRunsFile);
-
       const [{ invalid, records }, patchRuns, refreshRuns] = await Promise.all([
         readRecords(logDirectory),
         readPatchRuns(),

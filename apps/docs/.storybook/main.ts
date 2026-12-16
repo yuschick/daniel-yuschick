@@ -5,7 +5,7 @@ import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 import { mergeConfig } from 'vite';
 
-import { metricsPlugin } from './metricsPlugin';
+import { metricsPlugin } from './metricsPlugin.ts';
 
 // The folder holding @dy/fonts' CSS and font files, found through its exports.
 const fontsDirectory = dirname(
