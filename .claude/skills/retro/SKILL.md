@@ -3,7 +3,7 @@ name: retro
 description: Look back on the current session, or a pull request with --pr, and propose evidence-backed improvements to the repo and the skill flow, sorted by where each change belongs. Applies the small ones the approver picks on a retro branch, and parks the rest. Run only when the approver invokes /retro.
 disable-model-invocation: true
 argument-hint: '[--pr <number>]'
-allowed-tools: Bash(git status *) Bash(git log *) Bash(git diff *) Bash(git fetch *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(gh pr view *) Bash(/opt/homebrew/bin/gh pr view *) Bash(pnpm turbo run lint check-types build test) Bash(pnpm format:check) Bash(pnpm exec prettier --write *) Edit(node_modules/.cache/skills/**) Bash(node .claude/skills/retro/scripts/*)
+allowed-tools: Bash(git status *) Bash(git log *) Bash(git diff *) Bash(git fetch *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(gh pr view *) Bash(/opt/homebrew/bin/gh pr view *) Bash(pnpm turbo run lint check-types) Bash(pnpm format:check) Bash(pnpm exec prettier --write *) Edit(node_modules/.cache/skills/**) Bash(node .claude/skills/retro/scripts/*)
 ---
 
 # Retro
@@ -52,7 +52,7 @@ Skip this step if no small finding was picked.
 
 1. Stop if `git status --porcelain` isn't empty: say the session's own work must be landed or parked first, and leave the small findings as follow-ups.
 2. If the session's own branch isn't merged yet and a picked finding changes a file on it, ask the approver whether to commit on that branch instead. Otherwise: `git fetch origin <defaultBranch>`, then `git switch -c retro/<YYYY-MM-DD>-<topic> origin/<defaultBranch>`.
-3. Make exactly the change each finding proposed. Run `pnpm exec prettier --write` on the changed files, then `pnpm turbo run lint check-types build test` and `pnpm format:check`. On a failure, fix it only if the fix is part of the proposal; otherwise stop and report.
+3. Make exactly the change each finding proposed. Run `pnpm exec prettier --write` on the changed files, then `pnpm turbo run lint check-types` and `pnpm format:check`, plus the tests of any script or package the change touched. CI runs the build and every suite on the PR. On a failure, fix it only if the fix is part of the proposal; otherwise stop and report.
 4. Commit each finding separately, as `docs(<scope>): <change>`, ending with the attribution lines your harness specifies.
 5. Write the PR body to `node_modules/.cache/skills/<branch>/body.md`, with a `## ` section per finding (its evidence and change) and a `## Follow-ups` section, then run `node .claude/skills/retro/scripts/write-handoff.js --title "<title>"`.
 

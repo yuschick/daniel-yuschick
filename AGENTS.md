@@ -8,7 +8,7 @@ Personal portfolio for Daniel Yuschick, a design systems architect, public speak
 
 1. **Semantic tokens only.** Never hardcode colors, spacing, type or radii. Components use the top-layer `--dy-*` tokens from `@dy/tokens`; primitives and theme roles never reach the DOM.
 2. **Accessibility is the baseline.** WCAG 2.2 AA, built to the `A11Y-*` rules. They win over every other rule.
-3. **Nothing ships red.** Lint, types, build, tests and format pass before work is called done.
+3. **Nothing ships red.** Lint, types and format pass locally, with the tests of what changed, and CI's build and full test suite pass before a merge.
 
 Ambiguity is a question, not a guess, unless the repo already settles it. Settle what `A11Y-*`, the standards and the built components' precedent answer, choosing the simplest option and citing the source (see [`.claude/skills/_shared/references/questions.md`](.claude/skills/_shared/references/questions.md)). Ask about function, accessibility, usability or public API they don't settle, and before making a consequential decision, adding a dependency, or deviating from a standard or a precedent.
 
@@ -21,7 +21,7 @@ Ambiguity is a question, not a guess, unless the repo already settles it. Settle
 - `pnpm format:check` (Prettier owns formatting; don't hand-format around it)
 - `pnpm score` (conformance: rules met, escape hatches and adoption, per workspace; `--log` adds a record; see [`packages/evals`](packages/evals/README.md))
 
-Run all of them after every change and report failures plainly, naming what ran. `/pr` runs only lint, types and formatting before it pushes. CI runs everything on every PR, so merge only when CI is green. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
+After every change, run `pnpm turbo run lint check-types`, `pnpm format:check` and the tests of what you changed (for a component, `pnpm --filter @dy/react test <Name>` and `pnpm --filter @dy/storybook test <Name>`), and report failures plainly, naming what ran. Never run the whole build and test suite locally: it overloads the laptop and fails on timeouts, and CI runs everything on every PR. A local timeout is not a failure to chase, so never rerun a suite hoping it passes. Merge only when CI is green. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
 
 ## Layout
 
