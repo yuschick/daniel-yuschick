@@ -26,7 +26,7 @@ import {
 
 const SENTENCE_END = /(?<=\.)\s+(?=[A-Z`])/;
 const CHECKLIST_ITEM = /^- \[ \] (.+)$/gm;
-// Rules lint or a gate fully enforces (see AGENTS.md), so a reviewer needn't repeat them.
+// Rules lint or a gate fully enforces (see brain/standards/README.md), so a reviewer needn't repeat them.
 const TOOL_ENFORCED = new Set([
   'CSS-01',
   'CSS-02',
