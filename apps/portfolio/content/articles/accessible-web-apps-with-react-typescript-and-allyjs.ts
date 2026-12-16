@@ -316,11 +316,11 @@ class App extends React.Component<{}, AppState> {
                         <input type="text" id="name-field" placeholder="Enter your name" />
                     </div>
                     <div className="field-container">
-                        <label htmlFor="food-field">Favourite Food:</label>
+                        <label htmlFor="food-field">Favorite Food:</label>
                         <input
                             type="text"
                             id="food-field"
-                            placeholder="Enter your favourite food"
+                            placeholder="Enter your favorite food"
                         />
                     </div>
                     <div className="field-container">
@@ -654,18 +654,18 @@ checkForDialog() {
 getDialog() {
     return (
       <Dialog
-        title="Favourite Holiday Dialog"
-        description="Add your favourite holiday to the list"
+        title="Favorite Holiday Dialog"
+        description="Add your favorite holiday to the list"
         close={() => { this.toggleDialog(); }}
       >
         <form className="dialog-content">
           <header>
             <h1 id="dialog-title">Holiday Entry</h1>
-            <p id="dialog-description">Please enter your favourite holiday.</p>
+            <p id="dialog-description">Please enter your favorite holiday.</p>
           </header>
           <section>
             <div className="field-container">
-              <label htmlFor="within-dialog">Favourite Holiday</label>
+              <label htmlFor="within-dialog">Favorite Holiday</label>
               <input id="within-dialog" />
             </div>
           </section>
@@ -856,7 +856,7 @@ render() {
         },
         {
           kind: 'text',
-          text: '. This is used to disable any set of elements from being focussed via keyboard, essentially making them inert.',
+          text: '. This is used to disable any set of elements from being focused via keyboard, essentially making them inert.',
         },
       ],
     },
