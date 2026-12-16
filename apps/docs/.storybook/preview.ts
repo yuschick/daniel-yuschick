@@ -4,8 +4,12 @@ import '@dy/css/global.css';
 import './preview.css';
 
 import { definePreview } from '@storybook/react-vite';
+import { inject } from '@vercel/analytics';
 
 import { previewAnnotations } from '@dy/storybook-config/preview';
+
+// Initialize Vercel Web Analytics
+inject();
 
 /*
  * The stories' preview lives in @dy/storybook-config, so the library never
