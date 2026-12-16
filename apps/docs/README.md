@@ -66,3 +66,22 @@ Playwright's browser is not installed by `pnpm install`. Install it once per mac
 ```sh
 pnpm --filter @dy/storybook exec playwright install chromium
 ```
+
+### Screenshots
+
+Conformance stories check computed styles, which can't see layout, clipping, overflow or stacking. A few stories also compare a screenshot with a committed reference, using Vitest's `toMatchScreenshot`: Button's `Matrix` (every intent, variant and size) and Card's `Layout`. A story calls `matchScreenshot({ element, name })` from `@package-internal/utils/storybook`, which does nothing in the Storybook UI. During a test run it sets the viewport to 1440 by 900, the top of the fluid range, waits for fonts, blurs focus, disables animations and hides the caret, compares, then restores the viewport. `.storybook/matchScreenshot.ts` and `.storybook/screenshots.mjs` hold the details.
+
+References sit beside their story, in `packages/react/src/components/<Name>/__screenshots__/<Name>.stories.tsx/`, named `<name>-<project>-<platform>.png`, such as `matrix-storybook-chromium-linux.png`. The project in the name keeps another Vitest project's references, such as a light-mode run's, apart.
+
+Only CI's Linux runner writes references, because fonts and anti-aliasing render differently on macOS. A story compares its screenshot only when the reference for its platform is committed, so a local run on macOS, and any run before a story's first reference lands, skips the comparison rather than failing or writing a reference. Locally, a screenshot story only checks what its `play` function asserts.
+
+Storybook locks file writes through the Vitest API. `vitest.config.mjs` unlocks them only when `CI` is set (`turbo.json` passes `CI` through to this task), so CI can write references and a mismatch's diff. When a screenshot doesn't match on CI, the run fails and uploads the `screenshot-diffs` artifact, holding the actual image and the diff.
+
+To add or refresh references:
+
+1. Push the branch, then run the **Screenshots** workflow on it: Actions, Screenshots, Run workflow, or `gh workflow run screenshots.yml --ref <branch>`.
+2. When it finishes, download its artifact into the repository root, where it unpacks under its repository paths: `gh run download <run-id> --name screenshot-references`.
+3. Look at every new or changed `*-linux.png` before committing it. A reference is what the next run must match, so commit only images that show the intended result.
+4. Commit them, such as `test(button): refresh screenshot references`, and push. CI compares against them from then on.
+
+Delete a story's reference to stop comparing it. To add a screenshot to a story, call `matchScreenshot` in its `play` function with a kebab-case name unique within the file, then run the workflow.
