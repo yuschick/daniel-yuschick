@@ -1,7 +1,7 @@
 ---
 component: Blockquote
 figmaNode: 572:38034
-factsHash: a3f2d2df
+factsHash: 793a7fce
 ---
 
 # Blockquote
