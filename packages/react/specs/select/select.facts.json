@@ -1,12 +1,12 @@
 {
-  "hash": "f4cb6f80",
+  "hash": "753bec5c",
   "payload": {
     "source": {
       "id": "580:57655",
       "name": "Select",
       "type": "COMPONENT_SET"
     },
-    "description": "A single choice from a list, on the native select. Built as Select in @dy/react.\nLabel, description, error, optional and invalid are Field&#39;s: see its description.\nPROPS: Field&#39;s label, description, errorMessage, isOptional and id, plus the native control&#39;s own attributes and ref. aria-describedby, aria-invalid, className, disabled, placeholder, required and style are left out, because Field decides them. Also options ({ label, value }[], required). multiple and size are left out too.\nSTATES: default, hover, focus and invalid are drawn for documentation. None is a prop: hover and focus are CSS, and errorMessage makes it invalid. There&#39;s no disabled state. hasValue, value and showDescription are Figma only. The focus ring is an outline (border-width/focus, border/focus, offset space/2xs).\nSIZE: at least size/component/m (44px) tall, with body/m text (16px), so iOS doesn&#39;t zoom on focus. It fills its container.\nPICKER: the native picker opens, so phones get their own. Where appearance: base-select is supported it looks like SelectPicker. That is progressive enhancement, with no JavaScript listbox.\nACCESSIBILITY: With no defaultValue it starts on an empty, hidden option, which isn&#39;t a valid answer, so required turns it away. There is no &quot;Choose one&quot; text. The chevron is aria-hidden.\nSCOPE: one look only. No intent, variant or size prop until a page needs one.\nCODE GENERATION NOTES: Renders Field and spreads controlProps on the control after the consumer&#39;s attributes, so nothing undoes the connections.",
+    "description": "A single choice from a list, on the native select. Built as Select in @dy/react.\nLabel, description, error, optional and invalid are Field&#39;s: see its description.\nPROPS: Field&#39;s label, description, errorMessage, isOptional and id, plus the native control&#39;s own attributes and ref. aria-describedby, aria-invalid, className, disabled, placeholder, required and style are left out, because Field decides them. Also options ({ label, value }[], required) and emptyOptionText (string, optional: the empty option&#39;s text, such as &quot;Choose one&quot;). multiple and size are left out too.\nSTATES: default, hover, focus and invalid are drawn for documentation. None is a prop: hover and focus are CSS, and errorMessage makes it invalid. There&#39;s no disabled state. hasValue, value and showDescription are Figma only. The focus ring is an outline (border-width/focus, border/focus, offset space/2xs).\nSIZE: at least size/component/m (44px) tall, with body/m text (16px), so iOS doesn&#39;t zoom on focus. It fills its container.\nPICKER: the native picker opens, so phones get their own. Where appearance: base-select is supported it looks like SelectPicker. That is progressive enhancement, with no JavaScript listbox.\nACCESSIBILITY: With no defaultValue it starts on an empty, hidden option, which isn&#39;t a valid answer, so required turns it away. The closed control is then blank, or shows emptyOptionText, which is also what assistive technology reads as its value. That text is never an answer, and it doesn&#39;t replace the label or the description. The chevron is aria-hidden.\nSCOPE: one look only. No intent, variant or size prop until a page needs one.\nCODE GENERATION NOTES: Renders Field and spreads controlProps on the control after the consumer&#39;s attributes, so nothing undoes the connections.",
     "properties": {
       "label#580:118": {
         "type": "TEXT",
@@ -445,6 +445,10 @@
         "visibleInVariants": 1,
         "facts": [
           {
+            "field": "height",
+            "value": "raw:21"
+          },
+          {
             "field": "layoutMode",
             "value": "raw:HORIZONTAL"
           },
@@ -454,11 +458,11 @@
           },
           {
             "field": "alignCounter",
-            "value": "raw:MIN"
+            "value": "raw:CENTER"
           },
           {
             "field": "paddingTop",
-            "value": "raw:2.5"
+            "value": "raw:0"
           },
           {
             "field": "paddingRight",
