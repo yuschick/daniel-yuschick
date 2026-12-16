@@ -8,27 +8,27 @@
     --button-cursor: default;
     --button-outline-style: none;
 
-    align-items: center;
     background-color: var(--button-color-surface);
     border: var(--dy-border-width-default) solid var(--button-color-border);
     border-radius: var(--dy-border-radius-rounded);
     color: var(--button-color-text);
-    /* Figma's itemSpacing, between the icon and the label (D34). */
+    /* Figma's itemSpacing, between the icon and the label (D34). Each layer
+       inherits it. */
     column-gap: var(--dy-space-xs);
     cursor: var(--button-cursor);
-    display: inline-flex;
-    /* The label wraps inside its own span, so an icon stays beside it. */
-    flex-wrap: nowrap;
+    display: inline-grid;
     /* The line height of Figma's body strong text styles (D46). */
     font: var(--dy-font-weight-semi-bold) var(--button-font-size) /
       var(--dy-font-line-height-default) var(--dy-font-family-body);
-    justify-content: center;
     max-inline-size: 100%;
     min-block-size: var(--button-size-block-min);
     outline: var(--dy-border-width-focus) var(--button-outline-style)
       var(--dy-color-border-focus);
     outline-offset: var(--dy-space-2xs);
     padding: var(--dy-space-xs) var(--button-space-padding-inline);
+    /* Both layers share one grid cell, centered on both axes (D79). */
+    place-content: center;
+    place-items: center;
     text-align: center;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -38,6 +38,29 @@
         border-color var(--dy-motion-duration-fast)
           var(--dy-motion-easing-standard),
         color var(--dy-motion-duration-fast) var(--dy-motion-easing-standard);
+    }
+
+    & .layer {
+      /* The resting and pending layers, stacked so the button is as wide as
+         the wider one. The label wraps inside its own span, so an icon or the
+         indicator stays beside it (D79). */
+      --button-visibility-layer: visible;
+
+      column-gap: inherit;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      grid-area: 1 / 1;
+      max-inline-size: 100%;
+      place-content: center;
+      place-items: center;
+      /* The inactive layer keeps its space but leaves the accessibility
+         tree (D79). */
+      visibility: var(--button-visibility-layer);
+    }
+
+    &[data-pending='true'] .layer-resting,
+    &:not([data-pending='true']) .layer-pending {
+      --button-visibility-layer: hidden;
     }
 
     & .label {
@@ -52,7 +75,9 @@
       overflow: clip;
     }
 
-    & .pending-indicator > g {
+    &[data-pending='true'] .pending-indicator > g {
+      /* Only a pending button's indicator animates, so a hidden one never
+         moves (D79). */
       --button-duration-pending: calc(var(--dy-motion-duration-slow) * 3);
 
       /* Nothing moves by default: the strokes dim in turn (D74). The name is

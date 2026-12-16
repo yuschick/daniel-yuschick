@@ -6,8 +6,15 @@ import type { Intent, Size, Variant } from '@package-types/common';
 
 import type { IconComponent } from '@dy/icons/react';
 
+/**
+ * Button alone sets `aria-busy`, from `isPending`, so it's left out of the
+ * native attributes (D83).
+ */
 interface ButtonBaseProps extends WithChildren<
-  SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>>
+  SanitizedHTMLAttributes<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    'aria-busy'
+  >
 > {
   /** The meaning of the action. */
   intent?: Extract<Intent, 'brand' | 'strong' | 'subtle'>;
@@ -15,6 +22,12 @@ interface ButtonBaseProps extends WithChildren<
   isDisabled?: boolean;
   /** Shows that the action is in progress, and makes the button inoperable while it stays focusable and announced. */
   isPending?: boolean;
+  /**
+   * The label shown while pending, such as "Sending…", which also names the
+   * button then. The button stays as wide as the wider of it and `children`, so
+   * set it on every button that can pend (D79, D80).
+   */
+  pendingText?: string;
   ref?: React.Ref<HTMLButtonElement>;
   /** The scale of the button's dimensions. */
   size?: Extract<Size, 's' | 'm' | 'l'>;

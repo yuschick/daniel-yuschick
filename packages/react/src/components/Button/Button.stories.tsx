@@ -51,6 +51,10 @@ const STROKE_LAYER = {
   state: 'pending',
 };
 
+// The resting layer leads the button, and the pending layer follows it (D79).
+const RESTING_LABEL = ':scope > span:nth-child(1) > span';
+const PENDING_LABEL = ':scope > span:nth-child(2) > span';
+
 const CONFORMANCE_CASES = deriveConformanceCases({
   facts: facts.payload,
   layers: {
@@ -74,7 +78,30 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       // with no CSS equivalent, so the label uses --dy-font-line-height-default
       // and the style's bound tokens (D46), checked by the Sizes story.
       ignored: ['letterSpacing', 'lineHeight', 'textStyle'],
-      part: 'span',
+      part: RESTING_LABEL,
+    },
+    'root/1:Pending text': {
+      fields: CONFORMANCE_TEXT_FIELDS,
+      // letterSpacing, lineHeight and textStyle: the label's typography (D81).
+      ignored: ['letterSpacing', 'lineHeight', 'textStyle'],
+      part: PENDING_LABEL,
+      state: 'pending',
+    },
+    'root/2:Label (hidden while pending)': {
+      fields: CONFORMANCE_TEXT_FIELDS,
+      // letterSpacing, lineHeight and textStyle: the label's typography (D81).
+      // opacity, x and y: Figma's drawing aid for the hidden resting layer,
+      // which code stacks in the same grid cell instead (D79).
+      ignored: [
+        'letterSpacing',
+        'lineHeight',
+        'opacity',
+        'textStyle',
+        'x',
+        'y',
+      ],
+      part: RESTING_LABEL,
+      state: 'pending',
     },
     'root/3:Focus ring': {
       fields: {
@@ -120,10 +147,6 @@ const CONFORMANCE_CASES = deriveConformanceCases({
 const meta = preview.meta({
   title: 'Components/Button',
   component: Button,
-  // TODO: remove with the rebuild on implement/button. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: 'Button',
     onClick: fn(),
@@ -171,8 +194,14 @@ const meta = preview.meta({
       control: 'boolean',
       defaultValue: 'false',
       description:
-        'Shows that the action is in progress. An indicator leads the label in place of any icon, and the button is inoperable while it stays focusable and announced. `isDisabled={false}` doesn’t make a pending button operable.',
+        'Shows that the action is in progress. An indicator leads `pendingText` in place of any icon, and the button is inoperable while it stays focusable and announced. `isDisabled={false}` doesn’t make a pending button operable.',
       type: 'boolean',
+    }),
+    pendingText: createArgType({
+      control: 'text',
+      description:
+        'The label while pending, such as “Sending…”, which also names the button then. The button stays as wide as the wider of it and `children`, so set it on every button that can pend. Unset or blank, the pending label repeats `children`.',
+      type: 'string',
     }),
     onClick: createArgType({
       category: 'HTML Attributes',
@@ -199,7 +228,7 @@ const meta = preview.meta({
     }),
     ...createAdditionalTableGroups({
       htmlAttributes:
-        'SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>>',
+        "SanitizedHTMLAttributes<React.ButtonHTMLAttributes<HTMLButtonElement>, 'aria-busy'>",
     }),
   },
   parameters: {
@@ -224,11 +253,13 @@ import { Button } from '@dy/react';
 </Button>;
 \`\`\`
 
-Set \`isPending\` while the action is in progress, and change the label to say so. The button looks busy rather than unavailable, ignores every press, and keeps its focus. It doesn't announce anything itself, so announce the result in a live region outside the button that's already on the page before its text changes.
+Set \`isPending\` while the action is in progress, and \`pendingText\` to say so. The button shows \`pendingText\` after an indicator, looks busy rather than unavailable, ignores every press, and keeps its focus. It stays as wide as the wider of its two labels, so it never jumps when pending starts or ends. Set \`pendingText\` on every button that can pend, and keep \`children\` the same while pending: never swap \`children\` to say "Sending…". Without \`pendingText\` the pending label repeats \`children\`, and a button with no icon grows by the indicator. That copy of \`children\` mounts while pending, so the \`children\` of a button that can pend carry no \`id\` and no stateful or effectful component.
+
+The button doesn't announce anything itself, so announce the result in a live region outside the button that's already on the page before its text changes.
 
 \`\`\`tsx
-<Button isPending={isSending} type="submit">
-  {isSending ? 'Sending…' : 'Send message'}
+<Button isPending={isSending} pendingText="Sending…" type="submit">
+  Send message
 </Button>
 <p role="status">{isSent ? 'Message sent.' : ''}</p>
 \`\`\``,
@@ -240,7 +271,8 @@ Set \`isPending\` while the action is in progress, and change the label to say s
 /**
  * The button in its bare minimum use and default state: `brand`, `filled` and
  * `m`, with a label and nothing else. It renders one native `<button>` of type
- * `button`, whose only child is the label's `<span>`.
+ * `button`, whose only child is the resting layer's `<span>`, holding the
+ * label's `<span>`.
  */
 export const Default = meta.story({
   play: async ({ canvas }) => {
@@ -253,6 +285,10 @@ export const Default = meta.story({
     await expect(button).not.toHaveAttribute('data-pending');
     await expect(button.children).toHaveLength(1);
     await expect(button.firstElementChild?.tagName).toBe('SPAN');
+    await expect(button.firstElementChild?.children).toHaveLength(1);
+    await expect(button.firstElementChild?.firstElementChild?.tagName).toBe(
+      'SPAN',
+    );
     await expect(button.firstElementChild).toHaveTextContent('Button');
   },
 });
@@ -385,20 +421,41 @@ export const Sizes = meta.story({
 });
 
 /**
- * The button lays out as `inline-flex`, centered on both axes, so a button with
- * extra height still centers its label.
+ * The button lays out as `inline-grid`, centered on both axes, so a button with
+ * extra height still centers its label. Both layers share its one grid cell,
+ * and each is a centered `inline-flex` row.
  */
 export const Layout = meta.story({
   tags: ['test-only'],
+  args: { pendingText: 'Sending…' },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Button' });
     const readButtonStyle = (cssProperty: string) =>
       readStyle({ cssProperty, element: button });
 
-    await expect(readButtonStyle('display')).toBe('inline-flex');
+    await expect(readButtonStyle('display')).toBe('inline-grid');
+    await expect(readButtonStyle('align-content')).toBe('center');
     await expect(readButtonStyle('align-items')).toBe('center');
     await expect(readButtonStyle('justify-content')).toBe('center');
+    await expect(readButtonStyle('justify-items')).toBe('center');
     await expect(readButtonStyle('text-align')).toBe('center');
+    await expect(button.children).toHaveLength(2);
+    for (const layer of button.children) {
+      // A grid item's `inline-flex` computes as `flex`, because the grid
+      // blockifies it.
+      await expect(readStyle({ cssProperty: 'display', element: layer })).toBe(
+        'flex',
+      );
+      await expect(
+        readStyle({ cssProperty: 'grid-area', element: layer }),
+      ).toBe('1 / 1');
+      await expect(
+        readStyle({ cssProperty: 'align-items', element: layer }),
+      ).toBe('center');
+      await expect(
+        readStyle({ cssProperty: 'justify-content', element: layer }),
+      ).toBe('center');
+    }
   },
 });
 
@@ -468,9 +525,11 @@ export const LabelWithMarkup = meta.story({
   },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Save draft' });
+    const restingLayer = button.firstElementChild;
 
     await expect(button.children).toHaveLength(1);
-    await expect(button.firstElementChild?.tagName).toBe('SPAN');
+    await expect(restingLayer?.children).toHaveLength(1);
+    await expect(restingLayer?.firstElementChild?.tagName).toBe('SPAN');
   },
 });
 
@@ -485,14 +544,19 @@ interface BothIconsProps {
 const REJECTS_BOTH_ICONS: BothIconsProps extends ButtonProps ? false : true =
   true;
 
-/** Reads the rendered children of a button with one icon, in DOM order. */
+/** Reads the resting layer of a button with one icon, and its icon and label. */
 function readIconButtonParts(button: HTMLElement) {
-  const icon = button.querySelector('[aria-hidden="true"]');
-  const label = [...button.children].find((child) => child !== icon);
-  if (!(icon instanceof HTMLElement) || !(label instanceof HTMLElement)) {
+  const layer = button.firstElementChild;
+  const icon = layer?.querySelector('[aria-hidden="true"]');
+  const label = [...(layer?.children ?? [])].find((child) => child !== icon);
+  if (
+    !(layer instanceof HTMLElement) ||
+    !(icon instanceof HTMLElement) ||
+    !(label instanceof HTMLElement)
+  ) {
     throw new Error('Expected an icon and a label.');
   }
-  return { icon, label };
+  return { icon, label, layer };
 }
 
 /**
@@ -504,10 +568,11 @@ export const IconLeading = meta.story({
   args: { children: 'Download', iconLeading: DownloadIcon },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Download' });
-    const { icon, label } = readIconButtonParts(button);
+    const { icon, label, layer } = readIconButtonParts(button);
 
-    await expect(button.children).toHaveLength(2);
-    await expect(button.firstElementChild).toBe(icon);
+    await expect(button.children).toHaveLength(1);
+    await expect(layer.children).toHaveLength(2);
+    await expect(layer.firstElementChild).toBe(icon);
     await expect(icon).toHaveAttribute('aria-hidden', 'true');
     await expect(icon).not.toHaveAttribute('aria-label');
     await expect(icon.querySelector('svg')).not.toBeNull();
@@ -529,11 +594,11 @@ export const IconTrailing = meta.story({
   args: { children: 'Continue', iconTrailing: ArrowRightIcon },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Continue' });
-    const { icon, label } = readIconButtonParts(button);
+    const { icon, label, layer } = readIconButtonParts(button);
 
     await expect(REJECTS_BOTH_ICONS).toBe(true);
-    await expect(button.children).toHaveLength(2);
-    await expect(button.lastElementChild).toBe(icon);
+    await expect(layer.children).toHaveLength(2);
+    await expect(layer.lastElementChild).toBe(icon);
     await expect(icon).toHaveAttribute('aria-hidden', 'true');
     await expect(
       icon.getBoundingClientRect().left - label.getBoundingClientRect().right,
@@ -901,26 +966,36 @@ export const DisabledResolution = meta.story({
   },
 });
 
-/** Reads a pending button's indicator and label, and its four strokes in order. */
+/**
+ * Reads a button's pending layer: the layer, its indicator and label, and the
+ * indicator's four strokes in order.
+ */
 function readPendingButtonParts(button: HTMLElement) {
-  const indicator = button.querySelector('svg');
-  const label = button.querySelector('span');
-  if (!indicator || !label) {
+  // The pending layer follows the resting layer, which may hold an icon's svg.
+  const layer = button.children.length === 2 ? button.lastElementChild : null;
+  const indicator = layer?.querySelector(':scope > svg');
+  const label = indicator?.nextElementSibling;
+  if (
+    !(layer instanceof HTMLElement) ||
+    !(indicator instanceof SVGSVGElement) ||
+    !(label instanceof HTMLElement)
+  ) {
     throw new Error('Expected a pending indicator and a label.');
   }
   const strokes = [...indicator.querySelectorAll('g')];
-  return { indicator, label, strokes };
+  return { indicator, label, layer, strokes };
 }
 
 /**
- * `isPending` shows that the action is in progress. The indicator comes before
- * the label and is hidden from assistive technology, so the label alone names
- * the button, which is announced as busy and disabled. Tab still reaches it, but
- * Enter, Space, a pointer, and Enter in a field of its form all do nothing. It
- * keeps the cursor of an operable button, because it's busy, not unavailable.
+ * `isPending` shows that the action is in progress. The resting layer hides and
+ * the pending layer shows: the indicator, hidden from assistive technology, then
+ * `pendingText`, which alone names the button, announced as busy and disabled.
+ * Tab still reaches it, but Enter, Space, a pointer, and Enter in a field of its
+ * form all do nothing. It keeps the cursor of an operable button, because it's
+ * busy, not unavailable.
  */
 export const Pending = meta.story({
-  args: { children: 'Sending…', isPending: true },
+  args: { children: 'Send message', isPending: true, pendingText: 'Sending…' },
   render: (args) => (
     <form data-testid="form">
       <label>
@@ -946,10 +1021,24 @@ export const Pending = meta.story({
       await expect(button).not.toHaveAttribute('disabled');
     });
 
-    await step('A decorative indicator leads the label', async () => {
-      const { indicator, label, strokes } = readPendingButtonParts(button);
+    await step('A decorative indicator leads the pending text', async () => {
+      const { indicator, label, layer, strokes } =
+        readPendingButtonParts(button);
+      const restingLayer = button.firstElementChild;
 
-      await expect([...button.children]).toEqual([indicator, label]);
+      await expect([...button.children]).toEqual([restingLayer, layer]);
+      await expect([...layer.children]).toEqual([indicator, label]);
+      await expect(label).toHaveTextContent('Sending…');
+      await expect(restingLayer).toHaveTextContent('Send message');
+      await expect(
+        readStyle({ cssProperty: 'visibility', element: layer }),
+      ).toBe('visible');
+      if (!restingLayer) {
+        throw new Error('Expected the resting layer.');
+      }
+      await expect(
+        readStyle({ cssProperty: 'visibility', element: restingLayer }),
+      ).toBe('hidden');
       await expect(indicator).toHaveAttribute('aria-hidden', 'true');
       await expect(indicator).not.toHaveAttribute('aria-label');
       await expect(strokes).toHaveLength(4);
@@ -1003,10 +1092,10 @@ export const Pending = meta.story({
 const SENDING_MS = 2000;
 
 /**
- * Pending in use. Pressing the button starts sending: the label changes to say
- * so, and the button becomes pending but keeps its focus. When the work ends,
- * the page announces the result in a live region that was already there. The
- * button itself announces nothing.
+ * Pending in use. Pressing the button starts sending: it shows `pendingText`,
+ * keeps its width and its focus, and `children` never changes. When the work
+ * ends, the page announces the result in a live region that was already there.
+ * The button itself announces nothing.
  */
 export const PendingWithStatus = meta.story({
   render: function Render(args) {
@@ -1021,8 +1110,13 @@ export const PendingWithStatus = meta.story({
     };
     return (
       <>
-        <Button {...args} isPending={isSending} onClick={handleClick}>
-          {isSending ? 'Sending…' : 'Send message'}
+        <Button
+          {...args}
+          isPending={isSending}
+          onClick={handleClick}
+          pendingText="Sending…"
+        >
+          Send message
         </Button>
         <p role="status">{status === 'sent' ? 'Message sent.' : ''}</p>
       </>
@@ -1033,6 +1127,7 @@ export const PendingWithStatus = meta.story({
     const status = canvas.getByRole('status');
     await expect(status).toBeEmptyDOMElement();
     await expect(button).not.toContainElement(status);
+    const widthAtRest = button.getBoundingClientRect().width;
 
     await step('Pressing it starts pending and keeps focus', async () => {
       await userEvent.tab();
@@ -1041,6 +1136,7 @@ export const PendingWithStatus = meta.story({
       await expect(button).toHaveAccessibleName('Sending…');
       await expect(button).toHaveAttribute('aria-busy', 'true');
       await expect(button).toHaveFocus();
+      await expect(button.getBoundingClientRect().width).toBe(widthAtRest);
     });
 
     await step('The page announces the result', async () => {
@@ -1051,6 +1147,7 @@ export const PendingWithStatus = meta.story({
       await expect(button).not.toHaveAttribute('aria-busy');
       await expect(button).not.toHaveAttribute('aria-disabled');
       await expect(button).toHaveFocus();
+      await expect(button.getBoundingClientRect().width).toBe(widthAtRest);
     });
   },
 });
@@ -1074,9 +1171,9 @@ export const PendingReplacesIcon = meta.story({
   play: async ({ canvas }) => {
     for (const name of ['Leading', 'Trailing']) {
       const button = canvas.getByRole('button', { name });
-      const { indicator, label } = readPendingButtonParts(button);
+      const { indicator, label, layer } = readPendingButtonParts(button);
 
-      await expect([...button.children]).toEqual([indicator, label]);
+      await expect([...layer.children]).toEqual([indicator, label]);
       await expect(
         label.getBoundingClientRect().left -
           indicator.getBoundingClientRect().right,
@@ -1086,6 +1183,175 @@ export const PendingReplacesIcon = meta.story({
         ),
         0,
       );
+    }
+  },
+});
+
+/**
+ * A button keeps its inline size when `isPending` changes: with `pendingText`,
+ * because both layers always render in one grid cell, and with an icon, because
+ * the indicator takes the icon's size. With neither, it grows by the indicator
+ * while pending. The hidden indicator of a button that isn't pending never
+ * animates.
+ */
+export const PendingWidth = meta.story({
+  tags: ['test-only'],
+  render: () => (
+    <div
+      style={{
+        alignItems: 'start',
+        display: 'grid',
+        gap: 'var(--dy-space-s)',
+        justifyItems: 'start',
+      }}
+    >
+      {[false, true].map((isPending) => (
+        <div
+          key={String(isPending)}
+          style={{ display: 'flex', gap: 'var(--dy-space-s)' }}
+        >
+          <Button
+            data-width={`text-${String(isPending)}`}
+            isPending={isPending}
+            pendingText="Sending…"
+          >
+            Send
+          </Button>
+          <Button
+            data-width={`icon-${String(isPending)}`}
+            iconLeading={DownloadIcon}
+            isPending={isPending}
+          >
+            Download
+          </Button>
+          <Button
+            data-width={`bare-${String(isPending)}`}
+            isPending={isPending}
+          >
+            Save
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const readWidth = (key: string) => {
+      const button = canvasElement.querySelector(`[data-width="${key}"]`);
+      if (!(button instanceof HTMLElement)) {
+        throw new Error(`Expected the ${key} button.`);
+      }
+      return { button, width: button.getBoundingClientRect().width };
+    };
+
+    await step('With pendingText, as wide as the wider layer', async () => {
+      const atRest = readWidth('text-false');
+      const pending = readWidth('text-true');
+
+      await expect(pending.width).toBe(atRest.width);
+      await expect(atRest.button.children).toHaveLength(2);
+      await expect(atRest.button).toHaveAccessibleName('Send');
+      await expect(pending.button).toHaveAccessibleName('Sending…');
+    });
+
+    await step('With an icon, the indicator takes its place', async () => {
+      await expect(readWidth('icon-true').width).toBe(
+        readWidth('icon-false').width,
+      );
+    });
+
+    await step('With neither, it grows by the indicator', async () => {
+      const atRest = readWidth('bare-false');
+      const pending = readWidth('bare-true');
+      const { indicator, label } = readPendingButtonParts(pending.button);
+
+      await expect(atRest.button.children).toHaveLength(1);
+      await expect(pending.button.children).toHaveLength(2);
+      await expect(label).toHaveTextContent('Save');
+      await expect(pending.button).toHaveAccessibleName('Save');
+      await expect(pending.width - atRest.width).toBeCloseTo(
+        label.getBoundingClientRect().left -
+          indicator.getBoundingClientRect().left,
+        0,
+      );
+    });
+
+    await step('The hidden indicator never animates', async () => {
+      const { layer, strokes } = readPendingButtonParts(
+        readWidth('text-false').button,
+      );
+
+      await expect(
+        readStyle({ cssProperty: 'visibility', element: layer }),
+      ).toBe('hidden');
+      for (const stroke of strokes) {
+        await expect(stroke.getAnimations()).toHaveLength(0);
+      }
+    });
+  },
+});
+
+/**
+ * An empty or whitespace-only `pendingText` counts as unset, so the pending
+ * label repeats `children` and a pending button always has a name.
+ */
+export const PendingTextBlank = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
+      <Button {...args} isPending pendingText="   ">
+        Pending
+      </Button>
+      <Button {...args} pendingText="">
+        Resting
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const pending = canvas.getByRole('button', { name: 'Pending' });
+    const resting = canvas.getByRole('button', { name: 'Resting' });
+    const { label, layer } = readPendingButtonParts(pending);
+
+    await expect(layer.parentElement).toBe(pending);
+    await expect(label).toHaveTextContent('Pending');
+    await expect(pending).toHaveAccessibleName('Pending');
+    await expect(resting.children).toHaveLength(1);
+  },
+});
+
+/** Attributes a consumer passes that only Button may set (D83). */
+const CONSUMER_PENDING_ATTRIBUTES = {
+  'aria-busy': 'false',
+  'data-pending': 'false',
+  name: 'send',
+};
+
+/**
+ * Only `isPending` sets `aria-busy` and `data-pending`. A consumer's own values
+ * never reach the DOM, pending or not, so the look and the announcement always
+ * match `isPending`. `aria-busy` isn't a typed prop, so this passes it untyped.
+ */
+export const PendingAttributes = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--dy-space-s)' }}>
+      <Button {...args} {...CONSUMER_PENDING_ATTRIBUTES} isPending>
+        Pending
+      </Button>
+      <Button {...args} {...CONSUMER_PENDING_ATTRIBUTES}>
+        Resting
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const pending = canvas.getByRole('button', { name: 'Pending' });
+    const resting = canvas.getByRole('button', { name: 'Resting' });
+
+    await expect(pending).toHaveAttribute('aria-busy', 'true');
+    await expect(pending).toHaveAttribute('data-pending', 'true');
+    await expect(resting).not.toHaveAttribute('aria-busy');
+    await expect(resting).not.toHaveAttribute('data-pending');
+    for (const button of [pending, resting]) {
+      await expect(button).toHaveAttribute('name', 'send');
     }
   },
 });

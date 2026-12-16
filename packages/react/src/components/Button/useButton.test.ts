@@ -7,6 +7,7 @@ import type { UseButtonOptions, UseButtonReturn } from './useButton.types';
 function renderUseButton(options: Partial<UseButtonOptions> = {}) {
   return renderHook(() =>
     useButton({
+      children: 'Send message',
       htmlAttributes: {},
       intent: 'brand',
       size: 'm',
@@ -142,15 +143,65 @@ describe('useButton', () => {
     );
 
     it.each([true, false])(
-      "keeps the consumer's own attributes when isPending is %s",
+      "drops the consumer's own attributes when isPending is %s",
       (isPending) => {
+        // Not a typed prop (D83), but a consumer without types can still pass
+        // them; `name` stands for the attributes that do pass through.
         const htmlAttributes = {
           'aria-busy': !isPending,
           'data-pending': 'consumer',
+          name: 'send',
         };
         const { buttonProps } = renderUseButton({ htmlAttributes, isPending });
 
-        expect(buttonProps).toMatchObject(htmlAttributes);
+        expect(buttonProps).toMatchObject({
+          'aria-busy': isPending ? 'true' : undefined,
+          'data-pending': isPending ? 'true' : undefined,
+          name: 'send',
+        });
+      },
+    );
+  });
+
+  describe('resolving the layers', () => {
+    it('renders only the resting layer with no pendingText while at rest', () => {
+      const { pendingLayerProps, restingLayerProps } = renderUseButton();
+
+      expect(pendingLayerProps).toBeNull();
+      expect(restingLayerProps.className).toContain('layer-resting');
+    });
+
+    it('renders the pending layer with pendingText while at rest', () => {
+      const { pendingLabel, pendingLayerProps } = renderUseButton({
+        pendingText: 'Sending…',
+      });
+
+      expect(pendingLayerProps?.className).toContain('layer-pending');
+      expect(pendingLabel).toBe('Sending…');
+    });
+
+    it.each([
+      { expected: 'Sending…', pendingText: 'Sending…' },
+      { expected: 'Send message', pendingText: undefined },
+    ])(
+      'renders both layers and labels the pending one $expected while pending',
+      ({ expected, pendingText }) => {
+        const { pendingLabel, pendingLayerProps, restingLayerProps } =
+          renderUseButton({ isPending: true, pendingText });
+
+        expect(pendingLayerProps?.className).toContain('layer-pending');
+        expect(restingLayerProps.className).toContain('layer-resting');
+        expect(pendingLabel).toBe(expected);
+      },
+    );
+
+    it.each(['', '   '])(
+      'treats a blank pendingText (%j) as unset',
+      (pendingText) => {
+        expect(renderUseButton({ pendingText }).pendingLayerProps).toBeNull();
+        expect(
+          renderUseButton({ isPending: true, pendingText }).pendingLabel,
+        ).toBe('Send message');
       },
     );
   });
@@ -197,6 +248,7 @@ describe('useButton', () => {
         (options: UseButtonOptions) => useButton(options),
         {
           initialProps: {
+            children: 'Button',
             htmlAttributes: {},
             intent: 'brand',
             onClick,
@@ -209,6 +261,7 @@ describe('useButton', () => {
       expect(firstHandler).toBeTypeOf('function');
 
       rerender({
+        children: 'Button',
         htmlAttributes: {},
         intent: 'brand',
         onClick,
