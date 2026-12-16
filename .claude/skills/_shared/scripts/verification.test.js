@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { checkSpecApproval } from './approval.js';
 import {
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -41,8 +42,14 @@ import {
   recordReview,
   resolveBareName,
 } from './check-review.js';
-import { listGates, runGates } from './run-gates.js';
 import {
+  findDependents,
+  listGates,
+  runGates,
+  selectGates,
+} from './run-gates.js';
+import {
+  changedFiles,
   findReviewLimit,
   hasPassingReview,
   isReportRecorded,
@@ -894,14 +901,81 @@ describe('review limits', () => {
 });
 
 describe('gates', () => {
-  it('checks the checker before anything else', () => {
-    const gates = listGates({ component: 'chip', base: 'origin/main' });
+  it('runs only what the build can break, and leaves the rest to CI', () => {
+    const gates = listGates({
+      component: 'chip',
+      base: 'origin/main',
+      folder: 'Chip',
+      dependents: ['Tag'],
+    });
     assert.deepEqual(
       gates.map(({ name }) => name),
-      ['checker', 'approval', 'component', 'turbo', 'format'],
+      ['approval', 'component', 'lint and types', 'tests', 'stories', 'format'],
     );
-    assert.match(gates[0].command, /skills\/\*\/scripts\/\*\.test\.js/);
-    assert.match(gates[1].command, /--approval-only/);
+    assert.match(gates[0].command, /--approval-only/);
+    assert.doesNotMatch(gates[2].command, /\bbuild\b|\btest\b/);
+    assert.match(gates[3].command, /@dy\/react test --passWithNoTests Chip$/);
+    assert.match(gates[4].command, /@dy\/storybook test Chip Tag$/);
+    for (const { command } of gates) {
+      assert.doesNotMatch(command, /skills\/\*\/scripts\/\*\.test\.js/);
+    }
+  });
+
+  it('reruns only the Markdown checks when only Markdown changed since a pass', () => {
+    const gates = listGates({ component: 'chip', base: 'origin/main' });
+    const { gates: rerun, carried } = selectGates({
+      gates,
+      changed: ['packages/react/specs/chip/chip.md'],
+    });
+    assert.deepEqual(
+      rerun.map(({ name }) => name),
+      ['approval', 'component', 'format'],
+    );
+    assert.deepEqual(carried, ['lint and types', 'tests', 'stories']);
+  });
+
+  it('runs every gate after a code change, or when nothing has passed', () => {
+    const gates = listGates({ component: 'chip', base: 'origin/main' });
+    for (const changed of [
+      null,
+      ['packages/react/specs/chip/chip.md', 'packages/react/src/Chip.tsx'],
+    ]) {
+      const selection = selectGates({ gates, changed });
+      assert.equal(selection.gates.length, gates.length);
+      assert.deepEqual(selection.carried, []);
+    }
+  });
+
+  it('lists the files whose content changed, added and deleted ones too', () => {
+    assert.deepEqual(
+      changedFiles({ a: '1', b: '2', c: '3' }, { a: '1', b: '9', d: '4' }),
+      ['b', 'c', 'd'],
+    );
+  });
+
+  it('finds the component folders that import this one', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dependents-'));
+    const write = (folder, file, text) => {
+      mkdirSync(join(root, folder), { recursive: true });
+      writeFileSync(join(root, folder, file), text);
+    };
+    write('Button', 'Button.tsx', 'export const Button = 1;');
+    write(
+      'CopyButton',
+      'CopyButton.tsx',
+      "import { Button } from '../Button';",
+    );
+    write(
+      'Card',
+      'Card.stories.tsx',
+      "import { Button } from '../Button/Button';",
+    );
+    write('Badge', 'Badge.tsx', "import { IconButton } from '../IconButton';");
+    write('Notes', 'notes.md', "from '../Button'");
+    assert.deepEqual(findDependents({ folder: 'Button', roots: [root] }), [
+      'Card',
+      'CopyButton',
+    ]);
   });
 
   it('runs every gate after a failure and strips terminal colors', () => {

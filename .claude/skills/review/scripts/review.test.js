@@ -72,14 +72,13 @@ describe('review targets', () => {
       scripts: SCRIPTS,
     });
     assert.match(
-      gates[1].command,
+      gates[0].command,
       /review\/scripts\/preflight\.js --component chip --approval-only/,
     );
     assert.match(
-      gates[2].command,
+      gates[1].command,
       /review\/scripts\/check-component\.js --component chip/,
     );
-    assert.match(gates[0].command, /skills\/\*\/scripts\/\*\.test\.js/);
   });
 });
 
