@@ -16,7 +16,7 @@ import {
  *
  * @typedef {{ state: 'passed' | 'failed' | 'skipped' | 'pending', errors?: ReadonlyArray<{ message: string }> }} TestCaseResult
  * @typedef {{ fullName: string, options: { mode: string }, result: () => TestCaseResult }} TestCase
- * @typedef {{ moduleId: string, children: { allTests: () => Iterable<TestCase> } }} TestModule
+ * @typedef {{ moduleId: string, project?: { name: string }, children: { allTests: () => Iterable<TestCase> } }} TestModule
  * @typedef {{ total: number, pct: number }} CoverageTotal
  * @typedef {{ getCoverageSummary: () => { lines: CoverageTotal, branches: CoverageTotal, functions: CoverageTotal } }} CoverageMap
  */
@@ -62,6 +62,9 @@ export function collectVitestResults(
   const failures = [];
 
   for (const testModule of testModules) {
+    // A package that runs the same files in several projects, such as
+    // Storybook's suite once per color scheme, names the project that failed.
+    const projectName = testModule.project?.name ?? '';
     for (const testCase of testModule.children.allTests()) {
       const result = testCase.result();
 
@@ -72,7 +75,9 @@ export function collectVitestResults(
       } else if (result.state === 'failed') {
         tests.failed += 1;
         failures.push({
-          name: testCase.fullName,
+          name: projectName
+            ? `${projectName} > ${testCase.fullName}`
+            : testCase.fullName,
           file: path.relative(packageDirectory, testModule.moduleId),
           message: result.errors?.[0]?.message ?? 'Failed',
         });
