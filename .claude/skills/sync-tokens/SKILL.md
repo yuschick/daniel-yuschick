@@ -64,6 +64,7 @@ node <paths.tokensPackage>/scripts/diff-tokens.js --base HEAD --dir <paths.token
 
 - The converter writes straight into `<paths.tokensPackage>/src` and updates `<paths.tokensPackage>/figma-sync.json`.
 - If the converter reports an altered export or a fingerprint mismatch, re-export that collection and run it again. If it reports a missing type mapping, stop and explain: the converter needs updating, not the tokens.
+- Descriptions are copied from Figma unchanged. If one isn't in American English (`GEN-03`), list it in the handoff so it's fixed in Figma, never in `<paths.tokensPackage>/src`.
 - The diff counts added, changed and removed tokens and updated descriptions. If it prints `No token changes.`, run `git restore <paths.tokensPackage>`, stop and report that Figma and `<work-branch>` are in sync, and delete the branch if you created it.
 - If the build fails (a hidden token leaking into CSS, a color that doesn't round-trip, a failing contrast pair), stop and report the error. Leave the files uncommitted on `<work-branch>` so the approver can inspect them.
 

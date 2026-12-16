@@ -48,6 +48,7 @@ Run all of them after every change and report failures plainly, naming what ran.
 Coding standards live in `brain/standards/`, one file per domain (`CSS-*`, `TS-*`, `RX-*`, `A11Y-*`, `PROP-*`, `GEN-*`) with permanent rule IDs. Claude Code loads them through `.claude/rules/` when you touch matching files; other tools should read the relevant file first. See `brain/README.md` for how the brain is layered.
 
 - Cite rule IDs when explaining a decision or flagging a violation.
+- Everything written for the repo, Figma text included, is American English (`GEN-03`). Names a third party owns, such as GitHub Actions' `cancelled()`, stay as they are.
 - `A11Y-*` wins over any conflicting rule; otherwise the more specific rule wins.
 - Before finishing, check the work against the Pre-Submission Checklist of each relevant file.
 

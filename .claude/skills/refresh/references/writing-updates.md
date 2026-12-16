@@ -17,6 +17,7 @@ Add one entry at the **start** of `updates`, dated today. Create the array if th
 - `code`: what does the same job today, when the finding's sources support it. Don't invent a workaround.
 - `sources`: pages the finding cites, with the page's own title as `label`. MDN's compat data has no page to link, so use the finding's other sources.
 - Neutral, no first person, no opinion. Don't call the original wrong: it was right when it was written.
+- American English (`GEN-03`), except inside a quotation or a name a third party owns.
 
 ## The notes
 
