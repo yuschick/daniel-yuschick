@@ -606,7 +606,7 @@ describe('the conformance record', () => {
     });
     assert.deepEqual(
       calls.map((args) => args[0]),
-      ['diff', 'rm', 'add', 'commit'],
+      ['ls-tree', 'diff', 'rm', 'add', 'commit'],
     );
     assert.deepEqual(calls.at(-1)?.slice(-3), [
       '--',
@@ -685,6 +685,31 @@ describe('the conformance record', () => {
     });
     assert.equal(logged.file, null);
     assert.match(logged.warning ?? '', /boom/);
-    assert.deepEqual(calls, []);
+    assert.deepEqual(
+      calls.map((args) => args[0]),
+      ['ls-tree'],
+    );
+  });
+
+  it('reuses the base’s newest record that is on disk', () => {
+    let scored = '';
+    logConformance({
+      branch: 'feat/thing',
+      base: 'main',
+      skill: null,
+      run: (command) => {
+        scored = command;
+        return { status: 1, output: '' };
+      },
+      runGit: (args) => ({
+        ok: true,
+        output:
+          args[0] === 'ls-tree'
+            ? `${LOG}/2026-12-01.json\n${LOG}/2026-12-03.json\n${LOG}/2026-12-02.json\n${LOG}/README.md`
+            : '',
+      }),
+      hasFile: (path) => !path.endsWith('2026-12-03.json'),
+    });
+    assert.match(scored, new RegExp(` --reuse '${LOG}/2026-12-02\\.json'$`));
   });
 });

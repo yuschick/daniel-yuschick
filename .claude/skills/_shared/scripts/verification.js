@@ -357,4 +357,49 @@ export function treeHash() {
   return hash.digest('hex').slice(0, 16);
 }
 
+/**
+ * One short hash per reviewed file, so a gate run can tell which files changed
+ * since the last one passed.
+ *
+ * @returns {Record<string, string>}
+ */
+export function fileHashes() {
+  const { output } = git([
+    'ls-files',
+    '--cached',
+    '--others',
+    '--exclude-standard',
+    '--',
+    ...REVIEWED_PATHS,
+  ]);
+  const hashes = {};
+  for (const file of output.split('\n').filter(Boolean).sort()) {
+    let content;
+    try {
+      content = readFileSync(resolve(file));
+    } catch {
+      content = 'deleted';
+    }
+    hashes[file] = createHash('sha256')
+      .update(content)
+      .digest('hex')
+      .slice(0, 16);
+  }
+  return hashes;
+}
+
+/**
+ * The files whose content differs between two `fileHashes()` maps, added and
+ * deleted ones included.
+ *
+ * @param {Record<string, string>} before
+ * @param {Record<string, string>} after
+ * @returns {string[]}
+ */
+export function changedFiles(before, after) {
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter((file) => before[file] !== after[file])
+    .sort();
+}
+
 export const REVIEW_HOOK_ERROR = 'review-hook-error.txt';

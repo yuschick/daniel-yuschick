@@ -7,6 +7,7 @@ import { parseArgs } from 'node:util';
 import { collectorCode } from './design/collect.js';
 import { SCHEMA_VERSION, SOURCE_KINDS, writeRecord } from './record.js';
 import { renderRecord } from './render.js';
+import { findReusable } from './reuse.js';
 import { describeRuleset } from './ruleset.js';
 import { scoreTarget } from './score.js';
 import { findTarget, TARGETS, targetForPath } from './targets.js';
@@ -27,6 +28,9 @@ counts its escape hatches and measures its adoption of @dy/react.
   --build-file <file>  JSON of the skill run behind it (see record.js: Build)
   --usage-file <file>  JSON list of what each skill run cost (record.js: SkillRun)
   --eval-file <file>   JSON of the eval run behind it (see record.js: EvalRun)
+  --reuse <file>       An earlier record: copy its score of each workspace
+                       unchanged since its commit, under the same rules,
+                       instead of linting it again
   --design <file>      Add a Figma score the collector returned; repeatable.
                        Scores no code unless --target or --path asks for it
   --design-name <name> Names the --design target (default: its frames' names)
@@ -53,6 +57,28 @@ function git(gitArguments) {
   return result.stdout.trim();
 }
 
+/**
+ * Whether a workspace is the same now as at an earlier commit, untracked files
+ * included. A commit this clone doesn't have counts as changed.
+ *
+ * @param {string} commit
+ * @param {string} workspace
+ */
+function isWorkspaceUnchanged(commit, workspace) {
+  const diff = spawnSync('git', ['diff', '--quiet', commit, '--', workspace], {
+    cwd: root,
+  });
+  if (diff.status !== 0) {
+    return false;
+  }
+  const untracked = spawnSync(
+    'git',
+    ['ls-files', '--others', '--exclude-standard', '--', workspace],
+    { cwd: root, encoding: 'utf8' },
+  );
+  return untracked.status === 0 && untracked.stdout.trim() === '';
+}
+
 /** @param {string | undefined} file */
 async function readJson(file) {
   return file ? JSON.parse(await readFile(path.resolve(file), 'utf8')) : null;
@@ -74,6 +100,7 @@ function readOptions(commandLine) {
       'build-file': { type: 'string' },
       'usage-file': { type: 'string' },
       'eval-file': { type: 'string' },
+      reuse: { type: 'string' },
       design: { type: 'string', multiple: true, default: [] },
       'design-name': { type: 'string' },
       'figma-collector': { type: 'boolean', default: false },
@@ -141,6 +168,22 @@ async function main() {
     return;
   }
 
+  const isNarrowed =
+    options.target.length > 0 ||
+    options.path.length > 0 ||
+    options.design.length > 0;
+  const reused =
+    options.reuse && !isNarrowed
+      ? findReusable({
+          previous: await readJson(options.reuse),
+          ruleset: await describeRuleset({
+            root,
+            workspaces: TARGETS.map((target) => target.workspace),
+          }),
+          isUnchanged: isWorkspaceUnchanged,
+        })
+      : [];
+  const reusedNames = new Set(reused.map((target) => target.name));
   const plan = planTargets({
     targetNames: options.target,
     paths: options.path,
@@ -150,7 +193,16 @@ async function main() {
   /** @type {import('./record.js').ConformanceRecord['targets']} */
   const targets = [];
   for (const { target, paths } of plan) {
-    targets.push(await scoreTarget({ root, target, paths }));
+    if (reusedNames.has(target.name)) {
+      targets.push(
+        /** @type {any} */ (
+          reused.find((previous) => previous.name === target.name)
+        ),
+      );
+      process.stderr.write(`REUSED: ${target.name} from ${options.reuse}\n`);
+    } else {
+      targets.push(await scoreTarget({ root, target, paths }));
+    }
   }
   for (const file of options.design) {
     /** @type {import('./design/summarize.js').DesignScore} */

@@ -11,7 +11,7 @@ paths:
 
 Rule IDs are permanent: rules may be reordered or retired, but an ID is never reused. This file governs _where files live and what they are called_ in `packages/react`. It points to the rules that govern their contents instead of repeating them: `RX-04`, `RX-05` and `RX-06` in [react.md](react.md), `TS-01` in [typescript.md](typescript.md) and `CSS-05` in [css.md](css.md). See the [standards index](README.md) for every domain.
 
-> **Status:** ESLint enforces FS-06 and the `/build` gates enforce FS-07's rows and part of FS-04 and FS-05. The rest are advisory until a structure test exists (see [AGENTS.md](../../AGENTS.md#enforced-vs-advisory)).
+> **Status:** ESLint enforces FS-06 and the `/build` gates enforce FS-07's rows and part of FS-04 and FS-05. The rest are advisory until a structure test exists (see the [standards index](README.md#enforced-vs-advisory)).
 
 ## Structure Rules
 
