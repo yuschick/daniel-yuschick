@@ -483,6 +483,33 @@ function readRecordKind(file) {
  * @param {{ branch: string, base: string, skill: string | null, run?: typeof runShell, runGit?: typeof git, readKind?: typeof readRecordKind, hasFile?: (path: string) => boolean }} options
  * @returns {{ file: string | null, removed: string[], warning: string | null }}
  */
+/**
+ * The newest record on the base branch that's also on disk here, for the
+ * scorer to reuse the scores of workspaces nobody changed since.
+ *
+ * @param {{ base: string, runGit?: typeof git, hasFile?: (path: string) => boolean }} options
+ * @returns {string | null}
+ */
+export function findLatestRecord({
+  base,
+  runGit = git,
+  hasFile = (path) => existsSync(resolve(path)),
+}) {
+  const { output } = runGit([
+    'ls-tree',
+    '--name-only',
+    `origin/${base}`,
+    `${project.paths.evalsLog}/`,
+  ]);
+  return (
+    output
+      .split('\n')
+      .filter((file) => file.endsWith('.json') && hasFile(file))
+      .sort()
+      .at(-1) ?? null
+  );
+}
+
 export function logConformance({
   branch,
   base,
@@ -530,8 +557,13 @@ export function logConformance({
     ? ` --usage-file ${shellQuote(usagePath)}`
     : '';
 
+  // Workspaces the branch left alone keep the base's latest score, so a PR
+  // lints only the code it changed.
+  const previous = findLatestRecord({ base, runGit, hasFile });
+  const reuseFlag = previous ? ` --reuse ${shellQuote(previous)}` : '';
+
   const { status, output } = run(
-    `${project.commands.score} --log --source pr --branch ${shellQuote(branch)}${buildFlag}${usageFlag}`,
+    `${project.commands.score} --log --source pr --branch ${shellQuote(branch)}${buildFlag}${usageFlag}${reuseFlag}`,
   );
   const file = /^LOGGED: (\S+)$/m.exec(output)?.[1] ?? null;
   if (status !== 0 || file === null) {
