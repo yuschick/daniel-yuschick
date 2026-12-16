@@ -87,10 +87,7 @@
   "commands": {
     "buildIcons": "pnpm --filter @dy/icons build",
     "buildTokens": "pnpm --filter @dy/tokens build",
-    "verify": [
-      "pnpm turbo run lint check-types build test",
-      "pnpm format:check"
-    ],
+    "verify": ["pnpm turbo run lint check-types", "pnpm format:check"],
     "score": "node packages/evals/src/cli.js"
   },
   "reviewers": {

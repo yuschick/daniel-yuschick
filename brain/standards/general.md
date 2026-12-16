@@ -77,7 +77,7 @@ export function ItemList({ items, onClick }: ItemListProps) {
       </button>
     );
   } catch (error) {
-    console.error("Failed to render ItemList:", error);
+    console.error('Failed to render ItemList:', error);
     return null;
   }
 }
@@ -106,9 +106,32 @@ export function ItemList({ items, onClick }: ItemListProps) {
     );
   } catch (err) {
     // ❌ 'err' abbreviated variable name
-    console.error("Failed to render ItemList:", err);
+    console.error('Failed to render ItemList:', err);
     return null;
   }
+}
+```
+
+### GEN-03 · American English
+
+- Every word written for this repo **MUST** use American English spelling. That covers code identifiers, comments, tests, docs, MDX and READMEs, specs and their facts, site copy, articles and article updates, commit messages, PR titles and bodies, and Figma text that reaches the repo: component, variable and style descriptions, property names and layer names.
+- Watch the usual differences: _-or_ (color, behavior, favorite), _-ize_ and _-ization_ (organize, centralized, customization), _-er_ (center), _-se_ nouns (license, defense), _catalog_, _gray_, and a single consonant before an ending (canceled, labeled, modeled, focused).
+- The original spelling **MUST** stay, and **MUST NOT** be "corrected", in:
+  1. Names a third party owns: APIs, functions, attributes, properties, packages and config keys, such as GitHub Actions' `cancelled()` or `aria-labelledby`.
+  2. Proper nouns: names of organizations, products, events and published titles.
+  3. Verbatim text from elsewhere: quotations, cited page text, license files and vendored code.
+- Fix spelling at its source. A Figma description is fixed in Figma and synced, never in a generated file.
+
+```ts
+/* ✅ Correct: American spelling, with a third-party name kept as it is */
+// Normalize the color, then report whether the run was canceled.
+const normalizedColor = normalizeColor(token.color);
+const wasCanceled = run.conclusion === 'cancelled'; // GitHub's own value
+
+/* ❌ Incorrect: British spelling in our own words and identifiers */
+// Normalise the colour, then report whether the run was cancelled.
+const normalisedColour = normaliseColour(token.colour);
+```
 
 ---
 
@@ -116,4 +139,4 @@ export function ItemList({ items, onClick }: ItemListProps) {
 
 - [ ] Zero lint/type suppressions without exact rule + reason + resolution (GEN-01)
 - [ ] Descriptive identifiers; no single-letter names (GEN-02)
-```
+- [ ] American English in every comment, identifier and line of copy; third-party names, proper nouns and quotations kept as written (GEN-03)

@@ -78,6 +78,7 @@ export const BySkill = function BySkill() {
                 const summary = summarizeSkill(runs);
                 const page = findSkillPage(skill);
                 const hasHooks = runs.some((run) => run.prompts !== null);
+                const isMeasured = summary.measured.length > 0;
                 return (
                   <Table.Row key={skill}>
                     <Table.RowHeader>
@@ -111,19 +112,22 @@ export const BySkill = function BySkill() {
                     <Table.Cell>
                       {hasHooks ? formatCount(summary.deniedCalls) : '–'}
                     </Table.Cell>
-                    {summary.measured.length === 0 ? (
+                    {/* Table.Row takes its cells as direct children, so each
+                        one is conditional rather than grouped in a Fragment. */}
+                    {isMeasured ? null : (
                       <Table.Cell colSpan={3}>Not recorded yet</Table.Cell>
-                    ) : (
-                      <>
-                        <Table.Cell>
-                          {formatDuration(summary.medianSeconds ?? 0)}
-                        </Table.Cell>
-                        <Table.Cell>
-                          {formatCost(summary.medianCost)}
-                        </Table.Cell>
-                        <Table.Cell>{formatCompact(summary.tokens)}</Table.Cell>
-                      </>
                     )}
+                    {isMeasured ? (
+                      <Table.Cell>
+                        {formatDuration(summary.medianSeconds ?? 0)}
+                      </Table.Cell>
+                    ) : null}
+                    {isMeasured ? (
+                      <Table.Cell>{formatCost(summary.medianCost)}</Table.Cell>
+                    ) : null}
+                    {isMeasured ? (
+                      <Table.Cell>{formatCompact(summary.tokens)}</Table.Cell>
+                    ) : null}
                   </Table.Row>
                 );
               })}

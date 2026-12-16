@@ -4,7 +4,7 @@ Daniel's writing and speaking work: articles, talks and ideas. This file is the 
 
 ## Non-negotiables
 
-1. **Daniel's voice.** Write as described in [brain/self/voice.md](../brain/self/voice.md). Use the written voice for articles and the spoken voice for talks. Quote his bio as written in [brain/self/identity.md](../brain/self/identity.md).
+1. **Daniel's voice.** Write as described in [brain/self/voice.md](../brain/self/voice.md). Use the written voice for articles and the spoken voice for talks. Spell everything in American English (`GEN-03`), leaving quotations and proper nouns as written. Quote his bio as written in [brain/self/identity.md](../brain/self/identity.md).
 2. **Nothing invented.** Never fabricate quotes, events, statistics, credentials, results or sources. Facts about Daniel come from the brain; claims about the world need a source in the piece's `research.md`. Credit people and ideas by name.
 3. **Public by default.** This repo is public. Anything embargoed, unannounced or meant for an unpublished submission goes in `private/` (gitignored). When starting a piece, ask which it is.
 

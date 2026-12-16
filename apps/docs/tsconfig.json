@@ -1,7 +1,9 @@
 {
   "extends": "@dy/configs/typescript/react-library.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    // Storybook loads .storybook/*.ts as Node ESM, which needs extensions.
+    "allowImportingTsExtensions": true
   },
   "include": [".storybook/*.ts", "src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules", "storybook-static"]

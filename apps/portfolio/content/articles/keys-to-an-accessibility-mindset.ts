@@ -1080,7 +1080,7 @@ export const keysToAnAccessibilityMindset = {
       text: [
         {
           kind: 'text',
-          text: 'Instead, we can have a dramatic impact on the accessibility of our work by not focussing on specific details, but by adjusting how we approach a design from the start. One of the most challenging areas of accessibility is knowing when and where it’s needed. With the keys to an accessibility mindset, we can identify those areas and understand what they need. We may not know how to provide a perceivable or operable experience, but it’s easier to find the answer when you understand the question.',
+          text: 'Instead, we can have a dramatic impact on the accessibility of our work by not focusing on specific details, but by adjusting how we approach a design from the start. One of the most challenging areas of accessibility is knowing when and where it’s needed. With the keys to an accessibility mindset, we can identify those areas and understand what they need. We may not know how to provide a perceivable or operable experience, but it’s easier to find the answer when you understand the question.',
         },
       ],
     },

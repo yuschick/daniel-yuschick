@@ -6,7 +6,7 @@ The single source of truth for how code in this repo is written. Each file cover
 | :----------------------------- | :------- | :------------------ | :------------------------------------------ |
 | [a11y.md](a11y.md)             | `A11Y-*` | `**/*.{tsx,css}`    | Accessibility (release-blocking)            |
 | [css.md](css.md)               | `CSS-*`  | `**/*.css`          | Component stylesheets                       |
-| [general.md](general.md)       | `GEN-*`  | Everything          | Lint discipline, naming                     |
+| [general.md](general.md)       | `GEN-*`  | Everything          | Lint discipline, naming, American English   |
 | [props.md](props.md)           | `PROP-*` | `**/*.{ts,tsx}`     | Public prop names, values and defaults      |
 | [react.md](react.md)           | `RX-*`   | `**/*.tsx`          | Component definition, state and composition |
 | [structure.md](structure.md)   | `FS-*`   | `packages/react/**` | File and directory structure                |

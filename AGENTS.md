@@ -21,7 +21,7 @@ Ambiguity is a question, not a guess, unless the repo already settles it. Settle
 - `pnpm format:check` (Prettier owns formatting; don't hand-format around it)
 - `pnpm score` (conformance: rules met, escape hatches and adoption, per workspace; `--log` adds a record; see [`packages/evals`](packages/evals/README.md))
 
-Run all of them after every change and report failures plainly, naming what ran. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
+Run all of them after every change and report failures plainly, naming what ran. `/pr` runs only lint, types and formatting before it pushes. CI runs everything on every PR, so merge only when CI is green. `lint` runs ESLint and Stylelint. Before changing `turbo.json`, read the docs bundled with the installed package (`node -p "require.resolve('turbo/package.json')"`, then `docs/README.md`); Turborepo behavior varies by version.
 
 ## Layout
 
@@ -48,6 +48,7 @@ Run all of them after every change and report failures plainly, naming what ran.
 Coding standards live in `brain/standards/`, one file per domain (`CSS-*`, `TS-*`, `RX-*`, `A11Y-*`, `PROP-*`, `GEN-*`) with permanent rule IDs. Claude Code loads them through `.claude/rules/` when you touch matching files; other tools should read the relevant file first. See `brain/README.md` for how the brain is layered.
 
 - Cite rule IDs when explaining a decision or flagging a violation.
+- Everything written for the repo, Figma text included, is American English (`GEN-03`). Names a third party owns, such as GitHub Actions' `cancelled()`, stay as they are.
 - `A11Y-*` wins over any conflicting rule; otherwise the more specific rule wins.
 - Before finishing, check the work against the Pre-Submission Checklist of each relevant file.
 
