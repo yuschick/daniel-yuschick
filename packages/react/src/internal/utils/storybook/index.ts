@@ -19,6 +19,8 @@ export { createAdditionalTableGroups } from './createAdditionalTableGroups';
 export { createArgType } from './createArgType';
 export { createControlledArgs } from './createControlledArgs';
 export type { CreateControlledArgsOptions } from './createControlledArgs';
+export { matchScreenshot } from './matchScreenshot';
+export type { MatchScreenshotOptions } from './matchScreenshot';
 export { measureBlockSize } from './measureBlockSize';
 export type { MeasureBlockSizeOptions } from './measureBlockSize';
 export { measureToken } from './measureToken';

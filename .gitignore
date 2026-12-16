@@ -14,6 +14,8 @@ node_modules
 
 # Testing
 coverage
+# Vitest attachments, such as a screenshot mismatch's actual image and diff
+.vitest
 
 # Turbo
 .turbo

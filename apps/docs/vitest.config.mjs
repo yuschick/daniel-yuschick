@@ -13,6 +13,10 @@ import {
   pressKey,
   resetPointer,
 } from './.storybook/browserCommands.mjs';
+import {
+  hasScreenshotReference,
+  screenshotOptions,
+} from './.storybook/screenshots.mjs';
 
 // Every story is a test: it renders in a real browser, runs its play
 // function and is checked by axe (FS-05, A11Y-14).
@@ -31,11 +35,18 @@ export default defineConfig({
         clickElement,
         emulateMedia,
         forcePseudoState,
+        hasScreenshotReference,
         pressKey,
         resetPointer,
       },
+      // Where reference screenshots live; see .storybook/screenshots.mjs.
+      expect: { toMatchScreenshot: screenshotOptions },
       instances: [{ browser: 'chromium' }],
     },
+    // Storybook locks file writes through the Vitest API. CI unlocks them on
+    // its throwaway runner, so a screenshot run can write its references and
+    // diffs; a local run stays locked, and never compares a screenshot anyway.
+    api: { allowWrite: Boolean(process.env.CI) },
     // Writes .test-results/storybook.json for @dy/test-runner
     reporters: ['default', new ResultsReporter({ suite: 'storybook' })],
     coverage: {
