@@ -5,11 +5,13 @@ import './preview.css';
 
 import { definePreview } from '@storybook/react-vite';
 import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 
 import { previewAnnotations } from '@dy/storybook-config/preview';
 
-// Initialize Vercel Web Analytics
+// Initialize Vercel Web Analytics and Speed Insights
 inject();
+injectSpeedInsights();
 
 /*
  * The stories' preview lives in @dy/storybook-config, so the library never
