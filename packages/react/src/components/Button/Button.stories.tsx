@@ -10,6 +10,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  matchScreenshot,
   measureBlockSize,
   measureToken,
   readStyle,
@@ -1951,5 +1952,60 @@ export const Conformance = meta.story({
     });
 
     await expect(failures ?? []).toEqual([]);
+  },
+});
+
+/**
+ * Every intent, variant and size at rest, one row per intent and variant with
+ * the sizes side by side, compared with a reference screenshot from CI's Linux
+ * runner. It catches what computed styles can't: layout, clipping, overflow and
+ * stacking. Where no reference is committed, such as on macOS, it only checks
+ * that every combination renders.
+ */
+export const Matrix = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <div
+      data-testid="matrix"
+      style={{
+        display: 'grid',
+        gap: 'var(--dy-space-s)',
+        justifyItems: 'start',
+      }}
+    >
+      {BUTTON_INTENTS.flatMap((intent) =>
+        BUTTON_VARIANTS.map((variant) => (
+          <div
+            key={`${intent}-${variant}`}
+            style={{
+              alignItems: 'center',
+              display: 'flex',
+              gap: 'var(--dy-space-s)',
+            }}
+          >
+            {BUTTON_SIZES.map((size) => (
+              <Button
+                key={size}
+                {...args}
+                intent={intent}
+                size={size}
+                variant={variant}
+              >
+                {`${intent} ${variant} ${size}`}
+              </Button>
+            ))}
+          </div>
+        )),
+      )}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('button')).toHaveLength(
+      BUTTON_INTENTS.length * BUTTON_VARIANTS.length * BUTTON_SIZES.length,
+    );
+    await matchScreenshot({
+      element: canvas.getByTestId('matrix'),
+      name: 'matrix',
+    });
   },
 });
