@@ -20,7 +20,9 @@ const RAW_COLOR =
   /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i;
 const SUPPRESSION =
   /(eslint-disable(?:-next-line|-line)?|stylelint-disable(?:-next-line|-line)?|@ts-expect-error|@ts-ignore)\b/g;
-const ISSUE_REFERENCE = /#\d+|\/issues\/\d+/;
+// GEN-01's path to resolution: a TODO or a tracking issue. Kept identical to
+// TRACKED in @dy/evals and RESOLUTION in @dy/configs' dy/suppression-resolution
+const RESOLUTION = /\bTODO\b|#\d+|\/issues\/\d+/;
 const STORY_EXPORT = /^export const ([A-Z]\w*)\b/gm;
 const MANIFEST = project.paths.tokensManifest;
 
@@ -142,7 +144,8 @@ function readDirective(source, start) {
 }
 
 /**
- * GEN-01: the exact rule, why it's bypassed, and a tracked path to resolving it.
+ * GEN-01: the exact rule, why it's bypassed, and a path to resolving it: a
+ * TODO or a tracking issue.
  *
  * @param {{ sources: Record<string, string> }} options
  * @returns {string[]}
@@ -168,8 +171,10 @@ export function checkSuppressions({ sources }) {
       }
       if (explanation === '') {
         errors.push(`GEN-01: ${location} doesn't explain its suppression.`);
-      } else if (!ISSUE_REFERENCE.test(explanation)) {
-        errors.push(`GEN-01: ${location} doesn't cite a tracking issue.`);
+      } else if (!RESOLUTION.test(explanation)) {
+        errors.push(
+          `GEN-01: ${location} doesn't give a TODO or a tracking issue.`,
+        );
       }
     }
   }

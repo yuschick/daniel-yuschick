@@ -294,11 +294,11 @@ const SEEDED_DEFECTS = [
     expected: /GEN-01: .*doesn't name the rule/,
   },
   {
-    name: 'a suppression with only a TODO',
+    name: 'a suppression with only a reason',
     file: `${COMPONENT}/Chip.tsx`,
     edit: (source) =>
-      `// eslint-disable-next-line some/rule -- Why. TODO: follow up\n${source}`,
-    expected: /GEN-01: .*doesn't cite a tracking issue/,
+      `// eslint-disable-next-line some/rule -- Why. Follow up later\n${source}`,
+    expected: /GEN-01: .*doesn't give a TODO or a tracking issue/,
   },
   {
     name: 'a spec prop left out of the props table',

@@ -25,7 +25,7 @@ describe('findEscapeHatches', () => {
     });
   });
 
-  it('fails GEN-01 without a rule, a reason or a tracking link', () => {
+  it('fails GEN-01 without a rule, a reason, or a TODO or tracking issue', () => {
     const [bare, untracked, unnamed] = find(
       [
         '// eslint-disable-next-line',
