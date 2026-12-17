@@ -166,7 +166,9 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         ...CONFORMANCE_BOX_FIELDS,
         itemSpacing: 'row-gap',
       },
-      // alignCounter, alignPrimary and layoutMode: Anatomy, checked by the Layout story.
+      // alignCounter, alignPrimary and layoutMode: Anatomy's flex column. The
+      // root sets no cross-axis alignment of its own, so the header and content
+      // stretch by default, and the header centers its own items (D2).
       // height and width: Figma's specimen frame; the size comes from D10 (D14).
       // paddingTop: the block-start strip is the header row's, checked by the
       // Layout story (D35).
@@ -187,8 +189,8 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     },
     'root/0:Header': {
       fields: { itemSpacing: 'column-gap' },
-      // alignCounter, alignPrimary, layoutMode and padding*: Anatomy, checked by
-      // the Layout and Placements stories.
+      // alignCounter, alignPrimary, layoutMode and the right, bottom and left
+      // padding: Anatomy, checked by the Layout story.
       // fill: the header row fills with the drawer's surface, so sticky content
       // scrolls beneath it (D32).
       // paddingTop: Figma puts the block-start strip on the root, and the header
@@ -217,8 +219,9 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     }),
     'root/1:Content': {
       fields: { fill: CONFORMANCE_BOX_FIELDS.fill },
-      // alignCounter, alignPrimary, itemSpacing, layoutMode and padding*: the
-      // content `<div>` is a plain vertical block, checked by the Layout story (D15).
+      // alignCounter, alignPrimary, itemSpacing and layoutMode: the content
+      // `<div>` is a plain block that sets no layout or gap of its own (D15).
+      // Its padding is checked by the Layout story.
       ignored: [
         'alignCounter',
         'alignPrimary',
@@ -1289,8 +1292,14 @@ export const Layout = meta.story({
         // The block-start strip is the header's, so the pinned header carries it (D35).
         await expect(readRootStyle('padding-block-start')).toBe('0px');
         await expect(readHeaderStyle('padding-block-start')).toBe('16px');
+        await expect(readHeaderStyle('padding-block-end')).toBe('0px');
+        await expect(readHeaderStyle('padding-inline-start')).toBe('0px');
+        await expect(readHeaderStyle('padding-inline-end')).toBe('0px');
         await expect(readContentStyle('flex-shrink')).toBe('0');
         await expect(readContentStyle('padding-block-start')).toBe('0px');
+        await expect(readContentStyle('padding-block-end')).toBe('0px');
+        await expect(readContentStyle('padding-inline-start')).toBe('0px');
+        await expect(readContentStyle('padding-inline-end')).toBe('0px');
       });
     }
   },
@@ -1417,6 +1426,9 @@ export const NativeAttributes = meta.story({
       onIsOpenChange={args.onIsOpenChange}
       onKeyDown={(event) => {
         event.currentTarget.dataset.lastKey = event.key;
+        // Runs after Drawer's Escape handling, so a consumer that prevents the
+        // default doesn't stop Drawer from closing (D33).
+        event.preventDefault();
       }}
     >
       {args.children}
