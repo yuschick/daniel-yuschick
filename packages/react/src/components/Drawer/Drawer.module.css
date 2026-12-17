@@ -1,6 +1,10 @@
 @layer dy.react {
   .drawer {
     --drawer-color-surface: var(--dy-color-surface-overlay);
+    /* Unstyled until a mode opts in: only `temporary` has a backdrop (D11). */
+    --drawer-color-surface-backdrop: transparent;
+    --drawer-filter-backdrop: none;
+    --drawer-opacity-backdrop: 1;
     /* The edge strip and the unit of the inline size (D10). */
     --drawer-size-unit: var(--dy-size-component-m);
     /* The edge strip always wins over the minimum size (D10, A11Y-09). */
@@ -60,11 +64,17 @@
       --drawer-color-surface: var(--dy-color-surface-raised);
     }
 
+    &::backdrop {
+      backdrop-filter: var(--drawer-filter-backdrop);
+      background-color: var(--drawer-color-surface-backdrop);
+      opacity: var(--drawer-opacity-backdrop);
+    }
+
     /* The token is opaque, so `opacity` applies it at 70% (D11). */
-    &.mode-temporary::backdrop {
-      backdrop-filter: blur(var(--dy-space-xs));
-      background-color: var(--dy-color-surface-backdrop);
-      opacity: 0.7;
+    &.mode-temporary {
+      --drawer-color-surface-backdrop: var(--dy-color-surface-backdrop);
+      --drawer-filter-backdrop: blur(var(--dy-space-xs));
+      --drawer-opacity-backdrop: 0.7;
     }
 
     /* `left` and `right` are the inline start and end, so they flip in a right-to-left page (D22). */
