@@ -1,12 +1,12 @@
 {
-  "hash": "b9ce11f2",
+  "hash": "4a1c41b0",
   "payload": {
     "source": {
       "id": "580:57538",
       "name": "TextField",
       "type": "COMPONENT_SET"
     },
-    "description": "A single-line text field on the native input. Built as TextField in @dy/react.\nLabel, description, error, optional and invalid are Field&#39;s: see its description.\nPROPS: Field&#39;s label, description, errorMessage, isOptional and id, plus the native control&#39;s own attributes and ref. aria-describedby, aria-invalid, className, disabled, placeholder, required and style are left out, because Field decides them. type defaults to text.\nSTATES: default, hover, focus and invalid are drawn for documentation. None is a prop: hover and focus are CSS, and errorMessage makes it invalid. There&#39;s no disabled state. hasValue, value and showDescription are Figma only. The focus ring is an outline (border-width/focus, border/focus, offset space/2xs).\nSIZE: at least size/component/m (44px) tall, with body/m text (16px), so iOS doesn&#39;t zoom on focus. It fills its container.\nACCESSIBILITY: Pass type, autoComplete and inputMode so the browser can fill it and phones show the right keyboard. Never block paste or password managers.\nSCOPE: one look only. No intent, variant or size prop until a page needs one.\nCODE GENERATION NOTES: Renders Field and spreads controlProps on the control after the consumer&#39;s attributes, so nothing undoes the connections.",
+    "description": "A single-line text field on the native input. Built as TextField in @dy/react.\nLabel, description, error, optional and invalid are Field&#39;s: see its description.\nPROPS: Field&#39;s label, description, errorMessage, isOptional, id and accessoryLeading or accessoryTrailing, passed through to Field unchanged, plus the native control&#39;s own attributes and ref. One accessory at most, an icon or an IconButton, inside the field&#39;s border: see Field&#39;s ACCESSORY. A search field takes a leading magnifying glass; a password field can take a trailing IconButton that shows the password. aria-describedby, aria-invalid, className, disabled, placeholder, required and style are left out, because Field decides them. type defaults to text.\nSTATES: default, hover, focus and invalid are drawn for documentation. None is a prop: hover and focus are CSS, and errorMessage makes it invalid. There&#39;s no disabled state. hasValue, value and showDescription are Figma only. accessoryLeading and accessoryTrailing show the accessory icon at either end of the control; in code they take the icon or IconButton itself, not a boolean. Turn on one, never both. The focus ring is an outline (border-width/focus, border/focus, offset space/2xs).\nSIZE: at least size/component/m (44px) tall, with body/m text (16px), so iOS doesn&#39;t zoom on focus. It fills its container.\nACCESSIBILITY: Pass type, autoComplete and inputMode so the browser can fill it and phones show the right keyboard. Never block paste or password managers.\nSCOPE: one look only. No intent, variant or size prop until a page needs one.\nCODE GENERATION NOTES: Renders Field and spreads controlProps on the control after the consumer&#39;s attributes, so nothing undoes the connections.",
     "properties": {
       "label#580:82": {
         "type": "TEXT",
@@ -36,6 +36,14 @@
         "type": "BOOLEAN",
         "defaultValue": false
       },
+      "accessoryLeading#629:175": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
+      "accessoryTrailing#629:180": {
+        "type": "BOOLEAN",
+        "defaultValue": false
+      },
       "state": {
         "type": "VARIANT",
         "defaultValue": "default",
@@ -45,10 +53,10 @@
     "axes": ["state"],
     "variantCount": 4,
     "coverage": {
-      "walked": 39,
-      "summarized": 27,
-      "hidden": 12,
-      "insideHidden": 0,
+      "walked": 51,
+      "summarized": 31,
+      "hidden": 20,
+      "insideHidden": 16,
       "insideIllustrations": 0
     },
     "summarized": [
@@ -294,7 +302,23 @@
         ]
       },
       {
-        "path": "root/1:Control (input)/1:Focus ring",
+        "path": "root/1:Control (input)/2:Spacer",
+        "name": "Spacer",
+        "type": "FRAME",
+        "visibleInVariants": 4,
+        "facts": [
+          {
+            "field": "height",
+            "value": "raw:24"
+          },
+          {
+            "field": "fill",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "path": "root/1:Control (input)/4:Focus ring",
         "name": "Focus ring",
         "type": "RECTANGLE",
         "visibleInVariants": 1,
@@ -376,6 +400,10 @@
         "visibleInVariants": 1,
         "facts": [
           {
+            "field": "height",
+            "value": "raw:21"
+          },
+          {
             "field": "layoutMode",
             "value": "raw:HORIZONTAL"
           },
@@ -385,11 +413,11 @@
           },
           {
             "field": "alignCounter",
-            "value": "raw:MIN"
+            "value": "raw:CENTER"
           },
           {
             "field": "paddingTop",
-            "value": "raw:2.5"
+            "value": "raw:0"
           },
           {
             "field": "paddingRight",
@@ -543,13 +571,33 @@
         "hiddenInVariants": 4
       },
       {
-        "path": "root/1:Control (input)/0:Value",
+        "path": "root/1:Control (input)/0:Accessory leading",
+        "name": "Accessory leading",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "accessoryLeading#629:175"
+        },
+        "mainComponent": "size=l",
+        "hiddenInVariants": 4
+      },
+      {
+        "path": "root/1:Control (input)/1:Value",
         "name": "Value",
         "type": "TEXT",
         "references": {
           "visible": "hasValue#580:112",
           "characters": "value#580:100"
         },
+        "hiddenInVariants": 4
+      },
+      {
+        "path": "root/1:Control (input)/3:Accessory trailing",
+        "name": "Accessory trailing",
+        "type": "INSTANCE",
+        "references": {
+          "visible": "accessoryTrailing#629:180"
+        },
+        "mainComponent": "size=l",
         "hiddenInVariants": 4
       }
     ]
