@@ -219,9 +219,10 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     }),
     'root/1:Content': {
       fields: { fill: CONFORMANCE_BOX_FIELDS.fill },
-      // alignCounter, alignPrimary, itemSpacing and layoutMode: the content
-      // `<div>` is a plain block that sets no layout or gap of its own (D15).
-      // Its padding is checked by the Layout story.
+      // layoutMode: the content is vertical, as Figma's Content slot is (Anatomy
+      // 5), a flex column the Layout story asserts. alignCounter, alignPrimary
+      // and itemSpacing: the content sets no gap or cross-axis alignment of its
+      // own (D15). Its padding is checked by the Layout story.
       ignored: [
         'alignCounter',
         'alignPrimary',
@@ -1295,6 +1296,8 @@ export const Layout = meta.story({
         await expect(readHeaderStyle('padding-block-end')).toBe('0px');
         await expect(readHeaderStyle('padding-inline-start')).toBe('0px');
         await expect(readHeaderStyle('padding-inline-end')).toBe('0px');
+        await expect(readContentStyle('display')).toBe('flex');
+        await expect(readContentStyle('flex-direction')).toBe('column');
         await expect(readContentStyle('flex-shrink')).toBe('0');
         await expect(readContentStyle('padding-block-start')).toBe('0px');
         await expect(readContentStyle('padding-block-end')).toBe('0px');
@@ -1448,6 +1451,72 @@ export const NativeAttributes = meta.story({
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(1);
     await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
     await expect(aside).toHaveAttribute('data-last-key', 'Escape');
+  },
+});
+
+/**
+ * In `temporary`, Tab moves through the close button and then the content in
+ * order. The native modal keeps focus inside the dialog (D1, A11Y-06).
+ */
+export const TabOrder = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <Drawer
+      defaultIsOpen
+      mode="temporary"
+      title="Menu"
+      onIsOpenChange={args.onIsOpenChange}
+    >
+      <a href="#first">First link</a>
+      <a href="#second">Second link</a>
+    </Drawer>
+  ),
+  play: async () => {
+    const dialog = await page().findByRole('dialog', { name: 'Menu' });
+    const { closeButton } = readParts(dialog);
+    const firstLink = within(dialog).getByRole('link', { name: 'First link' });
+    const secondLink = within(dialog).getByRole('link', {
+      name: 'Second link',
+    });
+
+    await waitFor(() => expect(closeButton).toHaveFocus());
+    await userEvent.tab();
+    await expect(firstLink).toHaveFocus();
+    await userEvent.tab();
+    await expect(secondLink).toHaveFocus();
+  },
+});
+
+/**
+ * A link below the fold scrolls into view beneath the pinned header, never
+ * under it (D36, A11Y-07).
+ */
+export const FocusBelowHeader = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <Drawer
+      defaultIsOpen
+      mode="persistent"
+      title="Menu"
+      onIsOpenChange={args.onIsOpenChange}
+    >
+      {Array.from({ length: 40 }, (_, index) => (
+        <p key={index}>Line {index + 1}</p>
+      ))}
+      <a href="#last">Last link</a>
+    </Drawer>
+  ),
+  play: async () => {
+    const aside = await page().findByRole('complementary', { name: 'Menu' });
+    const { header } = readParts(aside);
+    const lastLink = within(aside).getByRole('link', { name: 'Last link' });
+
+    await expect(aside.scrollHeight).toBeGreaterThan(aside.clientHeight);
+    lastLink.focus();
+    await waitFor(() => expect(aside.scrollTop).toBeGreaterThan(0));
+    await expect(lastLink.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      header.getBoundingClientRect().bottom,
+    );
   },
 });
 
