@@ -1,8 +1,7 @@
 ---
 name: implement
-description: Build a component or a page of the app from its approved spec, prove it with deterministic gates and a cold review (with screenshots against the Figma frames for a page), and hand a draft pull request to /pr, or rehearse all of it with --staging. It never edits a spec, approves a PR or merges one. Run only when the approver invokes /implement.
-disable-model-invocation: true
-argument-hint: '<component | page> [--step] [--staging]'
+description: Build a component or a page of the app from its approved spec, prove it with deterministic gates and a cold review (with screenshots against the Figma frames for a page), and hand a draft pull request to /pr, or rehearse all of it with --staging. It never edits a spec, approves a PR or merges one. Run when the approver invokes /implement, or tells an agent to, alone or as one of a concurrent batch.
+argument-hint: '<component | page> [--step] [--staging] [--full]'
 allowed-tools: Bash(node .claude/skills/implement/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(pnpm --filter @dy/react test*) Bash(pnpm --filter @dy/storybook test*) Bash(pnpm --filter portfolio test*) Bash(pnpm exec prettier --write packages/react/src/components/*) Bash(pnpm exec prettier --write packages/react/src/internal/components/*) Bash(git status *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(git diff *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_screenshot
 hooks:
   PreToolUse:
@@ -39,6 +38,26 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 - **Never loosen a check to pass.** That includes gates, stories and the reviewer's instructions. If a check is itself wrong, stop and show the approver.
 - **Hooks guard every tool,** in a subagent that runs a build too. Every in-scope command and edit runs without a prompt, so work through the stages without stopping between them. Only the component folder, its barrels and the spec's Markdown are open (for a page, the app's code folders and the page specs), shared rules and a page's app settings need the approver, and everything else is denied. [references/hooks.md](references/hooks.md) says exactly what they allow and check. Never try to get around a denial: stop and ask the approver. To stop for them at any point, run `node .claude/skills/implement/scripts/implement-hooks.js pause --reason "<why>"`.
 
+## Budget: 30 minutes a component
+
+A build is sized to finish in 30 minutes or less, so every stage stays small:
+
+- **The gates are the fast loop** (step 5): this component's own checks, lint, types, format, tests and stories, in a minute or two. If they pass, CI runs the rest on the PR. Never run repo-wide lint or types, the dependents' stories, a build or any other suite locally.
+- **Fix in batches.** Collect every failure or flag, fix them all, then rerun the gates once. Don't rerun after each edit; the post-edit hook already lints each file.
+- **One review is the goal.** Spend the time before it: when the gates pass, reread the spec's Behavior and States rows against the stories once, then ask for the review. Every flag in a round gets fixed in one pass before the next.
+- **No Storybook build.** The screenshot in step 6 comes from Storybook's dev server, which compiles only the one story and takes seconds. Never run `storybook build`.
+- **A comment or a Prettier change costs nothing.** File hashes ignore comments and layout, so the gates and the review stay valid after one, and a rerun checks only the approval and scope. Don't rerun the gates, or ask for another review, after one.
+- **Past 30 minutes, or stuck on the same problem twice, stop** and `pause` with what's left. A parked build resumes with `/implement <component>`; an hour on one token is a sign the spec or a check is wrong, not the code.
+
+## Batches and agents
+
+An agent may run `/implement` when the approver tells it to, and the approver can ask for several components at once. Each build is independent, so they run concurrently:
+
+1. The orchestrating session starts **one subagent per component, with worktree isolation** (so each is on its own `implement/<component>` checkout, as [references/hooks.md](references/hooks.md) requires), each told only `Run /implement <component>`, plus `--staging` or `--step` when asked. Run **at most 3 at once**: each runs a test browser, and more overloads the laptop.
+2. A fresh worktree has no `node_modules`: the subagent runs `pnpm install --frozen-lockfile --prefer-offline` first (the store makes it quick), then continues at step 1. No other command installs anything.
+3. Builds share nothing but the barrels (`index.ts`), so two PRs may conflict there. The conflict is a one-line export each, resolved when the second merges; it isn't a reason to serialize.
+4. A subagent that needs the approver runs `implement-hooks.js pause`, and the orchestrator relays it. Each subagent ends at `Next: /pr` with its branch; the orchestrator lists them, and **never runs `/pr`, approves or merges**.
+
 ## Input
 
 `$0` is the lowercase name of the spec: a component's, or a page's when `<pages.specs>/$0.md` exists. Ask if it's missing. **For a page, also follow [references/pages.md](references/pages.md)**, which says what differs at each stage; where this page says component, read page. The rest of `$ARGUMENTS` can hold two flags:
@@ -51,7 +70,7 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 Stop and report on any failure. **Nothing can be written to the component until this passes.** If `node_modules/.cache/implement/<component>/run.json` exists and you're on `implement/<component>`, this build is resuming, so skip to wherever the work stands; the gates recheck the approval either way.
 
 1. Get on `implement/<component>`. If it doesn't exist, create it: from an up-to-date `<defaultBranch>`, or from the current branch for `--staging`. If it exists but belongs to earlier work, stop and ask the approver.
-2. Run `<commands.buildTokens>`, then `node .claude/skills/implement/scripts/preflight.js --component <component> [--staging] [--step]`. It confirms the spec and facts are on `origin/<defaultBranch>` and match it, which is what makes them approved, and that the spec has no open questions. Nothing writes approval into the spec.
+2. Run `<commands.buildTokens>` and `<commands.buildIcons>` (the type check needs both), then `node .claude/skills/implement/scripts/preflight.js --component <component> [--staging] [--step]`. It confirms the spec and facts are on `origin/<defaultBranch>` and match it, which is what makes them approved, and that the spec has no open questions. Nothing writes approval into the spec.
 
 ## 2. Read
 
@@ -72,7 +91,7 @@ Write the real component until its tests pass, following the spec row by row. If
 
 ## 5. Gates
 
-Run `node .claude/skills/implement/scripts/run-gates.js --component <component>`. It rechecks the approval, runs the component checks, lints and type-checks every workspace (`pnpm turbo run lint check-types`), runs only this component's tests and the stories of it and of every component that imports it, then `pnpm format:check`, and pins the results to a hash of the code. A page runs the app's tests instead of stories. Nothing else runs here: CI runs the build, every suite and the skills' own tests (with the seeded defects that prove the checks can fail) on every PR, so never run them locally, and never rerun a suite to chase a timeout. When only Markdown changed since the last pass, such as a spec amendment, it reruns just the approval, the component checks and formatting, and keeps the rest (printed as `KEPT:`). It also scores the component folder with `<commands.score>` into the build's cache (printed as `SCORE:`), so the conformance log can tell the first draft from the finished build. The score never fails a gate. The component checks compare code and spec both ways (exact props, values and tokens) and reject inline styles, raw colors, suppressions without a rule, reason and tracking issue, and any tracked change outside the build's scope.
+Run `node .claude/skills/implement/scripts/run-gates.js --component <component>`. It rechecks the approval, runs the component checks, lints the component's folder (ESLint and Stylelint), type-checks the component package (`tsc`, seconds), runs only this component's tests and stories, then checks formatting of its folder and spec, and pins the results to a hash of the code. A page runs the app's lint, types and tests instead. Nothing else runs here: **if these pass, CI gates the rest** (repo-wide lint and types, the build, every suite, the dependents' stories and the skills' own tests with the seeded defects that prove the checks can fail) on every PR, so never run them locally, and never rerun a suite to chase a timeout. `--full` adds the repo-wide lint and types, the dependents' stories and a full format check; use it only when the approver asks. When only Markdown changed since the last pass, such as a spec amendment, it reruns just the approval, the component checks and formatting, and keeps the rest (printed as `KEPT:`). It also scores the component folder with `<commands.score>` into the build's cache (printed as `SCORE:`), so the conformance log can tell the first draft from the finished build. The score never fails a gate. The component checks compare code and spec both ways (exact props, values and tokens) and reject inline styles, raw colors, suppressions without a rule, reason and tracking issue, and any tracked change outside the build's scope.
 
 Fix every failure and rerun. **Never invent a tracking issue to pass a check:** if a suppression seems unavoidable, stop and ask the approver. These attempts don't use a review round, but after **3 failed attempts at the same problem**, stop and show the approver.
 
@@ -80,7 +99,7 @@ Fix every failure and rerun. **Never invent a tracking issue to pass a check:** 
 
 Only on `GATES: PASS`. Commit first, so each round is recoverable, unless this is `--staging`. A page captures itself instead of a story and is reviewed by `<reviewers.pattern>` ([references/pages.md](references/pages.md)); steps 2 and 3 are the same.
 
-1. `node .claude/skills/implement/scripts/capture-story.js --story components-<folder>--conformance --output node_modules/.cache/implement/<component>/story.png`, then `node .claude/skills/implement/scripts/implement-ledger.js --component <component> --screenshot node_modules/.cache/implement/<component>/story.png`. `<folder>` is the component's folder name lowercased, because Storybook derives the id from the story's title: `icon-button` builds into `IconButton/`, so its id is `components-iconbutton--conformance`. An internal component's starts with `internal-components-` instead.
+1. `node .claude/skills/implement/scripts/capture-story.js --story components-<folder>--conformance --output node_modules/.cache/implement/<component>/story.png`, then `node .claude/skills/implement/scripts/implement-ledger.js --component <component> --screenshot node_modules/.cache/implement/<component>/story.png`. It starts Storybook's dev server on a free port, which compiles only that story (seconds, and safe in a batch), and stops it. `<folder>` is the component's folder name lowercased, because Storybook derives the id from the story's title: `icon-button` builds into `IconButton/`, so its id is `components-iconbutton--conformance`. An internal component's starts with `internal-components-` instead.
 2. Start a **new** `<reviewers.component>` subagent with the contents of the `reviewer-prompt.txt` the ledger printed as its entire prompt. The hook refuses any other wording, a model override, code that hasn't passed the gates, and a reviewer past the limits, so don't describe the work, your reasoning or earlier rounds.
 3. A hook saves the report and records its verdict when the reviewer stops, so you never handle it, and changing the code can't undo a failed round. Read the result with `node .claude/skills/implement/scripts/check-review.js --component <component>`:
    - **`MISSING`**: the hook saved no report. Stop and tell the approver. Never write one yourself.
@@ -91,14 +110,14 @@ Only on `GATES: PASS`. Commit first, so each round is recoverable, unless this i
 
 There are **3 review rounds at most, and never a fourth**: the script counts them and the hook enforces the limit.
 
-| Flag                              | What to do                                                                                                              |
-| :-------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| `FAIL`, the code is wrong         | Make a targeted fix, then return to step 5. All gates rerun, then a new reviewer checks the whole ledger.               |
-| `QUESTION`, or the spec is wrong  | Settle it from a source if one does, amending the spec citing it. Otherwise ask the approver.                           |
-| `QUESTION` on a page's `V` row    | Show the approver the tiles and your recommendation: fix it, or accept it ([references/pages.md](references/pages.md)). |
-| You believe the reviewer is wrong | Stop and ask the approver. Only they can dismiss a finding, and it's recorded in the PR.                                |
-| `REPEAT` printed for a row        | Stop and show the approver. The same row failing after a fix won't be solved by another round.                          |
-| `STOP` printed                    | Stop and show the approver every open flag, with your recommendation. **There is no PR.**                               |
+| Flag                              | What to do                                                                                                                       |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| `FAIL`, the code is wrong         | Fix every `FAIL` in the report in one pass, then return to step 5. The gates rerun, then a new reviewer checks the whole ledger. |
+| `QUESTION`, or the spec is wrong  | Settle it from a source if one does, amending the spec citing it. Otherwise ask the approver.                                    |
+| `QUESTION` on a page's `V` row    | Show the approver the tiles and your recommendation: fix it, or accept it ([references/pages.md](references/pages.md)).          |
+| You believe the reviewer is wrong | Stop and ask the approver. Only they can dismiss a finding, and it's recorded in the PR.                                         |
+| `REPEAT` printed for a row        | Stop and show the approver. The same row failing after a fix won't be solved by another round.                                   |
+| `STOP` printed                    | Stop and show the approver every open flag, with your recommendation. **There is no PR.**                                        |
 
 Fix what a flag names, and don't regenerate the component: a rewrite throws away verified work. Whenever you stop, record why with `implement-hooks.js pause`. Each `/implement` the approver runs gives the build a fresh 3 rounds: a hook on their prompt resets them, keeping the used ones in `rounds.json`'s history, so a stopped build resumes with `/implement <component>`. To give rounds mid-run, only when they ask, run `check-review.js --component <component> --reset` on its own, with no pipe or redirect, so the hook can prompt them. Never run it on your own judgment.
 

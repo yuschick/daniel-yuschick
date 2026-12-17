@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { fingerprintContent } from './fingerprint.js';
 import { project } from './project.js';
 import { isInternalSpec, parseSpec } from './spec.js';
 
@@ -349,7 +350,7 @@ export function treeHash() {
   for (const file of output.split('\n').filter(Boolean).sort()) {
     hash.update(file);
     try {
-      hash.update(readFileSync(resolve(file)));
+      hash.update(fingerprintContent(file, readFileSync(resolve(file))));
     } catch {
       hash.update('deleted');
     }
@@ -376,7 +377,7 @@ export function fileHashes() {
   for (const file of output.split('\n').filter(Boolean).sort()) {
     let content;
     try {
-      content = readFileSync(resolve(file));
+      content = fingerprintContent(file, readFileSync(resolve(file)));
     } catch {
       content = 'deleted';
     }
