@@ -1360,8 +1360,16 @@ export const Backdrop = meta.story({
     });
     const backdrop = getComputedStyle(dialog, '::backdrop');
 
+    const asideBackdrop = getComputedStyle(aside, '::backdrop');
+
     await expect(backdrop.backgroundColor).not.toBe(TRANSPARENT);
     await expect(backdrop.backdropFilter).toMatch(/^blur\(/);
+    await expect(backdrop.opacity).toBe('0.7');
+    // The persistent aside sits in the top layer too, so it has a ::backdrop
+    // box. It must stay unstyled: no fill, no blur and no fade (D11).
+    await expect(asideBackdrop.backgroundColor).toBe(TRANSPARENT);
+    await expect(asideBackdrop.backdropFilter).toBe('none');
+    await expect(asideBackdrop.opacity).toBe('1');
     await expect(aside.matches(':modal')).toBe(false);
     await expect(
       readStyle({ cssProperty: 'background-color', element: dialog }),
