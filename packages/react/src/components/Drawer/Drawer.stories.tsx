@@ -168,6 +168,8 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       },
       // alignCounter, alignPrimary and layoutMode: Anatomy, checked by the Layout story.
       // height and width: Figma's specimen frame; the size comes from D10 (D14).
+      // paddingTop: the block-start strip is the header row's, checked by the
+      // Layout story (D35).
       // stroke and strokeWidth: Figma's stroke has no width, so the drawer keeps
       // a transparent border instead, checked by the Layout story (D12).
       ignored: [
@@ -175,6 +177,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         'alignPrimary',
         'height',
         'layoutMode',
+        'paddingTop',
         'stroke',
         'strokeWidth',
         'width',
@@ -188,6 +191,8 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       // the Layout and Placements stories.
       // fill: the header row fills with the drawer's surface, so sticky content
       // scrolls beneath it (D32).
+      // paddingTop: Figma puts the block-start strip on the root, and the header
+      // carries it here, checked by the Layout story (D35).
       ignored: [
         'alignCounter',
         'alignPrimary',
@@ -347,10 +352,6 @@ const REJECTS_CLASS_NAME: 'className' extends keyof DrawerProps ? false : true =
 const meta = preview.meta({
   title: 'Components/Drawer',
   component: Drawer,
-  // TODO: remove with the rebuild on implement/drawer. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: CONTENT,
     defaultIsOpen: true,
@@ -1285,7 +1286,9 @@ export const Layout = meta.story({
         await expect(readHeaderStyle('align-items')).toBe('center');
         await expect(readHeaderStyle('flex-shrink')).toBe('0');
         await expect(readHeaderStyle('position')).toBe('sticky');
-        await expect(readHeaderStyle('padding-block-start')).toBe('0px');
+        // The block-start strip is the header's, so the pinned header carries it (D35).
+        await expect(readRootStyle('padding-block-start')).toBe('0px');
+        await expect(readHeaderStyle('padding-block-start')).toBe('16px');
         await expect(readContentStyle('flex-shrink')).toBe('0');
         await expect(readContentStyle('padding-block-start')).toBe('0px');
       });
