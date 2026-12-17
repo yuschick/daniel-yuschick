@@ -134,6 +134,15 @@ export function listGates({
           // `--continue`, so one failed task can't hide the others.
           command: 'pnpm turbo run lint check-types --ui=stream --continue',
         },
+    ...(isFast
+      ? [
+          {
+            name: 'types',
+            // The component package only: the stories and tests live in it.
+            command: `pnpm --filter ${project.packages.components} check-types`,
+          },
+        ]
+      : []),
     ...(isPage
       ? [
           {
@@ -163,15 +172,24 @@ export function listGates({
 /**
  * A change to Markdown alone, such as a spec amendment, can't break lint,
  * types or tests, so after a pass only the checks that read Markdown run again.
+ * A change the file hash can't see, a comment or Prettier's layout, reruns only
+ * the approval and scope checks.
  *
  * @param {{ gates: { name: string, command: string }[], changed: string[] | null }} options `changed` lists the files changed since the last pass, or is `null` when nothing has passed.
  * @returns {{ gates: { name: string, command: string }[], carried: string[] }}
  */
 export function selectGates({ gates, changed }) {
-  const markdownOnly =
-    changed !== null && changed.every((file) => file.endsWith('.md'));
-  if (!markdownOnly) return { gates, carried: [] };
-  const rerun = new Set(['approval', 'component', 'page', 'format']);
+  if (changed === null) return { gates, carried: [] };
+  // Nothing changed that the hash sees (a comment or a format change): only the
+  // cheap spec and scope checks run again, and everything else is kept.
+  const isUnchanged = changed.length === 0;
+  const markdownOnly = changed.every((file) => file.endsWith('.md'));
+  if (!isUnchanged && !markdownOnly) return { gates, carried: [] };
+  const rerun = new Set(
+    isUnchanged
+      ? ['approval', 'component', 'page']
+      : ['approval', 'component', 'page', 'format'],
+  );
   return {
     gates: gates.filter(({ name }) => rerun.has(name)),
     carried: gates
