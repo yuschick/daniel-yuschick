@@ -1501,11 +1501,11 @@ export const FocusBelowHeader = meta.story({
       onIsOpenChange={args.onIsOpenChange}
     >
       {Array.from({ length: 40 }, (_, index) => (
-        <p key={`before-${index}`}>Line {index + 1}</p>
+        <p key={`before-${String(index)}`}>Line {index + 1}</p>
       ))}
       <a href="#middle">Middle link</a>
       {Array.from({ length: 40 }, (_, index) => (
-        <p key={`after-${index}`}>Line {index + 41}</p>
+        <p key={`after-${String(index)}`}>Line {index + 41}</p>
       ))}
     </Drawer>
   ),
