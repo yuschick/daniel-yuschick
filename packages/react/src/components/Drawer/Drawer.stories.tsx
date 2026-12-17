@@ -1488,8 +1488,8 @@ export const TabOrder = meta.story({
 });
 
 /**
- * A link below the fold scrolls into view beneath the pinned header, never
- * under it (D36, A11Y-07).
+ * A link hidden under the pinned header scrolls into view beneath it when it
+ * takes focus (D36, A11Y-07).
  */
 export const FocusBelowHeader = meta.story({
   tags: ['test-only'],
@@ -1501,20 +1501,40 @@ export const FocusBelowHeader = meta.story({
       onIsOpenChange={args.onIsOpenChange}
     >
       {Array.from({ length: 40 }, (_, index) => (
-        <p key={index}>Line {index + 1}</p>
+        <p key={`before-${index}`}>Line {index + 1}</p>
       ))}
-      <a href="#last">Last link</a>
+      <a href="#middle">Middle link</a>
+      {Array.from({ length: 40 }, (_, index) => (
+        <p key={`after-${index}`}>Line {index + 41}</p>
+      ))}
     </Drawer>
   ),
   play: async () => {
     const aside = await page().findByRole('complementary', { name: 'Menu' });
     const { header } = readParts(aside);
-    const lastLink = within(aside).getByRole('link', { name: 'Last link' });
+    const link = within(aside).getByRole('link', { name: 'Middle link' });
 
-    await expect(aside.scrollHeight).toBeGreaterThan(aside.clientHeight);
-    lastLink.focus();
-    await waitFor(() => expect(aside.scrollTop).toBeGreaterThan(0));
-    await expect(lastLink.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+    // Park the link just inside the scrollport's top edge, where the pinned
+    // header covers it. Without scroll padding the browser counts it as visible
+    // and doesn't scroll, so focusing it leaves it hidden under the header.
+    const linkOffset =
+      link.getBoundingClientRect().top -
+      aside.getBoundingClientRect().top +
+      aside.scrollTop;
+    aside.scrollTop = linkOffset - 4;
+    await waitFor(() =>
+      expect(link.getBoundingClientRect().top).toBeLessThan(
+        header.getBoundingClientRect().bottom,
+      ),
+    );
+
+    link.focus();
+    await waitFor(() =>
+      expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        header.getBoundingClientRect().bottom,
+      ),
+    );
+    await expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       header.getBoundingClientRect().bottom,
     );
   },
