@@ -41,7 +41,9 @@ import type {
 import { usePopover } from './usePopover';
 import type { UsePopoverReturn } from './usePopover';
 
-const TRANSPARENT = 'rgba(0, 0, 0, 0)';
+// `--dy-color-border-transparent` resolves to this in light and dark, as the
+// browser reports it (D34).
+const TRANSPARENT = 'oklch(0 0 0 / 0)';
 const OPEN_STATES = ['false', 'true'] as const;
 
 /** The type the root and the panel extend, for the props table (TS-01, D23). */
@@ -329,12 +331,20 @@ const CONFORMANCE_CASES = deriveConformanceCases({
       none: { fill: CONFORMANCE_BOX_NONE.fill },
       part: ':scope > button > span',
     },
-    'root/0:Trigger/0:icon/0:Vector': {
+    // The Icon's glyph frame: its raw sizes are the Icon's own, which
+    // IconButton's size sets (D14).
+    'root/0:Trigger/0:icon/0:Glyph': {
       fields: { fill: 'fill' },
-      // height and width: path data in the Icon's viewBox (D14).
-      // stroke: the trigger is the consumer's own button, drawn in its own
-      // color, here IconButton's subtle ghost text. Figma's text/default is an
-      // override on the specimen, which Popover can't set (D14, D33).
+      ignored: ['height', 'width'],
+      none: GLYPH_NONE,
+      part: ':scope > button > span > svg',
+    },
+    // height and width: path data in the Icon's viewBox (D14).
+    // stroke: the trigger is the consumer's own button, drawn in its own
+    // color, here IconButton's subtle ghost text, as Figma's specimen now
+    // draws it (D35), so Popover doesn't own it (D14, D33).
+    'root/0:Trigger/0:icon/0:Glyph/0:Vector': {
+      fields: { fill: 'fill' },
       ignored: ['height', 'stroke', 'width'],
       none: GLYPH_NONE,
       part: ':scope > button > span > svg > :first-child',
@@ -498,10 +508,6 @@ const PART_ARG_TYPES = {
 const meta = preview.meta({
   title: 'Components/Popover',
   component: Popover,
-  // TODO: remove with the rebuild on implement/popover. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   // Each part gets its own tab in the props table.
   subcomponents: {
     'Popover.Trigger': Popover.Trigger,

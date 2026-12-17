@@ -23,9 +23,11 @@
     background-color: var(--dy-color-surface-raised);
     /*
      ** A transparent border keeps the panel's edge in forced colors, where the
-     ** browser removes the shadow and draws the border in a system color (D11, CSS-08).
+     ** browser removes the shadow and draws the border in a system color. The
+     ** token is invisible otherwise (D11, D34, CSS-08).
      */
-    border: var(--dy-border-width-default) solid transparent;
+    border: var(--dy-border-width-default) solid
+      var(--dy-color-border-transparent);
     border-radius: var(--dy-border-radius-rounded-container);
     box-shadow: var(--dy-elevation-high);
     /* Replaces the browser's `CanvasText` popover default (D10). */
