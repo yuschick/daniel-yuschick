@@ -1,12 +1,12 @@
 {
-  "hash": "6cb8e5f9",
+  "hash": "efee43d8",
   "payload": {
     "source": {
       "id": "598:99931",
       "name": "BreadcrumbsItem",
       "type": "COMPONENT_SET"
     },
-    "description": "One step of Breadcrumbs. Built as Breadcrumbs.Item in @dy/react.\nPURPOSE: A link to a page above the current one, or the current page&#39;s name.\nCOMPOSITION: body/s strong, uppercase. A link is an Anchor: intent brand, variant inline, underlined. The current page is text/brand with no underline, so the underline and not the color tells the link apart.\nPROPS: children (string), href (string, optional) and as, the link element, as on Anchor. With href it&#39;s a link. Without href it&#39;s the current page, so there&#39;s no separate prop for it, and as without href is a type error. The Figma current variant shows href left out, and &quot;children (current page)&quot; is its text: the same children prop in code.\nSEPARATOR: a slash in text/subtle before every item but the first. It&#39;s decoration from CSS with empty alternative text (content: &quot;/&quot; / &quot;&quot;), so it&#39;s never read out. The separator switch is Figma only.\nSTATES: hover and focus are Anchor&#39;s own, shown for documentation.\nACCESSIBILITY: Renders an li. The current page is a span with aria-current=&quot;page&quot;. The link&#39;s target is at least 24px tall (2.5.8).\nCODE GENERATION NOTES: Order is the only thing that places the separator (li + li::before), so an item never knows its index.",
+    "description": "One step of Breadcrumbs. Built as Breadcrumbs.Item in @dy/react.\nPURPOSE: A link to a page above the current one, or the current page&#39;s name.\nCOMPOSITION: body/s strong, uppercase. A link is an Anchor: intent brand, variant inline, underlined. The current page is text/brand with no underline, so the underline and not the color tells the link apart.\nPROPS: children (string), href (string, optional) and as, the link element, as on Anchor. With href it&#39;s a link. Without href it&#39;s the current page, so there&#39;s no separate prop for it, and as without href is a type error. The Figma current variant shows href left out, and its text is its own children text property: the same children prop in code.\nSEPARATOR: a slash in text/subtle before every item but the first. It&#39;s decoration from CSS with empty alternative text (content: &quot;/&quot; / &quot;&quot;), so it&#39;s never read out. The separator switch is Figma only.\nSTATES: hover and focus are Anchor&#39;s own, shown for documentation.\nACCESSIBILITY: Renders an li. The current page is a span with aria-current=&quot;page&quot;. The link&#39;s target is at least 24px tall (2.5.8).\nCODE GENERATION NOTES: Order is the only thing that places the separator (li + li::before), so an item never knows its index.",
     "properties": {
       "children#598:253": {
         "type": "TEXT",
@@ -16,7 +16,7 @@
         "type": "BOOLEAN",
         "defaultValue": false
       },
-      "children (current page)#598:300": {
+      "children#598:300": {
         "type": "TEXT",
         "defaultValue": "Posti"
       },
@@ -174,7 +174,7 @@
         "name": "Current page (span aria-current=\"page\")",
         "type": "TEXT",
         "references": {
-          "characters": "children (current page)#598:300"
+          "characters": "children#598:300"
         },
         "visibleInVariants": 1,
         "facts": [
