@@ -166,8 +166,12 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         ...CONFORMANCE_BOX_FIELDS,
         itemSpacing: 'row-gap',
       },
-      // alignCounter, alignPrimary and layoutMode: Anatomy, checked by the Layout story.
+      // alignCounter, alignPrimary and layoutMode: Anatomy's flex column. The
+      // root sets no cross-axis alignment of its own, so the header and content
+      // stretch by default, and the header centers its own items (D2).
       // height and width: Figma's specimen frame; the size comes from D10 (D14).
+      // paddingTop: the block-start strip is the header row's, checked by the
+      // Layout story (D35).
       // stroke and strokeWidth: Figma's stroke has no width, so the drawer keeps
       // a transparent border instead, checked by the Layout story (D12).
       ignored: [
@@ -175,6 +179,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         'alignPrimary',
         'height',
         'layoutMode',
+        'paddingTop',
         'stroke',
         'strokeWidth',
         'width',
@@ -184,10 +189,12 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     },
     'root/0:Header': {
       fields: { itemSpacing: 'column-gap' },
-      // alignCounter, alignPrimary, layoutMode and padding*: Anatomy, checked by
-      // the Layout and Placements stories.
+      // alignCounter, alignPrimary, layoutMode and the right, bottom and left
+      // padding: Anatomy, checked by the Layout story.
       // fill: the header row fills with the drawer's surface, so sticky content
       // scrolls beneath it (D32).
+      // paddingTop: Figma puts the block-start strip on the root, and the header
+      // carries it here, checked by the Layout story (D35).
       ignored: [
         'alignCounter',
         'alignPrimary',
@@ -212,8 +219,10 @@ const CONFORMANCE_CASES = deriveConformanceCases({
     }),
     'root/1:Content': {
       fields: { fill: CONFORMANCE_BOX_FIELDS.fill },
-      // alignCounter, alignPrimary, itemSpacing, layoutMode and padding*: the
-      // content `<div>` is a plain vertical block, checked by the Layout story (D15).
+      // layoutMode: the content is vertical, as Figma's Content slot is (Anatomy
+      // 5), a flex column the Layout story asserts. alignCounter, alignPrimary
+      // and itemSpacing: the content sets no gap or cross-axis alignment of its
+      // own (D15). Its padding is checked by the Layout story.
       ignored: [
         'alignCounter',
         'alignPrimary',
@@ -347,10 +356,6 @@ const REJECTS_CLASS_NAME: 'className' extends keyof DrawerProps ? false : true =
 const meta = preview.meta({
   title: 'Components/Drawer',
   component: Drawer,
-  // TODO: remove with the rebuild on implement/drawer. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     children: CONTENT,
     defaultIsOpen: true,
@@ -1285,9 +1290,19 @@ export const Layout = meta.story({
         await expect(readHeaderStyle('align-items')).toBe('center');
         await expect(readHeaderStyle('flex-shrink')).toBe('0');
         await expect(readHeaderStyle('position')).toBe('sticky');
-        await expect(readHeaderStyle('padding-block-start')).toBe('0px');
+        // The block-start strip is the header's, so the pinned header carries it (D35).
+        await expect(readRootStyle('padding-block-start')).toBe('0px');
+        await expect(readHeaderStyle('padding-block-start')).toBe('16px');
+        await expect(readHeaderStyle('padding-block-end')).toBe('0px');
+        await expect(readHeaderStyle('padding-inline-start')).toBe('0px');
+        await expect(readHeaderStyle('padding-inline-end')).toBe('0px');
+        await expect(readContentStyle('display')).toBe('flex');
+        await expect(readContentStyle('flex-direction')).toBe('column');
         await expect(readContentStyle('flex-shrink')).toBe('0');
         await expect(readContentStyle('padding-block-start')).toBe('0px');
+        await expect(readContentStyle('padding-block-end')).toBe('0px');
+        await expect(readContentStyle('padding-inline-start')).toBe('0px');
+        await expect(readContentStyle('padding-inline-end')).toBe('0px');
       });
     }
   },
@@ -1345,8 +1360,16 @@ export const Backdrop = meta.story({
     });
     const backdrop = getComputedStyle(dialog, '::backdrop');
 
+    const asideBackdrop = getComputedStyle(aside, '::backdrop');
+
     await expect(backdrop.backgroundColor).not.toBe(TRANSPARENT);
     await expect(backdrop.backdropFilter).toMatch(/^blur\(/);
+    await expect(backdrop.opacity).toBe('0.7');
+    // The persistent aside sits in the top layer too, so it has a ::backdrop
+    // box. It must stay unstyled: no fill, no blur and no fade (D11).
+    await expect(asideBackdrop.backgroundColor).toBe(TRANSPARENT);
+    await expect(asideBackdrop.backdropFilter).toBe('none');
+    await expect(asideBackdrop.opacity).toBe('1');
     await expect(aside.matches(':modal')).toBe(false);
     await expect(
       readStyle({ cssProperty: 'background-color', element: dialog }),
@@ -1414,6 +1437,9 @@ export const NativeAttributes = meta.story({
       onIsOpenChange={args.onIsOpenChange}
       onKeyDown={(event) => {
         event.currentTarget.dataset.lastKey = event.key;
+        // Runs after Drawer's Escape handling, so a consumer that prevents the
+        // default doesn't stop Drawer from closing (D33).
+        event.preventDefault();
       }}
     >
       {args.children}
@@ -1433,6 +1459,92 @@ export const NativeAttributes = meta.story({
     await expect(args.onIsOpenChange).toHaveBeenCalledTimes(1);
     await expect(args.onIsOpenChange).toHaveBeenLastCalledWith(false);
     await expect(aside).toHaveAttribute('data-last-key', 'Escape');
+  },
+});
+
+/**
+ * In `temporary`, Tab moves through the close button and then the content in
+ * order. The native modal keeps focus inside the dialog (D1, A11Y-06).
+ */
+export const TabOrder = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <Drawer
+      defaultIsOpen
+      mode="temporary"
+      title="Menu"
+      onIsOpenChange={args.onIsOpenChange}
+    >
+      <a href="#first">First link</a>
+      <a href="#second">Second link</a>
+    </Drawer>
+  ),
+  play: async () => {
+    const dialog = await page().findByRole('dialog', { name: 'Menu' });
+    const { closeButton } = readParts(dialog);
+    const firstLink = within(dialog).getByRole('link', { name: 'First link' });
+    const secondLink = within(dialog).getByRole('link', {
+      name: 'Second link',
+    });
+
+    await waitFor(() => expect(closeButton).toHaveFocus());
+    await userEvent.tab();
+    await expect(firstLink).toHaveFocus();
+    await userEvent.tab();
+    await expect(secondLink).toHaveFocus();
+  },
+});
+
+/**
+ * A link hidden under the pinned header scrolls into view beneath it when it
+ * takes focus (D36, A11Y-07).
+ */
+export const FocusBelowHeader = meta.story({
+  tags: ['test-only'],
+  render: (args) => (
+    <Drawer
+      defaultIsOpen
+      mode="persistent"
+      title="Menu"
+      onIsOpenChange={args.onIsOpenChange}
+    >
+      {Array.from({ length: 40 }, (_, index) => (
+        <p key={`before-${String(index)}`}>Line {index + 1}</p>
+      ))}
+      <a href="#middle">Middle link</a>
+      {Array.from({ length: 40 }, (_, index) => (
+        <p key={`after-${String(index)}`}>Line {index + 41}</p>
+      ))}
+    </Drawer>
+  ),
+  play: async () => {
+    const aside = await page().findByRole('complementary', { name: 'Menu' });
+    const { header } = readParts(aside);
+    const link = within(aside).getByRole('link', { name: 'Middle link' });
+
+    // Park the link just inside the scrollport's top edge, where the pinned
+    // header covers it. Without scroll padding the browser counts it as visible
+    // and doesn't scroll, so focusing it leaves it hidden under the header.
+    const linkOffset =
+      link.getBoundingClientRect().top -
+      aside.getBoundingClientRect().top +
+      aside.scrollTop;
+    aside.scrollTop = linkOffset - 4;
+    await waitFor(() =>
+      expect(link.getBoundingClientRect().top).toBeLessThan(
+        header.getBoundingClientRect().bottom,
+      ),
+    );
+
+    link.focus();
+    await waitFor(() =>
+      expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        header.getBoundingClientRect().bottom,
+      ),
+    );
+    await expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      header.getBoundingClientRect().bottom,
+    );
   },
 });
 

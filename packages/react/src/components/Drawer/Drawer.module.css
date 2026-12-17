@@ -1,6 +1,10 @@
 @layer dy.react {
   .drawer {
     --drawer-color-surface: var(--dy-color-surface-overlay);
+    /* Unstyled until a mode opts in: only `temporary` has a backdrop (D11). */
+    --drawer-color-surface-backdrop: transparent;
+    --drawer-filter-backdrop: none;
+    --drawer-opacity-backdrop: 1;
     /* The edge strip and the unit of the inline size (D10). */
     --drawer-size-unit: var(--dy-size-component-m);
     /* The edge strip always wins over the minimum size (D10, A11Y-09). */
@@ -41,9 +45,14 @@
     overflow: auto;
     /* The whole root scrolls, so the close button keeps it keyboard reachable (A11Y-13). */
     overflow-block: auto;
-    padding: var(--dy-space-m) var(--dy-space-l) var(--dy-space-l);
+    /* The block-start strip is the header row's, so the pinned header carries it (D35). */
+    padding: 0 var(--dy-space-l) var(--dy-space-l);
     /* Set explicitly rather than left to the modal-dialog and popover styles (D24). */
     position: fixed;
+    /* Focus scrolled into view lands below the one-line pinned header (D36). */
+    scroll-padding-block-start: calc(
+      var(--dy-size-component-m) + var(--dy-space-m)
+    );
 
     /* A closed root keeps the browser's `display: none` (A11Y-03, CSS-06). */
     &:is(dialog[open], aside:popover-open) {
@@ -55,11 +64,17 @@
       --drawer-color-surface: var(--dy-color-surface-raised);
     }
 
+    &::backdrop {
+      backdrop-filter: var(--drawer-filter-backdrop);
+      background-color: var(--drawer-color-surface-backdrop);
+      opacity: var(--drawer-opacity-backdrop);
+    }
+
     /* The token is opaque, so `opacity` applies it at 70% (D11). */
-    &.mode-temporary::backdrop {
-      backdrop-filter: blur(var(--dy-space-xs));
-      background-color: var(--dy-color-surface-backdrop);
-      opacity: 0.7;
+    &.mode-temporary {
+      --drawer-color-surface-backdrop: var(--dy-color-surface-backdrop);
+      --drawer-filter-backdrop: blur(var(--dy-space-xs));
+      --drawer-opacity-backdrop: 0.7;
     }
 
     /* `left` and `right` are the inline start and end, so they flip in a right-to-left page (D22). */
@@ -90,6 +105,8 @@
     inset-block-start: 0;
     /* A lone close button sits on the viewport edge (D2). */
     justify-content: var(--drawer-header-justify-content);
+    /* The strip above the close button and title, carried by the header (D35). */
+    padding-block-start: var(--dy-space-m);
     position: sticky;
   }
 
