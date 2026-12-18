@@ -235,6 +235,15 @@ describe('ContactForm', () => {
   });
 
   describe('pending', () => {
+    it('holds the pending label from the start, so the Button keeps its width (button D79)', () => {
+      renderForm();
+
+      const button = getButton();
+
+      expect(button.textContent).toContain(labels.submit);
+      expect(button.textContent).toContain(labels.pending);
+    });
+
     it('puts the fields out of reach and moves focus to the Button (D10)', async () => {
       const settle = holdAction();
 

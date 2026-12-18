@@ -68,12 +68,13 @@ export const ContactForm = function ContactForm({
         <Button
           intent="brand"
           isPending={isPending}
+          pendingText={labels.pending}
           ref={submitRef}
           size="m"
           type="submit"
           variant="filled"
         >
-          {isPending ? labels.pending : labels.submit}
+          {labels.submit}
         </Button>
       </div>
     </form>
