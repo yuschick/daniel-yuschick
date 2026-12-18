@@ -113,6 +113,16 @@ jobs:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-node24-${{ github.sha }}-${{ github.run_attempt }}
 
+      # A story whose screenshot no longer matches its reference writes the
+      # actual image and the diff; download them to see what changed.
+      - name: Upload screenshot diffs
+        if: ${{ failure() && steps.turbo.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshot-diffs
+          path: apps/docs/.vitest/attachments/screenshots/
+          if-no-files-found: ignore
+
       # The spec check reads the token manifest, which the full build writes
       # otherwise.
       - name: Build the tokens

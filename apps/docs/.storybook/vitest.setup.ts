@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect } from 'vitest';
 import { commands } from 'vitest/browser';
 
+import './matchScreenshot.ts';
+
 declare module 'vitest/browser' {
   interface BrowserCommands {
     resetPointer: () => Promise<void>;
