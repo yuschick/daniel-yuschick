@@ -72,6 +72,18 @@ describe('getAnchorProps', () => {
 
       expect(hiddenText).toBeUndefined();
     });
+
+    it.each([
+      { 'aria-label': '' },
+      { 'aria-label': '   ' },
+      { 'aria-labelledby': '' },
+    ])('still names a new tab behind a blank label: %j', (label) => {
+      const { hiddenText } = renderAnchorProps({
+        htmlAttributes: { ...label, target: '_blank' },
+      });
+
+      expect(hiddenText).toBe(' (opens in new tab)');
+    });
   });
 
   describe('merging props', () => {
