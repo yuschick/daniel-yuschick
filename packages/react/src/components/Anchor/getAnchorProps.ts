@@ -34,7 +34,11 @@ function getHiddenText({
   const download: unknown = htmlAttributes.download;
 
   // A consumer label is the name, so appended text would be ignored or contradict it (D12).
-  if (ariaLabel !== undefined || ariaLabelledBy !== undefined) {
+  // A blank one names nothing, so the browser falls back to the content, which keeps the text (D41).
+  const hasConsumerLabel = [ariaLabel, ariaLabelledBy].some(
+    (label) => label !== undefined && label.trim() !== '',
+  );
+  if (hasConsumerLabel) {
     return undefined;
   }
   if (download !== undefined && download !== false) {
