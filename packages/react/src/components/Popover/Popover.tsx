@@ -1,12 +1,12 @@
 'use client';
 
 import { useResolvedId } from '@package-internal/hooks/useResolvedId';
+import { describeChild } from '@package-internal/utils/describeChild';
 import { logger } from '@package-internal/utils/logger';
 import { mergeProps } from '@package-internal/utils/mergeProps';
 import {
   Children,
   createContext,
-  Fragment,
   isValidElement,
   use,
   useMemo,
@@ -42,26 +42,6 @@ export function usePopoverContext(part: string): UsePopoverContextReturn {
 }
 
 /** Names a child that isn't a part, for the error message. */
-function describeChild(child: React.ReactNode): string {
-  if (typeof child === 'string') {
-    return `the text "${child}"`;
-  }
-  if (typeof child === 'number' || typeof child === 'bigint') {
-    return `the number ${String(child)}`;
-  }
-  if (!isValidElement(child)) {
-    return 'a value that isn’t an element';
-  }
-  if (child.type === Fragment) {
-    return 'a Fragment';
-  }
-  if (typeof child.type === 'string') {
-    return `<${child.type}>`;
-  }
-  return typeof child.type === 'function' && child.type.name
-    ? `<${child.type.name}>`
-    : 'an element';
-}
 
 /**
  * Validates Popover's children (RX-08, D24): one `Popover.Trigger`, then one

@@ -1,6 +1,7 @@
+import { describeChild } from '@package-internal/utils/describeChild';
 import { logger } from '@package-internal/utils/logger';
 import { mergeProps } from '@package-internal/utils/mergeProps';
-import { Children, Fragment, isValidElement } from 'react';
+import { Children, isValidElement } from 'react';
 
 import styles from './Table.module.css';
 import type {
@@ -35,26 +36,6 @@ interface ReadPartNamesOptions {
 }
 
 /** Names a child that isn't a part, for the error message. */
-function describeChild(child: React.ReactNode): string {
-  if (typeof child === 'string') {
-    return `the text "${child}"`;
-  }
-  if (typeof child === 'number' || typeof child === 'bigint') {
-    return `the number ${String(child)}`;
-  }
-  if (!isValidElement(child)) {
-    return 'a value that isn’t an element';
-  }
-  if (child.type === Fragment) {
-    return 'a Fragment';
-  }
-  if (typeof child.type === 'string') {
-    return `<${child.type}>`;
-  }
-  return typeof child.type === 'function' && child.type.name
-    ? `<${child.type.name}>`
-    : 'an element';
-}
 
 /**
  * Reports every child that isn't an accepted part (RX-08, D5), and returns the
