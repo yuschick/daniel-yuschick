@@ -1,8 +1,8 @@
 ---
 name: implement
 description: Build a component or a page of the app from its approved spec, prove it with deterministic gates and a cold review (with screenshots against the Figma frames for a page), and hand a draft pull request to /pr, or rehearse all of it with --staging. It never edits a spec, approves a PR or merges one. Run when the approver invokes /implement, or tells an agent to, alone or as one of a concurrent batch.
-argument-hint: '<component | page> [--step] [--staging] [--full]'
-allowed-tools: Bash(node .claude/skills/implement/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(pnpm --filter @dy/react test*) Bash(pnpm --filter @dy/storybook test*) Bash(pnpm --filter portfolio test*) Bash(pnpm exec prettier --write packages/react/src/components/*) Bash(pnpm exec prettier --write packages/react/src/internal/components/*) Bash(git status *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(git diff *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_screenshot
+argument-hint: '<component | page> [--step] [--staging] [--full] [--batch]'
+allowed-tools: Bash(node .claude/skills/implement/scripts/*) Bash(pnpm --filter @dy/tokens build) Bash(pnpm --filter @dy/react test*) Bash(pnpm --filter @dy/storybook test*) Bash(pnpm --filter portfolio test*) Bash(pnpm exec prettier --write packages/react/src/components/*) Bash(pnpm exec prettier --write packages/react/src/internal/components/*) Bash(git status *) Bash(git switch *) Bash(git add *) Bash(git commit *) Bash(git diff *) mcp__claude_ai_Figma__create_session mcp__claude_ai_Figma__get_screenshot Bash(node packages/tokens/scripts/sync-plan.js --check *) mcp__claude_ai_Figma__get_figma_skill
 hooks:
   PreToolUse:
     - matcher: 'Edit|Write|NotebookEdit|Bash|Agent|Task|SendMessage'
@@ -53,15 +53,16 @@ A build is sized to finish in 30 minutes or less, so every stage stays small:
 
 An agent may run `/implement` when the approver tells it to, and the approver can ask for several components at once. Each build is independent, so they run concurrently:
 
-1. The orchestrating session starts **one subagent per component, with worktree isolation** (so each is on its own `implement/<component>` checkout, as [references/hooks.md](references/hooks.md) requires), each told only `Run /implement <component>`, plus `--staging` or `--step` when asked. Run **at most 3 at once**: each runs a test browser, and more overloads the laptop.
+1. The orchestrating session runs the [token drift check](../_shared/references/token-drift.md) once for the whole batch, as step 1.2 says. Then it starts **one subagent per component, with worktree isolation** (so each is on its own `implement/<component>` checkout, as [references/hooks.md](references/hooks.md) requires), each told only `Run /implement <component> --batch`, plus `--staging` or `--step` when asked. Run **at most 3 at once**: each runs a test browser, and more overloads the laptop.
 2. A fresh worktree has no `node_modules`: the subagent runs `pnpm install --frozen-lockfile --prefer-offline` first (the store makes it quick), then continues at step 1. No other command installs anything.
 3. Builds share nothing but the barrels (`index.ts`), so two PRs may conflict there. The conflict is a one-line export each, resolved when the second merges; it isn't a reason to serialize.
 4. A subagent that needs the approver runs `implement-hooks.js pause`, and the orchestrator relays it. Each subagent ends at `Next: /pr` with its branch, or runs `/pr` on it when the approver asked for the PRs too; the orchestrator lists the branches or PRs, and **never approves or merges**.
 
 ## Input
 
-`$0` is the lowercase name of the spec: a component's, or a page's when `<pages.specs>/$0.md` exists. Ask if it's missing. **For a page, also follow [references/pages.md](references/pages.md)**, which says what differs at each stage; where this page says component, read page. The rest of `$ARGUMENTS` can hold two flags:
+`$0` is the lowercase name of the spec: a component's, or a page's when `<pages.specs>/$0.md` exists. Ask if it's missing. **For a page, also follow [references/pages.md](references/pages.md)**, which says what differs at each stage; where this page says component, read page. The rest of `$ARGUMENTS` can hold three flags:
 
+- **`--batch`** means an orchestrator started this run (Batches and agents) and already ran the token drift check, so step 1.2 skips it.
 - **`--step`** pauses after every numbered stage: run `implement-hooks.js pause --reason "<stage> done"`, summarize what the stage produced, and wait for the approver. Use it whenever they're tuning this skill.
 - **`--staging`** is a rehearsal on a real component, on top of the unmerged skill. Every check runs as usual, but nothing is committed, pushed or opened as a PR, and the hooks deny all three. The work stays uncommitted for the approver to inspect, and step 8 reports instead.
 
@@ -70,7 +71,8 @@ An agent may run `/implement` when the approver tells it to, and the approver ca
 Stop and report on any failure. **Nothing can be written to the component until this passes.** If `node_modules/.cache/implement/<component>/run.json` exists and you're on `implement/<component>`, this build is resuming, so skip to wherever the work stands; the gates recheck the approval either way.
 
 1. Get on `implement/<component>`. If it doesn't exist, create it: from an up-to-date `<defaultBranch>`, or from the current branch for `--staging`. If it exists but belongs to earlier work, stop and ask the approver.
-2. Run `<commands.buildTokens>` and `<commands.buildIcons>` (the type check needs both), then `node .claude/skills/implement/scripts/preflight.js --component <component> [--staging] [--step]`. It confirms the spec and facts are on `origin/<defaultBranch>` and match it, which is what makes them approved, and that the spec has no open questions. Nothing writes approval into the spec.
+2. Run the [token drift check](../_shared/references/token-drift.md), unless this is `--batch`: the orchestrator already ran it. On `DRIFT`, ask the approver about running `/sync-tokens` first: the build takes every value from the tokens in the repo.
+3. Run `<commands.buildTokens>` and `<commands.buildIcons>` (the type check needs both), then `node .claude/skills/implement/scripts/preflight.js --component <component> [--staging] [--step]`. It confirms the spec and facts are on `origin/<defaultBranch>` and match it, which is what makes them approved, and that the spec has no open questions. Nothing writes approval into the spec.
 
 ## 2. Read
 
