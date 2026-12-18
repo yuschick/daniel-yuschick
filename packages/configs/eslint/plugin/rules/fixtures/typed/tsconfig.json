@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": ["es2023", "dom"],
+    "noEmit": true,
+    "strict": true
+  },
+  "include": ["*.tsx"]
+}

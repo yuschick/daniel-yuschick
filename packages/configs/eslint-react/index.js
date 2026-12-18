@@ -32,6 +32,9 @@ export function createReactConfig({ tsconfigRootDir }) {
         '@eslint-react/no-missing-component-display-name': 'error',
         // TS-05: a hook declares its return type, named Use[HookName]Return
         'dy/hook-return-name': 'error',
+        // A11Y-04: TypeScript accepts any aria-* attribute on a component, even
+        // one that drops it, so the props type is checked instead
+        'dy/no-undeclared-aria-props': 'error',
         'dy/one-component-per-file': 'error',
         'dy/ref-naming': 'error',
         'dy/rest-spread-name': 'error',
