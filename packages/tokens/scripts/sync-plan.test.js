@@ -7,6 +7,9 @@ import { describe, it } from 'node:test';
 import { fnv1a } from './hash.js';
 import {
   FORMAT_VERSION,
+  IN_SYNC,
+  describeDrift,
+  findDrift,
   fingerprintCollection,
   planSync,
   readListing,
@@ -136,6 +139,67 @@ describe('planSync', () => {
   });
 });
 
+describe('findDrift', () => {
+  const state = {
+    formatVersion: FORMAT_VERSION,
+    collections: {
+      'C:1': { name: 'Collection C:1', fingerprint: 'aaaaaaaa', files: [] },
+      'C:2': { name: 'Collection C:2', fingerprint: 'bbbbbbbb', files: [] },
+    },
+  };
+
+  it('finds nothing when every fingerprint matches', () => {
+    const listed = [
+      listedCollection({ id: 'C:1', fingerprint: 'aaaaaaaa' }),
+      listedCollection({ id: 'C:2', fingerprint: 'bbbbbbbb' }),
+    ];
+    assert.deepEqual(findDrift({ listed, state }), {
+      changed: [],
+      added: [],
+      removed: [],
+    });
+  });
+
+  it('names changed, new and removed collections', () => {
+    const listed = [
+      listedCollection({ id: 'C:1', fingerprint: 'cccccccc' }),
+      listedCollection({ id: 'C:3', fingerprint: 'dddddddd' }),
+    ];
+    assert.deepEqual(findDrift({ listed, state }), {
+      changed: ['Collection C:1'],
+      added: ['Collection C:3'],
+      removed: ['Collection C:2'],
+    });
+  });
+
+  it("doesn't count a format version bump as drift", () => {
+    const listed = [
+      listedCollection({ id: 'C:1', fingerprint: 'aaaaaaaa' }),
+      listedCollection({ id: 'C:2', fingerprint: 'bbbbbbbb' }),
+    ];
+    const stale = { ...state, formatVersion: FORMAT_VERSION - 1 };
+    assert.equal(describeDrift(findDrift({ listed, state: stale })), IN_SYNC);
+  });
+
+  it('flags changed and removed collections as drift', () => {
+    assert.equal(
+      describeDrift({
+        changed: ['Portfolio Color'],
+        added: [],
+        removed: ['Portfolio Space'],
+      }),
+      'DRIFT: Figma has changed since the last /sync-tokens.\n- Portfolio Color: changed\n- Portfolio Space: removed from Figma',
+    );
+  });
+
+  it('notes a never-synced collection without calling it drift', () => {
+    assert.equal(
+      describeDrift({ changed: [], added: ['Logical CSS'], removed: [] }),
+      `${IN_SYNC}\nNever synced, so not checked: Logical CSS`,
+    );
+  });
+});
+
 describe('skipCollections', () => {
   const listed = [
     listedCollection({ id: 'C:1', fingerprint: 'aaaaaaaa' }),
@@ -203,6 +267,21 @@ describe('readListing', () => {
     listingPayload.collections[0].total = 99;
     await writeFile(path, JSON.stringify({ hash, payload: listingPayload }));
     await assert.rejects(readListing({ path }), /altered after leaving Figma/);
+  });
+
+  it('reads the listing from stdin when the path is -', async () => {
+    const listingPayload = {
+      collections: [listedCollection({ id: 'C:1', fingerprint: 'aaaaaaaa' })],
+    };
+    const text = JSON.stringify({
+      hash: fnv1a(JSON.stringify(listingPayload)),
+      payload: listingPayload,
+    });
+    const listed = await readListing({
+      path: '-',
+      readStdin: () => Promise.resolve(text),
+    });
+    assert.equal(listed[0].id, 'C:1');
   });
 });
 

@@ -13,6 +13,9 @@ export const FORMAT_VERSION = 1;
 
 export const NOTHING_CHANGED = 'No collections changed since the last sync.';
 
+export const IN_SYNC =
+  'IN SYNC: no collection changed since the last /sync-tokens.';
+
 /**
  * @typedef {import('./figma-to-dtcg.js').ExportPayload} ExportPayload
  * @typedef {{ id: string, name: string, modes: string[], total: number, fingerprint: string }} ListedCollection
@@ -62,6 +65,57 @@ export function planSync({ listed, state }) {
   }
 
   return { changed, unchanged };
+}
+
+/**
+ * Compares Figma's collections with the last sync, for skills that need the
+ * tokens current before they start. Fingerprints are hashed from Figma's data
+ * alone, so a format version bump isn't drift: it changes what the converter
+ * writes, not what Figma holds.
+ *
+ * @param {{ listed: ListedCollection[], state: SyncState | undefined }} options
+ * @returns {{ changed: string[], added: string[], removed: string[] }} Collection names
+ */
+export function findDrift({ listed, state }) {
+  const synced = state?.collections ?? {};
+  const listedIds = new Set(listed.map(({ id }) => id));
+
+  return {
+    changed: listed
+      .filter(
+        ({ id, fingerprint }) =>
+          synced[id] && synced[id].fingerprint !== fingerprint,
+      )
+      .map(({ name }) => name),
+    added: listed.filter(({ id }) => !synced[id]).map(({ name }) => name),
+    removed: Object.entries(synced)
+      .filter(([id]) => !listedIds.has(id))
+      .map(([, { name }]) => name),
+  };
+}
+
+/**
+ * The drift check's report, never an error: the skill decides. Only a synced
+ * collection that changed or was removed is drift. A collection that was never
+ * synced is noted, not flagged, because /sync-tokens lets the approver skip
+ * one, and a skipped collection (a talk's demo variables) never ships.
+ *
+ * @param {ReturnType<typeof findDrift>} drift
+ * @returns {string}
+ */
+export function describeDrift({ changed, added, removed }) {
+  const lines =
+    changed.length + removed.length === 0
+      ? [IN_SYNC]
+      : [
+          'DRIFT: Figma has changed since the last /sync-tokens.',
+          ...changed.map((name) => `- ${name}: changed`),
+          ...removed.map((name) => `- ${name}: removed from Figma`),
+        ];
+  if (added.length > 0) {
+    lines.push(`Never synced, so not checked: ${added.join(', ')}`);
+  }
+  return lines.join('\n');
 }
 
 /**
@@ -126,14 +180,17 @@ export async function readState({ path }) {
 }
 
 /**
- * Reads the collection listing saved from Figma and verifies its hash.
+ * Reads the collection listing saved from Figma and verifies its hash. A path
+ * of `-` reads it from stdin, so a skill whose hooks guard its writes can
+ * check for drift without saving a file.
  *
- * @param {{ path: string }} options
+ * @param {{ path: string, readStdin?: () => Promise<string> }} options
  * @returns {Promise<ListedCollection[]>}
  */
-export async function readListing({ path }) {
+export async function readListing({ path, readStdin = readAllStdin }) {
+  const text = path === '-' ? await readStdin() : await readFile(path, 'utf8');
   /** @type {{ hash: string, payload: { collections: ListedCollection[] } }} */
-  const listing = JSON.parse(await readFile(path, 'utf8'));
+  const listing = JSON.parse(text);
   const actual = fnv1a(JSON.stringify(listing.payload));
 
   if (actual !== listing.hash) {
@@ -144,6 +201,14 @@ export async function readListing({ path }) {
   return listing.payload.collections;
 }
 
+async function readAllStdin() {
+  const chunks = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 async function main() {
   const { values } = parseArgs({
     options: {
@@ -151,17 +216,27 @@ async function main() {
       state: { type: 'string', default: 'packages/tokens/figma-sync.json' },
       limit: { type: 'string', default: '60' },
       skip: { type: 'string', multiple: true, default: [] },
+      check: { type: 'boolean', default: false },
     },
   });
 
   if (!values.collections) {
     throw new Error(
-      'Usage: node sync-plan.js --collections <listing.json> [--state packages/tokens/figma-sync.json] [--limit 60] [--skip <name or ID>]...',
+      'Usage: node sync-plan.js --collections <listing.json | -> [--state packages/tokens/figma-sync.json] [--limit 60] [--skip <name or ID>]... [--check]',
     );
   }
 
-  const allListed = await readListing({ path: resolve(values.collections) });
+  const allListed = await readListing({
+    path: values.collections === '-' ? '-' : resolve(values.collections),
+  });
   const state = await readState({ path: resolve(values.state) });
+
+  if (values.check) {
+    process.stdout.write(
+      `${describeDrift(findDrift({ listed: allListed, state }))}\n`,
+    );
+    return;
+  }
   const listed = skipCollections({
     listed: allListed,
     state,
