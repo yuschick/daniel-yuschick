@@ -27,16 +27,6 @@ export const ELEVATIONS = ['none', 's', 'm', 'l'] as const satisfies readonly (
 export type Elevation = (typeof ELEVATIONS)[number];
 
 /**
- * Emphases represent the priority of a component within a screen region.
- * Primary indicates the single most important action (e.g.: a submit button).
- * Secondary indicates a supporting action (e.g.: a cancel button).
- * Tertiary indicates an incidental action in a dense surface.
- * @default 'primary'
- */
-export const EMPHASES = ['primary', 'secondary', 'tertiary'] as const;
-export type Emphasis = (typeof EMPHASES)[number];
-
-/**
  * Fits represent how a component should adjust its size relative to its content.
  * Fill means the component should expand to fill its container.
  * Hug means the component should shrink to fit its content.

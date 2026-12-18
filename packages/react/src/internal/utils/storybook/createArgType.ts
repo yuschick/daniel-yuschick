@@ -20,11 +20,12 @@ interface CreateArgTypeOptions {
  * @param options.options - The values the type allows.
  * @param options.type - The type's name.
  * @example
- * emphasis: createArgType({
- *   defaultValue: 'primary',
- *   description: 'The priority of the button within a screen region.',
- *   options: EMPHASES,
- *   type: 'Emphasis',
+ * variant: createArgType({
+ *   defaultValue: 'filled',
+ *   description:
+ *     "The visual style, and with it the button's priority within a screen region.",
+ *   options: BUTTON_VARIANTS,
+ *   type: 'Variant',
  * }),
  * @returns object - The Storybook arg type.
  */
