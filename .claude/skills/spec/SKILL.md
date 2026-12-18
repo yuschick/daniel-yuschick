@@ -101,6 +101,6 @@ Continue only when the validator passes with `--ready`, which also requires Open
 3. Write the PR body to `node_modules/.cache/skills/spec/<component>/body.md`, as `## ` sections: `What's Changed` (the spec and its facts, and any stories skip, and nothing else), `Decisions` (every Decision, the ones citing the approver first, because only a person can confirm those are real, then the ones settled from a rule or precedent, which the approver can overturn in review), `Review` (the number of review rounds and the last review's remaining findings) and `Figma` (the component's URL).
 4. Run `node .claude/skills/spec/scripts/write-handoff.js --title "docs(specs): add <Name> spec"`.
 
-Report the branch and `Next: /pr`, and stop. Merging is a human decision, and it is the approval: nothing may be built from the spec until it's on `<defaultBranch>`, and nothing edits the spec to record it.
+Report the branch and `Next: /pr`, and stop, unless the approver asked for the PR too: then run `/pr`. Merging is a human decision, and it is the approval: nothing may be built from the spec until it's on `<defaultBranch>`, and nothing edits the spec to record it.
 
 [references/limits.md](references/limits.md) lists what this skill can't prove.
