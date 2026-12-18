@@ -11,6 +11,7 @@ import {
   planSync,
   readListing,
   readState,
+  skipCollections,
   sliceOffsets,
 } from './sync-plan.js';
 
@@ -132,6 +133,50 @@ describe('planSync', () => {
   it('exports everything after the format version changes', () => {
     const stale = { ...state, formatVersion: FORMAT_VERSION - 1 };
     assert.equal(planSync({ listed, state: stale }).changed.length, 2);
+  });
+});
+
+describe('skipCollections', () => {
+  const listed = [
+    listedCollection({ id: 'C:1', fingerprint: 'aaaaaaaa' }),
+    listedCollection({ id: 'C:2', fingerprint: 'bbbbbbbb' }),
+    listedCollection({ id: 'C:3', fingerprint: 'cccccccc' }),
+  ];
+  const state = {
+    formatVersion: FORMAT_VERSION,
+    collections: {
+      'C:1': { name: 'Collection C:1', fingerprint: 'aaaaaaaa', files: [] },
+    },
+  };
+
+  it('leaves out new collections matched by name or ID', () => {
+    const kept = skipCollections({
+      listed,
+      state,
+      skip: ['Collection C:2', 'C:3'],
+    });
+    assert.deepEqual(
+      kept.map(({ id }) => id),
+      ['C:1'],
+    );
+  });
+
+  it('keeps every collection when nothing is skipped', () => {
+    assert.equal(skipCollections({ listed, state, skip: [] }).length, 3);
+  });
+
+  it('refuses to skip a collection that has been synced', () => {
+    assert.throws(
+      () => skipCollections({ listed, state, skip: ['Collection C:1'] }),
+      /already synced/,
+    );
+  });
+
+  it('rejects a name that is not in the listing', () => {
+    assert.throws(
+      () => skipCollections({ listed, state, skip: ['Collection C:9'] }),
+      /Not in the collection listing.*Collection C:9/,
+    );
   });
 });
 
