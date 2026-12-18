@@ -151,9 +151,10 @@ const FIELD_LAYERS: ConformanceLayers = {
   [ICON_SLOT_PATH]: {
     axes: { state: 'invalid' },
     fields: FILL,
-    // paddingTop: Field's slot is one line tall and centers the icon (D1).
+    // height, paddingTop: Field's slot is one line tall, `1lh`, and centers
+    // the icon, for Figma's fixed 21px (D1, field/D8).
     // itemSpacing: a raw 0 around one child.
-    ignored: [...LAYOUT_FIELDS, 'itemSpacing'],
+    ignored: [...LAYOUT_FIELDS, 'height', 'itemSpacing'],
     none: NO_FILL,
     part: ICON_SLOT_PART,
   },
@@ -257,10 +258,6 @@ const REJECTS_ATTRIBUTES: Extract<
 const meta = preview.meta({
   title: 'Components/Textarea',
   component: Textarea,
-  // TODO: remove with the rebuild on implement/textarea. The re-spec
-  // changed the facts these stories test against, so they can't pass until
-  // /implement builds it. Skipped from test runs only; the docs page stays.
-  tags: ['!test'],
   args: {
     label: LABEL,
   },
