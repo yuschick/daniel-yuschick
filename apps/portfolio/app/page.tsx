@@ -1,5 +1,6 @@
 import { hero, sections } from '@portfolio-content/home';
 import { site } from '@portfolio-content/site';
+import { personStructuredData } from '@portfolio-content/structured-data';
 import { ArticleCard } from '@portfolio-patterns/ArticleCard';
 import { CaseStudyCard } from '@portfolio-patterns/CaseStudyCard';
 import { ContactRoute } from '@portfolio-patterns/ContactRoute';
@@ -10,6 +11,7 @@ import { PluginCard } from '@portfolio-patterns/PluginCard';
 import { Section } from '@portfolio-patterns/Section';
 import { ServiceList } from '@portfolio-patterns/ServiceList';
 import { SpeakingContent } from '@portfolio-patterns/SpeakingContent';
+import { StructuredData } from '@portfolio-patterns/StructuredData';
 import { pageMetadata } from '@portfolio-utils/pageMetadata';
 import type { Metadata } from 'next';
 
@@ -19,7 +21,7 @@ import type { Metadata } from 'next';
  */
 export const metadata: Metadata = {
   ...pageMetadata({ slug: 'index' }),
-  title: { absolute: `Home · ${site.name}` },
+  title: { absolute: `${site.name} · ${site.jobTitle}` },
 };
 
 /**
@@ -39,6 +41,7 @@ export default function Home() {
 
   return (
     <>
+      <StructuredData json={personStructuredData()} />
       <Hero hero={hero} />
       <Section {...goodCompany}>
         <LogoWall logos={goodCompany.logos} />

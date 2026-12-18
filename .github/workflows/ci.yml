@@ -112,13 +112,16 @@ jobs:
           restore-keys: turbo-${{ runner.os }}-node24-${{ github.job }}-
 
       # Everything but the Storybook tests, which the storybook job runs. The
-      # second command lints, type-checks and builds the Storybook itself; what
-      # it depends on replays from the first.
+      # build has a command of its own, after the type check: `next build`
+      # rewrites the portfolio's .next/types, and a type check reading them at
+      # the same time fails. The last command lints, type-checks and builds the
+      # Storybook itself; what it depends on replays from the others.
       - name: Lint, type-check, build and test
         id: turbo
         if: needs.scope.outputs.spec_only != 'true'
         run: |
-          pnpm turbo run lint check-types build test --filter='!@dy/storybook' --ui=stream
+          pnpm turbo run lint check-types test --filter='!@dy/storybook' --ui=stream
+          pnpm turbo run build --filter='!@dy/storybook' --ui=stream
           pnpm turbo run lint check-types build --filter=@dy/storybook --ui=stream
         env:
           TURBO_CACHE_MAX_AGE: 7d

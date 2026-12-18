@@ -17,6 +17,7 @@ import { ArticleLayout } from '@portfolio-patterns/ArticleLayout';
 import { ArticlePager } from '@portfolio-patterns/ArticlePager';
 import { PageMain } from '@portfolio-patterns/PageMain';
 import { Section } from '@portfolio-patterns/Section';
+import { StructuredData } from '@portfolio-patterns/StructuredData';
 import { TalkFeature } from '@portfolio-patterns/TalkFeature';
 import { pageMetadata } from '@portfolio-utils/pageMetadata';
 import type { Metadata } from 'next';
@@ -66,11 +67,7 @@ export default async function Article({ params }: ArticlePageProps) {
 
   return (
     <PageMain>
-      <script
-        // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml, @typescript-eslint/naming-convention -- JSON-LD has no other form, `__html` is React's name, and articleStructuredData escapes `<`; TODO: drop it if React gets a safe way to write JSON
-        dangerouslySetInnerHTML={{ __html: articleStructuredData({ article }) }}
-        type="application/ld+json"
-      />
+      <StructuredData json={articleStructuredData({ article })} />
       <ArticleLayout article={article}>
         {recording && (
           <TalkFeature appearance={recording} talk={talks[recording.talkId]} />
