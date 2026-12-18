@@ -1,5 +1,12 @@
 import type { ProfilesContent } from '@portfolio-patterns/Profiles/Profiles.types';
 
+/** Daniel's author pages, which About's bio links and the structured data names. */
+export const authorPages = {
+  cssTricks: 'https://css-tricks.com/author/danyuschick/',
+  logRocket: 'https://blog.logrocket.com/author/danielyuschick/',
+  smashingMagazine: 'https://www.smashingmagazine.com/author/daniel-yuschick/',
+} as const;
+
 /**
  * Daniel's pronouns and profiles, as typed in Figma: one source that Media
  * kit and About both show, so the two can't drift (media-kit D12, about D17).

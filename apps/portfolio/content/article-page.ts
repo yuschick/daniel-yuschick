@@ -1,6 +1,7 @@
 import { getDateModified } from './articles';
 import type { ArticleEntry, ArticlePublication } from './articles';
 import { site } from './site';
+import { PERSON_ID, serializeStructuredData } from './structured-data';
 import { writing } from './writing';
 
 /**
@@ -73,8 +74,8 @@ export interface ArticleStructuredDataOptions {
 }
 
 /**
- * The article as schema.org `BlogPosting` JSON-LD (article D3). `<` is
- * escaped, so no text in it can close the `<script>` it's placed in.
+ * The article as schema.org `BlogPosting` JSON-LD (article D3). Its author is
+ * the person Home and About describe (home-sections D13).
  *
  * @returns The JSON text.
  */
@@ -83,15 +84,21 @@ export function articleStructuredData({
 }: ArticleStructuredDataOptions): string {
   const canonicalUrl = articleCanonicalUrl({ article });
 
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    author: { '@type': 'Person', name: site.name, url: site.url },
-    dateModified: getDateModified(article),
-    datePublished: article.date,
-    description: article.summary,
-    headline: article.title,
-    mainEntityOfPage: canonicalUrl,
-    url: articleUrl({ article }),
-  }).replaceAll('<', String.raw`\u003c`);
+  return serializeStructuredData({
+    data: {
+      '@type': 'BlogPosting',
+      author: {
+        '@id': PERSON_ID,
+        '@type': 'Person',
+        name: site.name,
+        url: site.url,
+      },
+      dateModified: getDateModified(article),
+      datePublished: article.date,
+      description: article.summary,
+      headline: article.title,
+      mainEntityOfPage: canonicalUrl,
+      url: articleUrl({ article }),
+    },
+  });
 }

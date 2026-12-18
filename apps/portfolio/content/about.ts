@@ -5,7 +5,7 @@ import type { ProseParagraph } from '@portfolio-patterns/Prose/Prose.types';
 import { DownloadIcon, NewspaperIcon } from '@dy/icons/react';
 
 import { getCaseStudy } from './case-studies';
-import { profiles } from './profiles';
+import { authorPages, profiles } from './profiles';
 
 const opPohjola = getCaseStudy({ slug: 'op-pohjola' });
 const posti = getCaseStudy({ slug: 'posti' });
@@ -68,19 +68,19 @@ export const about = {
         text: 'I write about design systems and the frontend for ',
       },
       {
-        href: 'https://www.smashingmagazine.com/author/daniel-yuschick/',
+        href: authorPages.smashingMagazine,
         kind: 'link',
         label: 'Smashing Magazine',
       },
       { kind: 'text', text: ', ' },
       {
-        href: 'https://css-tricks.com/author/danyuschick/',
+        href: authorPages.cssTricks,
         kind: 'link',
         label: 'CSS-Tricks',
       },
       { kind: 'text', text: ' and ' },
       {
-        href: 'https://blog.logrocket.com/author/danielyuschick/',
+        href: authorPages.logRocket,
         kind: 'link',
         label: 'LogRocket',
       },

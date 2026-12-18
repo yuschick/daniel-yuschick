@@ -19,6 +19,8 @@ export interface SiteContent {
     links: SiteLink[];
     quote: string;
   };
+  /** Daniel's title, as in Media kit's bios. Home's `<title>` and the structured data use it. */
+  jobTitle: string;
   name: string;
   navigation: SiteLink[];
   /** The production origin, which share images and other absolute URLs resolve against. */
@@ -43,7 +45,7 @@ export const RSS_HREF = '/rss.xml';
 export const site = {
   cta: { label: 'Let’s talk', href: CONTACT_HREF },
   description:
-    'Design systems lead, architect and engineer. Speaker, author and mentor.',
+    'Design systems lead, architect and engineer in Helsinki, building accessible, AI-ready systems. Speaker, author and mentor.',
   footer: {
     links: [
       { label: 'Media kit', href: '/media-kit' },
@@ -55,6 +57,7 @@ export const site = {
     ],
     quote: '“I live my life one hot chocolate at a time.”',
   },
+  jobTitle: 'Design Systems Architect',
   name: 'Daniel Yuschick',
   navigation: [
     { label: 'Work', href: '/work' },
