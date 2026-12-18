@@ -1,7 +1,9 @@
 # The same checks AGENTS.md asks of every change, run on every pull request
-# and again on main after each merge. Branch protection on main requires the
-# `checks` job, so a pull request can't merge while it's red. A change that
-# touches only specs runs a reduced set; see "Detect a spec-only change".
+# and again on main after each merge. The Storybook tests, the slowest suite,
+# run in a job of their own, beside everything else. Branch protection on main
+# requires the `checks` job, which passes only when every other job did, so a
+# pull request can't merge while any of them is red. A change that touches
+# only specs runs a reduced set; see "Detect a spec-only change".
 name: CI
 
 on:
@@ -20,10 +22,12 @@ permissions:
   contents: read
 
 jobs:
-  checks:
-    name: checks
+  scope:
+    name: scope
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    outputs:
+      spec_only: ${{ steps.scope.outputs.spec_only }}
     steps:
       # Actions are pinned to commit SHAs, so a moved tag can't change what runs.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,6 +67,14 @@ jobs:
           echo "Spec-only change: $spec_only"
           echo "spec_only=$spec_only" >> "$GITHUB_OUTPUT"
 
+  verify:
+    name: lint, types, build and test
+    needs: scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       # Reads the pnpm version from `packageManager` in package.json.
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -74,12 +86,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Storybook stories run as tests in a real Chromium (FS-05, A11Y-14). The
-      # headless shell is all they use, and the runner's image already has the
-      # system libraries, since it ships Chrome.
-      - name: Install Chromium for Storybook tests
-        if: steps.scope.outputs.spec_only != 'true'
-        run: pnpm --filter @dy/storybook exec playwright install --only-shell chromium
+      # Prettier skips a file whose content it already checked; the cache
+      # carries those results from run to run.
+      - name: Restore Prettier's cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/prettier
+          key: prettier-${{ runner.os }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: prettier-${{ runner.os }}-
 
       - name: Check formatting
         run: pnpm format:check
@@ -88,18 +102,24 @@ jobs:
       # nothing touched replays its last passing result instead of running. A
       # pull request starts from its own last run, or from main's. A task that
       # reads a file outside its package and its dependencies must list it in
-      # its turbo.json, or a stale pass could be replayed.
+      # its turbo.json, or a stale pass could be replayed. Each job keeps a
+      # cache of its own, named for the job.
       - name: Restore Turborepo's cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
-          key: turbo-${{ runner.os }}-node24-${{ github.sha }}-${{ github.run_attempt }}
-          restore-keys: turbo-${{ runner.os }}-node24-
+          key: turbo-${{ runner.os }}-node24-${{ github.job }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: turbo-${{ runner.os }}-node24-${{ github.job }}-
 
+      # Everything but the Storybook tests, which the storybook job runs. The
+      # second command lints, type-checks and builds the Storybook itself; what
+      # it depends on replays from the first.
       - name: Lint, type-check, build and test
         id: turbo
-        if: steps.scope.outputs.spec_only != 'true'
-        run: pnpm turbo run lint check-types build test --ui=stream
+        if: needs.scope.outputs.spec_only != 'true'
+        run: |
+          pnpm turbo run lint check-types build test --filter='!@dy/storybook' --ui=stream
+          pnpm turbo run lint check-types build --filter=@dy/storybook --ui=stream
         env:
           TURBO_CACHE_MAX_AGE: 7d
           TURBO_CACHE_MAX_SIZE: 500MB
@@ -111,22 +131,12 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
-          key: turbo-${{ runner.os }}-node24-${{ github.sha }}-${{ github.run_attempt }}
-
-      # A story whose screenshot no longer matches its reference writes the
-      # actual image and the diff; download them to see what changed.
-      - name: Upload screenshot diffs
-        if: ${{ failure() && steps.turbo.outcome == 'failure' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshot-diffs
-          path: apps/docs/.vitest/attachments/screenshots/
-          if-no-files-found: ignore
+          key: turbo-${{ runner.os }}-node24-${{ github.job }}-${{ github.sha }}-${{ github.run_attempt }}
 
       # The spec check reads the token manifest, which the full build writes
       # otherwise.
       - name: Build the tokens
-        if: steps.scope.outputs.spec_only == 'true'
+        if: needs.scope.outputs.spec_only == 'true'
         run: pnpm turbo run build --filter=@dy/tokens --ui=stream
 
       # The skills' own scripts and their seeded defects, so a change to a check
@@ -158,5 +168,84 @@ jobs:
       # on a spec-only change: a spec can lead its build, and /implement brings
       # the code level.
       - name: Check descriptions name the shipped props
-        if: steps.scope.outputs.spec_only != 'true'
+        if: needs.scope.outputs.spec_only != 'true'
         run: node .claude/skills/implement/scripts/check-props.js
+
+  # Skipped on a spec-only change, with the rest of the build and tests.
+  storybook:
+    name: storybook tests
+    needs: scope
+    if: needs.scope.outputs.spec_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Reads the pnpm version from `packageManager` in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Storybook stories run as tests in a real Chromium (FS-05, A11Y-14). The
+      # headless shell is all they use, and the runner's image already has the
+      # system libraries, since it ships Chrome.
+      - name: Install Chromium for Storybook tests
+        run: pnpm --filter @dy/storybook exec playwright install --only-shell chromium
+
+      # See "Restore Turborepo's cache" in the verify job.
+      - name: Restore Turborepo's cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-node24-${{ github.job }}-${{ github.sha }}-${{ github.run_attempt }}
+          restore-keys: turbo-${{ runner.os }}-node24-${{ github.job }}-
+
+      # Builds what the stories import, then runs them.
+      - name: Test the stories
+        id: turbo
+        run: pnpm turbo run test --filter=@dy/storybook --ui=stream
+        env:
+          TURBO_CACHE_MAX_AGE: 7d
+          TURBO_CACHE_MAX_SIZE: 500MB
+
+      - name: Save Turborepo's cache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-node24-${{ github.job }}-${{ github.sha }}-${{ github.run_attempt }}
+
+      # A story whose screenshot no longer matches its reference writes the
+      # actual image and the diff; download them to see what changed.
+      - name: Upload screenshot diffs
+        if: ${{ failure() && steps.turbo.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshot-diffs
+          path: apps/docs/.vitest/attachments/screenshots/
+          if-no-files-found: ignore
+
+  # The one job branch protection requires. It runs even when a job it waits
+  # on failed, and fails if any of them failed or was canceled; a skipped
+  # storybook job, on a spec-only change, passes.
+  checks:
+    name: checks
+    needs: [scope, verify, storybook]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "* | *" cancelled "*) exit 1 ;;
+          esac
