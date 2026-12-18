@@ -76,6 +76,12 @@ export const RULE_MAP = [
     rule: /^@eslint-community\/eslint-comments\//,
     check: 'GEN-01',
   },
+  { tool: 'eslint', rule: 'dy/suppression-resolution', check: 'GEN-01' },
+  {
+    tool: 'eslint',
+    rule: '@typescript-eslint/ban-ts-comment',
+    check: 'GEN-01',
+  },
   { tool: 'eslint', rule: 'id-length', check: 'GEN-02' },
   { tool: 'eslint', rule: 'dy/rest-spread-name', check: 'TS-01' },
   { tool: 'eslint', rule: 'dy/hook-return-name', check: 'TS-05' },

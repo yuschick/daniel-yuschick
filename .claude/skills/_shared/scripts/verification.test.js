@@ -336,7 +336,7 @@ describe('component checks', () => {
     );
   });
 
-  it('requires a suppression to name its rule, reason and tracking issue', () => {
+  it('requires a suppression to name its rule, reason and a TODO or tracking issue', () => {
     const check = (source) =>
       checkSuppressions({ sources: { 'a.ts': source } });
     assert.deepEqual(
@@ -350,13 +350,17 @@ describe('component checks', () => {
       [],
     );
     assert.deepEqual(check('// @ts-expect-error -- Why. TODO: #402'), []);
+    assert.deepEqual(
+      check('// eslint-disable-next-line some/rule -- Why. TODO: follow up'),
+      [],
+    );
 
     assert.match(check('// eslint-disable-next-line')[0], /name the rule/);
     assert.match(check('// eslint-disable-next-line')[1], /explain/);
     assert.match(check('// @ts-ignore')[0], /@ts-expect-error/);
     assert.match(
-      check('// eslint-disable-next-line some/rule -- Why. TODO: follow up')[0],
-      /tracking issue/,
+      check('// eslint-disable-next-line some/rule -- Why. Follow up later')[0],
+      /TODO or a tracking issue/,
     );
   });
 
@@ -901,12 +905,31 @@ describe('review limits', () => {
 });
 
 describe('gates', () => {
-  it('runs only what the build can break, and leaves the rest to CI', () => {
+  it('runs the fast loop by default and leaves the rest to CI', () => {
     const gates = listGates({
       component: 'chip',
       base: 'origin/main',
       folder: 'Chip',
       dependents: ['Tag'],
+    });
+    assert.deepEqual(
+      gates.map(({ name }) => name),
+      ['approval', 'component', 'lint', 'types', 'tests', 'stories', 'format'],
+    );
+    assert.match(gates[2].command, /eslint src\/components\/Chip/);
+    assert.doesNotMatch(gates[2].command, /turbo/);
+    assert.doesNotMatch(gates[6].command, /format:check/);
+    assert.match(gates[3].command, /@dy\/react check-types$/);
+    assert.match(gates[5].command, /@dy\/storybook test Chip$/);
+  });
+
+  it('runs the repo-wide checks and the dependents with --full', () => {
+    const gates = listGates({
+      component: 'chip',
+      base: 'origin/main',
+      folder: 'Chip',
+      dependents: ['Tag'],
+      isFull: true,
     });
     assert.deepEqual(
       gates.map(({ name }) => name),
@@ -931,7 +954,17 @@ describe('gates', () => {
       rerun.map(({ name }) => name),
       ['approval', 'component', 'format'],
     );
-    assert.deepEqual(carried, ['lint and types', 'tests', 'stories']);
+    assert.deepEqual(carried, ['lint', 'types', 'tests', 'stories']);
+  });
+
+  it('reruns only the approval and scope checks when nothing the hash sees changed', () => {
+    const gates = listGates({ component: 'chip', base: 'origin/main' });
+    const { gates: rerun, carried } = selectGates({ gates, changed: [] });
+    assert.deepEqual(
+      rerun.map(({ name }) => name),
+      ['approval', 'component'],
+    );
+    assert.deepEqual(carried, ['lint', 'types', 'tests', 'stories', 'format']);
   });
 
   it('runs every gate after a code change, or when nothing has passed', () => {

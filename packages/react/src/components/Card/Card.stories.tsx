@@ -9,6 +9,7 @@ import {
   getConformanceAxis,
   getConformanceKey,
   getConformanceVariants,
+  matchScreenshot,
   measureToken,
   readStyle,
 } from '@package-internal/utils/storybook';
@@ -267,7 +268,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         path,
         {
           fields: {},
-          // Every field: the placeholder's text layer is slot scaffolding, and
+          // Every field, textStyle included: the placeholder's text layer is slot scaffolding, and
           // Card never styles its content (D7, D12).
           ignored: [
             'fill',
@@ -276,6 +277,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
             'fontStyle',
             'letterSpacing',
             'lineHeight',
+            'textStyle',
           ],
           part: 'root',
         },
@@ -925,12 +927,14 @@ export const Padding = meta.story({
 /**
  * Three cards with content of different lengths, in a grid row. They stretch
  * to the row's height, and Content's `1fr` row pins each card's Actions to its
- * block end, so their actions line up.
+ * block end, so their actions line up. The row is compared with a reference
+ * screenshot from CI's Linux runner, where one is committed.
  */
 export const Layout = meta.story({
   tags: ['test-only'],
   render: (args) => (
     <div
+      data-testid="layout"
       style={{
         display: 'grid',
         gap: 'var(--dy-space-m)',
@@ -974,6 +978,10 @@ export const Layout = meta.story({
     await expect(shortContent.getBoundingClientRect().height).toBeGreaterThan(
       shortBody.getBoundingClientRect().height,
     );
+    await matchScreenshot({
+      element: canvas.getByTestId('layout'),
+      name: 'layout',
+    });
   },
 });
 

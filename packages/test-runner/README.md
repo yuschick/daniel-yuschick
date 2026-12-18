@@ -66,15 +66,15 @@ Output that isn't a terminal is plain, with no mark: a screen reader or log read
 
 Every suite writes the same shape (`schemaVersion` 1), defined in [`src/results.js`](src/results.js):
 
-| Field        | Holds                                                                          |
-| :----------- | :----------------------------------------------------------------------------- |
-| `package`    | The package name, such as `@dy/tokens`                                         |
-| `suite`      | The runner: `node`, `vitest` or `storybook`                                    |
-| `files`      | Test files run                                                                 |
-| `tests`      | `passed`, `failed`, `skipped` and `todo` counts                                |
-| `durationMs` | The runner's own measure of its run                                            |
-| `coverage`   | `lines`, `branches` and `functions` percentages, or `null` with no JS to cover |
-| `failures`   | Each failed test's `name`, `file` and `message`                                |
+| Field        | Holds                                                                                                                                                   |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `package`    | The package name, such as `@dy/tokens`                                                                                                                  |
+| `suite`      | The runner: `node`, `vitest` or `storybook`                                                                                                             |
+| `files`      | Test files run                                                                                                                                          |
+| `tests`      | `passed`, `failed`, `skipped` and `todo` counts                                                                                                         |
+| `durationMs` | The runner's own measure of its run                                                                                                                     |
+| `coverage`   | `lines`, `branches` and `functions` percentages, or `null` with no JS to cover                                                                          |
+| `failures`   | Each failed test's `name`, `file` and `message`; with several Vitest projects, the name starts with its project, such as `storybook (light) (chromium)` |
 
 Coverage counts only the package's own files. A test that imports another workspace package covers that package's code too, and counting it would score the same code twice.
 

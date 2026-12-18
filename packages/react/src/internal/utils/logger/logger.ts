@@ -23,7 +23,12 @@ interface LoggerProps {
 const logs = new Map<string, Set<string>>();
 const MAX_LOGS_PER_COMPONENT = 25;
 
-/* eslint-disable no-console -- console logs are the whole point of a logger :) */
+// The one place @dy/react writes to the console, so `no-console` guards every other file
+function writeToConsole(severity: Severity, output: string) {
+  // eslint-disable-next-line no-console -- writing to the console is the logger's job; TODO: remove if the logger ever reports through a callback instead of the console
+  console[severity](output);
+}
+
 function createLog({ message, scope, severity }: LoggerProps) {
   // Use import.meta.env.PROD (Vite-native) rather than process.env.NODE_ENV —
   // it requires no Node type definitions and is statically replaced at build
@@ -45,7 +50,8 @@ function createLog({ message, scope, severity }: LoggerProps) {
   if (scopeLogs.size >= MAX_LOGS_PER_COMPONENT) {
     const limitMessage = `__LOGGER_LIMIT_REACHED_FOR_${scope.toUpperCase()}__`;
     if (!scopeLogs.has(limitMessage)) {
-      console.warn(
+      writeToConsole(
+        'warn',
         `[@dy-react/${scope.toLowerCase()}] ⚠️ Logger limit reached (${String(MAX_LOGS_PER_COMPONENT)} logs). Further unique logs for this component will be suppressed to prevent memory leaks.`,
       );
 
@@ -61,10 +67,9 @@ function createLog({ message, scope, severity }: LoggerProps) {
     throw new Error(output);
   }
 
-  console[severity](output);
+  writeToConsole(severity, output);
   scopeLogs.add(message);
 }
-/* eslint-enable no-console */
 
 export const logger = {
   clear: (scope?: string) => {

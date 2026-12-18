@@ -59,6 +59,8 @@ The blocks are Storybook's own UI rather than components, so their CSS sits in `
 
 Every story is a test (FS-05). The Vitest addon renders each story in headless Chromium through Playwright, runs its `play` function, then runs axe. `a11y.test: 'error'` makes any axe violation fail the test (A11Y-14).
 
+Every story runs twice, once per color scheme, as the Vitest projects `storybook (dark)` and `storybook (light)`. Each project sets the toolbar's `colorScheme` global through the plugin's `initialGlobals`, and the shared preview applies it to the root before each story, so axe, the play functions and the Conformance stories all run in both schemes. `.storybook/vitest.setup.ts` fails a story that rendered in the wrong scheme, so a project can't quietly test the other one twice. To run one scheme, add `--project "storybook (light)*"`.
+
 Two browser commands in `.storybook/browserCommands.mjs` let stories check what `userEvent` can't reach: `emulateMedia` for forced colors and reduced motion, and `forcePseudoState` for `:hover`, `:active` and `:focus-visible`. Stories call them through `getBrowserCommands()`, which returns `undefined` in the Storybook UI. They replace Vitest's general `cdp()` API, which Storybook keeps locked because unlocking it also allows file writes and code execution through the Vitest API.
 
 Playwright's browser is not installed by `pnpm install`. Install it once per machine:
@@ -66,3 +68,22 @@ Playwright's browser is not installed by `pnpm install`. Install it once per mac
 ```sh
 pnpm --filter @dy/storybook exec playwright install chromium
 ```
+
+### Screenshots
+
+Conformance stories check computed styles, which can't see layout, clipping, overflow or stacking. A few stories also compare a screenshot with a committed reference, using Vitest's `toMatchScreenshot`: Button's `Matrix` (every intent, variant and size) and Card's `Layout`. A story calls `matchScreenshot({ element, name })` from `@package-internal/utils/storybook`, which does nothing in the Storybook UI. During a test run it sets the viewport to 1440 by 900, the top of the fluid range, waits for fonts, blurs focus, disables animations and hides the caret, compares, then restores the viewport. `.storybook/matchScreenshot.ts` and `.storybook/screenshots.mjs` hold the details.
+
+References sit beside their story, in `packages/react/src/components/<Name>/__screenshots__/<Name>.stories.tsx/`, named `<name>-<project>-<platform>.png`, such as `matrix-storybook-dark-chromium-linux.png`. Each color scheme's project writes its own reference, so every screenshot is compared in light and dark, and the project in the name keeps them apart.
+
+Only CI's Linux runner writes references, because fonts and anti-aliasing render differently on macOS. A story compares its screenshot only when the reference for its platform is committed, so a local run on macOS, and any run before a story's first reference lands, skips the comparison rather than failing or writing a reference. Locally, a screenshot story only checks what its `play` function asserts.
+
+Storybook locks file writes through the Vitest API. `vitest.config.mjs` unlocks them only when `CI` is set (`turbo.json` passes `CI` through to this task), so CI can write references and a mismatch's diff. When a screenshot doesn't match on CI, the run fails and uploads the `screenshot-diffs` artifact, holding the actual image and the diff.
+
+To add or refresh references:
+
+1. Push the branch, then run the **Screenshots** workflow on it: Actions, Screenshots, Run workflow, or `gh workflow run screenshots.yml --ref <branch>`.
+2. When it finishes, download its artifact into the repository root, where it unpacks under its repository paths: `gh run download <run-id> --name screenshot-references`.
+3. Look at every new or changed `*-linux.png` before committing it. A reference is what the next run must match, so commit only images that show the intended result.
+4. Commit them, such as `test(button): refresh screenshot references`, and push. CI compares against them from then on.
+
+Delete a story's reference to stop comparing it. To add a screenshot to a story, call `matchScreenshot` in its `play` function with a kebab-case name unique within the file, then run the workflow.

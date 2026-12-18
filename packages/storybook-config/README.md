@@ -33,4 +33,4 @@ Storybook recognizes a CSF 4 story by an import path ending in `/preview`, so ke
 
 ## Light and dark
 
-Both themes are Storybook's native ones, built with `create()`. Storybook has no switch between them, so the docs app's toolbar adds one, which sets the `colorScheme` global. Here, `colorScheme.ts` follows that global on Storybook's channel and sets `color-scheme` on the preview's root, which flips every token, and `ThemedDocsContainer` gives docs pages the matching theme. Tests have no toolbar, so they always run in `DEFAULT_COLOR_SCHEME`.
+Both themes are Storybook's native ones, built with `create()`. Storybook has no switch between them, so the docs app's toolbar adds one, which sets the `colorScheme` global. Here, `colorScheme.ts` follows that global on Storybook's channel and sets `color-scheme` on the preview's root, which flips every token, and `ThemedDocsContainer` gives docs pages the matching theme. Tests have no toolbar or channel, so the preview also applies the global in a `beforeEach`; the docs app's Vitest config runs every story once with each scheme as its initial global.

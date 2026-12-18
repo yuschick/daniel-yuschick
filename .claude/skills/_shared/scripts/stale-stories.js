@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 
 import { APPROVAL_REF } from './project.js';
 import { parseSpec, partFactsPath, specParts } from './spec.js';
@@ -16,7 +16,9 @@ import {
  ** changes the facts of a component that's already built, those stories can't
  ** pass until /implement rebuilds it, so /spec skips them from test runs on the
  ** spec branch, and /implement's component check fails until the build removes
- ** the skip. The docs page stays.
+ ** the skip. The docs page stays. A change only to description text skips
+ ** nothing: the stories test styles and props, and the docs page reads the
+ ** new prose from the facts without a rebuild.
  */
 
 const SKIP = /['"]!test['"]/;
@@ -63,6 +65,66 @@ export function addTestSkip({ source, component }) {
   };
 }
 
+/**
+ * A facts file without its Figma description text: the component's own and
+ * each component property's (a slot's), the prose the docs page renders. The
+ * hash goes too, as it's computed from the whole payload, description
+ * included. Every other field stays, so any other difference still counts.
+ *
+ * @param {unknown} facts The parsed facts file.
+ * @returns {unknown}
+ */
+function withoutDescriptions(facts) {
+  const copy = structuredClone(facts);
+  if (!copy || typeof copy !== 'object') return copy;
+  delete copy.hash;
+  const { payload } = copy;
+  if (!payload || typeof payload !== 'object') return copy;
+  delete payload.description;
+  for (const property of Object.values(payload.properties ?? {})) {
+    if (property && typeof property === 'object') delete property.description;
+  }
+  return copy;
+}
+
+/**
+ * How a facts file differs from its approved version. Only `'changed'` can
+ * break the stories: they test styles and props against the facts, never the
+ * description's prose, which only the docs page shows.
+ *
+ * @param {{ approved: string, current: string }} options Both files' text.
+ * @returns {'unchanged' | 'description' | 'changed'}
+ */
+export function compareFacts({ approved, current }) {
+  if (approved.trim() === current.trim()) return 'unchanged';
+  let approvedFacts;
+  let currentFacts;
+  try {
+    approvedFacts = JSON.parse(approved);
+    currentFacts = JSON.parse(current);
+  } catch {
+    return 'changed';
+  }
+  return isDeepStrictEqual(
+    withoutDescriptions(approvedFacts),
+    withoutDescriptions(currentFacts),
+  )
+    ? 'description'
+    : 'changed';
+}
+
+/**
+ * The verdict over the root's facts and each part's: one real change skips
+ * the stories, and description-only changes alone don't.
+ *
+ * @param {('unchanged' | 'description' | 'changed')[]} results
+ * @returns {'unchanged' | 'description' | 'changed'}
+ */
+export function combineFactsResults(results) {
+  if (results.includes('changed')) return 'changed';
+  return results.includes('description') ? 'description' : 'unchanged';
+}
+
 /** The component's stories file, matched by folder name in any case, so `icon-button` finds `IconButton/`. */
 function findStories(component) {
   const { root } = componentHome(component);
@@ -86,22 +148,30 @@ export function main() {
   }
 
   const { spec, facts } = componentPaths(component);
-  const isChanged = (file) => {
+  /** @returns {'unchanged' | 'description' | 'changed'} */
+  const compare = (file) => {
     const approved = git(['show', `${APPROVAL_REF}:${file}`]);
-    return (
-      approved.ok &&
-      existsSync(resolve(file)) &&
-      approved.output !== readFileSync(resolve(file), 'utf8').trim()
-    );
+    if (!approved.ok || !existsSync(resolve(file))) return 'unchanged';
+    return compareFacts({
+      approved: approved.output,
+      current: readFileSync(resolve(file), 'utf8'),
+    });
   };
   // A part with its own Figma component has its own facts beside the root's.
   const parts = specParts(parseSpec(readFileSync(resolve(spec), 'utf8')).meta);
-  if (
-    !isChanged(facts) &&
-    !parts.some(({ name }) => isChanged(partFactsPath(facts, name)))
-  ) {
+  const result = combineFactsResults([
+    compare(facts),
+    ...parts.map(({ name }) => compare(partFactsPath(facts, name))),
+  ]);
+  if (result === 'unchanged') {
     console.log(
       `UNCHANGED: the facts match ${APPROVAL_REF}, or the spec is new. Nothing to skip.`,
+    );
+    return;
+  }
+  if (result === 'description') {
+    console.log(
+      `DESCRIPTION ONLY: the facts differ from ${APPROVAL_REF} only in description text. Nothing to skip.`,
     );
     return;
   }

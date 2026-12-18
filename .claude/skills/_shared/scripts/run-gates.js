@@ -84,12 +84,14 @@ export function findDependents({
 }
 
 /**
- * Only what the build can break runs here. CI runs the whole repo on every PR
- * (build, every suite and the skills' own tests), so the gates never repeat it
- * on a laptop. Lint and types still cover every workspace: Turborepo caches
- * them, and they catch a consumer the change breaks.
+ * The default gates are the fast loop: the spec checks, lint and format on the
+ * component's own files, and its own tests and stories. When those pass, CI
+ * runs everything else on the PR (repo-wide lint and types, every other suite,
+ * the build, the dependents' stories and the skills' own tests), because
+ * repeating it on a laptop is what made a build take an hour. `isFull` adds the
+ * repo-wide checks back, for the approver or a final pass.
  *
- * @param {{ component: string, base: string, scripts?: string, folder?: string, dependents?: string[] }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only`, `check-component.js` and, for a page, `check-page.js`. `folder` is the component's folder, and `dependents` the folders that import it.
+ * @param {{ component: string, base: string, scripts?: string, folder?: string, dependents?: string[], isFull?: boolean }} options `scripts` is the calling skill's folder, which provides `preflight.js --approval-only`, `check-component.js` and, for a page, `check-page.js`. `folder` is the component's folder, and `dependents` the folders that import it. Dependents' stories run only with `isFull`.
  * @returns {{ name: string, command: string }[]}
  */
 export function listGates({
@@ -98,9 +100,14 @@ export function listGates({
   scripts = IMPLEMENT_SCRIPTS,
   folder = component,
   dependents = [],
+  isFull = false,
 }) {
   const isPage = buildKind(component) === 'page';
-  const filters = [folder, ...dependents].join(' ');
+  const filters = [folder, ...(isFull ? dependents : [])].join(' ');
+  const isFast = !isFull && !isPage;
+  const { root } = isFast ? componentHome(component) : { root: '' };
+  const packageRoot = project.paths.componentsPackage;
+  const folderInPackage = `${root.slice(packageRoot.length + 1)}/${folder}`;
   return [
     {
       name: 'approval',
@@ -116,11 +123,26 @@ export function listGates({
           name: 'component',
           command: `node ${scripts}/check-component.js --component ${component} --base ${base}`,
         },
-    {
-      name: 'lint and types',
-      // `--continue`, so one failed task can't hide the others.
-      command: 'pnpm turbo run lint check-types --ui=stream --continue',
-    },
+    isFast
+      ? {
+          name: 'lint',
+          // Only this component's files, so it takes seconds, not the repo.
+          command: `pnpm --filter ${project.packages.components} exec eslint ${folderInPackage} --max-warnings 0 && pnpm --filter ${project.packages.components} exec stylelint "${folderInPackage}/**/*.css" --max-warnings 0 --allow-empty-input`,
+        }
+      : {
+          name: 'lint and types',
+          // `--continue`, so one failed task can't hide the others.
+          command: 'pnpm turbo run lint check-types --ui=stream --continue',
+        },
+    ...(isFast
+      ? [
+          {
+            name: 'types',
+            // The component package only: the stories and tests live in it.
+            command: `pnpm --filter ${project.packages.components} check-types`,
+          },
+        ]
+      : []),
     ...(isPage
       ? [
           {
@@ -138,22 +160,36 @@ export function listGates({
             command: `pnpm --filter ${project.packages.storybook} test ${filters}`,
           },
         ]),
-    { name: 'format', command: 'pnpm format:check' },
+    {
+      name: 'format',
+      command: isFast
+        ? `pnpm exec prettier --check ${root}/${folder} ${project.paths.specs}/${component}`
+        : 'pnpm format:check',
+    },
   ];
 }
 
 /**
  * A change to Markdown alone, such as a spec amendment, can't break lint,
  * types or tests, so after a pass only the checks that read Markdown run again.
+ * A change the file hash can't see, a comment or Prettier's layout, reruns only
+ * the approval and scope checks.
  *
  * @param {{ gates: { name: string, command: string }[], changed: string[] | null }} options `changed` lists the files changed since the last pass, or is `null` when nothing has passed.
  * @returns {{ gates: { name: string, command: string }[], carried: string[] }}
  */
 export function selectGates({ gates, changed }) {
-  const markdownOnly =
-    changed !== null && changed.every((file) => file.endsWith('.md'));
-  if (!markdownOnly) return { gates, carried: [] };
-  const rerun = new Set(['approval', 'component', 'page', 'format']);
+  if (changed === null) return { gates, carried: [] };
+  // Nothing changed that the hash sees (a comment or a format change): only the
+  // cheap spec and scope checks run again, and everything else is kept.
+  const isUnchanged = changed.length === 0;
+  const markdownOnly = changed.every((file) => file.endsWith('.md'));
+  if (!isUnchanged && !markdownOnly) return { gates, carried: [] };
+  const rerun = new Set(
+    isUnchanged
+      ? ['approval', 'component', 'page']
+      : ['approval', 'component', 'page', 'format'],
+  );
   return {
     gates: gates.filter(({ name }) => rerun.has(name)),
     carried: gates
@@ -167,10 +203,13 @@ export function main({
   scripts = IMPLEMENT_SCRIPTS,
 } = {}) {
   const { values } = parseArgs({
-    options: { component: { type: 'string' } },
+    options: {
+      component: { type: 'string' },
+      full: { type: 'boolean', default: false },
+    },
   });
   if (!values.component)
-    throw new Error('Usage: run-gates.js --component <name>');
+    throw new Error('Usage: run-gates.js --component <name> [--full]');
 
   const paths = componentPaths(values.component, skill);
   const run = readRun(paths.cache);
@@ -194,7 +233,8 @@ export function main({
       base: run.base,
       scripts,
       folder,
-      dependents: isPage ? [] : findDependents({ folder }),
+      dependents: isPage || !values.full ? [] : findDependents({ folder }),
+      isFull: values.full,
     }),
     changed: passedFiles === null ? null : changedFiles(passedFiles, files),
   });

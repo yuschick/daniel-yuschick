@@ -22,11 +22,21 @@ function applyColorScheme(colorScheme: ColorScheme) {
   });
 }
 
-function handleGlobals({ globals }: { globals?: Globals }) {
+/**
+ * Applies the scheme the `colorScheme` global names, if it isn't applied
+ * already. The preview runs it before every story too, because a test renders
+ * a story with no channel to hear the global on: that's how a test project's
+ * `initialGlobals` reaches the root.
+ */
+export function followColorSchemeGlobal(globals: Globals | undefined) {
   const colorScheme: unknown = globals?.[COLOR_SCHEME_GLOBAL];
   if (isColorScheme(colorScheme) && colorScheme !== currentColorScheme) {
     applyColorScheme(colorScheme);
   }
+}
+
+function handleGlobals({ globals }: { globals?: Globals }) {
+  followColorSchemeGlobal(globals);
 }
 
 /**

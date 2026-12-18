@@ -46,7 +46,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 
 ### One step per command
 
-- Every skill is user-invoked (`disable-model-invocation: true`) and never runs another skill. A person decides when the next step starts.
+- Every skill is started by a person, who may tell an agent to run one (`/implement` runs as concurrent subagents, one worktree each). A skill never runs another skill on its own: a person decides when the next step starts.
 - Every skill ends by printing what it produced and the next command, for example `Next: /pr`.
 - A stopped skill says why and what would unblock it, so the session can be landed or parked.
 

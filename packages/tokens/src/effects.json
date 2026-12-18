@@ -10,7 +10,7 @@
           "blur": { "value": 24, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
         },
-        "$description": "Elevation for floating elements above the page: popovers and menus. In CSS: box-shadow: var(--dy-elevation-high). Always pair it with a border-width/default solid transparent border, so forced colours mode still draws a frame when it removes shadows (CSS-08). Colour: dy/color/shadow.",
+        "$description": "Elevation for floating elements above the page: popovers and menus. In CSS: box-shadow: var(--dy-elevation-high). Always pair it with a border-width/default solid transparent border, so forced colors mode still draws a frame when it removes shadows (CSS-08). Color: dy/color/shadow.",
         "$extensions": {
           "com.figma": {
             "styleId": "S:aa300aa6ca26e0f88380bc523c5ee53aa4c26113,"
@@ -29,7 +29,7 @@
             "blur": { "value": 24, "unit": "px" },
             "spread": { "value": 0, "unit": "px" }
           },
-          "$description": "Elevation for floating elements above the page: popovers and menus. In CSS: box-shadow: var(--dy-elevation-high). Always pair it with a border-width/default solid transparent border, so forced colours mode still draws a frame when it removes shadows (CSS-08). Light counterpart of dy/elevation/high. Colour: dy/light/color/shadow.",
+          "$description": "Elevation for floating elements above the page: popovers and menus. In CSS: box-shadow: var(--dy-elevation-high). Always pair it with a border-width/default solid transparent border, so forced colors mode still draws a frame when it removes shadows (CSS-08). Light counterpart of dy/elevation/high. Color: dy/light/color/shadow.",
           "$extensions": {
             "com.figma": {
               "styleId": "S:6ffa8215b5dce2e9401af8665df525ae5d9c3e0c,"

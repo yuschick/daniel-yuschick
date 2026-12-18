@@ -4,9 +4,10 @@
  *
  * Stories render on the surface components sit on, not the browser's white
  * canvas, with the text color that pairs with it. Dark is the default
- * scheme: the toolbar's theme toggle overrides it inline on the root (see
- * @dy/storybook-config's colorScheme.ts), and color-scheme gives the
- * browser's own defaults (scrollbars, form controls) the same scheme.
+ * scheme: the toolbar's theme toggle, and the light test project, override
+ * it inline on the root (see @dy/storybook-config's colorScheme.ts), and
+ * color-scheme gives the browser's own defaults (scrollbars, form controls)
+ * the same scheme.
  */
 @layer dy.base {
   :root {

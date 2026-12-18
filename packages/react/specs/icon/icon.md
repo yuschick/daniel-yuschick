@@ -1,7 +1,7 @@
 ---
 component: Icon
 figmaNode: 259:508
-factsHash: 1360b08a
+factsHash: 1a4b5d1a
 ---
 
 # Icon

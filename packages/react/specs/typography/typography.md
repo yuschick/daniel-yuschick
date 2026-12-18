@@ -1,7 +1,7 @@
 ---
 component: Typography
 figmaNode: 344:7916
-factsHash: 095049ad
+factsHash: 62d11632
 ---
 
 # Typography

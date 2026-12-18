@@ -2,7 +2,7 @@
  * Escape hatches are the places code steps around a rule: lint and type
  * suppressions. They're feedback, not failures, so each one is kept with the
  * reason it gives, and the tally says how many meet GEN-01: the exact rule,
- * why, and a path to resolution.
+ * why, and a path to resolution (a TODO or a tracking issue).
  */
 
 /** @typedef {'eslint' | 'stylelint' | 'typescript'} EscapeHatchTool */
@@ -15,7 +15,7 @@
  * @property {string} directive Such as `eslint-disable-next-line`
  * @property {string[]} rules The rules it names; always empty for TypeScript
  * @property {string | null} reason The explanation it gives, if any
- * @property {boolean} isTracked It links an issue or a TODO
+ * @property {boolean} isTracked It gives a TODO or a tracking issue
  * @property {boolean} meetsGen01 It names its rule (where a tool has rules),
  *   explains itself and is tracked; `@ts-ignore` and `@ts-nocheck` never do
  */
@@ -34,7 +34,9 @@
 const DIRECTIVE =
   /(?:\/\/|\/\*)\s*(eslint-disable(?:-next-line|-line)?|stylelint-disable(?:-next-line|-line)?|@ts-(?:expect-error|ignore|nocheck))(?=[\s*:]|$)(.*)$/gm;
 
-const TRACKED = /\bTODO\b|#\d+|https?:\/\//;
+// GEN-01's path to resolution: a TODO or a tracking issue. Kept identical to
+// RESOLUTION in @dy/configs' dy/suppression-resolution and check-component
+const TRACKED = /\bTODO\b|#\d+|\/issues\/\d+/;
 
 /**
  * @param {string} directive

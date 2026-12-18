@@ -24,10 +24,12 @@ function testCaseOf(fullName, state, { mode = 'run', message } = {}) {
 /**
  * @param {string} file
  * @param {ReturnType<typeof testCaseOf>[]} testCases
+ * @param {string} [projectName]
  */
-function testModuleOf(file, testCases) {
+function testModuleOf(file, testCases, projectName = '') {
   return {
     moduleId: `${packageDirectory}/${file}`,
+    project: { name: projectName },
     children: { allTests: () => testCases },
   };
 }
@@ -87,6 +89,28 @@ describe('collectVitestResults', () => {
         },
       ],
     });
+  });
+
+  test('names the project of a failure when the package has several', () => {
+    const results = collectVitestResults(
+      [
+        testModuleOf(
+          'src/a.stories.tsx',
+          [testCaseOf('Default', 'failed', { message: 'color-contrast' })],
+          'storybook (light) (chromium)',
+        ),
+      ],
+      [],
+      options,
+    );
+
+    assert.deepEqual(results.failures, [
+      {
+        name: 'storybook (light) (chromium) > Default',
+        file: 'src/a.stories.tsx',
+        message: 'color-contrast',
+      },
+    ]);
   });
 
   test('reports an unhandled error as a failure without a file', () => {

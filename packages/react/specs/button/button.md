@@ -1,7 +1,7 @@
 ---
 component: Button
 figmaNode: 148:2149
-factsHash: 2dadeff8
+factsHash: f5e3dd06
 ---
 
 # Button

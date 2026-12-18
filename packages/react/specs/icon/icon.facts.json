@@ -1,8 +1,8 @@
 {
-  "hash": "1360b08a",
+  "hash": "1a4b5d1a",
   "payload": {
     "source": { "id": "259:508", "name": "Icon", "type": "COMPONENT_SET" },
-    "description": "The single icon component for the system: one glyph from the DY icon set (Lucide; ISC and MIT, see @dy/icons LICENSE) at one of 6 sizes.\nPURPOSE: Every icon in the UI, on its own or inside a component slot such as Button and Anchor iconLeading / iconTrailing.\nBEHAVIOR: size (xs | s | m | l | xl | inherit) maps to dy/size/icon/* (12/16/20/24/32px). inherit is 1em square in code, so the icon scales with the surrounding font-size, such as an inline Anchor’s icon; it has no token, by design, and Figma draws it at 16px, bound to dy/size/icon/s. The icon property swaps the glyph; only components in the Icons section are valid glyphs. Glyphs are drawn on a 24×24 grid with a 2px stroke, and the stroke scales with size, as an SVG viewBox does in code.\nCOMPOSITION: A square frame holding one glyph instance. No padding, fill or border. Color is the stroke, bound to dy/color/text/default here; in code the glyph uses currentColor and inherits the surrounding text color, so containing components override the color, not Icon.\nUSAGE: Pair an icon with a visible text label whenever possible. Pick the size that matches the adjacent text or the containing component’s size, rather than overriding the frame.\nACCESSIBILITY: Decorative by default: hidden from assistive tech (aria-hidden) because the adjacent label carries the meaning. An icon that conveys meaning on its own takes a label, which renders role=&quot;img&quot; with that accessible name. Never rely on an icon alone for an interactive control’s name.\nCODE GENERATION NOTES: Maps to ONE Icon component in @dy/react. icon takes an icon component from @dy/icons/react (e.g. ChevronDownIcon), never a string name or a ReactNode. size is a prop that selects a --dy-size-icon-* token, or, for inherit, 1em. Do not emit a component per glyph or per size, and do not inline SVG markup.",
+    "description": "The single icon component for the system: one glyph from the DY icon set (Lucide; ISC and MIT, see @dy/icons LICENSE) at one of 6 sizes.\nPURPOSE: Every icon in the UI, on its own or inside a component slot such as Button and Anchor iconLeading / iconTrailing.\nPROPS: icon (an IconComponent from @dy/icons/react, required: the glyph) and size (xs | s | m | l | xl | inherit; default m). Native span attributes and ref pass through.\nBEHAVIOR: size maps to dy/size/icon/* (12/16/20/24/32px). inherit is 1em square in code, so the icon scales with the surrounding font-size, such as an inline Anchor’s icon; it has no token, by design, and Figma draws it at 16px, bound to dy/size/icon/s. The icon property swaps the glyph; only components in the Icons section are valid glyphs. Glyphs are drawn on a 24×24 grid with a 2px stroke, and the stroke scales with size, as an SVG viewBox does in code.\nCOMPOSITION: A square frame holding one glyph instance. No padding, fill or border. Color is the stroke, bound to dy/color/text/default here; in code the glyph uses currentColor and inherits the surrounding text color, so containing components override the color, not Icon.\nUSAGE: Pair an icon with a visible text label whenever possible. Pick the size that matches the adjacent text or the containing component’s size, rather than overriding the frame.\nACCESSIBILITY: Decorative by default: hidden from assistive tech (aria-hidden) because the adjacent label carries the meaning. An icon that conveys meaning on its own takes a label, which renders role=&quot;img&quot; with that accessible name. Never rely on an icon alone for an interactive control’s name.\nCODE GENERATION NOTES: Maps to ONE Icon component in @dy/react. icon takes an icon component from @dy/icons/react (e.g. ChevronDownIcon), never a string name or a ReactNode. size is a prop that selects a --dy-size-icon-* token, or, for inherit, 1em. Do not emit a component per glyph or per size, and do not inline SVG markup.",
     "properties": {
       "icon#259:0": {
         "type": "INSTANCE_SWAP",
@@ -55,6 +55,50 @@
           {
             "type": "COMPONENT",
             "key": "14ac0d7b788bd0c69cd0f521ad06949ed9db9885"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "a1ba72f1f687148a9da11d75f48e61c0dc7076a6"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "916abeca526b854d8ce01301d2396b6bdb4699cf"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "dcfd3f1464d5046012ec006439739715bf619062"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "71abe512c37ace7d72afc29e5a6b7c4f274ee41b"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "662fe408b33bd9fc7ce43f8ec8e962fdfdcc638c"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "d4529247e1616fb9e0785235549f9a9ac3e92d41"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "5942651653b7f474dc6e1cc10d25e10d90a8960c"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "aaf7b98dbb2da6c80bf6b3ce1144993c700ab01c"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "c617d93d49d17254011fe7fd2807940e1ef04320"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "e35a54789783dc447d3c660e12b7b91b9ea72793"
+          },
+          {
+            "type": "COMPONENT",
+            "key": "e46ff5f56fbf5ddf92e047d1bf9bbc4bca3fa311"
           }
         ]
       },
@@ -70,7 +114,8 @@
       "walked": 18,
       "summarized": 18,
       "hidden": 0,
-      "insideHidden": 0
+      "insideHidden": 0,
+      "insideIllustrations": 0
     },
     "summarized": [
       {

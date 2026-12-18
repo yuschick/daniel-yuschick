@@ -7,6 +7,8 @@ import turbo from 'eslint-plugin-turbo';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import { dyPlugin } from './plugin/index.js';
+
 /**
  * `no-restricted-syntax` selectors shared by every config. Exported so that
  * configs which add their own selectors can extend the list instead of
@@ -75,6 +77,9 @@ export function createBaseConfig({ tsconfigRootDir }) {
       linterOptions: {
         reportUnusedDisableDirectives: 'error',
       },
+      plugins: {
+        dy: dyPlugin,
+      },
       settings: {
         // TypeScript reports unresolved imports, so the built-in Node
         // resolver is enough for classifying imports in `import-x/order`
@@ -92,6 +97,13 @@ export function createBaseConfig({ tsconfigRootDir }) {
           'error',
           { ignore: ['eslint-enable'] },
         ],
+        // A suppression can't switch off the check on suppressions
+        '@eslint-community/eslint-comments/no-restricted-disable': [
+          'error',
+          'dy/suppression-resolution',
+        ],
+        // The description must give a TODO or a tracking issue
+        'dy/suppression-resolution': 'error',
 
         '@typescript-eslint/adjacent-overload-signatures': 'error',
         '@typescript-eslint/array-type': [

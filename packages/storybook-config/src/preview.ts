@@ -3,8 +3,9 @@ import type { A11yParameters } from '@storybook/addon-a11y';
 import addonDesigns from '@storybook/addon-designs';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
+import type { Globals } from 'storybook/internal/types';
 
-import { syncColorScheme } from './colorScheme';
+import { followColorSchemeGlobal, syncColorScheme } from './colorScheme';
 import { ComponentDocsPage } from './ComponentDocsPage';
 import { COLOR_SCHEME_GLOBAL, DEFAULT_COLOR_SCHEME } from './theme';
 import { ThemedDocsContainer } from './ThemedDocsContainer';
@@ -21,13 +22,19 @@ export const previewAnnotations = {
   // docs page finds no primary story, and loses its preview and props table.
   tags: ['autodocs'],
   // The toolbar's theme toggle sets this global; it has no toolbar of its
-  // own. Tests have no toolbar, so they always run in the default scheme.
+  // own. Tests have no toolbar: the docs app's Vitest config runs every story
+  // twice, once per scheme, by setting it in each project's initialGlobals.
   globalTypes: {
     [COLOR_SCHEME_GLOBAL]: {
       description: 'The color scheme stories and docs pages render in',
     },
   },
   initialGlobals: { [COLOR_SCHEME_GLOBAL]: DEFAULT_COLOR_SCHEME },
+  // Applies the scheme before the story renders, so axe checks it in the
+  // scheme its test names, not whichever one ran before.
+  beforeEach: ({ globals }: { globals: Globals }) => {
+    followColorSchemeGlobal(globals);
+  },
   parameters: {
     a11y: {
       // Axe violations fail the story's test (A11Y-14).
