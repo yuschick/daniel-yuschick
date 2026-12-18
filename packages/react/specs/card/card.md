@@ -1,7 +1,7 @@
 ---
 component: Card
 figmaNode: 349:7852
-factsHash: 904f97a6
+factsHash: 892d89d7
 ---
 
 # Card

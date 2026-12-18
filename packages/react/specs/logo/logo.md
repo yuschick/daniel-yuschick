@@ -1,7 +1,7 @@
 ---
 component: Logo
 figmaNode: 203:990
-factsHash: 91f1dd50
+factsHash: 0eaca380
 ---
 
 # Logo

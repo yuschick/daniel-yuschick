@@ -16,6 +16,34 @@ function fnv1a(text) {
   return (hash >>> 0).toString(16).padStart(8, '0');
 }
 
+// use_figma's cloud runtime hands the script text with HTML entities in it
+// (&quot; for "), and a description pasted into Figma can hold them too.
+// Decoding every string before hashing keeps the facts readable, and the same
+// in any runtime. &amp; goes last, so &amp;quot; comes out as &quot;.
+const ENTITIES = [
+  ['&quot;', '"'],
+  ['&#39;', "'"],
+  ['&lt;', '<'],
+  ['&gt;', '>'],
+  ['&amp;', '&'],
+];
+
+function decodeEntities(value) {
+  if (typeof value === 'string') {
+    return ENTITIES.reduce(
+      (text, [entity, character]) => text.replaceAll(entity, character),
+      value,
+    );
+  }
+  if (Array.isArray(value)) return value.map(decodeEntities);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, decodeEntities(entry)]),
+    );
+  }
+  return value;
+}
+
 const toHex = (channel) =>
   Math.round(channel * 255)
     .toString(16)
@@ -306,7 +334,7 @@ for (const [path, record] of layers) {
   }
 }
 
-const payload = {
+const payload = decodeEntities({
   source: { id: root.id, name: root.name, type: root.type },
   description: root.description,
   properties: definitions,
@@ -315,6 +343,6 @@ const payload = {
   coverage,
   summarized,
   hidden,
-};
+});
 
 return { hash: fnv1a(JSON.stringify(payload)), payload };

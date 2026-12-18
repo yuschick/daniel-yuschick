@@ -1,8 +1,8 @@
 ---
 component: Select
 figmaNode: 580:57655
-factsHash: 753bec5c
-parts.select-picker: 580:57695 a70e6de3
+factsHash: be67d981
+parts.select-picker: 580:57695 64d1fa6c
 ---
 
 # Select

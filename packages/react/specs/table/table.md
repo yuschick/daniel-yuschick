@@ -1,7 +1,7 @@
 ---
 component: Table
 figmaNode: 572:38266
-factsHash: 31b45867
+factsHash: 447b849b
 ---
 
 # Table

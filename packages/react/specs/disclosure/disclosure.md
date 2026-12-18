@@ -1,7 +1,7 @@
 ---
 component: Disclosure
 figmaNode: 548:48721
-factsHash: ad5c4e64
+factsHash: 61275f12
 ---
 
 # Disclosure

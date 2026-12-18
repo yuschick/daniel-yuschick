@@ -2,7 +2,7 @@
 component: Navigation
 figmaNode: 349:11281
 factsHash: e5d5400d
-parts.navigation-item: 349:11237 73a8fe70
+parts.navigation-item: 349:11237 05f5193a
 ---
 
 # Navigation

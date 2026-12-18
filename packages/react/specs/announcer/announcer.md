@@ -1,7 +1,7 @@
 ---
 component: Announcer
 figmaNode: 598:99826
-factsHash: cacc0444
+factsHash: 7536b7c5
 ---
 
 # Announcer

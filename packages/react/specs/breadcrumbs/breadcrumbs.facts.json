@@ -1,12 +1,12 @@
 {
-  "hash": "b98578b6",
+  "hash": "2ce99166",
   "payload": {
     "source": {
       "id": "598:99932",
       "name": "Breadcrumbs",
       "type": "COMPONENT"
     },
-    "description": "Where a page sits in the site: a trail of links from the top down. Built as Breadcrumbs, with Breadcrumbs.Item, in @dy/react.\nPURPOSE: One step back up the site, and a sense of place. It stands where a page&#39;s eyebrow would, above the title, so it has the eyebrow&#39;s type.\nCOMPOSITION: &lt;Breadcrumbs&gt;&lt;Breadcrumbs.Item href=&quot;/work&quot;&gt;Work&lt;/Breadcrumbs.Item&gt;&lt;Breadcrumbs.Item&gt;Posti&lt;/Breadcrumbs.Item&gt;&lt;/Breadcrumbs&gt;. The gap on either side of a separator is space/xs, and a long trail wraps.\nPROPS: children (Breadcrumbs.Item elements) and aria-label (string, default &quot;Breadcrumb&quot;). Native attributes and ref pass through.\nUSAGE: Two or more levels deep, not on top-level pages. Leave the current page out when the title right below it says the same thing, as on an article.\nACCESSIBILITY: The APG breadcrumb pattern: a nav named &quot;Breadcrumb&quot; holding an ol. Labels are in sentence case in the source, and CSS uppercases them (A11Y-15).\nCODE GENERATION NOTES: Compound, as Navigation is. Breadcrumbs draws nothing but the list: see BreadcrumbsItem.",
+    "description": "Where a page sits in the site: a trail of links from the top down. Built as Breadcrumbs, with Breadcrumbs.Item, in @dy/react.\nPURPOSE: One step back up the site, and a sense of place. It stands where a page's eyebrow would, above the title, so it has the eyebrow's type.\nCOMPOSITION: <Breadcrumbs><Breadcrumbs.Item href=\"/work\">Work</Breadcrumbs.Item><Breadcrumbs.Item>Posti</Breadcrumbs.Item></Breadcrumbs>. The gap on either side of a separator is space/xs, and a long trail wraps.\nPROPS: children (Breadcrumbs.Item elements) and aria-label (string, default \"Breadcrumb\"). Native attributes and ref pass through.\nUSAGE: Two or more levels deep, not on top-level pages. Leave the current page out when the title right below it says the same thing, as on an article.\nACCESSIBILITY: The APG breadcrumb pattern: a nav named \"Breadcrumb\" holding an ol. Labels are in sentence case in the source, and CSS uppercases them (A11Y-15).\nCODE GENERATION NOTES: Compound, as Navigation is. Breadcrumbs draws nothing but the list: see BreadcrumbsItem.",
     "properties": {
       "Items#598:263": {
         "type": "SLOT",
