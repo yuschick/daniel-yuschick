@@ -1,6 +1,10 @@
 import { about } from '@portfolio-content/about';
 import { accessibility } from '@portfolio-content/accessibility';
-import { articles, type ArticleSlug } from '@portfolio-content/articles';
+import {
+  articles,
+  type ArticleSlug,
+  getDateModified,
+} from '@portfolio-content/articles';
 import { books } from '@portfolio-content/books';
 import {
   caseStudies,
@@ -76,7 +80,7 @@ const articlePages = Object.fromEntries(
       ...(article.publication && { canonicalUrl: article.publication.href }),
       description: article.summary,
       group: 'article',
-      lastModified: article.date,
+      lastModified: getDateModified(article) ?? article.date,
       path: article.href,
       render: () => renderArticle({ article }),
       title: article.title,
