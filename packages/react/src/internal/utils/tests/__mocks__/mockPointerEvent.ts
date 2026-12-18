@@ -3,10 +3,10 @@ import { vi } from 'vitest';
 export function disablePointerEvents() {
   const savedPointerEvent = window.PointerEvent;
   const savedOnpointerdown = window.onpointerdown;
-  // @ts-expect-error -- Deleting to simulate environments without PointerEvent support
-  delete window.PointerEvent;
-  // @ts-expect-error -- Deleting to simulate environments without PointerEvent support
-  delete window.onpointerdown;
+  // Simulates an environment without PointerEvent support. Reflect, unlike
+  // `delete`, may remove a property the DOM types declare as required.
+  Reflect.deleteProperty(window, 'PointerEvent');
+  Reflect.deleteProperty(window, 'onpointerdown');
 
   return () => {
     window.PointerEvent = savedPointerEvent;

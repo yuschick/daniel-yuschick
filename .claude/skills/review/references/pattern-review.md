@@ -17,7 +17,7 @@ Change nothing. You report; you never fix.
 
 ## What the scripts already proved
 
-The gate results passed on this exact code: lint (ESLint and Stylelint, with the token-only value lists), types, build, tests, format, that every `--dy-*` token exists, no raw colors in scripts, a tracking issue on each suppression, the page spec's shape, and the scope of the diff. Don't repeat these checks. Do check that the tests are able to fail: a test that asserts nothing proves nothing.
+The gate results passed on this exact code: lint (ESLint and Stylelint, with the token-only value lists), types, build, tests, format, that every `--dy-*` token exists, no raw colors in scripts, a TODO or tracking issue on each suppression, the page spec's shape, and the scope of the diff. Don't repeat these checks. Do check that the tests are able to fail: a test that asserts nothing proves nothing.
 
 ## Review in both directions
 

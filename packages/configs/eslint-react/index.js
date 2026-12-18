@@ -5,11 +5,11 @@ import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 import { createBaseConfig, restrictedSyntax } from '../eslint/index.js';
-import { dyPlugin } from './plugin/index.js';
 
 /**
  * The shared ESLint configuration for React packages: the base config plus
- * React, hooks and accessibility rules, and the custom `dy` rules.
+ * React, hooks and accessibility rules, and the React `dy` rules (the base
+ * config registers the `dy` plugin).
  *
  * @param {{ tsconfigRootDir: string }} options
  * @returns {import('eslint').Linter.Config[]}
@@ -24,9 +24,6 @@ export function createReactConfig({ tsconfigRootDir }) {
         reactHooks.configs.flat.recommended,
         jsxA11y.configs.strict,
       ],
-      plugins: {
-        dy: dyPlugin,
-      },
       rules: {
         // RX-08: compound components validate their direct children with
         // React.Children.forEach, which this rule would forbid.

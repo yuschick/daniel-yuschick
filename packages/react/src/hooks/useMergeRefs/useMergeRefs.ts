@@ -44,22 +44,19 @@ export function useMergeRefs<Instance>(
   const refsKey = refs.map(getRefKey).join(',');
 
   return useMemo(() => {
-    /* eslint-disable-next-line eqeqeq -- intentional loose check */
-    if (refs.every((ref) => ref == null)) {
+    if (refs.every((ref) => ref === null || ref === undefined)) {
       return null;
     }
 
     const refEffect = (instance: Instance) => {
       const cleanups = refs.map((ref) => {
-        /* eslint-disable-next-line eqeqeq -- intentional loose check */
-        if (ref == null) {
+        if (ref === null || ref === undefined) {
           return;
         }
 
         if (typeof ref === 'function') {
           const refCallback = ref;
-          /* eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- intentional void checks for broader support */
-          const refCleanup: void | (() => void) = refCallback(instance);
+          const refCleanup = refCallback(instance);
           return typeof refCleanup === 'function'
             ? refCleanup
             : () => {
@@ -85,8 +82,7 @@ export function useMergeRefs<Instance>(
         cleanupRef.current = undefined;
       }
 
-      /* eslint-disable-next-line eqeqeq -- intentional loose check */
-      if (value != null) {
+      if (value !== null && value !== undefined) {
         cleanupRef.current = refEffect(value);
       }
     };

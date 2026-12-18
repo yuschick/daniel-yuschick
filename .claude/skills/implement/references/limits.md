@@ -12,7 +12,7 @@ What `/implement` can't prove, or proves only in part.
 - Approvals and gate results live in `node_modules/.cache`. Hooks deny the file tools there, but a shell command the approver approves could still change them.
 - Skill hooks don't run inside subagents, so `.claude/settings.json` registers the guards for them. It's read from the folder the session started in, so a session started on a commit without that registration leaves its subagents unguarded, and only the scope gate holds.
 - The hooks judge a call by the branch of its working directory. A subagent that stays in another checkout and reaches a build's worktree by path or with `cd` isn't guarded, so a subagent that builds needs its own isolated worktree.
-- The suppression check confirms an issue is cited, not that the issue exists.
+- The suppression check confirms a TODO or an issue is cited, not that the issue exists or the TODO is real.
 - The API check covers the component's own props. It can't see attributes set inside the component or names exported beside it, which rest on the cold review.
 - Inline styles have no exception yet. A component that truly needs one has to raise it with the approver, and the check changes through its own PR.
 - `Conformance` checks styles the facts describe. Layout, wrapping and behavior rest on the other stories and the review.

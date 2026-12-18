@@ -22,25 +22,27 @@ import { createNextConfig } from '@dy/configs/eslint-react';
 export default createReactConfig({ tsconfigRootDir: import.meta.dirname });
 ```
 
-- **Base:** JavaScript, TypeScript (type-aware, `strictTypeChecked`), imports, disable-comment discipline and Turborepo env vars. `tsconfigRootDir` points type-aware linting at the package's `tsconfig.json`.
-- **React:** adds React (`@eslint-react`, strict type-checked), hooks, accessibility (`jsx-a11y-x`, strict) and the custom `dy` rules. Stories (`*.stories.tsx`) and `internal/` files may define several components and use default exports.
+- **Base:** JavaScript, TypeScript (type-aware, `strictTypeChecked`), imports, disable-comment discipline, Turborepo env vars and the `dy` plugin. `tsconfigRootDir` points type-aware linting at the package's `tsconfig.json`.
+- **React:** adds React (`@eslint-react`, strict type-checked), hooks, accessibility (`jsx-a11y-x`, strict) and the React `dy` rules. Stories (`*.stories.tsx`) and `internal/` files may define several components and use default exports.
 - **Next.js:** adds Core Web Vitals rules and allows default exports in App Router files.
 
 ### Custom `dy` rules
 
-Rules for standards that no published plugin covers. Each lives in [`eslint-react/plugin/rules/`](eslint-react/plugin/rules) with a test next to it (`pnpm test`).
+Rules for standards that no published plugin covers. Each lives in [`eslint/plugin/rules/`](eslint/plugin/rules) with a test next to it (`pnpm test`). The base config registers the plugin and turns on `dy/suppression-resolution`; the React config turns on the rest.
 
-| Rule                        | Standard | Requires                                                                                  |
-| :-------------------------- | :------- | :---------------------------------------------------------------------------------------- |
-| `dy/one-component-per-file` | RX-06    | One JSX-rendering component per file                                                      |
-| `dy/ref-naming`             | RX-02    | Components: `ref: externalRef` and `internal*Ref`; hooks and utilities: refs end in `Ref` |
-| `dy/rest-spread-name`       | TS-01    | Remaining props named `...htmlAttributes` or `...[component]AndHTMLAttributes`            |
+| Rule                        | Standard | Requires                                                                                                              |
+| :-------------------------- | :------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `dy/one-component-per-file` | RX-06    | One JSX-rendering component per file                                                                                  |
+| `dy/ref-naming`             | RX-02    | Components: `ref: externalRef` and `internal*Ref`; hooks and utilities: refs end in `Ref`                             |
+| `dy/rest-spread-name`       | TS-01    | Remaining props named `...htmlAttributes` or `...[component]AndHTMLAttributes`                                        |
+| `dy/suppression-resolution` | GEN-01   | An `eslint-disable*` names its rule; it and `@ts-expect-error` say why after `--` and give a TODO or a tracking issue |
 
 ### Other rules backing the standards
 
 | Rule                                              | Standard |
 | :------------------------------------------------ | :------- |
 | `@eslint-community/eslint-comments/*`             | GEN-01   |
+| `@typescript-eslint/ban-ts-comment` (preset)      | GEN-01   |
 | `id-length`                                       | GEN-02   |
 | `import-x/no-default-export`                      | RX-04    |
 | `no-restricted-imports` (`@dy/react/*`)           | RX-05    |
