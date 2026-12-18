@@ -1,7 +1,6 @@
 ---
 name: pr
-description: Verify the current branch the way the skill that handed it off requires, then push it and open its pull request, or update the one already open, from the handoff and the repo's template. The only skill that pushes; it never approves or merges. Run only when the approver invokes /pr.
-disable-model-invocation: true
+description: Verify the current branch the way the skill that handed it off requires, then push it and open its pull request, or update the one already open, from the handoff and the repo's template. The only skill that pushes; it never approves or merges. Run when the approver invokes /pr, or tells an agent to, alone or after the skill that made the branch, such as /spec or /implement.
 argument-hint: ''
 allowed-tools: Bash(node .claude/skills/pr/scripts/*) Bash(git status *) Bash(git log *) Bash(git branch --show-current) Bash(git push -u origin *) Bash(gh pr create *) Bash(/opt/homebrew/bin/gh pr create *) Bash(gh pr edit * --body-file node_modules/.cache/skills/*) Bash(/opt/homebrew/bin/gh pr edit * --body-file node_modules/.cache/skills/*) Edit(node_modules/.cache/skills/**)
 hooks:
@@ -26,6 +25,10 @@ Placeholders that name a field of [project.json](../project.json), such as `<pat
 - **Never edit the work here.** If verification fails, report it; fixing belongs to the skill that made the branch. The one change `/pr` makes is its script's: a commit holding the branch's conformance record, under `<paths.evalsLog>`, made before verifying, so what's verified is what's pushed.
 - **CI runs the heavy gates.** `<commands.verify>` is lint, types and formatting only. Build and test, the Storybook browser tests above all, overload a laptop and fail on timeouts there, and CI runs them on every PR anyway, with the skills' tests and the spec check. So a PR is ready to merge only when CI is green.
 - **Approving and merging are human decisions.** `settings.json` denies them to every agent.
+
+## Agents
+
+An agent may run `/pr` when the approver tells it to: on its own, or chained after the skill that made the branch in the same instruction, such as "`/spec <url>`, then `/pr`". In an `/implement` batch, each subagent runs it on its own branch, in its own worktree. The chained skill still ends at its handoff first, so `/pr` verifies it the same way; an agent never runs `/pr` unasked, and never approves, marks ready or merges the PR.
 
 ## Input
 

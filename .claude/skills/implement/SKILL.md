@@ -56,7 +56,7 @@ An agent may run `/implement` when the approver tells it to, and the approver ca
 1. The orchestrating session starts **one subagent per component, with worktree isolation** (so each is on its own `implement/<component>` checkout, as [references/hooks.md](references/hooks.md) requires), each told only `Run /implement <component>`, plus `--staging` or `--step` when asked. Run **at most 3 at once**: each runs a test browser, and more overloads the laptop.
 2. A fresh worktree has no `node_modules`: the subagent runs `pnpm install --frozen-lockfile --prefer-offline` first (the store makes it quick), then continues at step 1. No other command installs anything.
 3. Builds share nothing but the barrels (`index.ts`), so two PRs may conflict there. The conflict is a one-line export each, resolved when the second merges; it isn't a reason to serialize.
-4. A subagent that needs the approver runs `implement-hooks.js pause`, and the orchestrator relays it. Each subagent ends at `Next: /pr` with its branch; the orchestrator lists them, and **never runs `/pr`, approves or merges**.
+4. A subagent that needs the approver runs `implement-hooks.js pause`, and the orchestrator relays it. Each subagent ends at `Next: /pr` with its branch, or runs `/pr` on it when the approver asked for the PRs too; the orchestrator lists the branches or PRs, and **never approves or merges**.
 
 ## Input
 
@@ -125,6 +125,6 @@ Fix what a flag names, and don't regenerate the component: a rewrite throws away
 
 **With `--staging` there's no handoff:** report as [references/handoff.md](references/handoff.md) says, and stop.
 
-Otherwise, rerun `check-review.js`, which must still print `RESULT: PASS`. Write the PR body that [references/handoff.md](references/handoff.md) describes, then run `node .claude/skills/implement/scripts/write-handoff.js --title "<type>(<scope>): add <Name>"`, using the Conventional Commits type and scope this repo's history uses for components. `/pr` checks again that the gates and the latest review passed this exact code, and opens the PR as a draft. For a page, use the title [references/pages.md](references/pages.md) gives. Report the branch and `Next: /pr`, and stop. Marking the PR ready and merging are human decisions.
+Otherwise, rerun `check-review.js`, which must still print `RESULT: PASS`. Write the PR body that [references/handoff.md](references/handoff.md) describes, then run `node .claude/skills/implement/scripts/write-handoff.js --title "<type>(<scope>): add <Name>"`, using the Conventional Commits type and scope this repo's history uses for components. `/pr` checks again that the gates and the latest review passed this exact code, and opens the PR as a draft. For a page, use the title [references/pages.md](references/pages.md) gives. Report the branch and `Next: /pr`, and stop, unless the approver asked for the PR too: then run `/pr`. Marking the PR ready and merging are human decisions.
 
 [references/limits.md](references/limits.md) lists what this skill can't prove.
