@@ -19,6 +19,18 @@ pnpm turbo run dev --filter=portfolio # localhost:3000, with the packages it use
 | `utils/`    | Functions with no markup                                                                       |
 | `specs/`    | One approved spec per page. `home-shell.md` and `home-sections.md` hold the site-wide rules    |
 
+## Building in the app
+
+A pattern follows the same [`brain/standards`](../../brain/standards) as `@dy/react`, with the differences below. [`specs/home-shell.md`](specs/home-shell.md) D1 to D3 is the contract; this is the short version.
+
+- **API.** A pattern's props, as its spec lists them, are its whole API: no native attributes and no `ref`. So TS-01's native extension and `SanitizedHTMLAttributes`, and RX-10's `internalProps`/`mergeProps` shape, don't apply. With no `id` prop, RX-12's `useResolvedId` doesn't either: call React's `useId`.
+- **Helpers.** `@dy/react`'s `cx`, `mergeProps` and `useResolvedId` are internal, not exported. The app has its own `cx` in [`utils/cx.ts`](utils/cx.ts).
+- **CSS.** Each pattern has its own CSS module, in `@layer dy.react` (CSS-02). It styles only elements it renders: library components take no `className` or `style`, so a pattern sizes or places one through a wrapper it owns.
+- **Layout.** Layout is the global compositions in [`styles/compositions.css`](styles/compositions.css): `stack`, `cluster`, `grid` and `switcher`, in `dy.base`. Join one to the module class, as in `cx('stack', styles.hero)`, and set its custom properties in the module. Layout responds to the container, not the viewport: no `@media` for layout.
+- **Sections.** A content band on a page is a `Section` (`@portfolio-patterns/Section`): a `<section aria-labelledby>` pointing at its own `h2`, with the shared block rhythm.
+- **Imports.** Import a pattern from its own folder, `@portfolio-patterns/<Name>`. There's no barrel.
+- **Tests.** Every hook and utility has a sibling test, run by the app's Vitest. They import `@dy/react` from its build, so build the packages first in a fresh checkout (`pnpm turbo run build --filter=@dy/react...`).
+
 ## Adding a page
 
 1. Write its spec with `/spec`, and build it with `/implement`.

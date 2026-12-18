@@ -7,3 +7,19 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
+
+/**
+ * jsdom has no ResizeObserver, and @dy/react's ScrollRegion, inside every
+ * Table, needs one to render. This stand-in observes nothing. A test that
+ * needs resizes to fire stubs its own with `vi.stubGlobal`, and
+ * `vi.unstubAllGlobals` brings this one back.
+ */
+class ResizeObserverStandIn {
+  disconnect() {}
+
+  observe() {}
+
+  unobserve() {}
+}
+
+globalThis.ResizeObserver ??= ResizeObserverStandIn;
