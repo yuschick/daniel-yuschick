@@ -92,7 +92,7 @@ Everything specific to this repo lives in [`project.json`](project.json), and no
 
 Skill text says "the approver", not a name, and writes paths and commands as placeholders named for their field, such as `<paths.specs>/<component>/<component>.md` or `<commands.buildTokens>`. Each `SKILL.md` says so under its opening paragraph. Moving the skills to another project means writing a new `project.json`, not editing skills.
 
-Not yet portable: `allowed-tools` can't read the profile, so frontmatter repeats concrete commands; `implement/scripts/check-api.js` and `capture-story.js` assume this repo's TypeScript aliases and Storybook; `spec/references/spec-template.md` states this project's design facts; and the pipelines `/sync-tokens` and `/sync-icons` drive live in the tokens and icons packages. The portability step settles these.
+Not yet portable: `allowed-tools` can't read the profile, so frontmatter repeats concrete commands; `implement/scripts/check-api.js` and `capture-story.js` assume this repo's TypeScript aliases and Storybook, and `check-props.js` also reads the docs' description parser and the TypeScript API `@dy/configs` installs; `spec/references/spec-template.md` states this project's design facts; and the pipelines `/sync-tokens` and `/sync-icons` drive live in the tokens and icons packages. The portability step settles these.
 
 ### Folder layout
 

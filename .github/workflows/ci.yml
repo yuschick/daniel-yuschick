@@ -150,3 +150,13 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
+
+      # Each component's Figma description, saved in its facts, is the guidance
+      # its docs page shows, and its PROPS section must name the API that
+      # shipped: every prop the component declares, and no prop it doesn't
+      # have. It compares facts with built code, so it's skipped with the build
+      # on a spec-only change: a spec can lead its build, and /implement brings
+      # the code level.
+      - name: Check descriptions name the shipped props
+        if: steps.scope.outputs.spec_only != 'true'
+        run: node .claude/skills/implement/scripts/check-props.js
