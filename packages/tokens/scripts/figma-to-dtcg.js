@@ -12,6 +12,7 @@ import {
   planSync,
   readListing,
   readState,
+  skipCollections,
 } from './sync-plan.js';
 import { HIDDEN_FILE } from '../style-dictionary/config.js';
 
@@ -655,19 +656,25 @@ async function main() {
       collections: { type: 'string' },
       output: { type: 'string' },
       state: { type: 'string' },
+      skip: { type: 'string', multiple: true, default: [] },
     },
   });
 
   if (!values.input || !values.collections || !values.output || !values.state) {
     throw new Error(
-      'Usage: node figma-to-dtcg.js --input <export parts dir> --collections <listing.json> --output <token dir> --state <figma-sync.json>',
+      'Usage: node figma-to-dtcg.js --input <export parts dir> --collections <listing.json> --output <token dir> --state <figma-sync.json> [--skip <name or ID>]...',
     );
   }
 
   const outputDir = resolve(values.output);
   const statePath = resolve(values.state);
-  const listed = await readListing({ path: resolve(values.collections) });
   const state = await readState({ path: statePath });
+  // A skipped collection stays out of the export, the token files and the sync record
+  const listed = skipCollections({
+    listed: await readListing({ path: resolve(values.collections) }),
+    state,
+    skip: values.skip,
+  });
   const collections = mergeParts({
     parts: await readParts({ inputDir: resolve(values.input) }),
   });
@@ -704,6 +711,7 @@ async function main() {
       `Wrote ${String(files.length)} token files.`,
       `Exported: ${collections.map(({ collection }) => collection.name).join(', ')}`,
       `Reused: ${reused.map(({ name }) => name).join(', ') || 'none'}`,
+      `Skipped: ${values.skip.join(', ') || 'none'}`,
     ].join('\n') + '\n',
   );
 }
