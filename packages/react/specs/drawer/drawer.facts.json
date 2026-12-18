@@ -1,16 +1,16 @@
 {
-  "hash": "cb616ca6",
+  "hash": "315529e7",
   "payload": {
     "source": { "id": "453:1969", "name": "Drawer", "type": "COMPONENT_SET" },
-    "description": "A panel pinned to an edge of the viewport. Code: temporary mode is a native <dialog> opened with showModal(); persistent mode is an <aside popover=\"manual\"> shown in the top layer. Both overlay the page and take no layout space.\n\nPROPS\n- placement: left | right, meaning the inline start and end edge of the viewport, so they flip in a right-to-left page. The close button always sits on that edge. Left puts it first in the header row; right puts it last. Only the two corners on the side away from the viewport edge are rounded.\n- mode: persistent | temporary. Temporary is modal: a ::backdrop, an inert page, Escape and an outside click close it, and page scroll is locked. Persistent sits over the page and leaves it interactive: no backdrop, no focus trap, and only the close button or Escape (when focus is inside it) closes it. The app reserves inline space so a persistent drawer never covers focusable content. Fill: temporary uses surface/overlay; persistent uses surface/raised. No shadow.\n- Title (text, optional, display/xs): the drawer heading, an h2. When present it is the accessible name (aria-labelledby); without it the drawer needs an aria-label. Show title (boolean) hides it; the close button stays. It sits beside the close button, and long titles wrap with a dy/space/m gap.\n- Content (slot): any children, for example a Navigation. No child components and no sub-variants.\n- Code-only props, no visual: isOpen, defaultIsOpen, onIsOpenChange, store (from the public useDrawer hook), renderInRef (portal target; document.body by default, and also when its current is null, with a logged warning).\n- No i18n props. The close button's accessible name is a fixed Close.\n\nSIZE\nFigma's 320 x 844 is a specimen frame. In code the drawer hugs its content, has a block size and max block size of 100dvb, and an inline size between 6x and 9x dy/size/component-m (264px to 396px), never wider than 100vi minus dy/size/component-m, which always wins.\n\nBACKDROP\nTemporary only. At least dy/size/component-m (44px) must remain between the drawer's outer edge and the opposite viewport edge, so a tap outside can always close it. The ::backdrop uses dy/color/surface/backdrop at 70% with a blur in code. The mobile menu frame's Scrim shows it.\n\nBORDER\nThe drawer keeps a transparent border in code so its shape stays visible in Forced Colors Mode. Figma draws none.\n\nOUT OF SCOPE\nMotion (duration and easing tokens come later). Page scroll lock is in scope, through the existing public useScrollLock hook.",
+    "description": "A panel pinned to an edge of the viewport. Code: temporary mode is a native &lt;dialog&gt; opened with showModal(); persistent mode is an &lt;aside popover=&quot;manual&quot;&gt; shown in the top layer. Both overlay the page and take no layout space.\n\nPROPS: placement, mode, title, the Content slot and the code-only props, as listed here.\n- placement: left | right (default right), meaning the inline start and end edge of the viewport, so they flip in a right-to-left page. The close button always sits on that edge. Left puts it first in the header row; right puts it last. Only the two corners on the side away from the viewport edge are rounded.\n- mode: persistent | temporary (default temporary). Temporary is modal: a ::backdrop, an inert page, Escape and an outside click close it, and page scroll is locked. Persistent sits over the page and leaves it interactive: no backdrop, no focus trap, and only the close button or Escape (when focus is inside it) closes it. The app reserves inline space so a persistent drawer never covers focusable content. Fill: temporary uses surface/overlay; persistent uses surface/raised. No shadow.\n- title (text, optional, display/xs): the drawer heading, an h2. When present it is the accessible name (aria-labelledby); without it the drawer needs an aria-label. showTitle (boolean, Figma only) hides it; in code that is title left out. The close button stays. It sits beside the close button, and long titles wrap with a dy/space/m gap.\n- Content (slot): any children, for example a Navigation. No child components and no sub-variants.\n- Code-only props, no visual: the open state is uncontrolled with defaultIsOpen (boolean, default false), controlled with isOpen (boolean), or held in store (from the public useDrawer hook), which takes precedence; onIsOpenChange is called with the next open state in the first two modes. renderInRef is the portal target (document.body by default, and also when its current is null, with a logged warning). htmlTitle (string) is the native title attribute on the root, a tooltip only; it never names the drawer.\n- No i18n props. The close button&#39;s accessible name is a fixed Close.\n\nSIZE: Figma&#39;s 320 x 844 is a specimen frame. In code the drawer hugs its content, has a block size and max block size of 100dvb, and an inline size between 6x and 9x dy/size/component-m (264px to 396px), never wider than 100vi minus dy/size/component-m, which always wins.\n\nBACKDROP: Temporary only. At least dy/size/component-m (44px) must remain between the drawer&#39;s outer edge and the opposite viewport edge, so a tap outside can always close it. The ::backdrop uses dy/color/surface/backdrop at 70% with a blur in code. The mobile menu frame&#39;s Scrim shows it.\n\nBORDER: The drawer keeps a transparent border in code so its shape stays visible in Forced Colors Mode. Figma draws none.\n\nOUT OF SCOPE: Motion (duration and easing tokens come later). Page scroll lock is in scope, through the existing public useScrollLock hook.",
     "properties": {
       "Content#453:0": {
         "type": "SLOT",
         "description": null,
         "preferredValues": []
       },
-      "Title#453:6": { "type": "TEXT", "defaultValue": "Menu" },
-      "Show title#454:0": { "type": "BOOLEAN", "defaultValue": true },
+      "title#453:6": { "type": "TEXT", "defaultValue": "Menu" },
+      "showTitle#454:0": { "type": "BOOLEAN", "defaultValue": true },
       "mode": {
         "type": "VARIANT",
         "defaultValue": "temporary",
@@ -90,8 +90,8 @@
         "name": "Title",
         "type": "TEXT",
         "references": {
-          "visible": "Show title#454:0",
-          "characters": "Title#453:6"
+          "visible": "showTitle#454:0",
+          "characters": "title#453:6"
         },
         "visibleInVariants": 2,
         "facts": [
@@ -255,8 +255,8 @@
         "name": "Title",
         "type": "TEXT",
         "references": {
-          "visible": "Show title#454:0",
-          "characters": "Title#453:6"
+          "visible": "showTitle#454:0",
+          "characters": "title#453:6"
         },
         "visibleInVariants": 2,
         "facts": [

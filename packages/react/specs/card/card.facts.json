@@ -1,8 +1,8 @@
 {
-  "hash": "80114839",
+  "hash": "904f97a6",
   "payload": {
     "source": { "id": "349:7852", "name": "Card", "type": "COMPONENT_SET" },
-    "description": "Surface container for one self-contained piece of content. Compound: Card · Card.Media (optional) · Card.Title · Card.Content · Card.Actions (all three required). Every part renders a div, and Card has no as prop. Semantics come from the content (a Heading inside Card.Title) and from the parent, such as a list.\nLAYOUT: CSS grid areas in a fixed order — media, title, content, actions (no eyebrow ever sits above media). Media and Title hug; Content is the fill area (1fr), which pins Actions to the bottom so cards in a row line up. Areas are separated by gap only (space/m); never padding or margin between areas.\nPADDING (edge only): without Media the root has padding space/xl. With Media the root has space/xs (the media inset) and Title, Content and Actions add space/l on the inline sides, Actions also on the block end, so content sits 32px from the edge either way.\nCARD OWNS: surface/sunken background, border/subtle 1px border, border-radius/rounded-container, the grid and gap. It never styles its content: headings, text, links and buttons come from the app (Heading, Typography, Stack, Anchor, Button).\nPARTS: Card.Media (a wrapper for an img, picture or video; objectFit cover | contain, default cover; aspectRatio, default 16 / 9; inset space/xs; concentric radius max(outer − border − inset, outer ÷ 2) = 8px). Card.Title (eyebrow, heading, subtitle). Card.Content (body). Card.Actions (links and buttons only).\nFIGMA: variant media (false | true). Slots Title, Content, Actions (and Media) hold primitives; slot order is fixed and matches the grid.\nCODE GENERATION NOTES: ONE Card with sub-components in their own files (RX-08); validate children at runtime (Title, Content and Actions required, Media optional, fixed order). Not a Card: lists of rows (Recently → List) and the event ticket (EventTicket pattern).",
+    "description": "Surface container for one self-contained piece of content. Compound: Card · Card.Media (optional) · Card.Title · Card.Content · Card.Actions (all three required). Every part renders a div, and Card has no as prop. Semantics come from the content (a Heading inside Card.Title) and from the parent, such as a list.\nLAYOUT: CSS grid areas in a fixed order — media, title, content, actions (no eyebrow ever sits above media). Media and Title hug; Content is the fill area (1fr), which pins Actions to the bottom so cards in a row line up. Areas are separated by gap only (space/m); never padding or margin between areas.\nPADDING (edge only): without Media the root has padding space/xl. With Media the root has space/xs (the media inset) and Title, Content and Actions add space/l on the inline sides, Actions also on the block end, so content sits 32px from the edge either way.\nCARD OWNS: surface/sunken background, border/subtle 1px border, border-radius/rounded-container, the grid and gap. It never styles its content: headings, text, links and buttons come from the app (Heading, Typography, Stack, Anchor, Button).\nPARTS: Card.Media (a wrapper for an img, picture or video; objectFit (cover | contain; default cover) fits the media into a fixed 16 / 9 frame, which isn&#39;t a prop; inset space/xs; concentric radius max(outer − border − inset, outer ÷ 2) = 8px). Card.Title (eyebrow, heading, subtitle). Card.Content (body). Card.Actions (links and buttons only).\nFIGMA: variant media (false | true). Slots Title, Content, Actions (and Media) hold primitives; slot order is fixed and matches the grid.\nCODE GENERATION NOTES: ONE Card with sub-components in their own files (RX-08); validate children at runtime (Title, Content and Actions required, Media optional, fixed order). Not a Card: lists of rows (Recently → List) and the event ticket (EventTicket pattern).",
     "properties": {
       "Title#349:9": {
         "type": "SLOT",
@@ -140,14 +140,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       },
       {
@@ -197,14 +201,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       },
       {
@@ -254,14 +262,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       },
       {
@@ -344,14 +356,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       },
       {
@@ -401,14 +417,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       },
       {
@@ -458,14 +478,18 @@
         "visibleInVariants": 1,
         "facts": [
           { "field": "fill", "value": "token:dy/color/text/subtle" },
-          { "field": "fontFamily", "value": "raw:Inclusive Sans" },
-          { "field": "fontStyle", "value": "raw:Regular" },
-          { "field": "fontSize", "value": "raw:12" },
-          { "field": "lineHeight", "value": "raw:{\"unit\":\"AUTO\"}" },
+          { "field": "fontFamily", "value": "token:dy/font/family/body" },
+          { "field": "fontStyle", "value": "token:dy/font/weight/regular" },
+          { "field": "fontSize", "value": "token:dy/font/size/body/xs" },
+          {
+            "field": "lineHeight",
+            "value": "raw:{\"unit\":\"PERCENT\",\"value\":150}"
+          },
           {
             "field": "letterSpacing",
             "value": "raw:{\"unit\":\"PERCENT\",\"value\":0}"
-          }
+          },
+          { "field": "textStyle", "value": "raw:body/xs" }
         ]
       }
     ],

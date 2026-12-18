@@ -15,3 +15,6 @@ packages/icons/src/react/icons
 
 # Conformance records, written by @dy/evals
 packages/evals/log
+
+# Claude
+.claude/worktrees

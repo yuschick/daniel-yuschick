@@ -267,7 +267,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
         path,
         {
           fields: {},
-          // Every field: the placeholder's text layer is slot scaffolding, and
+          // Every field, textStyle included: the placeholder's text layer is slot scaffolding, and
           // Card never styles its content (D7, D12).
           ignored: [
             'fill',
@@ -276,6 +276,7 @@ const CONFORMANCE_CASES = deriveConformanceCases({
             'fontStyle',
             'letterSpacing',
             'lineHeight',
+            'textStyle',
           ],
           part: 'root',
         },

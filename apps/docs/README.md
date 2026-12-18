@@ -59,6 +59,8 @@ The blocks are Storybook's own UI rather than components, so their CSS sits in `
 
 Every story is a test (FS-05). The Vitest addon renders each story in headless Chromium through Playwright, runs its `play` function, then runs axe. `a11y.test: 'error'` makes any axe violation fail the test (A11Y-14).
 
+Every story runs twice, once per color scheme, as the Vitest projects `storybook (dark)` and `storybook (light)`. Each project sets the toolbar's `colorScheme` global through the plugin's `initialGlobals`, and the shared preview applies it to the root before each story, so axe, the play functions and the Conformance stories all run in both schemes. `.storybook/vitest.setup.ts` fails a story that rendered in the wrong scheme, so a project can't quietly test the other one twice. To run one scheme, add `--project "storybook (light)*"`.
+
 Two browser commands in `.storybook/browserCommands.mjs` let stories check what `userEvent` can't reach: `emulateMedia` for forced colors and reduced motion, and `forcePseudoState` for `:hover`, `:active` and `:focus-visible`. Stories call them through `getBrowserCommands()`, which returns `undefined` in the Storybook UI. They replace Vitest's general `cdp()` API, which Storybook keeps locked because unlocking it also allows file writes and code execution through the Vitest API.
 
 Playwright's browser is not installed by `pnpm install`. Install it once per machine:
