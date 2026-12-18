@@ -24,7 +24,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------- | :--------------------------------------------------- | :------------------- |
 | `/sync-tokens` | Exports Figma variables as DTCG tokens and builds them                                                                                         | optional branch arguments         | a committed `tokens/sync-<run-id>` branch            | `/pr`                |
 | `/sync-icons`  | Exports the Figma icon glyphs as a JSON manifest and builds SVG and React icons                                                                | optional branch arguments         | a committed `icons/sync-<run-id>` branch             | `/pr`                |
-| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                                                                                   | a Figma URL                       | a committed `spec/<component>` branch                | `/pr`                |
+| `/spec`        | Turns a Figma component into a validated, cold-reviewed spec                                                                                   | one or more Figma URLs            | a committed `spec/<component>` branch                | `/pr`                |
 | `/implement`   | Builds a component to its spec on `main`, test first, behind gates and a cold review loop                                                      | a component name                  | a reviewed, committed `implement/<component>` branch | `/pr`                |
 | `/review`      | One cold review of a component against its approved spec, or of a spec before it merges                                                        | `--component` or `--spec`         | a saved report and `result.json`                     | fixes, then `/pr`    |
 | `/pr`          | Pushes a verified branch and opens or updates its PR, from the handoff                                                                         | a branch                          | an open PR (draft for code)                          | a human merge        |
@@ -46,7 +46,7 @@ Figma ──▶ /spec ──▶ /pr ──▶ human merges ──▶ /implement 
 
 ### One step per command
 
-- Every skill is started by a person, who may tell an agent to run one (`/implement` runs as concurrent subagents, one worktree each). A skill never runs another skill on its own: a person decides when the next step starts. That decision can come up front: the approver may tell an agent to run `/pr` after a skill, such as "`/spec <url>`, then `/pr`", and the agent runs it once the skill hands off.
+- Every skill is started by a person, who may tell an agent to run one (`/spec` and `/implement` run as concurrent subagents, one worktree each). A skill never runs another skill on its own: a person decides when the next step starts. That decision can come up front: the approver may tell an agent to run `/pr` after a skill, such as "`/spec <url>`, then `/pr`", and the agent runs it once the skill hands off.
 - Every skill ends by printing what it produced and the next command, for example `Next: /pr`.
 - A stopped skill says why and what would unblock it, so the session can be landed or parked.
 
@@ -115,7 +115,7 @@ A skill imports only from its own folder and `_shared/`, never from another skil
 
 ### The shape of a `SKILL.md`
 
-1. Frontmatter: `name`, `description` (what it does and where it ends), `disable-model-invocation: true` unless an agent may run it (`/implement`, `/pr`), `argument-hint`, `allowed-tools`, and hooks when a step must be enforced.
+1. Frontmatter: `name`, `description` (what it does and where it ends), `disable-model-invocation: true` unless an agent may run it (`/spec`, `/implement`, `/pr`), `argument-hint`, `allowed-tools`, and hooks when a step must be enforced.
 2. One paragraph: what it turns into what, and where it stops.
 3. The rules behind every step, short.
 4. Input.
