@@ -172,6 +172,10 @@ export function renderComponent({ icon }) {
   });
 
   return [
+    // A client module, so a Server Component can pass the icon to a client
+    // one, such as IconButton, as a reference instead of a function.
+    "'use client';",
+    '',
     `// ${GENERATED}`,
     "import { renderIcon } from '../renderIcon';",
     "import type { IconComponentProps, IconNode } from '../types';",

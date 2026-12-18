@@ -120,6 +120,11 @@ describe('renderComponent', () => {
     assert.doesNotMatch(source, /displayName|export default/);
   });
 
+  it('starts with the use client directive, so a Server Component can pass the icon to a client one', () => {
+    const source = renderComponent({ icon: icon({ name: 'x' }) });
+    assert.ok(source.startsWith("'use client';\n"));
+  });
+
   it('keeps the shapes as data and hands them to renderIcon', () => {
     const source = renderComponent({
       icon: icon({
