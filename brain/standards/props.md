@@ -172,7 +172,6 @@ These are the system-wide props. Where a value column lists a named type (e.g., 
 | `[base]AriaLabel` | A plain-text, non-visual `aria-label`.          | `string`              |                                                                                       |           |
 | `density`         | The visual "air" / white space.                 | `Density`             | `compact`, `default`, `relaxed`                                                       | `default` |
 | `elevation`       | The visual depth of the component.              | `Elevation`           | `none`, `s`, `m`, `l`                                                                 | `none`    |
-| `emphasis`        | The priority of the element in a screen region. | `Emphasis`            | `primary`, `secondary`, `tertiary`                                                    | `primary` |
 | `fit`             | The fill strategy of the component.             | `Fit`                 | `fill`, `hug`                                                                         | `hug`     |
 | `intent`          | The visual meaning or purpose of the element.   | `Intent`              | `attention`, `brand`, `negative`, `neutral`, `notice`, `positive`, `strong`, `subtle` | `brand`   |
 | `shape`           | The geometric silhouette (border radius).       | `Shape`               | `circle`, `pill`, `rounded`, `sharp`                                                  | `sharp`   |
@@ -208,7 +207,7 @@ export type Size = (typeof SIZES)[number];
 - **MUST** use `as const satisfies readonly …[]`, never a type annotation such as `SIZES: TShirtSize[]`. An annotation widens the derived union to the whole base type, so a set like `Elevation` would accept values its array doesn't contain.
 - **MUST** give every type with a default an `@default` tag, and add a new shared value to `common.ts` and `types/index.ts`, not inline in a component.
 - Components use sizes `xs` through `xl`. `Elevation` and `Density` are defined for completeness but no tokens back them yet.
-- `intent` covers meaning, both status (`attention`, `negative`, `neutral`, `notice`, `positive`) and action (`brand`, `strong`, `subtle`). Priority is a separate prop, `emphasis`.
+- `intent` covers meaning, both status (`attention`, `negative`, `neutral`, `notice`, `positive`) and action (`brand`, `strong`, `subtle`). Priority is `variant`: its visual style (`filled`, `outlined`, `ghost`, and `inline` for Anchor) also sets the element's priority within a screen region, so no separate priority prop exists.
 
 ---
 

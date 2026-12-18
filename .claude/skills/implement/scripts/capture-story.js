@@ -1,16 +1,16 @@
-import { createReadStream, existsSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { extname, join, resolve } from 'node:path';
+import { createServer } from 'node:net';
+import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const STATIC_ROOT = resolve('apps/docs/storybook-static');
-const CONTENT_TYPES = {
-  '.css': 'text/css',
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.json': 'application/json',
-};
+/*
+ ** Screenshots a story from Storybook's dev server, which compiles only the
+ ** story it's asked for. A static build compiles every story in the repo and
+ ** rebuilds for the smallest change, so it's never used here.
+ */
+
+const START_TIMEOUT_MS = 180_000;
 
 const { values } = parseArgs({
   options: { story: { type: 'string' }, output: { type: 'string' } },
@@ -23,35 +23,71 @@ if (!values.story || !values.output) {
 const require = createRequire(resolve('apps/docs/package.json'));
 const { chromium } = require('playwright');
 
-const server = createServer((request, response) => {
-  const { pathname } = new URL(request.url, 'http://localhost');
-  const file = join(STATIC_ROOT, pathname);
-  if (!file.startsWith(STATIC_ROOT) || !existsSync(file)) {
-    response.writeHead(404).end();
-    return;
-  }
-  response.writeHead(200, {
-    'Content-Type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
+/** Asks the OS for a free port, so concurrent builds never collide. */
+function findFreePort() {
+  return new Promise((done, fail) => {
+    const probe = createServer();
+    probe.once('error', fail);
+    probe.listen(0, '127.0.0.1', () => {
+      const { port } = probe.address();
+      probe.close(() => done(port));
+    });
   });
-  createReadStream(file).pipe(response);
-});
-await new Promise((ready) => {
-  server.listen(0, '127.0.0.1', ready);
-});
+}
+
+const port = await findFreePort();
+const storybook = spawn(
+  'pnpm',
+  [
+    '--filter',
+    '@dy/storybook',
+    'exec',
+    'storybook',
+    'dev',
+    '--ci',
+    '--no-open',
+    '--disable-telemetry',
+    '--port',
+    String(port),
+  ],
+  { stdio: 'ignore', detached: true },
+);
+const stopStorybook = () => {
+  try {
+    // Negative pid: the whole group, since pnpm starts storybook as a child.
+    process.kill(-storybook.pid, 'SIGTERM');
+  } catch {
+    // Already gone.
+  }
+};
+process.on('exit', stopStorybook);
+
+const origin = `http://127.0.0.1:${port}`;
+const deadline = Date.now() + START_TIMEOUT_MS;
+while (true) {
+  try {
+    if ((await fetch(`${origin}/iframe.html`)).ok) break;
+  } catch {
+    // Not listening yet.
+  }
+  if (Date.now() > deadline) {
+    stopStorybook();
+    throw new Error('Storybook did not start in time.');
+  }
+  await new Promise((wait) => setTimeout(wait, 500));
+}
 
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({
     viewport: { width: 1000, height: 800 },
   });
-  const { port } = server.address();
-  await page.goto(
-    `http://127.0.0.1:${port}/iframe.html?id=${values.story}&viewMode=story`,
-  );
+  page.setDefaultTimeout(START_TIMEOUT_MS);
+  await page.goto(`${origin}/iframe.html?id=${values.story}&viewMode=story`);
   await page.locator('#storybook-root > *').first().waitFor();
   await page.screenshot({ path: resolve(values.output), fullPage: true });
   console.log(resolve(values.output));
 } finally {
   await browser.close();
-  server.close();
+  stopStorybook();
 }

@@ -102,6 +102,21 @@
                 "variableId": "VariableID:595:79951"
               }
             }
+          },
+          "transparent": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0
+            },
+            "$extensions": {
+              "com.figma": {
+                "scopes": ["STROKE_COLOR"],
+                "variableId": "VariableID:636:20530"
+              }
+            }
           }
         },
         "shadow": {

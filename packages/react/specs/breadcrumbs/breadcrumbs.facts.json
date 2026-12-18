@@ -1,5 +1,5 @@
 {
-  "hash": "2e979f13",
+  "hash": "b98578b6",
   "payload": {
     "source": {
       "id": "598:99932",
@@ -300,7 +300,7 @@
         "name": "Current page (span aria-current=\"page\")",
         "type": "TEXT",
         "references": {
-          "characters": "children (current page)#598:300"
+          "characters": "children#598:300"
         },
         "visibleInVariants": 1,
         "facts": [

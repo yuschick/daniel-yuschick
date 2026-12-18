@@ -151,9 +151,10 @@ const FIELD_LAYERS: ConformanceLayers = {
   [ICON_SLOT_PATH]: {
     axes: { state: 'invalid' },
     fields: FILL,
-    // paddingTop: Field's slot is one line tall and centers the icon (D1).
+    // height, paddingTop: Field's slot is one line tall, `1lh`, and centers
+    // the icon, for Figma's fixed 21px (D1, field/D8).
     // itemSpacing: a raw 0 around one child.
-    ignored: [...LAYOUT_FIELDS, 'itemSpacing'],
+    ignored: [...LAYOUT_FIELDS, 'height', 'itemSpacing'],
     none: NO_FILL,
     part: ICON_SLOT_PART,
   },

@@ -102,7 +102,14 @@ const CONTROL_LAYERS: ConformanceLayers = {
     ignored: ['alignCounter', 'alignPrimary', 'itemSpacing', 'layoutMode'],
     part: 'root',
   },
-  [`${CONTROL_PATH}/1:Focus ring`]: {
+  [`${CONTROL_PATH}/2:Spacer`]: {
+    fields: {},
+    // fill and height: the Spacer is the value's own line box, which no
+    // element renders (D20).
+    ignored: ['fill', 'height'],
+    part: 'root',
+  },
+  [`${CONTROL_PATH}/4:Focus ring`]: {
     fields: { stroke: 'outline-color', strokeWidth: 'outline-width' },
     // fill: the ring is the control's own outline, which has no fill (D8).
     // radius: the outline follows the control's radius (D8).
@@ -154,9 +161,11 @@ const FIELD_LAYERS: ConformanceLayers = {
   [ICON_SLOT_PATH]: {
     axes: { state: 'invalid' },
     fields: FILL,
+    // height: Figma's fixed 21px is one line of the error's body s, which
+    // Field sets as 1lh (D1).
     // paddingTop: Field's slot is one line tall and centers the icon (D1).
     // itemSpacing: a raw 0 around one child.
-    ignored: [...LAYOUT_FIELDS, 'itemSpacing'],
+    ignored: [...LAYOUT_FIELDS, 'height', 'itemSpacing'],
     none: NO_FILL,
     part: ICON_SLOT_PART,
   },

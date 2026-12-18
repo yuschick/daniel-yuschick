@@ -119,11 +119,12 @@ export const DisabledResolution = meta.story({
 ```tsx
 /* ✅ Correct: the named type, with its values behind the toggle */
 argTypes: {
-  emphasis: createArgType({
-    defaultValue: 'primary',
-    description: 'The priority of the button within a screen region.',
-    options: EMPHASES,
-    type: 'Emphasis',
+  variant: createArgType({
+    defaultValue: 'filled',
+    description:
+      "The visual style, and with it the button's priority within a screen region.",
+    options: BUTTON_VARIANTS,
+    type: 'Variant',
   }),
   ...createAdditionalTableGroups({
     htmlAttributes:

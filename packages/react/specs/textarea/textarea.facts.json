@@ -1,5 +1,5 @@
 {
-  "hash": "df5e380c",
+  "hash": "3ef51871",
   "payload": {
     "source": {
       "id": "580:57694",
@@ -376,6 +376,10 @@
         "visibleInVariants": 1,
         "facts": [
           {
+            "field": "height",
+            "value": "raw:21"
+          },
+          {
             "field": "layoutMode",
             "value": "raw:HORIZONTAL"
           },
@@ -385,11 +389,11 @@
           },
           {
             "field": "alignCounter",
-            "value": "raw:MIN"
+            "value": "raw:CENTER"
           },
           {
             "field": "paddingTop",
-            "value": "raw:2.5"
+            "value": "raw:0"
           },
           {
             "field": "paddingRight",

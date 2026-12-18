@@ -12,9 +12,11 @@ import { useDrawerElement } from './useDrawerElement';
 
 export const Drawer = function Drawer({
   ref: externalRef,
+  // Intentionally `undefined` by default: the name is `title`, or `aria-label` alone (D6, D30).
   'aria-label': ariaLabel,
   children,
   defaultIsOpen = false,
+  // Intentionally `undefined` by default: it's the native tooltip only, and never names the drawer (TS-01).
   htmlTitle,
   // Intentionally `undefined` by default: set, it makes the drawer controlled (RX-07).
   isOpen,
@@ -25,6 +27,7 @@ export const Drawer = function Drawer({
   renderInRef,
   // Intentionally `undefined` by default: set, it takes precedence over local state (RX-09).
   store,
+  // Intentionally `undefined` by default: a drawer needs a `title` or an `aria-label` (D6).
   title,
   ...htmlAttributes
 }: DrawerProps) {

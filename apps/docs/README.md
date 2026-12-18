@@ -59,6 +59,8 @@ The blocks are Storybook's own UI rather than components, so their CSS sits in `
 
 Every story is a test (FS-05). The Vitest addon renders each story in headless Chromium through Playwright, runs its `play` function, then runs axe. `a11y.test: 'error'` makes any axe violation fail the test (A11Y-14).
 
+Every story runs twice, once per color scheme, as the Vitest projects `storybook (dark)` and `storybook (light)`. Each project sets the toolbar's `colorScheme` global through the plugin's `initialGlobals`, and the shared preview applies it to the root before each story, so axe, the play functions and the Conformance stories all run in both schemes. `.storybook/vitest.setup.ts` fails a story that rendered in the wrong scheme, so a project can't quietly test the other one twice. To run one scheme, add `--project "storybook (light)*"`.
+
 Two browser commands in `.storybook/browserCommands.mjs` let stories check what `userEvent` can't reach: `emulateMedia` for forced colors and reduced motion, and `forcePseudoState` for `:hover`, `:active` and `:focus-visible`. Stories call them through `getBrowserCommands()`, which returns `undefined` in the Storybook UI. They replace Vitest's general `cdp()` API, which Storybook keeps locked because unlocking it also allows file writes and code execution through the Vitest API.
 
 Playwright's browser is not installed by `pnpm install`. Install it once per machine:
@@ -71,7 +73,7 @@ pnpm --filter @dy/storybook exec playwright install chromium
 
 Conformance stories check computed styles, which can't see layout, clipping, overflow or stacking. A few stories also compare a screenshot with a committed reference, using Vitest's `toMatchScreenshot`: Button's `Matrix` (every intent, variant and size) and Card's `Layout`. A story calls `matchScreenshot({ element, name })` from `@package-internal/utils/storybook`, which does nothing in the Storybook UI. During a test run it sets the viewport to 1440 by 900, the top of the fluid range, waits for fonts, blurs focus, disables animations and hides the caret, compares, then restores the viewport. `.storybook/matchScreenshot.ts` and `.storybook/screenshots.mjs` hold the details.
 
-References sit beside their story, in `packages/react/src/components/<Name>/__screenshots__/<Name>.stories.tsx/`, named `<name>-<project>-<platform>.png`, such as `matrix-storybook-chromium-linux.png`. The project in the name keeps another Vitest project's references, such as a light-mode run's, apart.
+References sit beside their story, in `packages/react/src/components/<Name>/__screenshots__/<Name>.stories.tsx/`, named `<name>-<project>-<platform>.png`, such as `matrix-storybook-dark-chromium-linux.png`. Each color scheme's project writes its own reference, so every screenshot is compared in light and dark, and the project in the name keeps them apart.
 
 Only CI's Linux runner writes references, because fonts and anti-aliasing render differently on macOS. A story compares its screenshot only when the reference for its platform is committed, so a local run on macOS, and any run before a story's first reference lands, skips the comparison rather than failing or writing a reference. Locally, a screenshot story only checks what its `play` function asserts.
 
