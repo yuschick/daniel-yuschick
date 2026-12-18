@@ -181,31 +181,34 @@ WAI-ARIA pattern: none. Card isn't a widget, so no APG pattern applies. Every pa
 
 Anything here appearing in the build is scope creep and fails review.
 
-| Item                                                                                                                                                                                            | Figma   | Source             |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------- |
-| `--dy-space-2xs` in code; it's the Figma slot placeholders' padding, not Card's                                                                                                                 | -       | D12                |
-| `--dy-color-surface-action-subtle-hover` in code; it's the Figma slot placeholders' and Image placeholder's fill, not Card's                                                                    | -       | D12                |
-| `--dy-color-text-subtle` in code; it's the Figma slot placeholders' text, and Card never styles its content                                                                                     | -       | D7, D12            |
-| `--dy-font-family-body`, `--dy-font-weight-regular`, `--dy-font-size-body-xs` or the `body/xs` text style in code; they're the Figma slot placeholders' text, and Card never styles its content | -       | D7, D12            |
-| A `media` prop, class or data attribute on Card; the presence of a `Card.Media` child sets the layout through `:has()`                                                                          | media   | D5                 |
-| A `title` prop or slot prop on Card; the Figma `Title` slot is the `Card.Title` part                                                                                                            | Title   | D1, PROP-04, RX-08 |
-| A `content` prop or slot prop on Card; the Figma `Content` slot is the `Card.Content` part                                                                                                      | Content | D1, PROP-04, RX-08 |
-| An `actions` prop or slot prop on Card; the Figma `Actions` slot is the `Card.Actions` part                                                                                                     | Actions | D1, PROP-04, RX-08 |
-| A `media` slot prop on Card; the Figma `Media` slot is the `Card.Media` part                                                                                                                    | Media   | D1, PROP-04, RX-08 |
-| An `as` prop, a `role`, or any element other than `<div>` on Card or its parts, including `<article>`, `<section>`, `<li>`, `<header>` and `<footer>`                                           | -       | D2                 |
-| React Context, `'use client'` or any client-side logic                                                                                                                                          | -       | D2                 |
-| Styling content inside the parts: type, color, links, buttons or spacing between their children. The root's inherited `overflow-wrap` is the one exception                                      | -       | D7, D13            |
-| A width, `max-inline-size` or height on the root, and the slot placeholders' fixed heights                                                                                                      | -       | D12, D14           |
-| Padding or margin between areas                                                                                                                                                                 | -       | D4                 |
-| A whole-card link, and hover, focus, pressed or selected styles on Card                                                                                                                         | -       | D17                |
-| A computed concentric radius or a `@dy/css` radius utility                                                                                                                                      | -       | D11                |
-| An eyebrow or any part above Media, and parts in any other order                                                                                                                                | -       | D1                 |
-| `aria-label`, `aria-labelledby`, `aria-roledescription`, `role`, `tabIndex`, `className`, `style` and `dangerouslySetInnerHTML` on any part                                                     | -       | D2, D12            |
-| An `aspectRatio` prop on `Card.Media`, an inline `style` on any part, or any ratio other than `16 / 9`                                                                                          | -       | D10                |
-| `Card.Media` rendering its own `<img>`, or taking `src` or `alt`                                                                                                                                | -       | D8                 |
-| Exporting the `get*Props` functions                                                                                                                                                             | -       | D18                |
-| Any change to `@dy/tokens`, including `contrast-pairs.json`                                                                                                                                     | -       | D7                 |
-| The future `List` component and the `EventTicket` pattern                                                                                                                                       | -       | D16                |
+| Item                                                                                                                                                       | Figma   | Source             |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------- |
+| `--dy-space-2xs` in code; it's the Figma slot placeholders' padding, not Card's                                                                            | -       | D12                |
+| `--dy-color-surface-action-subtle-hover` in code; it's the Figma slot placeholders' and Image placeholder's fill, not Card's                               | -       | D12                |
+| `--dy-color-text-subtle` in code; it's the Figma slot placeholders' text, and Card never styles its content                                                | -       | D7, D12            |
+| `--dy-font-family-body` in code; it's the Figma slot placeholders' text, and Card never styles its content                                                 | -       | D7, D12            |
+| `--dy-font-weight-regular` in code; it's the Figma slot placeholders' text, and Card never styles its content                                              | -       | D7, D12            |
+| `--dy-font-size-body-xs` in code; it's the Figma slot placeholders' text, and Card never styles its content                                                | -       | D7, D12            |
+| The `body/xs` text style in code; it's the Figma slot placeholders' text, and Card never styles its content                                                | -       | D7, D12            |
+| A `media` prop, class or data attribute on Card; the presence of a `Card.Media` child sets the layout through `:has()`                                     | media   | D5                 |
+| A `title` prop or slot prop on Card; the Figma `Title` slot is the `Card.Title` part                                                                       | Title   | D1, PROP-04, RX-08 |
+| A `content` prop or slot prop on Card; the Figma `Content` slot is the `Card.Content` part                                                                 | Content | D1, PROP-04, RX-08 |
+| An `actions` prop or slot prop on Card; the Figma `Actions` slot is the `Card.Actions` part                                                                | Actions | D1, PROP-04, RX-08 |
+| A `media` slot prop on Card; the Figma `Media` slot is the `Card.Media` part                                                                               | Media   | D1, PROP-04, RX-08 |
+| An `as` prop, a `role`, or any element other than `<div>` on Card or its parts, including `<article>`, `<section>`, `<li>`, `<header>` and `<footer>`      | -       | D2                 |
+| React Context, `'use client'` or any client-side logic                                                                                                     | -       | D2                 |
+| Styling content inside the parts: type, color, links, buttons or spacing between their children. The root's inherited `overflow-wrap` is the one exception | -       | D7, D13            |
+| A width, `max-inline-size` or height on the root, and the slot placeholders' fixed heights                                                                 | -       | D12, D14           |
+| Padding or margin between areas                                                                                                                            | -       | D4                 |
+| A whole-card link, and hover, focus, pressed or selected styles on Card                                                                                    | -       | D17                |
+| A computed concentric radius or a `@dy/css` radius utility                                                                                                 | -       | D11                |
+| An eyebrow or any part above Media, and parts in any other order                                                                                           | -       | D1                 |
+| `aria-label`, `aria-labelledby`, `aria-roledescription`, `role`, `tabIndex`, `className`, `style` and `dangerouslySetInnerHTML` on any part                | -       | D2, D12            |
+| An `aspectRatio` prop on `Card.Media`, an inline `style` on any part, or any ratio other than `16 / 9`                                                     | -       | D10                |
+| `Card.Media` rendering its own `<img>`, or taking `src` or `alt`                                                                                           | -       | D8                 |
+| Exporting the `get*Props` functions                                                                                                                        | -       | D18                |
+| Any change to `@dy/tokens`, including `contrast-pairs.json`                                                                                                | -       | D7                 |
+| The future `List` component and the `EventTicket` pattern                                                                                                  | -       | D16                |
 
 ## Decisions
 
