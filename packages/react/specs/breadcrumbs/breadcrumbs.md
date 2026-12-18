@@ -1,8 +1,8 @@
 ---
 component: Breadcrumbs
 figmaNode: 598:99932
-factsHash: b98578b6
-parts.breadcrumbs-item: 598:99931 efee43d8
+factsHash: 2ce99166
+parts.breadcrumbs-item: 598:99931 5ea75e8e
 ---
 
 # Breadcrumbs

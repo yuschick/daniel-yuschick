@@ -1,7 +1,7 @@
 ---
 component: Textarea
 figmaNode: 580:57694
-factsHash: 3ef51871
+factsHash: 66ae8ec1
 ---
 
 # Textarea

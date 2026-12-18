@@ -1,7 +1,7 @@
 ---
 component: Pagination
 figmaNode: 560:31517
-factsHash: b929528a
+factsHash: 93b90c1f
 ---
 
 # Pagination

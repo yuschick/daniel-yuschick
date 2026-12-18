@@ -1,7 +1,7 @@
 ---
 component: SkipLink
 figmaNode: 598:99809
-factsHash: efd7d5ec
+factsHash: fa7b9a93
 ---
 
 # SkipLink

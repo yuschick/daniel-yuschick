@@ -1,7 +1,7 @@
 ---
 component: CopyButton
 figmaNode: 598:99914
-factsHash: 96d5cd33
+factsHash: 0b8ae5da
 ---
 
 # CopyButton

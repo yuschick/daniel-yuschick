@@ -1,12 +1,12 @@
 {
-  "hash": "a70e6de3",
+  "hash": "64d1fa6c",
   "payload": {
     "source": {
       "id": "580:57695",
       "name": "SelectPicker",
       "type": "COMPONENT"
     },
-    "description": "The open picker of Select, where appearance: base-select is supported (::picker(select)). Figma only: a drawing of CSS on the native picker, not a component.\nLOOK: surface/raised, border/default, border-radius/rounded-container and elevation/high, space/2xs from the control. Each option is at least size/component/m tall. The selected one has a check and strong text. Hover and focus use surface/action/subtle/hover, and focus adds the ring inside the option. Elsewhere the browser or phone draws its own picker. The option text here is Contact&#39;s.",
+    "description": "The open picker of Select, where appearance: base-select is supported (::picker(select)). Figma only: a drawing of CSS on the native picker, not a component.\nLOOK: surface/raised, border/default, border-radius/rounded-container and elevation/high, space/2xs from the control. Each option is at least size/component/m tall. The selected one has a check and strong text. Hover and focus use surface/action/subtle/hover, and focus adds the ring inside the option. Elsewhere the browser or phone draws its own picker. The option text here is Contact's.",
     "properties": {},
     "axes": [],
     "variantCount": 1,

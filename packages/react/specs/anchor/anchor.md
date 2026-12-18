@@ -1,7 +1,7 @@
 ---
 component: Anchor
 figmaNode: 222:1022
-factsHash: a774d205
+factsHash: c978d745
 ---
 
 # Anchor
