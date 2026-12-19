@@ -6,6 +6,7 @@ import {
   statText,
 } from '@portfolio-content/case-studies';
 import { labels } from '@portfolio-content/home';
+import { getDefaultImage } from '@portfolio-utils/imageSource';
 
 import { heading } from './heading';
 import { image } from './image';
@@ -24,7 +25,7 @@ type Figure = NonNullable<CaseStudyEntry['page']['hero']>;
 /** An image, then its caption when it has one. */
 function figureBlocks({ alt, caption, src }: Figure): string[] {
   return [
-    image({ alt, src: src.src }),
+    image({ alt, src: getDefaultImage(src).src }),
     ...(caption === undefined ? [] : [paragraph({ text: caption })]),
   ];
 }

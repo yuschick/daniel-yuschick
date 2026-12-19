@@ -87,7 +87,12 @@ describe('renderCaseStudy', () => {
       page: {
         ...page,
         figures: [{ alt: 'A release', src: image }],
-        hero: { alt: 'A platform', caption: 'The platform', src: image },
+        hero: {
+          alt: 'A platform',
+          caption: 'The platform',
+          // A twin can't switch themes, so it links the dark version
+          src: { dark: image, light: { ...image, src: '/light.png' } },
+        },
       },
     });
 

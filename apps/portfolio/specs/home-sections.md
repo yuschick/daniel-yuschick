@@ -205,7 +205,7 @@ An open-source Stylelint plugin.
 
 - **Props:** `plugin: Plugin` (`name`, `downloads`, `description`, `href`, `cover`).
 - **Anatomy:** a `Card` with `Card.Media` (`objectFit="cover"`) holding the cover via `next/image`, then `Card.Title` (`Heading as="h3" size="s" intent="strong"`), `Card.Content` (`Typography size="s" weight="strong" intent="highlight"` for the downloads, then `Typography size="m"`), and `Card.Actions` ("View on GitHub", inline brand Anchor, another site).
-- **Cover:** `next/image` without `fill`, as `Card.Media`'s direct child, so Card's own rule gives it the frame's full size and `object-fit: cover` in flow, with no wrapper and no pattern styles (D6; Daniel, 2026-12-08).
+- **Cover:** one for each theme, through `ThemedImage` (home-shell D22): Figma 654:21468 and 654:21403 (Defensive CSS), 657:1186 and 657:1116 (Logical CSS), all 16:9. `next/image` without `fill`, as `Card.Media`'s direct children, so Card's own rule gives it the frame's full size and `object-fit: cover` in flow, with no wrapper and no pattern styles (D6; Daniel, 2026-12-08).
 - **Cover alt:** each cover is the plugin's name set as a logo ("Logical CSS / Stylelint Plugin"), which the heading repeats, so it's `alt=""` (decorative, A11Y-08), and there's no alt field.
 - **List (Open source):** `ItemList minItemSize="wide"`.
 - **Items:** Stylelint Logical CSS Plugin (169k+ weekly npm downloads) → `https://github.com/yuschick/stylelint-plugin-logical-css`; Stylelint Defensive CSS Plugin (17k+) → `https://github.com/yuschick/stylelint-plugin-defensive-css`.

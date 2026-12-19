@@ -1,7 +1,7 @@
 import { labels } from '@portfolio-content/home';
 import { Link, linkIcon, linkName } from '@portfolio-patterns/Link';
+import { ThemedImage } from '@portfolio-patterns/ThemedImage';
 import { cx } from '@portfolio-utils/cx';
-import Image from 'next/image';
 
 import { ArrowRightIcon } from '@dy/icons/react';
 import { Anchor, Card, Heading, Typography } from '@dy/react';
@@ -33,8 +33,13 @@ export const CaseStudyCard = function CaseStudyCard({
     <Card>
       {cover !== undefined && (
         <Card.Media objectFit="cover">
-          {/* A direct child, so Card.Media sizes and fits it in flow (D6) */}
-          <Image alt="" placeholder="blur" sizes={COVER_SIZES} src={cover} />
+          {/* Direct children, so Card.Media sizes and fits it in flow (D6) */}
+          <ThemedImage
+            alt=""
+            placeholder="blur"
+            sizes={COVER_SIZES}
+            src={cover}
+          />
         </Card.Media>
       )}
       <Card.Title>

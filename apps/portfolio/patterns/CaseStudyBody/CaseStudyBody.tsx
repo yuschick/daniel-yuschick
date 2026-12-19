@@ -93,7 +93,7 @@ export const CaseStudyBody = function CaseStudyBody({
       {figures.length > 0 && (
         <div className={cx('grid', styles.figures)}>
           {figures.map((figure) => (
-            <Figure figure={figure} key={figure.src.src} sizes={FIGURE_SIZES} />
+            <Figure figure={figure} key={figure.alt} sizes={FIGURE_SIZES} />
           ))}
         </div>
       )}

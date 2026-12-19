@@ -130,6 +130,11 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
   - **Without JavaScript** the button is hidden (`@media (scripting: none)`), and the site follows the device.
   - **A part that keeps one theme** takes the same attribute: `base.css` gives it that theme's surface and text color. The 404's content uses it (not-found D3).
 - **D21 · Security headers (2026-12-14).** `next.config.js` sends a Content Security Policy, `Permissions-Policy`, `Referrer-Policy` and `X-Content-Type-Options` with every response, and not `X-Powered-By`. The policy allows only this site, plus CodePen and Vimeo in frames (article D21), and no site may frame this one. Scripts keep `'unsafe-inline'`: a nonce needs a request, and every page but Contact is prerendered. An embed from a new site needs its origin added to `frame-src`.
+- **D22 · Images for each theme (Daniel, 2026-12-19).** The case study heroes and the plugin covers have a dark and a light version, `{ dark, light }`, and `ThemedImage` shows the one for the theme on screen.
+  - **Not `<picture>`:** a `<source>`'s `media` only reads the device's theme, so it would ignore `ThemeToggle` (D20). Rewriting it in JavaScript would come too late for a pinned theme: the wrong image would already be downloading.
+  - **How:** both `<img>`s are in the HTML, and CSS gives the other theme's one `display: none`, for the device's theme and the pinned one. So the first paint is right, the pages stay static, and only one `alt` is read out.
+  - **Loading:** both are lazy, even a hero, because a hidden lazy image is never fetched and a hidden eager one is. A hero keeps `fetchPriority="high"`. The other version downloads when the theme changes.
+  - **Markdown twins** link the dark version.
 
 ## Patterns
 
