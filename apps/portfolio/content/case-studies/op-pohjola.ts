@@ -1,4 +1,5 @@
-import opPohjolaHero from '@portfolio-assets/case-studies/op-pohjola/hero.png';
+import opPohjolaHeroDark from '@portfolio-assets/case-studies/op-pohjola/hero--dark.png';
+import opPohjolaHeroLight from '@portfolio-assets/case-studies/op-pohjola/hero--light.jpg';
 
 import type { CaseStudyContent } from './case-study.types';
 
@@ -71,7 +72,7 @@ export const opPohjola = {
     hero: {
       alt: 'OP Pohjola’s digital services on two screens: the OP-mobile page of op.fi on a laptop, and the app’s home screen on a phone, with payments, accounts and cards.',
       caption: 'OP Pohjola on the web and in the OP-mobile app.',
-      src: opPohjolaHero,
+      src: { dark: opPohjolaHeroDark, light: opPohjolaHeroLight },
     },
     lede: 'Turning a web-only design system into one AI-enabled, multi-platform system for web, Android and iOS.',
     results: {

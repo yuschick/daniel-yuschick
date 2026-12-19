@@ -1,4 +1,4 @@
-import type { StaticImageData } from 'next/image';
+import type { ImageSource } from '@portfolio-utils/imageSource';
 import type { ReactNode } from 'react';
 
 export interface CaseStudy {
@@ -6,7 +6,7 @@ export interface CaseStudy {
    * The case study's hero, left out until it has one. The page describes it;
    * the card's title names it, so here it's decorative (`alt=""`).
    */
-  cover?: StaticImageData;
+  cover?: ImageSource;
   /** The case study's page. */
   href: string;
   /** The organization, which is the card's heading. */

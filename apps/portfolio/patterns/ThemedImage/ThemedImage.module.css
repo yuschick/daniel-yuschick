@@ -1,0 +1,31 @@
+@layer dy.react {
+  /*
+   * Each version hides on the other theme, whether the device asks for it or
+   * ThemeToggle pins it. `light-dark()` only takes colors, so it can't choose.
+   * `display: none` also keeps the hidden one from being fetched or read out.
+   */
+
+  .dark {
+    @media (prefers-color-scheme: light) {
+      :root:not([data-color-scheme='dark']) & {
+        display: none;
+      }
+    }
+
+    :root[data-color-scheme='light'] & {
+      display: none;
+    }
+  }
+
+  .light {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-color-scheme='light']) & {
+        display: none;
+      }
+    }
+
+    :root[data-color-scheme='dark'] & {
+      display: none;
+    }
+  }
+}

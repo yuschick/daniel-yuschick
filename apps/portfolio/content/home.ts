@@ -1,6 +1,8 @@
 import headshot from '@portfolio-assets/daniel-yuschick--official.jpg';
-import defensiveCssCover from '@portfolio-assets/plugins/defensive-css.png';
-import logicalCssCover from '@portfolio-assets/plugins/logical-css.png';
+import defensiveCssDark from '@portfolio-assets/plugins/defensive-css--dark.png';
+import defensiveCssLight from '@portfolio-assets/plugins/defensive-css--light.png';
+import logicalCssDark from '@portfolio-assets/plugins/logical-css--dark.png';
+import logicalCssLight from '@portfolio-assets/plugins/logical-css--light.png';
 import type { Article } from '@portfolio-patterns/ArticleCard/ArticleCard.types';
 import type { CaseStudy } from '@portfolio-patterns/CaseStudyCard/CaseStudyCard.types';
 import type { ContactRouteContent } from '@portfolio-patterns/ContactRoute/ContactRoute.types';
@@ -223,7 +225,7 @@ export const sections = {
     id: 'open-source',
     plugins: [
       {
-        cover: logicalCssCover,
+        cover: { dark: logicalCssDark, light: logicalCssLight },
         description:
           'Enforces logical CSS properties, values and units for adaptive, i18n-first styles.',
         downloads: '169k+ weekly npm downloads',
@@ -231,7 +233,7 @@ export const sections = {
         name: 'Stylelint Logical CSS Plugin',
       },
       {
-        cover: defensiveCssCover,
+        cover: { dark: defensiveCssDark, light: defensiveCssLight },
         description:
           'Enforces defensive, accessible and maintainable CSS, and guards against the gotchas that break real-world apps.',
         downloads: '17k+ weekly npm downloads',

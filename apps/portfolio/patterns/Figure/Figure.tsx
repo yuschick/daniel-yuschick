@@ -1,5 +1,5 @@
+import { ThemedImage } from '@portfolio-patterns/ThemedImage';
 import { cx } from '@portfolio-utils/cx';
-import Image from 'next/image';
 
 import { Typography } from '@dy/react';
 
@@ -17,11 +17,10 @@ export const Figure = function Figure({
 }: FigureProps) {
   return (
     <figure className={cx('stack', styles.figure)}>
-      <Image
+      <ThemedImage
         alt={alt}
         className={styles.image}
-        fetchPriority={isEager ? 'high' : undefined}
-        loading={isEager ? 'eager' : 'lazy'}
+        isEager={isEager}
         sizes={sizes}
         src={src}
       />

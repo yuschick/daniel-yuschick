@@ -1,4 +1,5 @@
-import portfolioHero from '@portfolio-assets/case-studies/portfolio/hero.png';
+import portfolioHeroDark from '@portfolio-assets/case-studies/portfolio/hero--dark.png';
+import portfolioHeroLight from '@portfolio-assets/case-studies/portfolio/hero--light.jpg';
 
 import type { CaseStudyContent } from './case-study.types';
 
@@ -74,7 +75,7 @@ export const portfolio = {
     hero: {
       alt: 'This site’s home page on two screens, a laptop and a phone, with the same name, introduction and portrait laid out for each.',
       caption: 'One page at two sizes, from one set of tokens and components.',
-      src: portfolioHero,
+      src: { dark: portfolioHeroDark, light: portfolioHeroLight },
     },
     lede: 'The AI-native design system behind this site, where every change has to prove itself against the system’s own specs, decisions and rules.',
     // No Outcomes band until the conformance scorer and evals have measured

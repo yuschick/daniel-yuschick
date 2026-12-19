@@ -1,4 +1,5 @@
-import postiHero from '@portfolio-assets/case-studies/posti/hero.png';
+import postiHeroDark from '@portfolio-assets/case-studies/posti/hero--dark.png';
+import postiHeroLight from '@portfolio-assets/case-studies/posti/hero--light.jpg';
 
 import type { CaseStudyContent } from './case-study.types';
 
@@ -73,7 +74,7 @@ export const posti = {
       alt: 'Posti’s OmaPosti service on two screens: the website on a laptop, and the app’s home screen on a phone, with letters, invoices and parcels.',
       caption:
         'OmaPosti on the web and in the app, built on the design system.',
-      src: postiHero,
+      src: { dark: postiHeroDark, light: postiHeroLight },
     },
     lede: 'An EAA-driven rebuild of a design system teams had stopped trusting: a three-year roadmap, predictable releases and a monorepo of packages they could adopt one at a time.',
     results: {
