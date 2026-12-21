@@ -17,6 +17,8 @@ import '@dy/tokens/css/dy.css';
 
 The CSS only declares the font faces. It doesn't apply them: components do that through the font-family tokens. A browser downloads a font only when text on the page uses it, so pages without code never load the monospace files.
 
+To stop text from shifting when the font swaps in, preload the roman file by importing it from `./assets/*`, as the [portfolio's layout](../../apps/portfolio/app/layout.tsx) does. The bundler then gives the preload the same URL as the `@font-face` rule, so the font downloads once.
+
 There's no CDN and no build step. The `@font-face` rules point at the font files with relative `url()`s, so the consumer's bundler (Vite, Next.js) copies, fingerprints and serves them with the rest of the app.
 
 | Export                             | Contains                                                                 |

@@ -129,6 +129,9 @@ importers:
       '@dy/css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@dy/fonts':
+        specifier: workspace:*
+        version: link:../../packages/fonts
       '@dy/icons':
         specifier: workspace:*
         version: link:../../packages/icons

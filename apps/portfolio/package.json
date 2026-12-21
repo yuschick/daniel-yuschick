@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@dy/css": "workspace:*",
+    "@dy/fonts": "workspace:*",
     "@dy/icons": "workspace:*",
     "@dy/react": "workspace:*",
     "@vercel/analytics": "^2.0.1",

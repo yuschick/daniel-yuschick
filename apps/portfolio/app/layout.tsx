@@ -12,7 +12,9 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { preload } from 'react-dom';
 
+import inclusiveSans from '@dy/fonts/assets/InclusiveSans-Latin-VariableFont_wght.woff2';
 import { Announcer, SkipLink } from '@dy/react';
 
 /*
@@ -39,6 +41,17 @@ void Image;
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
+  /*
+   * Otherwise the browser finds the font only once the CSS has loaded, and the
+   * late swap from the fallback moves the text. Only the roman: every page
+   * uses it above the fold, and few use the italic or the monospace.
+   */
+  preload(inclusiveSans, {
+    as: 'font',
+    crossOrigin: 'anonymous',
+    type: 'font/woff2',
+  });
+
   return (
     // Next turns smooth scrolling off during a route change when it has
     // `data-scroll-behavior`. The script below adds an attribute before React
