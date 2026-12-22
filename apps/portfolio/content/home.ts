@@ -236,7 +236,7 @@ export const sections = {
         cover: { dark: defensiveCssDark, light: defensiveCssLight },
         description:
           'Enforces defensive, accessible and maintainable CSS, and guards against the gotchas that break real-world apps.',
-        downloads: '17k+ weekly npm downloads',
+        downloads: '22k+ weekly npm downloads',
         href: 'https://github.com/yuschick/stylelint-plugin-defensive-css',
         name: 'Stylelint Defensive CSS Plugin',
       },
