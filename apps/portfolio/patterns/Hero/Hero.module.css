@@ -66,6 +66,7 @@
   .content {
     align-items: center;
     display: flex;
+    flex-wrap: nowrap;
     gap: var(--dy-space-l);
     grid-column: frame;
     grid-row: 1;
