@@ -49,7 +49,7 @@ export function toFluidClamp({ compact, wide, range }) {
 }
 
 /**
- * The zoom-safety check from `defensive-css/no-unsafe-clamp-font-size`, applied
+ * The zoom-safety check from `defensive-css/no-unsafe-fluid-font-size`, applied
  * to a token's two ends: both in rem, and the larger at most
  * MAX_FLUID_FONT_RATIO times the smaller.
  *

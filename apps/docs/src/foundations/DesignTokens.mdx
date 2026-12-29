@@ -92,7 +92,7 @@ Boundaries, dividers and the focus indicator. `border-focus` is the same in ever
 Font sizes and layout space are fluid: each scales smoothly with the viewport, so pages need no media queries to resize type or spacing. Each fluid token has two ends, set in Figma: its value in a 390px frame and its value in a 1440px frame. The token build writes one `clamp()` between them, in `rem` plus `vi`, the viewport's inline size, and holds each end outside the range. Components use the token as usual and never see either end.
 
 - Font sizes tighten around a 16px anchor on narrow screens: sizes above it shrink and sizes below it grow, following compact = 16 × (wide ÷ 16)^0.6. `body-m` is the anchor, so it stays static.
-- No fluid font size's larger end is more than 2.5 times its smaller, so text still reaches 200% at 500% zoom (WCAG 1.4.4). The build fails any that is, with the same limit as the `defensive-css/no-unsafe-clamp-font-size` Stylelint rule.
+- No fluid font size's larger end is more than 2.5 times its smaller, so text still reaches 200% at 500% zoom (WCAG 1.4.4). The build fails any that is, with the same limit as the `defensive-css/no-unsafe-fluid-font-size` Stylelint rule.
 - Space inside components stays static. Only layout space, which the page decides, is fluid.
 
 ## Space

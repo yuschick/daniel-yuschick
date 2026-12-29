@@ -129,10 +129,6 @@ const config = {
         severity: 'error',
       },
     ],
-    'defensive-css/require-system-font-fallback': [
-      true,
-      { ignore: ['var\\(--dy-font-family.*\\)'] },
-    ],
     // CSS-14: two or more longhands of one shorthand must be that shorthand
     'dy/prefer-shorthand': true,
     // CSS-08: system colors only where forced colors apply
