@@ -60,6 +60,10 @@ describe('shorthands (CSS-14)', () => {
     assert.deepEqual(
       await lint(
         [
+          '--box-color-border: transparent;',
+          '--box-font-size: var(--dy-font-size-body-m);',
+          '--box-outline-style: none;',
+          '--box-space-padding-inline: var(--dy-space-m);\n',
           'border: var(--dy-border-width-default) solid var(--box-color-border);',
           'font: var(--dy-font-weight-semi-bold) var(--box-font-size) / var(--dy-font-line-height-tight) var(--dy-font-family-body);',
           'outline: var(--dy-border-width-focus) var(--box-outline-style) var(--dy-color-border-focus);',
@@ -69,6 +73,18 @@ describe('shorthands (CSS-14)', () => {
       ),
       [],
     );
+  });
+});
+
+describe('custom properties (CSS-07)', () => {
+  it('rejects a mistyped token', async () => {
+    assert.deepEqual(await lint('color: var(--dy-color-text-defualt);'), [
+      'no-unknown-custom-properties',
+    ]);
+  });
+
+  it('accepts a system token without a fallback', async () => {
+    assert.deepEqual(await lint('color: var(--dy-color-text-default);'), []);
   });
 });
 

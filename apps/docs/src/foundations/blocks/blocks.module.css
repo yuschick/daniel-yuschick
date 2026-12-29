@@ -98,6 +98,9 @@
   }
 
   .swatch {
+    /* Set per token in the markup */
+    --swatch-color: transparent;
+
     background-color: var(--swatch-color);
     block-size: var(--dy-size-component-m);
     border: var(--dy-border-width-default) solid var(--dy-color-border-subtle);
@@ -107,12 +110,18 @@
   }
 
   .bar {
+    /* Set per token in the markup */
+    --bar-size: 0;
+
     background-color: var(--dy-color-surface-action-brand-default);
     block-size: var(--dy-space-m);
     inline-size: var(--bar-size);
   }
 
   .square {
+    /* Set per token in the markup */
+    --square-size: 0;
+
     background-color: var(--dy-color-surface-action-subtle-active);
     block-size: var(--square-size);
     border: var(--dy-border-width-default) solid var(--dy-color-border-default);
@@ -127,6 +136,8 @@
 
   .radius {
     --radius-aspect-ratio: 2;
+    /* Set per token in the markup */
+    --tile-border-radius: 0;
 
     aspect-ratio: var(--radius-aspect-ratio);
     background-color: var(--dy-color-surface-action-subtle-active);
@@ -141,6 +152,9 @@
 
   /* A floating surface, with the transparent border every one keeps (CSS-08) */
   .elevation {
+    /* Set per token in the markup */
+    --tile-elevation: none;
+
     aspect-ratio: 2;
     background-color: var(--dy-color-surface-overlay);
     block-size: var(--dy-size-component-xl);
@@ -151,6 +165,9 @@
   }
 
   .stroke {
+    /* Set per token in the markup */
+    --stroke-size: 0;
+
     block-size: var(--dy-size-component-m);
     border-block-start: var(--stroke-size) solid var(--dy-color-border-strong);
     inline-size: var(--dy-size-component-xl);
@@ -190,6 +207,10 @@
   }
 
   .sample {
+    /* Set per token in the markup */
+    --sample-color-background: transparent;
+    --sample-color-foreground: currentColor;
+
     align-items: center;
     background-color: var(--sample-color-background);
     block-size: var(--dy-size-component-m);

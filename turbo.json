@@ -14,7 +14,7 @@
       ]
     },
     "lint": {
-      "dependsOn": ["^build", "^lint"]
+      "dependsOn": ["^build", "^lint", "@dy/tokens#build"]
     },
     "check-types": {
       "dependsOn": ["^build", "^check-types"]
@@ -25,7 +25,7 @@
       "persistent": true
     },
     "test": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "@dy/tokens#build"],
       "outputs": [".test-results/**"]
     }
   }
