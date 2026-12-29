@@ -17,6 +17,8 @@ const FILE = 'packages/react/src/components/Chip/Chip.module.css';
 
 const CLEAN = `@layer dy.react {
   .chip {
+    --chip-space-gap: var(--dy-space-s);
+
     display: inline-flex;
     flex-wrap: nowrap;
     gap: var(--chip-space-gap);

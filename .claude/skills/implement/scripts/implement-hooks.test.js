@@ -860,7 +860,7 @@ describe('the check after an edit', () => {
 describe('the hooks, as Claude Code runs them', () => {
   const COMPONENT = 'packages/react/src/components/Chip';
   const SPEC =
-    '---\ncomponent: Chip\n---\n\n## Out of scope\n\n## Figma tokens\n\n| Layer | Property | When | Token | Source |\n| :-- | :-- | :-- | :-- | :-- |\n| root | fill | all | `--dy-color-a` | figma |\n';
+    '---\ncomponent: Chip\n---\n\n## Out of scope\n\n## Figma tokens\n\n| Layer | Property | When | Token | Source |\n| :-- | :-- | :-- | :-- | :-- |\n| root | fill | all | `--dy-color-text-default` | figma |\n';
   let repo;
 
   const git = (...args) => {
@@ -900,7 +900,10 @@ describe('the hooks, as Claude Code runs them', () => {
     git('init', '--quiet', '-b', 'main');
     write('.gitignore', 'node_modules\n');
     write('packages/react/specs/chip/chip.md', SPEC);
-    write('packages/tokens/dist/manifest.json', '{"tokens":{"dy-color-a":{}}}');
+    write(
+      'packages/tokens/dist/manifest.json',
+      '{"tokens":{"dy-color-text-default":{}}}',
+    );
     write('packages/react/src/types/common.ts', 'export {};\n');
     // The real Stylelint and config, so the check after an edit lints for real.
     write(
@@ -1000,7 +1003,7 @@ describe('the hooks, as Claude Code runs them', () => {
           '| :-- | :-- | :-- | :-- | :-- |',
           '| :--- | :--- | :--- | :--- | :--- |',
         ],
-        ['`--dy-color-a`', '`--dy-color-b`'],
+        ['`--dy-color-text-default`', '`--dy-color-b`'],
       ]) {
         const pre = runHook('pre', {
           tool_name: 'Edit',
@@ -1072,7 +1075,7 @@ describe('the hooks, as Claude Code runs them', () => {
     it('stays quiet after a clean edit', () => {
       write(
         `${COMPONENT}/Chip.module.css`,
-        '@layer dy.react {\n  .a {\n    color: var(--dy-color-a);\n  }\n}\n',
+        '@layer dy.react {\n  .a {\n    color: var(--dy-color-text-default);\n  }\n}\n',
       );
       const { output } = runHook('post', {
         tool_name: 'Write',
@@ -1084,7 +1087,7 @@ describe('the hooks, as Claude Code runs them', () => {
     it('pushes back on a style sheet Stylelint rejects, straight after the edit', () => {
       write(
         `${COMPONENT}/Chip.module.css`,
-        '.a { color: var(--dy-color-a); }\n',
+        '.a { color: var(--dy-color-text-default); }\n',
       );
       const { output } = runHook('post', {
         tool_name: 'Write',
