@@ -5,4 +5,4 @@ allowBuilds:
   esbuild: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - stylelint-plugin-defensive-css@3.0.0-rc.95
+  - stylelint-plugin-defensive-css@3.0.0-rc.98

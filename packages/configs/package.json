@@ -26,7 +26,7 @@
     "globals": "17.13.0",
     "stylelint-config-recommended": "18.0.0",
     "stylelint-order": "8.1.2",
-    "stylelint-plugin-defensive-css": "3.0.0-rc.95",
+    "stylelint-plugin-defensive-css": "3.0.0-rc.98",
     "stylelint-plugin-logical-css": "2.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.71.2"
