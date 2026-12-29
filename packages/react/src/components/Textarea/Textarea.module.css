@@ -3,6 +3,8 @@
   .textarea {
     --field-space-padding-block: var(--dy-space-s);
 
+    /* Field's control class sets it too, but `field-sizing` relies on it here */
+    inline-size: 100%;
     /* So no browser's handle drags it wider than its container (D14) */
     max-inline-size: 100%;
 

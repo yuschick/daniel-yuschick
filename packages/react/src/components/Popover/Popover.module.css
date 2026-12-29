@@ -42,7 +42,10 @@
     max-inline-size: 100%;
     /* Content larger than the panel scrolls rather than being cut off (D9, A11Y-13). */
     overflow: auto;
+    /* At its end, the page behind it stays where it is */
+    overscroll-behavior: contain;
     padding: var(--dy-space-m);
+    scrollbar-gutter: auto;
 
     /* The implicit anchor from `popovertarget` ships with `position-area` (D7, D29). */
     @supports (position-area: block-end) {

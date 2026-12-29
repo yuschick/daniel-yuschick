@@ -10,6 +10,9 @@
     outline-offset: calc(-1 * var(--dy-border-width-focus));
     /* Not overflow-inline, which isn't widely available yet (D4) */
     overflow: auto;
+    /* `contain` could stop the page scrolling while the pointer is over it */
+    overscroll-behavior: auto;
+    scrollbar-gutter: auto;
 
     &:focus-visible {
       --scroll-region-border-radius: var(--dy-border-radius-rounded-container);

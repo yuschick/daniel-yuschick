@@ -45,6 +45,8 @@
     overflow: auto;
     /* The whole root scrolls, so the close button keeps it keyboard reachable (A11Y-13). */
     overflow-block: auto;
+    /* At its end, the page behind it stays where it is */
+    overscroll-behavior: contain;
     /* The block-start strip is the header row's, so the pinned header carries it (D35). */
     padding: 0 var(--dy-space-l) var(--dy-space-l);
     /* Set explicitly rather than left to the modal-dialog and popover styles (D24). */
@@ -53,6 +55,7 @@
     scroll-padding-block-start: calc(
       var(--dy-size-component-m) + var(--dy-space-m)
     );
+    scrollbar-gutter: auto;
 
     /* A closed root keeps the browser's `display: none` (A11Y-03, CSS-06). */
     &:is(dialog[open], aside:popover-open) {
