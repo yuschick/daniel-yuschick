@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-12-29T11:30:32.939Z",
+  "createdAt": "2026-12-29T11:37:18.082Z",
   "source": {
     "kind": "pr",
     "branch": "chore/defensive-css-v3-rc",
-    "commit": "ab35e3e758c729f16c522ccdfab1e257260dade3",
+    "commit": "d42f1eb0eb30a1b63a102e0db9aa09a704e99c68",
     "isDirty": false
   },
   "ruleset": {
