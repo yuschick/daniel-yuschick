@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import { preferShorthand } from './plugin/rules/prefer-shorthand.js';
 import {
   SYSTEM_COLORS,
@@ -31,6 +33,15 @@ function tokenValues({ token, keywords = [] }) {
 }
 
 /**
+ * Every system token, for `no-unknown-custom-properties`. It's a path because
+ * `@dy/tokens` depends on this package, so it can't be a dependency in return.
+ * `turbo.json` builds it before anything lints.
+ */
+const TOKENS_FILE = fileURLToPath(
+  new URL('../../tokens/dist/css/dy.css', import.meta.url),
+);
+
+/**
  * The shared Stylelint configuration for native CSS in every package.
  *
  * @type {import('stylelint').Config}
@@ -38,7 +49,7 @@ function tokenValues({ token, keywords = [] }) {
 const config = {
   extends: [
     'stylelint-config-recommended',
-    'stylelint-plugin-defensive-css/configs/recommended',
+    'stylelint-plugin-defensive-css/configs/strict',
     'stylelint-plugin-logical-css/configs/recommended',
   ],
   plugins: [
@@ -48,6 +59,7 @@ const config = {
     'stylelint-plugin-defensive-css',
     'stylelint-plugin-logical-css',
   ],
+  referenceFiles: [TOKENS_FILE],
   // GEN-01: every disable comment explains itself
   reportDescriptionlessDisables: true,
   rules: {
@@ -129,10 +141,9 @@ const config = {
         severity: 'error',
       },
     ],
-    'defensive-css/require-system-font-fallback': [
-      true,
-      { ignore: ['var\\(--dy-font-family.*\\)'] },
-    ],
+    // A fallback would hardcode a token's value (CSS-07). A mistyped name is
+    // caught by `no-unknown-custom-properties` instead
+    'defensive-css/require-custom-property-fallback': null,
     // CSS-14: two or more longhands of one shorthand must be that shorthand
     'dy/prefer-shorthand': true,
     // CSS-08: system colors only where forced colors apply
@@ -152,6 +163,8 @@ const config = {
     ],
     'max-nesting-depth': 3,
     'no-unknown-animations': true,
+    // CSS-07: a system token, or a property the same file defines
+    'no-unknown-custom-properties': true,
     'order/order': ['custom-properties', 'declarations', 'at-rules'],
     'order/properties-alphabetical-order': true,
     // `composes` is the native CSS Modules composition keyword (CSS-05)

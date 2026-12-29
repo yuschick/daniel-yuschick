@@ -84,8 +84,6 @@ The foundation (`feat/portfolio-foundation`) provides `@dy/css`'s global styles,
   }
   ```
 
-  The `subgrid` line carries a GEN-01 suppression: `/* stylelint-disable-next-line defensive-css/require-named-grid-lines -- subgrid inherits the parent's named lines, which the rule doesn't recognize; TODO: exempt subgrid upstream in stylelint-plugin-defensive-css */`. It's a false positive: the rule rejects any value whose first token isn't a `[name]`, and `subgrid` has none of its own.
-
   Children sit in `content` by default. A `full-bleed` child spans `full` and lays its own children back into `content` through `subgrid`, which keeps the named lines. No pattern has inline padding for the gutter (Josh W. Comeau, [Full-Bleed Layout Using CSS Grid](https://www.joshwcomeau.com/css/full-bleed/)). The lines are named because `defensive-css/require-named-grid-lines` requires it. The side columns' `minmax()` minimum keeps the gutter when the content column is at its cap.
 
 - **D6 · Where the grid applies.** `body` is a flex column, not a grid: a sticky header needs a page-tall containing block, and a grid row would be exactly the header's own height. `SiteHeader`, `main` and `SiteFooter` are each a `page-grid`. **Amended (media-kit D9):** `<body>`'s content sits inside Announcer, which renders the site's two live regions first. Announcer adds no wrapping element, and its regions are absolutely positioned, so the shell's elements stay `body`'s flex items.

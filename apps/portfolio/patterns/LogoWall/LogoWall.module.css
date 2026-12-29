@@ -34,6 +34,10 @@
    */
 
   .logo {
+    /* Set per logo in the markup */
+    --logo-wall-aspect-ratio: auto;
+    --logo-wall-image: none;
+
     aspect-ratio: var(--logo-wall-aspect-ratio);
     background-color: var(--logo-wall-color-surface);
     block-size: var(--logo-wall-size-block);

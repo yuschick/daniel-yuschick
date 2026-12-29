@@ -72,11 +72,14 @@ export default config;
 
 Native CSS only: no preprocessors or PostCSS plugins. Extend the config rather than re-exporting it, so Stylelint resolves its plugins from this package.
 
+It reads the system tokens from `packages/tokens/dist/`. Turbo builds them before `lint` and `test`; before running Stylelint directly in a fresh checkout, run `pnpm turbo run build --filter=@dy/tokens`. A package that sets its own `referenceFiles` replaces the shared list, so spread `sharedConfig.referenceFiles` into it.
+
 | Rule                                                    | Standard |
 | :------------------------------------------------------ | :------- |
 | `selector-class-pattern` (kebab-case)                   | CSS-01   |
 | `defensive-css/require-at-layer` (`dy.*` layers)        | CSS-02   |
 | `declaration-property-value-allowed-list` (tokens only) | CSS-07   |
+| `no-unknown-custom-properties` (no mistyped tokens)     | CSS-07   |
 | `logical-css/*`                                         | CSS-10   |
 | `reportDescriptionlessDisables`                         | GEN-01   |
 

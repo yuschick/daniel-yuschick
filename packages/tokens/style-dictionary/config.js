@@ -71,7 +71,7 @@ export const FLUID_FONT_SIZE = /^dy-font-size-/;
  * The largest end of a fluid font size may be at most 2.5 times its smallest.
  * At 500% zoom the smallest end grows 5×, and WCAG 1.4.4 needs 2× the largest,
  * so 5 × min ≥ 2 × max. The same limit and reasoning as Daniel Yuschick's
- * `defensive-css/no-unsafe-clamp-font-size` Stylelint rule, which can't see
+ * `defensive-css/no-unsafe-fluid-font-size` Stylelint rule, which can't see
  * through var() to check these tokens itself. Research:
  * https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/
  */
