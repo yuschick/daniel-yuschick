@@ -38,7 +38,7 @@ function tokenValues({ token, keywords = [] }) {
 const config = {
   extends: [
     'stylelint-config-recommended',
-    'stylelint-plugin-defensive-css/configs/recommended',
+    'stylelint-plugin-defensive-css/configs/strict',
     'stylelint-plugin-logical-css/configs/recommended',
   ],
   plugins: [
